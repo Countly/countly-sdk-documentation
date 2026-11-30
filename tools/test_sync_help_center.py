@@ -94,20 +94,23 @@ class NamesTest(unittest.TestCase):
         ]
         tree = sync.plan(hub, archive)
         self.assertEqual(sorted(tree), [
-            "archive/25/web-analytics-javascript-25-4-x-30.md",
-            "archive/25/web-analytics-javascript-25-4-x.md",
-            "archive/legacy/cocos2d-x.md",
-            "sdk-hub/sdk-hub-introduction.md",
-            "sdk-hub/sdk-specs/android.md",
+            "archive/25/web-analytics-javascript-25-4-x",
+            "archive/25/web-analytics-javascript-25-4-x-30",
+            "archive/legacy/cocos2d-x",
+            "sdk-hub/sdk-hub-introduction",
+            "sdk-hub/sdk-specs/android",
         ])
-        self.assertEqual(tree["archive/25/web-analytics-javascript-25-4-x.md"][0]["id"], 20)
+        self.assertEqual(tree["archive/25/web-analytics-javascript-25-4-x"][0]["id"], 20)
 
-    def test_render_keeps_the_body_exactly(self):
+    def test_the_html_copy_keeps_the_body_exactly(self):
         body = '<p>Say "hi": a\r\nb</p>\n'
-        text = sync.render(article(7, 'The "quoted" title', 1, body=body), "SDK Specs")
-        self.assertTrue(text.startswith('---\ntitle: "The \\"quoted\\" title"\nid: 7\n'))
-        self.assertIn('\nsection: "SDK Specs"\nedited_at: 2026-11-30T08:57:18Z\n---\n\n', text)
-        self.assertTrue(text.endswith("\n---\n\n" + body))
+        self.assertEqual(sync.render_html(article(7, "T", 1, body=body)), body)
+
+    def test_the_markdown_copy_names_the_article_then_converts_the_body(self):
+        text = sync.render_markdown(article(7, 'The "quoted" title', 1, body="<h1>Setup</h1><p>Text</p>"), "SDK Specs")
+        self.assertEqual(text, (
+            '---\ntitle: "The \\"quoted\\" title"\nid: 7\nurl: https://support.countly.com/hc/en-us/articles/7\n'
+            'section: "SDK Specs"\nedited_at: 2026-11-30T08:57:18Z\n---\n\n# The "quoted" title\n\n## Setup\n\nText\n'))
 
 
 class SectionTest(unittest.TestCase):
@@ -168,14 +171,10 @@ class MainTest(unittest.TestCase):
         fake = FakeHelpCenter(default_help_center())
         code, out, _ = run(["--out", self.root], fake)
         self.assertEqual(code, 0)
-        self.assertIn("5 articles: 5 added, 0 changed, 0 removed", out)
-        self.assertEqual(tree_of(self.root), [
-            "archive/26/android-26-1.md",
-            "archive/legacy/xamarin-ios.md",
-            "sdk-hub/sdk-hub-introduction.md",
-            "sdk-hub/sdk-specs/cpp.md",
-            "sdk-hub/sdk-specs/ios-watchos-tvos-macos.md",
-        ])
+        self.assertIn("5 articles, 10 files: 10 added, 0 changed, 0 removed", out)
+        names = ["archive/26/android-26-1", "archive/legacy/xamarin-ios", "sdk-hub/sdk-hub-introduction",
+                 "sdk-hub/sdk-specs/cpp", "sdk-hub/sdk-specs/ios-watchos-tvos-macos"]
+        self.assertEqual(tree_of(self.root), sorted(n + e for n in names for e in (".html", ".md")))
         self.assertEqual(run(["--out", self.root, "--check"], fake)[0], 0)
 
     def test_changes_and_removals_are_applied_and_summarized(self):
@@ -186,16 +185,20 @@ class MainTest(unittest.TestCase):
         summary_path = os.path.join(self.root, "summary.md")
         code, out, _ = run(["--out", self.root, "--check", "--summary", summary_path], FakeHelpCenter(changed))
         self.assertEqual(code, 1)
+        self.assertIn("differs: sdk-hub/sdk-specs/ios-watchos-tvos-macos.html", out)
         self.assertIn("differs: sdk-hub/sdk-specs/ios-watchos-tvos-macos.md", out)
         with open(summary_path, encoding="utf-8") as fh:
             self.assertEqual(fh.read(), (
                 "- Changed: [iOS, watchOS, tvOS & macOS](https://support.countly.com/hc/en-us/articles/2)"
                 " (`sdk-hub/sdk-specs/ios-watchos-tvos-macos.md`)\n- Removed: `archive/legacy/xamarin-ios.md`\n"))
         self.assertEqual(run(["--out", self.root], FakeHelpCenter(changed))[0], 0)
-        self.assertNotIn("archive/legacy/xamarin-ios.md", tree_of(self.root))
+        self.assertFalse([p for p in tree_of(self.root) if "xamarin" in p])
         self.assertFalse(os.path.exists(os.path.join(self.root, "archive", "legacy")))
-        with open(os.path.join(self.root, "sdk-hub", "sdk-specs", "ios-watchos-tvos-macos.md"), encoding="utf-8") as fh:
-            self.assertTrue(fh.read().endswith("\n---\n\n<p>new</p>"))
+        base = os.path.join(self.root, "sdk-hub", "sdk-specs", "ios-watchos-tvos-macos")
+        with open(base + ".html", encoding="utf-8", newline="") as fh:
+            self.assertEqual(fh.read(), "<p>new</p>")
+        with open(base + ".md", encoding="utf-8", newline="") as fh:
+            self.assertTrue(fh.read().endswith("\n# iOS, watchOS, tvOS & macOS\n\nnew\n"))
 
     def test_a_failed_request_writes_nothing(self):
         run(["--out", self.root], FakeHelpCenter(default_help_center()))

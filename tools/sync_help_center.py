@@ -1,10 +1,13 @@
 """Mirror the public help-center SDK Hub and SDK Archive articles into this repository.
 
+Each article gets two files: <name>.md, Markdown for people and AI agents, and <name>.html, the article body
+exactly as the help center stores it.
+
 Usage:
     python tools/sync_help_center.py                     write the mirror into the repository
     python tools/sync_help_center.py --check             exit 1 when a file differs from the help center
     python tools/sync_help_center.py --out DIR           write the mirror into another directory
-    python tools/sync_help_center.py --summary FILE      also write a Markdown list of the changes
+    python tools/sync_help_center.py --summary FILE      also write a Markdown list of the changed articles
 
 The help-center API is called without credentials, so only articles that everyone can read are mirrored.
 """
@@ -16,6 +19,8 @@ import sys
 import time
 import urllib.error
 import urllib.request
+
+from html_to_markdown import convert
 
 API = "https://support.countly.com/api/v2/help_center/en-us"
 USER_AGENT = "countly-sdk-documentation-sync (+https://github.com/Countly/countly-sdk-documentation)"
@@ -29,6 +34,7 @@ HUB_SECTIONS = {
     22001380512924: "advanced",
 }
 ARCHIVE_SECTIONS = (24303417628828, 24304601453340)
+EXTENSIONS = (".md", ".html")
 RETRIES = 3
 TIMEOUT_SECONDS = 30
 
@@ -85,7 +91,8 @@ def major_of(title):
 
 
 def plan(hub, archive):
-    """Map each output path to (article, section name): hub articles by section, archive articles by major version.
+    """Map each article's path without extension to (article, section name): hub articles by section, archive
+    articles by major version.
 
     hub holds (article, section folder, section name) and archive holds (article, section name). When two
     articles would share a path, the one with the lower ID keeps it and the other gets its ID appended.
@@ -100,15 +107,14 @@ def plan(hub, archive):
     wanted.sort(key=lambda w: (w[0], w[1]["id"]))
     tree = {}
     for base, article, section in wanted:
-        path = f"{base}.md"
-        if path in tree:
-            path = f"{base}-{article['id']}.md"
-        tree[path] = (article, section)
+        if base in tree:
+            base = f"{base}-{article['id']}"
+        tree[base] = (article, section)
     return tree
 
 
-def render(article, section):
-    """Return the file text: front matter that names the article, then its body exactly as the help center stores it."""
+def render_markdown(article, section):
+    """Return the Markdown file: front matter that names the article, its title, then its body as Markdown."""
     front = [
         "---",
         f"title: {json.dumps(article['title'], ensure_ascii=False)}",
@@ -119,11 +125,26 @@ def render(article, section):
         "---",
         "",
     ]
-    return "\n".join(front) + "\n" + (article.get("body") or "")
+    title = article["title"]
+    return "\n".join(front) + "\n" + f"# {title}\n\n" + convert(article.get("body") or "", title)
+
+
+def render_html(article):
+    """Return the HTML file: the article body exactly as the help center stores it."""
+    return article.get("body") or ""
+
+
+def expected_files(tree):
+    """Return {path: text} of both files of every article in the planned tree."""
+    files = {}
+    for base, (article, section) in tree.items():
+        files[f"{base}.md"] = render_markdown(article, section)
+        files[f"{base}.html"] = render_html(article)
+    return files
 
 
 def collect(fetch):
-    """Fetch every mirrored section and return the planned tree, {path: (article, section name)}."""
+    """Fetch every mirrored section and return the planned tree, {path without extension: (article, section name)}."""
     names = {s["id"]: s["name"] for s in pages(f"{API}/sections.json?per_page=100", "sections", fetch)}
     missing = [s for s in list(HUB_SECTIONS) + list(ARCHIVE_SECTIONS) if s not in names]
     if missing:
@@ -139,28 +160,33 @@ def current_files(root):
     for top in (HUB_ROOT, ARCHIVE_ROOT):
         for directory, _, names in os.walk(os.path.join(root, top)):
             for name in names:
-                if name.endswith(".md"):
+                if name.endswith(EXTENSIONS):
                     path = os.path.join(directory, name)
                     with open(path, encoding="utf-8", newline="") as fh:
                         files[os.path.relpath(path, root).replace(os.sep, "/")] = fh.read()
     return files
 
 
-def diff(tree, files):
-    """Return the (added, changed, removed) paths between the planned tree and the files on disk."""
-    added = sorted(p for p in tree if p not in files)
-    changed = sorted(p for p in tree if p in files and files[p] != render(*tree[p]))
-    removed = sorted(p for p in files if p not in tree)
+def base_of(path):
+    """Return a mirrored file's path without its extension."""
+    return path.rsplit(".", 1)[0]
+
+
+def diff(expected, files):
+    """Return the (added, changed, removed) paths between the expected files and the files on disk."""
+    added = sorted(p for p in expected if p not in files)
+    changed = sorted(p for p in expected if p in files and files[p] != expected[p])
+    removed = sorted(p for p in files if p not in expected)
     return added, changed, removed
 
 
-def write(root, tree, added, changed, removed):
+def write(root, expected, added, changed, removed):
     """Write the added and changed files, delete the removed ones, then delete the folders left empty."""
     for path in added + changed:
         target = os.path.join(root, *path.split("/"))
         os.makedirs(os.path.dirname(target), exist_ok=True)
         with open(target, "w", encoding="utf-8", newline="") as fh:
-            fh.write(render(*tree[path]))
+            fh.write(expected[path])
     for path in removed:
         os.remove(os.path.join(root, *path.split("/")))
     for top in (HUB_ROOT, ARCHIVE_ROOT):
@@ -171,13 +197,16 @@ def write(root, tree, added, changed, removed):
 
 
 def summary(tree, added, changed, removed):
-    """Return a Markdown list of the changes, with links to the help-center articles."""
+    """Return a Markdown list of the added, changed and removed articles, with links to the help center."""
+    new = sorted({base_of(p) for p in added})
+    edited = sorted({base_of(p) for p in changed} - set(new))
+    gone = sorted({base_of(p) for p in removed} - set(tree))
     lines = []
-    for label, paths in (("Added", added), ("Changed", changed)):
-        for path in paths:
-            article = tree[path][0]
-            lines.append(f"- {label}: [{article['title']}]({article['html_url']}) (`{path}`)")
-    lines += [f"- Removed: `{path}`" for path in removed]
+    for label, bases in (("Added", new), ("Changed", edited)):
+        for base in bases:
+            article = tree[base][0]
+            lines.append(f"- {label}: [{article['title']}]({article['html_url']}) (`{base}.md`)")
+    lines += [f"- Removed: `{base}.md`" for base in gone]
     return "\n".join(lines) + ("\n" if lines else "")
 
 
@@ -186,7 +215,7 @@ def main(argv=None, fetch=fetch_json):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--check", action="store_true", help="only compare, exit 1 on a difference")
     parser.add_argument("--out", default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    parser.add_argument("--summary", help="write a Markdown list of the changes to this file")
+    parser.add_argument("--summary", help="write a Markdown list of the changed articles to this file")
     args = parser.parse_args(argv)
     try:
         tree = collect(fetch)
@@ -194,11 +223,13 @@ def main(argv=None, fetch=fetch_json):
         print(f"sync stopped, nothing written: {error}", file=sys.stderr)
         return 2
     files = current_files(args.out)
-    if len(tree) < len(files) // 2:
-        print(f"sync stopped, nothing written: the help center lists {len(tree)} articles, the mirror holds {len(files)}", file=sys.stderr)
+    mirrored = len({base_of(p) for p in files})
+    if len(tree) < mirrored // 2:
+        print(f"sync stopped, nothing written: the help center lists {len(tree)} articles, the mirror holds {mirrored}", file=sys.stderr)
         return 2
-    added, changed, removed = diff(tree, files)
-    print(f"{len(tree)} articles: {len(added)} added, {len(changed)} changed, {len(removed)} removed")
+    expected = expected_files(tree)
+    added, changed, removed = diff(expected, files)
+    print(f"{len(tree)} articles, {len(expected)} files: {len(added)} added, {len(changed)} changed, {len(removed)} removed")
     if args.summary:
         with open(args.summary, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(summary(tree, added, changed, removed))
@@ -206,7 +237,7 @@ def main(argv=None, fetch=fetch_json):
         for path in added + changed + removed:
             print(f"differs: {path}")
         return 1 if added or changed or removed else 0
-    write(args.out, tree, added, changed, removed)
+    write(args.out, expected, added, changed, removed)
     return 0
 
 

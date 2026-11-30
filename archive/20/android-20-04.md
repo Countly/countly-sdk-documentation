@@ -6,166 +6,686 @@ section: "SDK Archive"
 edited_at: 2026-05-19T13:29:35Z
 ---
 
-<p><span style="font-weight: 400;">This document will guide you through the process of Countly SDK installation and it applies to version 20.04.</span></p><div class="callout callout--info">
-<p class="callout__title"><span class="wysiwyg-font-size-large"><strong>Minimum Android version</strong></span></p>
-<p>The Countly Android SDK requires a minimum of Android 4.0 (API Level 14).</p>
-</div><div class="callout callout--info">
-<p class="callout__title"><span class="wysiwyg-font-size-large"><strong>Older documentation</strong></span></p>
-<p>To access the documentation for version 19.09 and older, click <a href="https://support.count.ly/hc/en-us/articles/360038978452">here.</a></p>
-</div><h1 id="h_01HBJEPJRF8DYWFPFHJX2QC2D4">Adding the Countly SDK</h1><p><span style="font-weight: 400;">You can use both Android Studio and Eclipse to add the Countly SDK to your project.</span></p><p><strong>Adding via Android Studio</strong></p><p><span style="font-weight: 400;">You may use the default JCenter repository to download the SDK package. If it is not included in your project, include it as follows:</span></p><pre class="wysiwyg-code-block"><code class="language-auto">buildscript {
+# Android (20.04)
+
+This document will guide you through the process of Countly SDK installation and it applies to version 20.04.
+
+> [!NOTE]
+> **Minimum Android version**
+>
+> The Countly Android SDK requires a minimum of Android 4.0 (API Level 14).
+
+> [!NOTE]
+> **Older documentation**
+>
+> To access the documentation for version 19.09 and older, click [here.](https://support.count.ly/hc/en-us/articles/360038978452)
+
+## Adding the Countly SDK
+
+You can use both Android Studio and Eclipse to add the Countly SDK to your project.
+
+**Adding via Android Studio**
+
+You may use the default JCenter repository to download the SDK package. If it is not included in your project, include it as follows:
+
+```
+buildscript {
     repositories {
         jcenter()
     }
-}</code></pre><p><span style="font-weight: 400;">You can also add the Bintray Maven repository:</span></p><pre class="wysiwyg-code-block"><code class="language-auto">buildscript {
+}
+```
+
+You can also add the Bintray Maven repository:
+
+```
+buildscript {
     repositories {
         maven {
             url  "http://dl.bintray.com/countly/maven"
         }
     }
-}</code></pre><p><span style="font-weight: 400;">Now, add the Countly SDK dependency (</span><strong>use the latest SDK version currently available from gradle, not specifically the one shown in the sample below</strong><span style="font-weight: 400;">).</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">dependencies {
+}
+```
+
+Now, add the Countly SDK dependency (**use the latest SDK version currently available from gradle, not specifically the one shown in the sample below**).
+
+```java
+dependencies {
 		compile 'ly.count.android:sdk:20.04.2'
-}</code></pre><p><strong>Adding the SDK via Eclipse</strong></p><p>Eclipse users can download JARs - <code>sdk.jar</code> <a href="https://bintray.com/beta/#/countly/maven/sdk?tab=overview">from Bintray Release</a> files.</p><p><span style="font-weight: 400;">Another option for Eclipse users is to use sources instead of jars. To do so, simply create 2 packages and put sources from the </span><a href="http://github.com/Countly/countly-sdk-android"><span style="font-weight: 400;">Github repository</span></a><span style="font-weight: 400;"> into the corresponding packages.</span></p><div class="callout callout--info">
-<p class="callout__title"><span class="wysiwyg-font-size-large"><strong>Generate personalized SDK code snippets</strong></span></p>
-<p><a href="http://code.count.ly">The Countly Code Generator</a> may be used to generate SDK custom code snippets easily and quickly. You may provide values for your custom event or user profile or simply start with basic integration. This service will also generate the necessary code for you to use in your favorite IDE (e.g., Android Studio).</p>
-</div><figure class="wysiwyg-table wysiwyg-table-align-left"><table>
-<thead><tr>
-<th>Component</th>
-<th>Package name</th>
-<th>Path at Github repo</th>
-</tr></thead>
-<tbody>
-<tr>
-<td>Countly SDK</td>
-<td>ly.count.android.sdk</td>
-<td>countly-sdk-android/sdk/src/main/java/ly/count/android/sdk</td>
-</tr>
-<tr>
-<td>OpenUDID</td>
-<td>org.openudid</td>
-<td>countly-sdk-android/sdk/src/main/java/org/openudid</td>
-</tr>
-</tbody>
-</table></figure><h1 id="h_01HBJEPJRF22VDHHA8PRA57R66">Setting up the Countly SDK</h1><p>Before you can use any functionality, you have to initiate the SDK. That is done either in your <code>Application</code> subclass (preferred), or from your main activity <code>onCreate</code> method.</p><p>The shortest way to initiate the SDK is with this call:</p><pre class="wysiwyg-code-block"><code class="language-auto">Countly.sharedInstance().init(new CountlyConfig(this, COUNTLY_APP_KEY, COUNTLY_SERVER_URL));</code></pre><p><span style="font-weight: 400;">It is there that you provide the Android context, your appKey, and your Countly server URL.</span></p><p>To configure the SDK during init, a config object called "CountlyConfig" is used. Configuration is done by creating such an object and then calling it's provided function calls to enable functionality you need. Afterward that config object is provided to the "init" method.<span style="font-weight: 400;"></span></p><h2 id="h_01HBJEPJRFYYRXGW8BGPSSKW3A">Providing the application key</h2><p><span style="font-weight: 400;">Also called "appKey" as shorthand. The application key is used to identify for which application this information is tracked. You receive this value by creating a new application in your Countly dashboard and accessing it in its application management screen.</span></p><p><span style="font-weight: 400;"><strong>Note: </strong>Ensure you are using the App Key (found under Management -&gt; Applications) and not the API Key. Entering the API Key will not work.</span></p><h2 id="h_01HBJEPJRFY87NV7KA3CJWF2EG">Providing the server URL</h2><p><span style="font-weight: 400;">If you are using Countly Enterprise trial servers, use </span><code><span style="font-weight: 400;">https://try.count.ly</span></code><span style="font-weight: 400;">, </span><code><span style="font-weight: 400;">https://us-try.count.ly</span></code><span style="font-weight: 400;"> or </span><code><span style="font-weight: 400;">https://asia-try.count.ly</span></code><span style="font-weight: 400;"> It is basically the domain from which you are accessing your trial dashboard.</span></p><p><span style="font-weight: 400;">If you use both Countly Lite and Countly Enterprise, use your own domain name or IP address, such as </span><a href="https://example.com"><span style="font-weight: 400;">https://example.com</span></a><span style="font-weight: 400;"> or </span><a href="https://ip/"><span style="font-weight: 400;">https://IP</span></a><span style="font-weight: 400;"> (if SSL has been set up).</span></p><h2 id="h_01HBJEPJRFXAEQDVYVZ6T1JNGJ">Enabling logging</h2><p><span style="font-weight: 400;">The first thing you should do while integrating our SDK is enabling logging. If logging is enabled, then our SDK will print out debug messages about its internal state and encountered problems. Those messages may be screened in logcat and may use Androids internal log calls.</span></p><p>Call <code>setLoggingEnabled</code> on the config class to enable logging:</p><pre class="wysiwyg-code-block"><code class="language-auto">CountlyConfig config = (new CountlyConfig(appC, COUNTLY_APP_KEY, COUNTLY_SERVER_URL));
-config.setLoggingEnabled(true);</code></pre><h2 id="h_01HBJEPJRF9DG4MJCPS0PE00MV">Device ID</h2><p><span style="font-weight: 400;">All tracked information is tied to a "device ID". A device ID is a unique identifier for your users.</span></p><p><span style="font-weight: 400;">One of the first things you'll need to decide is which device ID generation strategy to use. There are several options defined below:</span></p><p><span style="font-weight: 400;">The easiest method is letting the Countly SDK seamlessly handle the device ID on its own. You may then use the following calls. It will use the default strategy, which currently is OpenUDID (don't forget to finish setting up OpenUDID as described below).</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">CountlyConfig config = (new CountlyConfig(appC, COUNTLY_APP_KEY, COUNTLY_SERVER_URL));
-Countly.sharedInstance().init(config);</code></pre><p><span style="font-weight: 400;">You may specify the device ID by yourself if you have one (it has to be unique for each device). It may be an email or some other internal ID used by your other systems.</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">CountlyConfig config = (new CountlyConfig(appC, COUNTLY_APP_KEY, COUNTLY_SERVER_URL));
+}
+```
+
+**Adding the SDK via Eclipse**
+
+Eclipse users can download JARs - `sdk.jar` [from Bintray Release](https://bintray.com/beta/#/countly/maven/sdk?tab=overview) files.
+
+Another option for Eclipse users is to use sources instead of jars. To do so, simply create 2 packages and put sources from the [Github repository](http://github.com/Countly/countly-sdk-android) into the corresponding packages.
+
+> [!NOTE]
+> **Generate personalized SDK code snippets**
+>
+> [The Countly Code Generator](http://code.count.ly) may be used to generate SDK custom code snippets easily and quickly. You may provide values for your custom event or user profile or simply start with basic integration. This service will also generate the necessary code for you to use in your favorite IDE (e.g., Android Studio).
+
+| Component | Package name | Path at Github repo |
+|---|---|---|
+| Countly SDK | ly.count.android.sdk | countly-sdk-android/sdk/src/main/java/ly/count/android/sdk |
+| OpenUDID | org.openudid | countly-sdk-android/sdk/src/main/java/org/openudid |
+
+## Setting up the Countly SDK
+
+Before you can use any functionality, you have to initiate the SDK. That is done either in your `Application` subclass (preferred), or from your main activity `onCreate` method.
+
+The shortest way to initiate the SDK is with this call:
+
+```
+Countly.sharedInstance().init(new CountlyConfig(this, COUNTLY_APP_KEY, COUNTLY_SERVER_URL));
+```
+
+It is there that you provide the Android context, your appKey, and your Countly server URL.
+
+To configure the SDK during init, a config object called "CountlyConfig" is used. Configuration is done by creating such an object and then calling it's provided function calls to enable functionality you need. Afterward that config object is provided to the "init" method.
+
+### Providing the application key
+
+Also called "appKey" as shorthand. The application key is used to identify for which application this information is tracked. You receive this value by creating a new application in your Countly dashboard and accessing it in its application management screen.
+
+**Note:** Ensure you are using the App Key (found under Management -> Applications) and not the API Key. Entering the API Key will not work.
+
+### Providing the server URL
+
+If you are using Countly Enterprise trial servers, use `https://try.count.ly`, `https://us-try.count.ly` or `https://asia-try.count.ly` It is basically the domain from which you are accessing your trial dashboard.
+
+If you use both Countly Lite and Countly Enterprise, use your own domain name or IP address, such as [https://example.com](https://example.com) or [https://IP](https://ip/) (if SSL has been set up).
+
+### Enabling logging
+
+The first thing you should do while integrating our SDK is enabling logging. If logging is enabled, then our SDK will print out debug messages about its internal state and encountered problems. Those messages may be screened in logcat and may use Androids internal log calls.
+
+Call `setLoggingEnabled` on the config class to enable logging:
+
+```
+CountlyConfig config = (new CountlyConfig(appC, COUNTLY_APP_KEY, COUNTLY_SERVER_URL));
+config.setLoggingEnabled(true);
+```
+
+### Device ID
+
+All tracked information is tied to a "device ID". A device ID is a unique identifier for your users.
+
+One of the first things you'll need to decide is which device ID generation strategy to use. There are several options defined below:
+
+The easiest method is letting the Countly SDK seamlessly handle the device ID on its own. You may then use the following calls. It will use the default strategy, which currently is OpenUDID (don't forget to finish setting up OpenUDID as described below).
+
+```java
+CountlyConfig config = (new CountlyConfig(appC, COUNTLY_APP_KEY, COUNTLY_SERVER_URL));
+Countly.sharedInstance().init(config);
+```
+
+You may specify the device ID by yourself if you have one (it has to be unique for each device). It may be an email or some other internal ID used by your other systems.
+
+```java
+CountlyConfig config = (new CountlyConfig(appC, COUNTLY_APP_KEY, COUNTLY_SERVER_URL));
 config.setDeviceId("YOUR_DEVICE_ID");
-Countly.sharedInstance().init(config);</code></pre><p><span style="font-weight: 400;">You may rely on the Google Advertising ID for device ID generation.</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">CountlyConfig config = (new CountlyConfig(appC, COUNTLY_APP_KEY, COUNTLY_SERVER_URL));
+Countly.sharedInstance().init(config);
+```
+
+You may rely on the Google Advertising ID for device ID generation.
+
+```java
+CountlyConfig config = (new CountlyConfig(appC, COUNTLY_APP_KEY, COUNTLY_SERVER_URL));
 config.setIdMode(DeviceId.Type.ADVERTISING_ID);
-Countly.sharedInstance().init(config);</code></pre><p><span style="font-weight: 400;">In regard to the Google Advertising ID, please ensure you have Google Play services 4.0+ included in your project. Also, note that the Advertising ID silently falls back to OpenUDID in case it fails to get the Advertising ID when Google Play services are not available on a device.</span></p><p>You may also explicitly use OpenUDID:</p><pre class="wysiwyg-code-block"><code class="language-auto java">CountlyConfig config = (new CountlyConfig(appC, COUNTLY_APP_KEY, COUNTLY_SERVER_URL));
+Countly.sharedInstance().init(config);
+```
+
+In regard to the Google Advertising ID, please ensure you have Google Play services 4.0+ included in your project. Also, note that the Advertising ID silently falls back to OpenUDID in case it fails to get the Advertising ID when Google Play services are not available on a device.
+
+You may also explicitly use OpenUDID:
+
+```java
+CountlyConfig config = (new CountlyConfig(appC, COUNTLY_APP_KEY, COUNTLY_SERVER_URL));
 config.setIdMode(DeviceId.Type.OPEN_UDID);
-Countly.sharedInstance().init(config);</code></pre><p>In the case of OpenUDID, you'll need to include the following declaration into your <code>AndroidManifest.xml</code>:</p><pre class="wysiwyg-code-block"><code class="language-auto xml">&lt;service android:name="org.openudid.OpenUDID_service"&gt;
-    &lt;intent-filter&gt;
-        &lt;action android:name="org.openudid.GETUDID" /&gt;
-    &lt;/intent-filter&gt;
-&lt;/service&gt;
-</code></pre><h2 id="h_01HBJEPJRFZ92MX3AZ20FT7M5B">Adding callbacks</h2><p>After the <code>Countly.sharedInstance().init(...)</code><span style="font-weight: 400;">call, you'll need to add the following calls to all your activities:</span></p><ul>
-<li data-list-item-id="e397988824f6121947a2945a6c5847a31">Call <code>Countly.sharedInstance().onStart(this)</code> in onStart, where <code>this</code> is a link to the current Activity.</li>
-<li data-list-item-id="e31e0092252c8328f03cf3774065a23dd">Call <code>Countly.sharedInstance().onStop()</code> in onStop.</li>
-<li data-list-item-id="edb50972e6a7d850123780a86e199cf09">Call <code>Countly.sharedInstance().onConfigurationChanged(newConfig)</code> in onConfigurationChanged if you want to track orientation changes.</li>
-</ul><p><span style="font-weight: 400;">If the "onStart" and "onStop" calls are not added, some functionalities will not work, e.g. automatic sessions will not be tracked. The Countly "onStart" has to be called in the activities "onStart" function, it cannot be called in "onCreate" or in any other place, otherwise, the application will receive exceptions.</span></p><div class="img-container"><img src="https://count.ly/images/guide/283f96f-activity_lifecycle.png"></div><h2 id="h_01HBJEPJRFY86RHADJ1M6J4SR0">Adding permissions</h2><p><span style="font-weight: 400;">Additionally, ensure the </span><em><span style="font-weight: 400;">INTERNET</span></em><span style="font-weight: 400;"> and </span><em><span style="font-weight: 400;">ACCESS_NETWORK_STATE</span></em><span style="font-weight: 400;"> permissions are set if there aren’t any in your manifest file. Those calls should look something like this:</span></p><pre class="wysiwyg-code-block"><code class="language-auto">&lt;uses-permission android:name="android.permission.INTERNET"/&gt;
-&lt;uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" /&gt;</code></pre><h2 id="h_01HBJEPJRFKPMG17D27GNX6E3S">Sample application</h2><p>You can take a look at our sample application in the <a href="https://github.com/Countly/countly-sdk-android" target="_self">Github repo</a>. It should show how most of the functionalities can be used.</p><h1 id="h_01HBJEPJRF18MFEC8PZDSWWXBR">Crash reporting</h1><p><span style="font-weight: 400;">The Countly SDK for Android has the ability to collect </span><a href="http://resources.count.ly/docs/introduction-to-crash-reporting-and-analytics"><span style="font-weight: 400;">crash reports</span></a><span style="font-weight: 400;">,</span><span style="font-weight: 400;"> which you may examine and resolve later on the server.</span></p><h2 id="h_01HBJEPJRF3GM2AHVQGBPQAH36">Enabling automatic crash reporting</h2><p>To enable automatic crash reporting, call the following function on the config object. <span style="font-weight: 400;">After init, this will enable crash reporting, which will automatically catch uncaught Java exceptions. </span>They will be sent to the dashboard once the app is launched again and the SDK is initiated.</p><pre class="wysiwyg-code-block"><code class="language-auto java">config.enableCrashReporting();</code></pre><h2 id="h_01HBJEPJRFDAESG67JT0HQEB0D">Adding a custom key-value segment to a crash report</h2><p><span style="font-weight: 400;">You may add a key/value segment to crash reports. For example, you could set which specific library or framework version you used in your app. You may then figure out if there is any correlation between the specific library or another segment and the crash reports.</span></p><p><span style="font-weight: 400;">Use the following function for this purpose:</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">config.setCustomCrashSegment(Map&lt;String, String&gt; segments)</code></pre><h2 id="h_01HBJEPJRFAWF2G4HK003H6T93">Accessing crash-related functionality</h2><p>In the SDK all crash-related functionality can be browsed from the returned interface on:</p><pre class="wysiwyg-code-block"><code class="language-auto java">Countly.sharedInstance().crashes()</code></pre><h2 id="h_01HBJEPJRF0XF2WYRJH01J3JD8">Adding breadcrumbs</h2><p>Throughout your app you can leave crash breadcrumbs which would describe previous steps that were taken in your app before the crash. After a crash happens, they will be sent together with the crash report.</p><p>Following the command adds crash breadcrumb:</p><pre class="wysiwyg-code-block"><code class="language-auto java">Countly.sharedInstance().crashes().addCrashBreadcrumb(String record) </code></pre><h2 id="h_01HBJEPJRFMZ0Y186E18K7W3KW">Logging handled exceptions</h2><p><span style="font-weight: 400;">You might catch an exception or similar error during your app’s runtime.</span></p><p><span style="font-weight: 400;">You may also log these handled exceptions to monitor how and when they are happening with the following command:</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">Countly.sharedInstance().crashes().recordHandledException(Exception exception);</code></pre><p><span style="font-weight: 400;">If you have handled an exception and it turns out to be fatal to your app, you may use this call:</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">Countly.sharedInstance().crashes().recordUnhandledException(Exception exception);</code></pre><h2 id="h_01HBJEPJRF7GAJK8ZWRFX3VJ0J">Recording all threads</h2><p>If you would like to record the state of all other threads during an uncaught exception or during the recording of a handled exception, you can call this during init:</p><pre class="wysiwyg-code-block"><code class="language-auto">config.setRecordAllThreadsWithCrash();</code></pre><h2 id="h_01HBJEPJRF2ZPMXR8950AMJT77">Crash filtering</h2><p>There might be cases where a crash could contain sensitive information. For such situations, there is a crash filtering option. You can provide a callback which will be called every time a crash is recorded. It gets the string value of the crash, which would be sent to the server, and should return "true" if the crash should not be sent to the server:</p><pre class="wysiwyg-code-block"><code class="language-auto">config.setCrashFilterCallback(new CrashFilterCallback() {
+Countly.sharedInstance().init(config);
+```
+
+In the case of OpenUDID, you'll need to include the following declaration into your `AndroidManifest.xml`:
+
+```xml
+<service android:name="org.openudid.OpenUDID_service">
+    <intent-filter>
+        <action android:name="org.openudid.GETUDID" />
+    </intent-filter>
+</service>
+```
+
+### Adding callbacks
+
+After the `Countly.sharedInstance().init(...)`call, you'll need to add the following calls to all your activities:
+
+- Call `Countly.sharedInstance().onStart(this)` in onStart, where `this` is a link to the current Activity.
+- Call `Countly.sharedInstance().onStop()` in onStop.
+- Call `Countly.sharedInstance().onConfigurationChanged(newConfig)` in onConfigurationChanged if you want to track orientation changes.
+
+If the "onStart" and "onStop" calls are not added, some functionalities will not work, e.g. automatic sessions will not be tracked. The Countly "onStart" has to be called in the activities "onStart" function, it cannot be called in "onCreate" or in any other place, otherwise, the application will receive exceptions.
+
+![](https://count.ly/images/guide/283f96f-activity_lifecycle.png)
+
+### Adding permissions
+
+Additionally, ensure the *INTERNET* and *ACCESS_NETWORK_STATE* permissions are set if there aren’t any in your manifest file. Those calls should look something like this:
+
+```
+<uses-permission android:name="android.permission.INTERNET"/>
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+```
+
+### Sample application
+
+You can take a look at our sample application in the [Github repo](https://github.com/Countly/countly-sdk-android). It should show how most of the functionalities can be used.
+
+## Crash reporting
+
+The Countly SDK for Android has the ability to collect [crash reports](http://resources.count.ly/docs/introduction-to-crash-reporting-and-analytics), which you may examine and resolve later on the server.
+
+### Enabling automatic crash reporting
+
+To enable automatic crash reporting, call the following function on the config object. After init, this will enable crash reporting, which will automatically catch uncaught Java exceptions. They will be sent to the dashboard once the app is launched again and the SDK is initiated.
+
+```java
+config.enableCrashReporting();
+```
+
+### Adding a custom key-value segment to a crash report
+
+You may add a key/value segment to crash reports. For example, you could set which specific library or framework version you used in your app. You may then figure out if there is any correlation between the specific library or another segment and the crash reports.
+
+Use the following function for this purpose:
+
+```java
+config.setCustomCrashSegment(Map<String, String> segments)
+```
+
+### Accessing crash-related functionality
+
+In the SDK all crash-related functionality can be browsed from the returned interface on:
+
+```java
+Countly.sharedInstance().crashes()
+```
+
+### Adding breadcrumbs
+
+Throughout your app you can leave crash breadcrumbs which would describe previous steps that were taken in your app before the crash. After a crash happens, they will be sent together with the crash report.
+
+Following the command adds crash breadcrumb:
+
+```java
+Countly.sharedInstance().crashes().addCrashBreadcrumb(String record)
+```
+
+### Logging handled exceptions
+
+You might catch an exception or similar error during your app’s runtime.
+
+You may also log these handled exceptions to monitor how and when they are happening with the following command:
+
+```java
+Countly.sharedInstance().crashes().recordHandledException(Exception exception);
+```
+
+If you have handled an exception and it turns out to be fatal to your app, you may use this call:
+
+```java
+Countly.sharedInstance().crashes().recordUnhandledException(Exception exception);
+```
+
+### Recording all threads
+
+If you would like to record the state of all other threads during an uncaught exception or during the recording of a handled exception, you can call this during init:
+
+```
+config.setRecordAllThreadsWithCrash();
+```
+
+### Crash filtering
+
+There might be cases where a crash could contain sensitive information. For such situations, there is a crash filtering option. You can provide a callback which will be called every time a crash is recorded. It gets the string value of the crash, which would be sent to the server, and should return "true" if the crash should not be sent to the server:
+
+```
+config.setCrashFilterCallback(new CrashFilterCallback() {
     @Override
     public boolean filterCrash(String crash) {
         //returns true if the crash should be ignored
         return crash.contains("secret");
     }
-})</code></pre><h1 id="h_01HBJEPJRFHFHV9Y574Y46KEFS">Custom Events</h1><h2 id="h_01HBJEPJRF1G505950CGATZ6G8">Setting up custom events</h2><p><span style="font-weight: 400;">A </span><a href="http://resources.count.ly/docs/custom-events"><span style="font-weight: 400;">custom event</span></a><span style="font-weight: 400;"> is any type of action that you can send to a Countly instance, e.g. purchases, changed settings, view enabled, and so on. This way it's possible to get much more information from your application compared to what is sent from the Android SDK to the Countly instance by default.</span></p><div class="callout callout--warning">
-<p class="callout__title"><span class="wysiwyg-font-size-large"><strong>Data passed should be in UTF-8</strong></span></p>
-<p>All data passed to the Countly server via the SDK or API should be in UTF-8.</p>
-</div><h2 id="h_01HBJEPJRF6JHWV42S4DQX7R2P">Accessing event-related functionality</h2><p>In the SDK all custom event-related functionality can be browsed from the returned interface on:</p><pre class="wysiwyg-code-block"><code class="language-auto java">Countly.sharedInstance().events()</code></pre><h2 id="h_01HBJEPJRFBP38W3EWVJBTDB8B">Segmentation</h2><p>When providing segmentation for events, the only valid data types are: "String", "Integer", "Double" and "Boolean". All other types will be ignored.</p><h2 id="h_01HBJEPJRF85WM93D6J0BYRV7D">Custom event usage examples</h2><p><span style="font-weight: 400;">We have provided an example of recording a </span><strong>purchase</strong><span style="font-weight: 400;"> event below. Here is a quick summary of the information with which each usage will provide us:</span></p><ul>
-<li data-list-item-id="e524ad3c92ec040769f9b1d4f60e4ca70">Usage 1: how many times the <strong>purchase</strong> event occurred.</li>
-<li data-list-item-id="ec0279529f8b4a1049081efb4bccc3d0a">Usage 2: how many times the <strong>purchase</strong> event occurred + the total amount of those purchases.</li>
-<li data-list-item-id="e2db1bc28dbb4d921531642344cea5634">Usage 3: how many times the <strong>purchase</strong> event occurred + <span style="font-weight: 400;">from which countries and application versions those purchases were made.</span>
-</li>
-<li data-list-item-id="e01706cd96ecfb2cbf610879a4c592e23">Usage 4: how many times the <strong>purchase</strong> event occurred + <span style="font-weight: 400;">the total amount, both of which are also available, segmented into countries and application versions.</span>
-</li>
-<li data-list-item-id="e9c218829a78d9bd3740adbd523cd976c">Usage 5: how many times the <strong>purchase</strong> event occurred + <span style="font-weight: 400;">the total amount, both of which are also available, segmented into countries and application versions + the total duration of those events.</span>
-</li>
-</ul><h3 id="h_01HBJEPJRF571H4Q58CD5RJJB8">1. Event key and count</h3><pre class="wysiwyg-code-block"><code class="language-auto java">Countly.sharedInstance().events().recordEvent("purchase", 1);</code></pre><h3 id="h_01HBJEPJRF8QDP0YG72S9HQHFC">2. Event key, count, and sum</h3><pre class="wysiwyg-code-block"><code class="language-auto java">Countly.sharedInstance().events().recordEvent("purchase", 1, 0.99);</code></pre><h3 id="h_01HBJEPJRFFT8FMXQ66SMQ0HG6">3. Event key and count with segmentation(s)</h3><pre class="wysiwyg-code-block"><code class="language-auto java">HashMap&lt;String, String&gt; segmentation = new HashMap&lt;String, Object&gt;();
+})
+```
+
+## Custom Events
+
+### Setting up custom events
+
+A [custom event](http://resources.count.ly/docs/custom-events) is any type of action that you can send to a Countly instance, e.g. purchases, changed settings, view enabled, and so on. This way it's possible to get much more information from your application compared to what is sent from the Android SDK to the Countly instance by default.
+
+> [!WARNING]
+> **Data passed should be in UTF-8**
+>
+> All data passed to the Countly server via the SDK or API should be in UTF-8.
+
+### Accessing event-related functionality
+
+In the SDK all custom event-related functionality can be browsed from the returned interface on:
+
+```java
+Countly.sharedInstance().events()
+```
+
+### Segmentation
+
+When providing segmentation for events, the only valid data types are: "String", "Integer", "Double" and "Boolean". All other types will be ignored.
+
+### Custom event usage examples
+
+We have provided an example of recording a **purchase** event below. Here is a quick summary of the information with which each usage will provide us:
+
+- Usage 1: how many times the **purchase** event occurred.
+- Usage 2: how many times the **purchase** event occurred + the total amount of those purchases.
+- Usage 3: how many times the **purchase** event occurred + from which countries and application versions those purchases were made.
+- Usage 4: how many times the **purchase** event occurred + the total amount, both of which are also available, segmented into countries and application versions.
+- Usage 5: how many times the **purchase** event occurred + the total amount, both of which are also available, segmented into countries and application versions + the total duration of those events.
+
+#### 1. Event key and count
+
+```java
+Countly.sharedInstance().events().recordEvent("purchase", 1);
+```
+
+#### 2. Event key, count, and sum
+
+```java
+Countly.sharedInstance().events().recordEvent("purchase", 1, 0.99);
+```
+
+#### 3. Event key and count with segmentation(s)
+
+```java
+HashMap<String, String> segmentation = new HashMap<String, Object>();
 segmentation.put("country", "Germany");
 segmentation.put("app_version", "1.0");
 
-Countly.sharedInstance().events().recordEvent("purchase", segmentation, 1);</code></pre><h3 id="h_01HBJEPJRF77B6RPXYJ14J0VNA">4. Event key, count, and sum with segmentation(s)</h3><pre class="wysiwyg-code-block"><code class="language-auto java">HashMap&lt;String, String&gt; segmentation = new HashMap&lt;String, Object&gt;();
+Countly.sharedInstance().events().recordEvent("purchase", segmentation, 1);
+```
+
+#### 4. Event key, count, and sum with segmentation(s)
+
+```java
+HashMap<String, String> segmentation = new HashMap<String, Object>();
 segmentation.put("country", "Germany");
 segmentation.put("app_version", "1.0");
 
-Countly.sharedInstance().events().recordEvent("purchase", segmentation, 1, 0.99);</code></pre><h3 id="h_01HBJEPJRFG4FJREQZ1SK1E43F">5. Event key, count, sum, and duration with segmentation(s)</h3><pre class="wysiwyg-code-block"><code class="language-auto java">HashMap&lt;String, String&gt; segmentation = new HashMap&lt;String, Object&gt;();
+Countly.sharedInstance().events().recordEvent("purchase", segmentation, 1, 0.99);
+```
+
+#### 5. Event key, count, sum, and duration with segmentation(s)
+
+```java
+HashMap<String, String> segmentation = new HashMap<String, Object>();
 segmentation.put("country", "Germany");
 segmentation.put("app_version", "1.0");
 
-Countly.sharedInstance().events().recordEvent("purchase", segmentation, 1, 0.99, 60);</code></pre><p><span style="font-weight: 400;">Those are only a few examples of what you can do with custom events. You may extend those examples and use Country, app_version, game_level, time_of_day, and any other segmentation that will provide you with valuable insights.</span></p><h2 id="h_01HBJEPJRFQ3CCQ1ATTQB7P70J">Timed events</h2><p><span style="font-weight: 400;">It's possible to create timed events by defining a start and a stop moment.</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">String eventName = "Custom event";
+Countly.sharedInstance().events().recordEvent("purchase", segmentation, 1, 0.99, 60);
+```
+
+Those are only a few examples of what you can do with custom events. You may extend those examples and use Country, app_version, game_level, time_of_day, and any other segmentation that will provide you with valuable insights.
+
+### Timed events
+
+It's possible to create timed events by defining a start and a stop moment.
+
+```java
+String eventName = "Custom event";
 
 //start some event
 Countly.sharedInstance().events().startEvent(eventName);
 //wait some time
 
 //end the event 
-Countly.sharedInstance().events().endEvent(eventName);</code></pre><p><span style="font-weight: 400;">You may also provide additional information when ending an event. However, in that case, you have to provide the segmentation, count, and sum. The default values for those are "null", 1 and 0.</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">String eventName = "Custom event";
+Countly.sharedInstance().events().endEvent(eventName);
+```
+
+You may also provide additional information when ending an event. However, in that case, you have to provide the segmentation, count, and sum. The default values for those are "null", 1 and 0.
+
+```java
+String eventName = "Custom event";
 
 //start some event
 Countly.sharedInstance().events().startEvent(eventName);
 //wait some time
 
-Map&lt;String, String&gt; segmentation = new HashMap&lt;&gt;();
+Map<String, String> segmentation = new HashMap<>();
 segmentation.put("wall", "orange");
 
 //end the event while also providing segmentation information, count and sum
 Countly.sharedInstance().events().endEvent(eventName, segmentation, 4, 34);
-</code></pre><p>You may cancel the started timed event in case it is not relevant anymore:</p><pre class="wysiwyg-code-block"><code class="language-auto java">//start some event
+```
+
+You may cancel the started timed event in case it is not relevant anymore:
+
+```java
+//start some event
 Countly.sharedInstance().events().startEvent(eventName);
 //wait some time
 
 //cancel the event 
-Countly.sharedInstance().events().cancelEvent(eventName);</code></pre><h2 id="h_01HBJEPJRFV41SZ1YYJC6BFJGH">Record past events</h2><p>In the previous examples, the event creation time is recorded once the event is created.</p><p>In some use cases, you might want to cache and store events by yourself and then record them in the SDK with a past timestamp. The timestamp is a Unix timestamp stored in milliseconds. For that you would use:</p><pre class="wysiwyg-code-block"><code class="language-auto java">Countly.sharedInstance().events().recordPastEvent(key, segmentation, count, sum, dur, timestamp)</code></pre><h1 id="h_01HBJEPJRG52ECZ6X8BWZTMYDS">View tracking</h1><h2 id="h_01HBJEPJRG3RGCWM7C7EBFW742">Automatic view tracking</h2><p><span style="font-weight: 400;">View tracking is a means to report every screen view to the Countly dashboard. In order to enable automatic view tracking, call:</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">config.setViewTracking(true);</code></pre><p>The tracked views will use the full activity names which include their package name. It would look similar to "com.my.company.activityname".</p><p><span style="font-weight: 400;">It is possible to use short view names that make use of the simple activity name. This would look like "activityname". To use this functionality, call this before calling init:</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">config.setAutoTrackingUseShortName(true);</code></pre><h2 id="h_01HBJEPJRGHCR77D024PJD8M4D">Automatic view segmentation</h2><p>It's possible to provide custom segmentation that will be set to all automatically recorded views:</p><pre class="wysiwyg-code-block"><code class="language-auto java">Map&lt;String, Object&gt; automaticViewSegmentation = new HashMap&lt;&gt;();
+Countly.sharedInstance().events().cancelEvent(eventName);
+```
+
+### Record past events
+
+In the previous examples, the event creation time is recorded once the event is created.
+
+In some use cases, you might want to cache and store events by yourself and then record them in the SDK with a past timestamp. The timestamp is a Unix timestamp stored in milliseconds. For that you would use:
+
+```java
+Countly.sharedInstance().events().recordPastEvent(key, segmentation, count, sum, dur, timestamp)
+```
+
+## View tracking
+
+### Automatic view tracking
+
+View tracking is a means to report every screen view to the Countly dashboard. In order to enable automatic view tracking, call:
+
+```java
+config.setViewTracking(true);
+```
+
+The tracked views will use the full activity names which include their package name. It would look similar to "com.my.company.activityname".
+
+It is possible to use short view names that make use of the simple activity name. This would look like "activityname". To use this functionality, call this before calling init:
+
+```java
+config.setAutoTrackingUseShortName(true);
+```
+
+### Automatic view segmentation
+
+It's possible to provide custom segmentation that will be set to all automatically recorded views:
+
+```java
+Map<String, Object> automaticViewSegmentation = new HashMap<>();
 automaticViewSegmentation.put("One", 2);
 automaticViewSegmentation.put("Three", 4.44d);
 automaticViewSegmentation.put("Five", "Six");
 
-config.setAutomaticViewSegmentation(automaticViewSegmentation);</code></pre><h2 id="h_01HBJEPJRG0BQNYNG10P7ZMJBX">Tracking orientation changes</h2><p>To record your applications orientation changes, you need to enable it on your init object like:</p><pre class="wysiwyg-code-block"><code class="language-auto">config.setTrackOrientationChanges(true);</code></pre><p>You need to add this to all of your activities where you want to track orientation:</p><pre class="wysiwyg-code-block"><code class="language-auto">android:configChanges="orientation|screenSize"</code></pre><p>Inside of your manifest, it would look something like this:</p><pre class="wysiwyg-code-block"><code class="language-auto">&lt;activity
+config.setAutomaticViewSegmentation(automaticViewSegmentation);
+```
+
+### Tracking orientation changes
+
+To record your applications orientation changes, you need to enable it on your init object like:
+
+```
+config.setTrackOrientationChanges(true);
+```
+
+You need to add this to all of your activities where you want to track orientation:
+
+```
+android:configChanges="orientation|screenSize"
+```
+
+Inside of your manifest, it would look something like this:
+
+```
+<activity
     android:name=".ActivityExample"
     android:label="@string/activity_name"
-    android:configChanges="orientation|screenSize"&gt;
-&lt;/activity&gt;</code></pre><p>To finish your setup for orientation tracking, you need to set up the android callback for "onConfigurationChanged". In those you would have to call "Countly.sharedInstance().onConfigurationChanged(newConfig)". You may set it up similarly to this:</p><pre class="wysiwyg-code-block"><code class="language-auto java">@Override
+    android:configChanges="orientation|screenSize">
+</activity>
+```
+
+To finish your setup for orientation tracking, you need to set up the android callback for "onConfigurationChanged". In those you would have to call "Countly.sharedInstance().onConfigurationChanged(newConfig)". You may set it up similarly to this:
+
+```java
+@Override
 public void onConfigurationChanged (Configuration newConfig){
     super.onConfigurationChanged(newConfig);
     Countly.sharedInstance().onConfigurationChanged(newConfig);
-}</code></pre><h2 id="h_01HBJEPJRGNQYKE851P3AFA4XR">Accessing view related functionality</h2><p>In the SDK all view related functionality can be browsed from the returned interface on:</p><pre class="wysiwyg-code-block"><code class="language-auto java">Countly.sharedInstance().views()</code></pre><h2 id="h_01HBJEPJRGY4Y23R6ZHJ5KK828">Manual view recording</h2><p><span style="font-weight: 400;">You may track custom views with the following code snippet as well:</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">Countly.sharedInstance().views().recordView("View name");</code></pre><p>While manually tracking views, you may add your custom segmentation to them like this:</p><pre class="wysiwyg-code-block"><code class="language-auto">Map&lt;String, Object&gt; viewSegmentation = new HashMap&lt;&gt;();
+}
+```
+
+### Accessing view related functionality
+
+In the SDK all view related functionality can be browsed from the returned interface on:
+
+```java
+Countly.sharedInstance().views()
+```
+
+### Manual view recording
+
+You may track custom views with the following code snippet as well:
+
+```java
+Countly.sharedInstance().views().recordView("View name");
+```
+
+While manually tracking views, you may add your custom segmentation to them like this:
+
+```
+Map<String, Object> viewSegmentation = new HashMap<>();
 
 viewSegmentation.put("Cats", 123);
 viewSegmentation.put("Moons", 9.98d);
 viewSegmentation.put("Moose", "Deer");
 
-Countly.sharedInstance().views().recordView("Better view", viewSegmentation);</code></pre><p><span style="font-weight: 400;">To review the resulting data, open the dashboard and go to</span><span style="font-weight: 400;"> </span><code><span style="font-weight: 400;">Analytics &gt; Views</span></code><span style="font-weight: 400;">. For more information on how to use view tracking data to its fullest potential, click </span><a href="http://resources.count.ly/docs/view-analytics"><span style="font-weight: 400;">here</span></a><span style="font-weight: 400;">.</span></p><div class="img-container"><img src="https://count.ly/images/guide/1059a04-3.PNG"></div><h1 id="h_01HBJEPJRGHZG28Y1SXT05NWJA">Manual session control</h1><p>Sometimes it might be preferable to control the session manually instead of relying on the SDK.</p><p>It can be enabled during init with:</p><pre class="wysiwyg-code-block"><code class="language-auto">config.enableManualSessionControl();</code></pre><p>Afterwards it is up to the implementer to make calls to:</p><ul>
-<li data-list-item-id="e1c756520d8f9277f96b5bb341d16a648">Begin session</li>
-<li data-list-item-id="eee72bd3a398cb4ac857c40b1ff4f50c9">Update session duration</li>
-<li data-list-item-id="e079cfb588f2b6a3cf9b2ccdf64ffe35b">End session (also updates duration)</li>
-</ul><p>The approprate call to do that are:</p><pre class="wysiwyg-code-block"><code class="language-auto">Countly.sharedInstance().sessions().beginSession();
+Countly.sharedInstance().views().recordView("Better view", viewSegmentation);
+```
+
+To review the resulting data, open the dashboard and go to `Analytics > Views`. For more information on how to use view tracking data to its fullest potential, click [here](http://resources.count.ly/docs/view-analytics).
+
+![](https://count.ly/images/guide/1059a04-3.PNG)
+
+## Manual session control
+
+Sometimes it might be preferable to control the session manually instead of relying on the SDK.
+
+It can be enabled during init with:
+
+```
+config.enableManualSessionControl();
+```
+
+Afterwards it is up to the implementer to make calls to:
+
+- Begin session
+- Update session duration
+- End session (also updates duration)
+
+The approprate call to do that are:
+
+```
+Countly.sharedInstance().sessions().beginSession();
 Countly.sharedInstance().sessions().updateSession();
-Countly.sharedInstance().sessions().endSession();</code></pre><p>By default, you should do some session call every 60 seconds after beginning a session so that it is not closed server side. If you would want to increase that duration, you would have to increase the "Maximal Session Duration" in your server API configuration.</p><h1 id="h_01HBJEPJRGSQ3WNAWJV89VPG9K">Changing a device ID</h1><p>When the SDK is initialized the first time and no custom device ID is provided, a random one will be generated. For most use cases that is enough as it provides a random identity to one of your apps users.</p><p>To solve other potential use cases, we provide 3 ways to handle your device id:</p><ul>
-<li data-list-item-id="ef7c1b1a26490b60fb27147a713796cca">Changing device ID with merge</li>
-<li data-list-item-id="e768dfd2dc057452783b4563185dbd643">Changing device ID without merge</li>
-<li data-list-item-id="ed48a6585bef75397036d5126322bcc04">Using a temporary ID</li>
-</ul><h2 id="h_01HBJEPJRGEDPGMG9WSXRKBK75">Changing device ID with and without merge</h2><p>In case your application authenticates users, you might want to change the ID to the one in your backend after he has logged in. This helps you identify a specific user with a specific ID on a device he logs in, and the same scenario can also be used in cases this user logs in using a different way (e.g another tablet, another mobile phone, or web). In this case, any data stored in your Countly server database associated with the current device ID will be transferred (merged) into user profile with device id you specified in the following method call:</p><pre class="wysiwyg-code-block"><code class="language-auto java">Countly.sharedInstance().changeDeviceIdWithMerge("new device ID")</code></pre><p>In other circumstances, you might want to track information about another separate user that starts using your app (changing apps account), or your app enters a state where you no longer can verify the identity of the current user (user logs out). In that case, you can change the current device ID to a new one without merging their data. You would call:</p><pre class="wysiwyg-code-block"><code class="language-auto java">Countly.sharedInstance().changeDeviceIdWithoutMerge(DeviceId.Type.OPEN_UDID, null)</code></pre><p>Doing it this way, will not merge the previously acquired data with the new id.</p><p>You can also set Advertising ID as your device ID generation strategy or even supply your own string with <code>DeviceId.Type.DEVELOPER_SPECIFIED</code> type.</p><p>Do note that every time you change your deviceId without a merge, it will be interpreted as a new user. Therefore implementing id management in a bad way could inflate the users count by quite a lot.</p><p>The worst would be to not merge device id on login and generate a new random ID on logout. This way, by repeatedly logging in and out one could generate an infinite amount of users.</p><p>So the recommendation is (depending on your apps use case) either to keep the same deviceId even if the user logs out or to have a predetermined deviceId for when the users on the specific device logs out. The first method would not inflate the user count, but not viable for single device, multiple users use case. The second would create a "multiuser" id for every device and possibly slightly inflate the user count.</p><h2 id="h_01HBJEPJRGSKJ2WE1H8R6CWE1Q">Temporary device ID</h2><p>In the previous ID management approaches, data is still sent to your server, but it adds user inflation risk if badly managed. The use of a temporary ID can help to mitigate such problems.</p><p>During app start or any time after init, you can enter a temporary device ID mode. All requests will be stored internally and not sent to your server until a new device ID is provided. In that case, all events created during this temporary ID mode will be associated with the new device ID and sent to the server.</p><p>To enable this mode during init, you would call this on your config object before init:</p><pre class="wysiwyg-code-block"><code class="language-auto">countlyConfig.enableTemporaryDeviceIdMode();</code></pre><p>To enable temporary id after init, you would call:</p><pre class="wysiwyg-code-block"><code class="language-auto">Countly.sharedInstance().enableTemporaryIdMode();</code></pre><p>To exit temporary id mode, you would call either "changeDeviceIdWithoutMerge" or "changeDeviceIdWithMerge" or init the SDK with a developer supplied device ID.</p><h2 id="h_01HBJEPJRGT7WEYC0J9YT74TB9">Retrieving the device id and its type</h2><p>You may want to see what device id Countly is assigning for the specific device and what the source of that id is. For that, you may use the following calls. The id type is an enum with the possible values of: "DEVELOPER_SUPPLIED", "OPEN_UDID", "ADVERTISING_ID".</p><pre class="wysiwyg-code-block"><code class="language-auto java">String usedId = Countly.sharedInstance().getDeviceID();
-Type idType = Countly.sharedInstance().getDeviceIDType();</code></pre><h1 id="h_01HBJEPJRGB72W81R9CYH1B6A6">User location</h1><p><span style="font-weight: 400;">While integrating this SDK into your application, you might want to track your user location. You could use this information to better know your app’s user base or to send them tailored push notifications based on their coordinates. There are 4 fields that may be provided:</span></p><ul>
-<li data-list-item-id="ef27a805496a0060dedb2b0e6c06bbcc2"><span style="font-weight: 400;">Country code in the two-letter, ISO standard</span></li>
-<li data-list-item-id="e7da8f13323e09a59368130a62e1555f4"><span style="font-weight: 400;">City name (must be set together with the country code)</span></li>
-<li data-list-item-id="e791cef94e91c47868f1be9a814e3240b">
-<span style="font-weight: 400;">Latitude and longitude values separated by a comma, e.g.</span> "56.42345,123.45325"</li>
-<li data-list-item-id="e187e9c0e5dc5c7a1259291961fdba0b6"><span style="font-weight: 400;">Your user’s IP address</span></li>
-</ul><p>During init you can either disable location:</p><pre class="wysiwyg-code-block"><code class="language-auto">config.setDisableLocation();</code></pre><p>or set location info that will be sent during the start of the user session:</p><pre class="wysiwyg-code-block"><code class="language-auto">config.setLocation(countryCode, city, gpsCoordinates, ipAddress);</code></pre><p>Note that the ipAddress will only be updated if set through the init process.</p><pre class="wysiwyg-code-block"><code class="language-auto java">//set user location
+Countly.sharedInstance().sessions().endSession();
+```
+
+By default, you should do some session call every 60 seconds after beginning a session so that it is not closed server side. If you would want to increase that duration, you would have to increase the "Maximal Session Duration" in your server API configuration.
+
+## Changing a device ID
+
+When the SDK is initialized the first time and no custom device ID is provided, a random one will be generated. For most use cases that is enough as it provides a random identity to one of your apps users.
+
+To solve other potential use cases, we provide 3 ways to handle your device id:
+
+- Changing device ID with merge
+- Changing device ID without merge
+- Using a temporary ID
+
+### Changing device ID with and without merge
+
+In case your application authenticates users, you might want to change the ID to the one in your backend after he has logged in. This helps you identify a specific user with a specific ID on a device he logs in, and the same scenario can also be used in cases this user logs in using a different way (e.g another tablet, another mobile phone, or web). In this case, any data stored in your Countly server database associated with the current device ID will be transferred (merged) into user profile with device id you specified in the following method call:
+
+```java
+Countly.sharedInstance().changeDeviceIdWithMerge("new device ID")
+```
+
+In other circumstances, you might want to track information about another separate user that starts using your app (changing apps account), or your app enters a state where you no longer can verify the identity of the current user (user logs out). In that case, you can change the current device ID to a new one without merging their data. You would call:
+
+```java
+Countly.sharedInstance().changeDeviceIdWithoutMerge(DeviceId.Type.OPEN_UDID, null)
+```
+
+Doing it this way, will not merge the previously acquired data with the new id.
+
+You can also set Advertising ID as your device ID generation strategy or even supply your own string with `DeviceId.Type.DEVELOPER_SPECIFIED` type.
+
+Do note that every time you change your deviceId without a merge, it will be interpreted as a new user. Therefore implementing id management in a bad way could inflate the users count by quite a lot.
+
+The worst would be to not merge device id on login and generate a new random ID on logout. This way, by repeatedly logging in and out one could generate an infinite amount of users.
+
+So the recommendation is (depending on your apps use case) either to keep the same deviceId even if the user logs out or to have a predetermined deviceId for when the users on the specific device logs out. The first method would not inflate the user count, but not viable for single device, multiple users use case. The second would create a "multiuser" id for every device and possibly slightly inflate the user count.
+
+### Temporary device ID
+
+In the previous ID management approaches, data is still sent to your server, but it adds user inflation risk if badly managed. The use of a temporary ID can help to mitigate such problems.
+
+During app start or any time after init, you can enter a temporary device ID mode. All requests will be stored internally and not sent to your server until a new device ID is provided. In that case, all events created during this temporary ID mode will be associated with the new device ID and sent to the server.
+
+To enable this mode during init, you would call this on your config object before init:
+
+```
+countlyConfig.enableTemporaryDeviceIdMode();
+```
+
+To enable temporary id after init, you would call:
+
+```
+Countly.sharedInstance().enableTemporaryIdMode();
+```
+
+To exit temporary id mode, you would call either "changeDeviceIdWithoutMerge" or "changeDeviceIdWithMerge" or init the SDK with a developer supplied device ID.
+
+### Retrieving the device id and its type
+
+You may want to see what device id Countly is assigning for the specific device and what the source of that id is. For that, you may use the following calls. The id type is an enum with the possible values of: "DEVELOPER_SUPPLIED", "OPEN_UDID", "ADVERTISING_ID".
+
+```java
+String usedId = Countly.sharedInstance().getDeviceID();
+Type idType = Countly.sharedInstance().getDeviceIDType();
+```
+
+## User location
+
+While integrating this SDK into your application, you might want to track your user location. You could use this information to better know your app’s user base or to send them tailored push notifications based on their coordinates. There are 4 fields that may be provided:
+
+- Country code in the two-letter, ISO standard
+- City name (must be set together with the country code)
+- Latitude and longitude values separated by a comma, e.g. "56.42345,123.45325"
+- Your user’s IP address
+
+During init you can either disable location:
+
+```
+config.setDisableLocation();
+```
+
+or set location info that will be sent during the start of the user session:
+
+```
+config.setLocation(countryCode, city, gpsCoordinates, ipAddress);
+```
+
+Note that the ipAddress will only be updated if set through the init process.
+
+```java
+//set user location
 String countryCode = "us";
 String city = "Houston";
 String latitude = "29.634933";
 String longitude = "-95.220255";
 String ipAddress = null;
 
-Countly.sharedInstance().setLocation(countryCode, city, latitude + "," + longitude, ipAddress);</code></pre><p>When those values are set, a separate request will be created to send them sent. Except for ip address, because Countly Server processes IP address only when starting a session.</p><p>If you don't want to set specific fields, set them to null.</p><p>Users might want to opt-out of location tracking. To do so, call:</p><pre class="wysiwyg-code-block"><code class="language-auto java">//disable location
-Countly.sharedInstance().disableLocation();</code></pre><p><span style="font-weight: 400;">This action will erase the cached location data from the device and the server.</span></p><h1 id="h_01HBJEPJRGKNVF9H35YSXQ3B6D">Parameter Tampering Protection</h1><p><span style="font-weight: 400;">You may set the optional </span><code><span style="font-weight: 400;">salt</span></code><span style="font-weight: 400;"> to be used for calculating the checksum of requested data which will be sent with each request, using the </span><code><span style="font-weight: 400;">&amp;checksum</span></code><span style="font-weight: 400;"> field. You will need to set exactly the same </span><code><span style="font-weight: 400;">salt</span></code><span style="font-weight: 400;"> on the Countly server. If the </span><code><span style="font-weight: 400;">salt</span></code><span style="font-weight: 400;"> on the Countly server is set, all requests would be checked for the validity of the </span><code><span style="font-weight: 400;">&amp;checksum</span></code><span style="font-weight: 400;"> field before being processed.</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">Countly.sharedInstance().enableParameterTamperingProtection("salt");</code></pre><h1 id="h_01HBJEPJRG8427CBGVZ4QM3E91">Using Proguard</h1><p><span style="font-weight: 400;">Proguard obfuscates the OpenUDID &amp; Countly Messaging classes. If you use OpenUDID or Countly Messaging in your application, you will need to add the following lines to your Proguard rules file:</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">-keep class org.openudid.** { *; }
--keep class ly.count.android.sdk.** { *; }</code></pre><p>More info can be found <a href="https://developer.android.com/studio/build/shrink-code#keep-code" target="_blank" rel="noopener noreferrer">here</a>.</p><h1 id="h_01HBJEPJRGFWN0KY321G5W59FC">Attribution analytics &amp; install campaigns</h1><p><a href="https://count.ly/attribution-analytics">Countly Attribution Analytics</a> allows you to measure your marketing campaign performance by attributing installs from specific campaigns. This feature is available for the Enterprise Edition.</p><p><span style="font-weight: 400;">We highly recommend allowing Countly to listen to the </span><strong>INSTALL_REFERRER</strong><span style="font-weight: 400;"> intent in order to receive more precise attribution on Android, something you may do by adding the following XML code to your </span><strong>AndroidManifest.xml</strong><span style="font-weight: 400;"> file inside the </span><strong>application</strong><span style="font-weight: 400;"> tag.</span></p><pre class="wysiwyg-code-block"><code class="language-auto xml">&lt;receiver android:name="ly.count.android.sdk.ReferrerReceiver" android:exported="true"&gt;
-	&lt;intent-filter&gt;
-		&lt;action android:name="com.android.vending.INSTALL_REFERRER" /&gt;
-	&lt;/intent-filter&gt;
-&lt;/receiver&gt;</code></pre><p><span style="font-weight: 400;">Note that modifying your </span><strong>AndroidManifest.xml</strong><span style="font-weight: 400;"> file is the only thing you would need to do in order to start receiving data from your campaigns via the Attribution Analytics plugin.</span></p><p><span style="font-weight: 400;"><strong>For more information about how to set up your campaigns, please </strong></span><a href="http://resources.count.ly/docs/referral-analytics"><span style="font-weight: 400;"><strong>review this documentation</strong></span></a><span style="font-weight: 400;"><strong>.</strong></span></p><h1 id="h_01HBJEPJRGST1V8ETKPV87WGGD">Receiving user feedback</h1><p><span style="font-weight: 400;">There are two ways of receiving feedback from your users: star-rating dialog and the feedback widget.</span></p><p><span style="font-weight: 400;">Star-rating dialog allows users to give feedback as a rating from 1 to 5. The feedback widget allows users to rate using the same 1 to 5 rating system as well as leave a text comment.</span></p><h2 id="h_01HBJEPJRGND2FQZ89ZY9D3V9H">Feedback widget</h2><p><span style="font-weight: 400;">The feedback widget shows a server configured widget to your user devices.</span></p><div class="img-container"><img src="https://count.ly/images/guide/072bb00-t1.png"></div><p><span style="font-weight: 400;">It's possible to configure any of the shown text fields and replace them with a custom string of your choice.</span></p><p><span style="font-weight: 400;">In addition to a 1 to 5 rating, users may also leave a text comment along with an email, should the user desire to be contacted by the app developer.</span></p><p><span style="font-weight: 400;">Trying to show the rating widget is a single call, but, in reality, it’s a two-step process. Before it is displayed, the SDK attempts to contact the server to receive more information regarding the dialog. Therefore, a network connection is needed.</span></p><p><span style="font-weight: 400;">You may try to show the widget after you have initialized the SDK. To do so, you will first need to receive the widget ID from your server:</span></p><div class="img-container"><img src="https://count.ly/images/guide/2dd58c6-t2.png"></div><p><span style="font-weight: 400;">Using the widget ID, you may call the function to show the widget popup:</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">String widgetId = "xxxxx";
+Countly.sharedInstance().setLocation(countryCode, city, latitude + "," + longitude, ipAddress);
+```
+
+When those values are set, a separate request will be created to send them sent. Except for ip address, because Countly Server processes IP address only when starting a session.
+
+If you don't want to set specific fields, set them to null.
+
+Users might want to opt-out of location tracking. To do so, call:
+
+```java
+//disable location
+Countly.sharedInstance().disableLocation();
+```
+
+This action will erase the cached location data from the device and the server.
+
+## Parameter Tampering Protection
+
+You may set the optional `salt` to be used for calculating the checksum of requested data which will be sent with each request, using the `&checksum` field. You will need to set exactly the same `salt` on the Countly server. If the `salt` on the Countly server is set, all requests would be checked for the validity of the `&checksum` field before being processed.
+
+```java
+Countly.sharedInstance().enableParameterTamperingProtection("salt");
+```
+
+## Using Proguard
+
+Proguard obfuscates the OpenUDID & Countly Messaging classes. If you use OpenUDID or Countly Messaging in your application, you will need to add the following lines to your Proguard rules file:
+
+```java
+-keep class org.openudid.** { *; }
+-keep class ly.count.android.sdk.** { *; }
+```
+
+More info can be found [here](https://developer.android.com/studio/build/shrink-code#keep-code).
+
+## Attribution analytics & install campaigns
+
+[Countly Attribution Analytics](https://count.ly/attribution-analytics) allows you to measure your marketing campaign performance by attributing installs from specific campaigns. This feature is available for the Enterprise Edition.
+
+We highly recommend allowing Countly to listen to the **INSTALL_REFERRER** intent in order to receive more precise attribution on Android, something you may do by adding the following XML code to your **AndroidManifest.xml** file inside the **application** tag.
+
+```xml
+<receiver android:name="ly.count.android.sdk.ReferrerReceiver" android:exported="true">
+	<intent-filter>
+		<action android:name="com.android.vending.INSTALL_REFERRER" />
+	</intent-filter>
+</receiver>
+```
+
+Note that modifying your **AndroidManifest.xml** file is the only thing you would need to do in order to start receiving data from your campaigns via the Attribution Analytics plugin.
+
+**For more information about how to set up your campaigns, please** [**review this documentation**](http://resources.count.ly/docs/referral-analytics)**.**
+
+## Receiving user feedback
+
+There are two ways of receiving feedback from your users: star-rating dialog and the feedback widget.
+
+Star-rating dialog allows users to give feedback as a rating from 1 to 5. The feedback widget allows users to rate using the same 1 to 5 rating system as well as leave a text comment.
+
+### Feedback widget
+
+The feedback widget shows a server configured widget to your user devices.
+
+![](https://count.ly/images/guide/072bb00-t1.png)
+
+It's possible to configure any of the shown text fields and replace them with a custom string of your choice.
+
+In addition to a 1 to 5 rating, users may also leave a text comment along with an email, should the user desire to be contacted by the app developer.
+
+Trying to show the rating widget is a single call, but, in reality, it’s a two-step process. Before it is displayed, the SDK attempts to contact the server to receive more information regarding the dialog. Therefore, a network connection is needed.
+
+You may try to show the widget after you have initialized the SDK. To do so, you will first need to receive the widget ID from your server:
+
+![](https://count.ly/images/guide/2dd58c6-t2.png)
+
+Using the widget ID, you may call the function to show the widget popup:
+
+```java
+String widgetId = "xxxxx";
 String closeButtonText = "Close";
 Countly.sharedInstance().showFeedbackPopup(widgetId, closeButtonText, activity, new CountlyStarRating.FeedbackRatingCallback() {
   @Override
@@ -174,32 +694,77 @@ Countly.sharedInstance().showFeedbackPopup(widgetId, closeButtonText, activity, 
       Toast.makeText(activity, "Encountered error while showing feedback dialog: [" + error + "]", Toast.LENGTH_LONG).show();
     }
   }
-});</code></pre><h2 id="h_01HBJEPJRGW98CET9PNR5T448J">Star-rating dialog</h2><p><span style="font-weight: 400;">Star-rating integration provides a dialog for receiving users’ feedback about the application. It contains a title, a simple message explaining its uses, a 1-to-5-star meter for receiving users’ ratings, and a dismiss button in case the user does not want to give a rating.</span></p><p><span style="font-weight: 400;">This star rating has nothing to do with the Google Play Store ratings and reviews. It is just for getting brief feedback from users to be displayed on the Countly dashboard. If the user dismisses the star-rating dialog without providing a rating, the event will not be recorded.</span></p><p><span style="font-weight: 400;">The star-rating dialog's title, message, and dismiss button text may be customized either through the init function or the </span><code><span style="font-weight: 400;">SetStarRatingDialogTexts</span></code><span style="font-weight: 400;"> function. If you don't want to override one of those values, set it to "null".</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">//set it through the init function
+});
+```
+
+### Star-rating dialog
+
+Star-rating integration provides a dialog for receiving users’ feedback about the application. It contains a title, a simple message explaining its uses, a 1-to-5-star meter for receiving users’ ratings, and a dismiss button in case the user does not want to give a rating.
+
+This star rating has nothing to do with the Google Play Store ratings and reviews. It is just for getting brief feedback from users to be displayed on the Countly dashboard. If the user dismisses the star-rating dialog without providing a rating, the event will not be recorded.
+
+The star-rating dialog's title, message, and dismiss button text may be customized either through the init function or the `SetStarRatingDialogTexts` function. If you don't want to override one of those values, set it to "null".
+
+```java
+//set it through the init function
 Countly.sharedInstance().init(context, serverURL, appKey, deviceID, idMode, starRatingLimit, starRatingCallback, "Custom title", "Custom message", "Custom dismiss button text");
 
 //Use the designated function:
 Countly.sharedInstance().setStarRatingDialogTexts(context, "Custom title", "Custom message", "Custom dismiss button text");
-</code></pre><p><span style="font-weight: 400;">The star-rating dialog can be displayed in 2 ways:</span></p><ul>
-<li data-list-item-id="e7b013bf9c3f7ece86907568c2b3b6284">Manually by the developer</li>
-<li data-list-item-id="e21d5490f58bbaf0ac2335cca4388cbaa">Automatically, depending on the session count</li>
-</ul><p><span style="font-weight: 400;">In order to display the star-rating dialog manually, you must call the </span><code><span style="font-weight: 400;">ShowStarRating</span></code><span style="font-weight: 400;"> function. Optionally, you may provide the callback functions. There is no limit on how many times the star-rating dialog may be displayed manually.</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">//show the star rating without a callback
+```
+
+The star-rating dialog can be displayed in 2 ways:
+
+- Manually by the developer
+- Automatically, depending on the session count
+
+In order to display the star-rating dialog manually, you must call the `ShowStarRating` function. Optionally, you may provide the callback functions. There is no limit on how many times the star-rating dialog may be displayed manually.
+
+```java
+//show the star rating without a callback
 Countly.sharedInstance().showStarRating(context, null);
 
 //show the star rating with a callback
-Countly.sharedInstance().showStarRating(context, callback)</code></pre><p><span style="font-weight: 400;">The star-rating dialog will be displayed automatically when an application's session count reaches the specified limit, i.e. once for each new version of the application. This session count limit may be specified upon initial configuration or through the </span><code><span style="font-weight: 400;">SetAutomaticStarRatingSessionLimit</span></code><span style="font-weight: 400;"> function. The default limit is 3. Once the star-rating dialog has been displayed automatically, it will not be displayed again, unless a new app version comes along.</span></p><p><span style="font-weight: 400;">You will need to pass the activity context during init in order to show the automatic star-rating dialog.</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">//set the rating limit through the init function
+Countly.sharedInstance().showStarRating(context, callback)
+```
+
+The star-rating dialog will be displayed automatically when an application's session count reaches the specified limit, i.e. once for each new version of the application. This session count limit may be specified upon initial configuration or through the `SetAutomaticStarRatingSessionLimit` function. The default limit is 3. Once the star-rating dialog has been displayed automatically, it will not be displayed again, unless a new app version comes along.
+
+You will need to pass the activity context during init in order to show the automatic star-rating dialog.
+
+```java
+//set the rating limit through the init function
 int starRatingLimit = 5;
 Countly.sharedInstance().init(context, serverURL, appKey, deviceID, idMode, starRatingLimit, starRatingCallback, starRatingTextTitle, starRatingTextMessage, starRatingTextDismiss);
 
 //set it through the designated function
-Countly.sharedInstance().starRatingLimit(context, 5);</code></pre><p><span style="font-weight: 400;">If you would like to enable the automatic star-rating function, use the </span><code><span style="font-weight: 400;">SetIfStarRatingShownAutomatically</span></code><span style="font-weight: 400;"> function, it is disabled by default.</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">//enable automatic star rating
+Countly.sharedInstance().starRatingLimit(context, 5);
+```
+
+If you would like to enable the automatic star-rating function, use the `SetIfStarRatingShownAutomatically` function, it is disabled by default.
+
+```java
+//enable automatic star rating
 Countly.sharedInstance().setIfStarRatingShownAutomatically(true);
 
 //disable automatic star rating
-Countly.sharedInstance().setIfStarRatingShownAutomatically(false);</code></pre><p><span style="font-weight: 400;">If you would like to have the star rating shown only once per app's lifetime and not for each new version, use the </span><code><span style="font-weight: 400;">SetStarRatingDisableAskingForEachAppVersion</span></code><span style="font-weight: 400;"> function.</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">//disable star rating for each new version
+Countly.sharedInstance().setIfStarRatingShownAutomatically(false);
+```
+
+If you would like to have the star rating shown only once per app's lifetime and not for each new version, use the `SetStarRatingDisableAskingForEachAppVersion` function.
+
+```java
+//disable star rating for each new version
 Countly.sharedInstance().setStarRatingDisableAskingForEachAppVersion(true);
 
 //enable star rating for each new version
-Countly.sharedInstance().setStarRatingDisableAskingForEachAppVersion(false);</code></pre><p><span style="font-weight: 400;">The star-rating callback provides functions for two events. </span><code><span style="font-weight: 400;">OnRate</span></code><span style="font-weight: 400;"> is called when the user chooses a rating. </span><code><span style="font-weight: 400;">OnDismiss</span></code><span style="font-weight: 400;"> is called when the user clicks the back button, clicks outside the dialog, or clicks the "Dismiss" button. The callback provided in the init function is only used when displaying the automatic star rating. Only the provided callback will be used for the manual star rating.</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">CountlyStarRating.RatingCallback callback = new CountlyStarRating.RatingCallback() {
+Countly.sharedInstance().setStarRatingDisableAskingForEachAppVersion(false);
+```
+
+The star-rating callback provides functions for two events. `OnRate` is called when the user chooses a rating. `OnDismiss` is called when the user clicks the back button, clicks outside the dialog, or clicks the "Dismiss" button. The callback provided in the init function is only used when displaying the automatic star rating. Only the provided callback will be used for the manual star rating.
+
+```java
+CountlyStarRating.RatingCallback callback = new CountlyStarRating.RatingCallback() {
     @Override
     public void OnRate(int rating) {
     	//the user rated the app
@@ -209,7 +774,21 @@ Countly.sharedInstance().setStarRatingDisableAskingForEachAppVersion(false);</co
     public void OnDismiss() {
     	//the star rating dialog was dismissed
     }
-};</code></pre><h1 id="h_01HBJEPJRG5XY8JAB32SVB9E4X">Remote Config</h1><p><span style="font-weight: 400;">Remote config allows you to modify how your app functions or looks by requesting key-value pairs from your Countly server. The returned values may be modified based on the user profile. For more details, please see the </span><a href="https://resources.count.ly/docs/remote-config"><span style="font-weight: 400;">Remote Config documentation</span></a><span style="font-weight: 400;">.</span></p><h2 id="h_01HBJEPJRGJPJAWH8EXD1TZBSQ">Automatic Remote Config download</h2><p><span style="font-weight: 400;">There are two ways of acquiring remote config data: automatic download or manual request. Automatic remote config has been disabled by default and, therefore, without developer intervention, no remote config values will be requested.</span></p><p><span style="font-weight: 400;">Automatic value download happens when the SDK is initiated or when the device ID is changed. You have to call </span><code><span style="font-weight: 400;">setRemoteConfigAutomaticDownload</span></code><span style="font-weight: 400;"> before init to enable it. As an optional value, you may provide a callback to be informed when the request is finished.</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">Countly.sharedInstance().setRemoteConfigAutomaticDownload(true, new RemoteConfig.RemoteConfigCallback() {
+};
+```
+
+## Remote Config
+
+Remote config allows you to modify how your app functions or looks by requesting key-value pairs from your Countly server. The returned values may be modified based on the user profile. For more details, please see the [Remote Config documentation](https://resources.count.ly/docs/remote-config).
+
+### Automatic Remote Config download
+
+There are two ways of acquiring remote config data: automatic download or manual request. Automatic remote config has been disabled by default and, therefore, without developer intervention, no remote config values will be requested.
+
+Automatic value download happens when the SDK is initiated or when the device ID is changed. You have to call `setRemoteConfigAutomaticDownload` before init to enable it. As an optional value, you may provide a callback to be informed when the request is finished.
+
+```java
+Countly.sharedInstance().setRemoteConfigAutomaticDownload(true, new RemoteConfig.RemoteConfigCallback() {
             @Override
             public void callback(String error) {
                 if(error == null) {
@@ -219,7 +798,23 @@ Countly.sharedInstance().setStarRatingDisableAskingForEachAppVersion(false);</co
                 }
             }
         });
-Countly.sharedInstance().init(appC, COUNTLY_SERVER_URL, COUNTLY_APP_KEY);</code></pre><p><span style="font-weight: 400;">If the callback returns a non-null value, you can expect that the request failed and no values were updated.</span></p><p><span style="font-weight: 400;">When performing an automatic update, all locally stored values are replaced with the ones received (all locally stored values are deleted and replaced by new ones). It is possible that a previously valid key will return no value after an update.</span></p><h2 id="h_01HBJEPJRG6RPCV7CRF0PW8W91">Manual Remote Config download</h2><p><span style="font-weight: 400;">There are three ways for manually requesting a remote config update: * Manually updating everything * Manually updating specific keys * Manually updating everything except specific keys.</span></p><p><span style="font-weight: 400;">Each of these requests also has a callback. If the callback returns a non-null value, the request will encounter an error and fail.</span></p><p><span style="font-weight: 400;">Functionally, the manual update for </span><span style="font-weight: 400;">everything </span><code><span style="font-weight: 400;">remoteConfigUpdate</span></code><span style="font-weight: 400;"> is</span><span style="font-weight: 400;"> the same as the automatic update - it replaces all stored values with the ones from the server (all locally stored values are deleted and replaced with new ones). The advantage is that you can make the request whenever it is desirable for you. It has a callback to let you know when it has finished.</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">Countly.sharedInstance().remoteConfigUpdate(new RemoteConfig.RemoteConfigCallback() {
+Countly.sharedInstance().init(appC, COUNTLY_SERVER_URL, COUNTLY_APP_KEY);
+```
+
+If the callback returns a non-null value, you can expect that the request failed and no values were updated.
+
+When performing an automatic update, all locally stored values are replaced with the ones received (all locally stored values are deleted and replaced by new ones). It is possible that a previously valid key will return no value after an update.
+
+### Manual Remote Config download
+
+There are three ways for manually requesting a remote config update: * Manually updating everything * Manually updating specific keys * Manually updating everything except specific keys.
+
+Each of these requests also has a callback. If the callback returns a non-null value, the request will encounter an error and fail.
+
+Functionally, the manual update for everything `remoteConfigUpdate` is the same as the automatic update - it replaces all stored values with the ones from the server (all locally stored values are deleted and replaced with new ones). The advantage is that you can make the request whenever it is desirable for you. It has a callback to let you know when it has finished.
+
+```java
+Countly.sharedInstance().remoteConfigUpdate(new RemoteConfig.RemoteConfigCallback() {
             @Override
             public void callback(String error) {
                 if(error == null) {
@@ -228,7 +823,13 @@ Countly.sharedInstance().init(appC, COUNTLY_SERVER_URL, COUNTLY_APP_KEY);</code>
                     Toast.makeText(activity, "Error: " + error, Toast.LENGTH_SHORT).show();
                 }
             }
-        });</code></pre><p><span style="font-weight: 400;">Or you might only want to update specific key values. To do so, you will need to call </span><code><span style="font-weight: 400;">updateRemoteConfigForKeysOnly</span></code><span style="font-weight: 400;"> with the list of keys you would like to be updated. That list is an array with the string values of those keys. It has a callback to let you know when the request has finished.</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">Countly.sharedInstance().updateRemoteConfigForKeysOnly(new String[]{"aa", "dd"}, new RemoteConfig.RemoteConfigCallback() {
+        });
+```
+
+Or you might only want to update specific key values. To do so, you will need to call `updateRemoteConfigForKeysOnly` with the list of keys you would like to be updated. That list is an array with the string values of those keys. It has a callback to let you know when the request has finished.
+
+```java
+Countly.sharedInstance().updateRemoteConfigForKeysOnly(new String[]{"aa", "dd"}, new RemoteConfig.RemoteConfigCallback() {
             @Override
             public void callback(String error) {
                 if(error == null) {
@@ -237,7 +838,13 @@ Countly.sharedInstance().init(appC, COUNTLY_SERVER_URL, COUNTLY_APP_KEY);</code>
                     Toast.makeText(activity, "Error: " + error, Toast.LENGTH_SHORT).show();
                 }
             }
-        });</code></pre><p><span style="font-weight: 400;">Or you might want to update all the values except a few defined keys. To do so,  call </span><code><span style="font-weight: 400;">updateRemoteConfigExceptKeys</span></code><span style="font-weight: 400;">. The key list is an array with string values of the keys. It has a callback to let you know when the request has finished.</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">Countly.sharedInstance().updateRemoteConfigExceptKeys(new String[]{"aa", "dd"}, new RemoteConfig.RemoteConfigCallback() {
+        });
+```
+
+Or you might want to update all the values except a few defined keys. To do so, call `updateRemoteConfigExceptKeys`. The key list is an array with string values of the keys. It has a callback to let you know when the request has finished.
+
+```java
+Countly.sharedInstance().updateRemoteConfigExceptKeys(new String[]{"aa", "dd"}, new RemoteConfig.RemoteConfigCallback() {
             @Override
             public void callback(String error) {
                 if (error == null) {
@@ -246,7 +853,17 @@ Countly.sharedInstance().init(appC, COUNTLY_SERVER_URL, COUNTLY_APP_KEY);</code>
                     Toast.makeText(activity, "Error: " + error, Toast.LENGTH_SHORT).show();
                 }
             }
-        });</code></pre><p><span style="font-weight: 400;">When making requests with an "inclusion" or "exclusion" array, if those arrays are empty or null, they will function the same as a simple manual request and will update all the values. This means it will also erase all keys not returned by the server.</span></p><h2 id="h_01HBJEPJRGT412VGF4YY4B9E45">Getting Remote Config values</h2><p>To request a stored value, call <code>getRemoteConfigValueForKey</code> with the specified key. If it returns <code>null</code> <span style="font-weight: 400;">then no value was found. The SDK has no knowledge of the returned value type, and therefore, it will return the </span><code><span style="font-weight: 400;">Object</span></code> <span style="font-weight: 400;">. The developer then needs to cast it to the appropriate type. The returned values may also be </span><code><span style="font-weight: 400;">JSONArray</span></code><span style="font-weight: 400;">, </span><code>JSONObject</code>, or just a simple value, such as <code>int</code>.</p><pre class="wysiwyg-code-block"><code class="language-auto java">Object value_1 = Countly.sharedInstance().getRemoteConfigValueForKey("aa");
+        });
+```
+
+When making requests with an "inclusion" or "exclusion" array, if those arrays are empty or null, they will function the same as a simple manual request and will update all the values. This means it will also erase all keys not returned by the server.
+
+### Getting Remote Config values
+
+To request a stored value, call `getRemoteConfigValueForKey` with the specified key. If it returns `null` then no value was found. The SDK has no knowledge of the returned value type, and therefore, it will return the `Object` . The developer then needs to cast it to the appropriate type. The returned values may also be `JSONArray`, `JSONObject`, or just a simple value, such as `int`.
+
+```java
+Object value_1 = Countly.sharedInstance().getRemoteConfigValueForKey("aa");
 Object value_2 = Countly.sharedInstance().getRemoteConfigValueForKey("bb");
 Object value_3 = Countly.sharedInstance().getRemoteConfigValueForKey("cc");
 Object value_4 = Countly.sharedInstance().getRemoteConfigValueForKey("dd");
@@ -254,70 +871,64 @@ Object value_4 = Countly.sharedInstance().getRemoteConfigValueForKey("dd");
 int int_value = (int) value_1;
 double double_value = (double) value_2;
 JSONArray jArray = (JSONArray) value_3;
-JSONObject jobj = (JSONObject) value_4;</code></pre><h2 id="h_01HBJEPJRGHSCA3F12K7HQFC75">Clearing Stored Remote Config values</h2><p><span style="font-weight: 400;">At some point, you might like to erase all the values downloaded from the server. You will need to call one function to do so.</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">Countly.sharedInstance().remoteConfigClearValues();</code></pre><h1 id="h_01HBJEPJRG6NYWZTA9SZSG8T8M">Setting up User Profiles</h1><p><span style="font-weight: 400;">Available with Countly Enterprise, User Profiles is a tool that helps you identify users, their devices, event timelines, and application crash information. User Profiles may contain any information you either collect or is collected automatically by the Countly SDK.</span></p><p><span style="font-weight: 400;">You may send user-related information to Countly and let the Countly dashboard show and segment this data. You may also send a notification to a group of users. For more information about User Profiles, review </span><a href="http://resources.count.ly/docs/user-profiles"><span style="font-weight: 400;">this documentation</span></a><span style="font-weight: 400;">.</span></p><p><span style="font-weight: 400;">You must call the </span><code><span style="font-weight: 400;">Countly.userData.setUserData</span></code><span style="font-weight: 400;"> function in order to provide information regarding the current user. You may call this function by providing a bundle of only the predefined fields, or you may call this function while also providing a second bundle of fields with your custom keys. After you have provided the user profile information, you must save it by calling </span><code><span style="font-weight: 400;">Countly.userData.save()</span></code><span style="font-weight: 400;">.</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">//Update the user profile using only predefined fields
-Map&lt;String, String&gt; predefinedFields = new HashMap&lt;&gt;();
+JSONObject jobj = (JSONObject) value_4;
+```
+
+### Clearing Stored Remote Config values
+
+At some point, you might like to erase all the values downloaded from the server. You will need to call one function to do so.
+
+```java
+Countly.sharedInstance().remoteConfigClearValues();
+```
+
+## Setting up User Profiles
+
+Available with Countly Enterprise, User Profiles is a tool that helps you identify users, their devices, event timelines, and application crash information. User Profiles may contain any information you either collect or is collected automatically by the Countly SDK.
+
+You may send user-related information to Countly and let the Countly dashboard show and segment this data. You may also send a notification to a group of users. For more information about User Profiles, review [this documentation](http://resources.count.ly/docs/user-profiles).
+
+You must call the `Countly.userData.setUserData` function in order to provide information regarding the current user. You may call this function by providing a bundle of only the predefined fields, or you may call this function while also providing a second bundle of fields with your custom keys. After you have provided the user profile information, you must save it by calling `Countly.userData.save()`.
+
+```java
+//Update the user profile using only predefined fields
+Map<String, String> predefinedFields = new HashMap<>();
 Countly.userData.setUserData(predefinedFields);
 Countly.userData.save()
 
-
 //Update the user profile using predefined and custom fields
-Map&lt;String, String&gt; predefinedFields = new HashMap&lt;&gt;();
-Map&lt;String, String&gt; customFields = new HashMap&lt;&gt;();
+Map<String, String> predefinedFields = new HashMap<>();
+Map<String, String> customFields = new HashMap<>();
 Countly.userData.setUserData(predefinedFields, customFields);
-Countly.userData.save()</code></pre><p>The keys for predefined user data fields are as follows:</p><figure class="wysiwyg-table wysiwyg-table-align-left"><table>
-<thead><tr>
-<th>Key</th>
-<th>Type</th>
-<th>Description</th>
-</tr></thead>
-<tbody>
-<tr>
-<td>name</td>
-<td>String</td>
-<td>User's full name</td>
-</tr>
-<tr>
-<td>username</td>
-<td>String</td>
-<td>User's nickname</td>
-</tr>
-<tr>
-<td>email</td>
-<td>String</td>
-<td>User's email address</td>
-</tr>
-<tr>
-<td>organization</td>
-<td>String</td>
-<td>User's organization name</td>
-</tr>
-<tr>
-<td>phone</td>
-<td>String</td>
-<td>User's phone number</td>
-</tr>
-<tr>
-<td>picture</td>
-<td>String</td>
-<td>URL to avatar or profile picture of the user</td>
-</tr>
-<tr>
-<td>picturePath</td>
-<td>String</td>
-<td>Local path to the user's avatar or profile picture</td>
-</tr>
-<tr>
-<td>gender</td>
-<td>String</td>
-<td>User's gender as M for male and F for female</td>
-</tr>
-<tr>
-<td>byear</td>
-<td>String</td>
-<td>User's year of birth as integer</td>
-</tr>
-</tbody>
-</table></figure><p><span style="font-weight: 400;">Using "" for strings or a negative number for 'byear' will effectively delete that property.</span></p><p><span style="font-weight: 400;"><strong>You may use any key values to be stored and displayed on your Countly backend for custom user properties. </strong></span><strong>Note: keys with . or $ symbols will have those symbols removed.</strong></p><h2 id="h_01HBJEPJRG8FN8PYJBNX9Y7WFJ">Modifying custom data</h2><p><span style="font-weight: 400;">Additionally, you may perform different manipulations on your custom data values, such as incrementing the current value on a server or storing an array of values under the same property.</span></p><p><span style="font-weight: 400;">You will find the list of available methods below:</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">//set one custom properties
+Countly.userData.save()
+```
+
+The keys for predefined user data fields are as follows:
+
+| Key | Type | Description |
+|---|---|---|
+| name | String | User's full name |
+| username | String | User's nickname |
+| email | String | User's email address |
+| organization | String | User's organization name |
+| phone | String | User's phone number |
+| picture | String | URL to avatar or profile picture of the user |
+| picturePath | String | Local path to the user's avatar or profile picture |
+| gender | String | User's gender as M for male and F for female |
+| byear | String | User's year of birth as integer |
+
+Using "" for strings or a negative number for 'byear' will effectively delete that property.
+
+**You may use any key values to be stored and displayed on your Countly backend for custom user properties.** **Note: keys with . or $ symbols will have those symbols removed.**
+
+### Modifying custom data
+
+Additionally, you may perform different manipulations on your custom data values, such as incrementing the current value on a server or storing an array of values under the same property.
+
+You will find the list of available methods below:
+
+```java
+//set one custom properties
 Countly.userData.setProperty("test", "test");
 //increment used value by 1
 Countly.userData.increment("used");
@@ -339,22 +950,90 @@ Countly.userData.pushValue("type", "morning");
 Countly.userData.pullValue("type", "morning");
 
 //send provided values to server
-Countly.userData.save();</code></pre><p>In the end, always call <strong>Countly.userData.save()</strong> to send them to the server.</p><h1 id="h_01HBJEPJRG2X1Y1ZXFFXT3XNYW">User Consent management</h1><p><span style="font-weight: 400;">In an effort to comply with GDPR, starting from 18.04, Countly provides ways to toggle different Countly features on/off depending on the given consent.</span></p><p><span style="font-weight: 400;">The requirement for consent is disabled by default. To enable it, you will have to call </span><code><span style="font-weight: 400;">setRequiresConsent</span></code><span style="font-weight: 400;"> with </span><code><span style="font-weight: 400;">true</span></code><span style="font-weight: 400;"> before initializing Countly.</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">Countly.sharedInstance().setRequiresConsent(true);
-Countly.sharedInstance().init(appC, COUNTLY_SERVER_URL, COUNTLY_APP_KEY);</code></pre><p><span style="font-weight: 400;">By default, no consent is given. That means that if no consent is enabled, Countly will not work and no network requests related to its features will be sent. When the consent status of a feature is changed, that change will be sent to the Countly server.</span></p><p><span style="font-weight: 400;">For all features, except </span><code><span style="font-weight: 400;">push</span></code><span style="font-weight: 400;">, consent is not persistent and will have to be set each time before Countly init. Therefore, the storage and persistence of the given consent falls on the SDK integrator.</span></p><p><span style="font-weight: 400;">Consent for features may be given and revoked at any time, but if it is given after Countly init, some features may only work in part.</span></p><p><span style="font-weight: 400;">If consent is removed, but the appropriate function can't be called before the app closes, it should be done upon the next app start, so that any relevant server-side features may be disabled (such as the reverse geo IP for location).</span></p><p><span style="font-weight: 400;">Feature names in the Android SDK are stored as static fields in the class called </span><code><span style="font-weight: 400;">CountlyFeatureNames</span></code><span style="font-weight: 400;">.</span></p><p>The current features are:</p><p>* <code>sessions</code> - tracking when, how often and how long users use your app</p><p>* <code>events</code> - allow sending custom events to the server</p><p>* <code>views</code> - allow the tracking of which views user visits</p><p>* <code>location</code> - allow the sending of location information</p><p>* <code>crashes</code> - allow the tracking of crashes, exceptions, and errors</p><p>* <code>attribution</code> - allow tracking of which campaign did the user come from</p><p>* <code>users</code> - allow the collecting/providing of user information, including custom properties</p><p>* <code>push</code> - allow push notifications</p><p>* <code>starRating</code> - allow their rating and feedback to be sent</p><h2 id="h_01HBJEPJRGHZ7ANXXWDYHDBGS5">Feature groups</h2><p><span style="font-weight: 400;">Features may be put into groups. By doing this, you may give/remove consent to multiple features in the same call. They may be created using </span><code><span style="font-weight: 400;">createFeatureGroup</span></code><span style="font-weight: 400;">. Those groups are not persistent and must be created on every restart.</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">// prepare features that should be added to the group
+Countly.userData.save();
+```
+
+In the end, always call **Countly.userData.save()** to send them to the server.
+
+## User Consent management
+
+In an effort to comply with GDPR, starting from 18.04, Countly provides ways to toggle different Countly features on/off depending on the given consent.
+
+The requirement for consent is disabled by default. To enable it, you will have to call `setRequiresConsent` with `true` before initializing Countly.
+
+```java
+Countly.sharedInstance().setRequiresConsent(true);
+Countly.sharedInstance().init(appC, COUNTLY_SERVER_URL, COUNTLY_APP_KEY);
+```
+
+By default, no consent is given. That means that if no consent is enabled, Countly will not work and no network requests related to its features will be sent. When the consent status of a feature is changed, that change will be sent to the Countly server.
+
+For all features, except `push`, consent is not persistent and will have to be set each time before Countly init. Therefore, the storage and persistence of the given consent falls on the SDK integrator.
+
+Consent for features may be given and revoked at any time, but if it is given after Countly init, some features may only work in part.
+
+If consent is removed, but the appropriate function can't be called before the app closes, it should be done upon the next app start, so that any relevant server-side features may be disabled (such as the reverse geo IP for location).
+
+Feature names in the Android SDK are stored as static fields in the class called `CountlyFeatureNames`.
+
+The current features are:
+
+* `sessions` - tracking when, how often and how long users use your app
+
+* `events` - allow sending custom events to the server
+
+* `views` - allow the tracking of which views user visits
+
+* `location` - allow the sending of location information
+
+* `crashes` - allow the tracking of crashes, exceptions, and errors
+
+* `attribution` - allow tracking of which campaign did the user come from
+
+* `users` - allow the collecting/providing of user information, including custom properties
+
+* `push` - allow push notifications
+
+* `starRating` - allow their rating and feedback to be sent
+
+### Feature groups
+
+Features may be put into groups. By doing this, you may give/remove consent to multiple features in the same call. They may be created using `createFeatureGroup`. Those groups are not persistent and must be created on every restart.
+
+```java
+// prepare features that should be added to the group
 String[] groupFeatures = new String[]{ Countly.CountlyFeatureNames.sessions, Countly.CountlyFeatureNames.location };
 
 // create the feature group
-Countly.sharedInstance().createFeatureGroup("groupName", groupFeatures);</code></pre><h2 id="h_01HBJEPJRGYCHW6JQQVD7BMSWJ">Changing consent</h2><p><span style="font-weight: 400;">There are 3 ways of changing feature consent: * </span><code><span style="font-weight: 400;">giveConsent</span></code><span style="font-weight: 400;">/</span><code><span style="font-weight: 400;">removeConsent</span></code><span style="font-weight: 400;"> - gives or removes consent to a specific feature.</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">// give consent to "sessions" feature
+Countly.sharedInstance().createFeatureGroup("groupName", groupFeatures);
+```
+
+### Changing consent
+
+There are 3 ways of changing feature consent: * `giveConsent`/`removeConsent` - gives or removes consent to a specific feature.
+
+```java
+// give consent to "sessions" feature
 Countly.sharedInstance().giveConsent(new String[]{Countly.CountlyFeatureNames.sessions});
 
 // remove consent from "sessions" feature
-Countly.sharedInstance().removeConsent(new String[]{Countly.CountlyFeatureNames.sessions});</code></pre><ul><li data-list-item-id="e2c8c084e72f391d9387dd40761db6107">
-<code>setConsent</code> - set consent to a specific (true/false) value</li></ul><pre class="wysiwyg-code-block"><code class="language-auto java">// give consent to "sessions" feature
+Countly.sharedInstance().removeConsent(new String[]{Countly.CountlyFeatureNames.sessions});
+```
+
+- `setConsent` - set consent to a specific (true/false) value
+
+```java
+// give consent to "sessions" feature
 Countly.sharedInstance().setConsent(new String[]{Countly.CountlyFeatureNames.sessions}, true);
 
 // remove consent from "sessions" feature
-Countly.sharedInstance().setConsent(new String[]{Countly.CountlyFeatureNames.sessions}, false);</code></pre><ul><li data-list-item-id="e85e4cf18b43e06c2cd0abbafcc52bb32">
-<code>setConsentFeatureGroup</code> - set consent for a feature group to a specific (true/false) value</li></ul><pre class="wysiwyg-code-block"><code class="language-auto java">// prepare features that should be added to the group
+Countly.sharedInstance().setConsent(new String[]{Countly.CountlyFeatureNames.sessions}, false);
+```
+
+- `setConsentFeatureGroup` - set consent for a feature group to a specific (true/false) value
+
+```java
+// prepare features that should be added to the group
 String[] groupFeatures = new String[]{ Countly.CountlyFeatureNames.sessions, Countly.CountlyFeatureNames.location };
 
 String groupName = "featureGroup1";
@@ -363,15 +1042,33 @@ String groupName = "featureGroup1";
 Countly.sharedInstance().setConsentFeatureGroup(groupName, true);
 
 // remove consent from "sessions" feature
-Countly.sharedInstance().setConsentFeatureGroup(groupName, false);</code></pre><h1 id="h_01HBJEPJRG9WQEV7MFHMJQ0VZX">Setting up push notifications</h1><p>Countly supports FCM (Firebase Cloud Messaging) and Huawei Push Kit as push notification service providers. The SDK doesn't have any direct dependencies on FCM or HMS libraries and uses reflection instead, so <strong>it's up to application developers to ensure correct dependencies are present</strong> (please refer to our <a href="https://github.com/Countly/countly-sdk-android/blob/master/app/build.gradle" target="_self">Demo app build.gradle</a> for a reference).</p><p>By default Countly SDK uses FCM as push notification provider. If FCM is not present in the system, Countly would try to get HMS token instead. It's possible to alter this behaviour by supplying HMS as a preferred provider:</p><pre class="wysiwyg-code-block"><code class="language-auto">CountlyPush.init(this, 
+Countly.sharedInstance().setConsentFeatureGroup(groupName, false);
+```
+
+## Setting up push notifications
+
+Countly supports FCM (Firebase Cloud Messaging) and Huawei Push Kit as push notification service providers. The SDK doesn't have any direct dependencies on FCM or HMS libraries and uses reflection instead, so **it's up to application developers to ensure correct dependencies are present** (please refer to our [Demo app build.gradle](https://github.com/Countly/countly-sdk-android/blob/master/app/build.gradle) for a reference).
+
+By default Countly SDK uses FCM as push notification provider. If FCM is not present in the system, Countly would try to get HMS token instead. It's possible to alter this behaviour by supplying HMS as a preferred provider:
+
+```
+CountlyPush.init(this, 
     Countly.CountlyMessagingMode.PRODUCTION, 
-    Countly.CountlyMessagingProvider.HMS)</code></pre><h2 id="h_01HBJEPJRGWWX5PYM9ENYPFMKA">General SDK initialisation</h2><p>To have the best experience with push notifications, the SDK should be initialised in the your Application subclass' "onCreate" method. <span style="font-weight: 400;">Don't forget that Android O and later models require the use of </span><code><span style="font-weight: 400;">NotificationChannel</span></code><span style="font-weight: 400;">s</span>. Use <code>CountlyPush.CHANNEL_ID</code> for Countly-displayed notifications:</p><pre class="wysiwyg-code-block"><code class="language-auto java">public class App extends Application {
+    Countly.CountlyMessagingProvider.HMS)
+```
+
+### General SDK initialisation
+
+To have the best experience with push notifications, the SDK should be initialised in the your Application subclass' "onCreate" method. Don't forget that Android O and later models require the use of `NotificationChannel`s. Use `CountlyPush.CHANNEL_ID` for Countly-displayed notifications:
+
+```java
+public class App extends Application {
 
     @Override
     public void onCreate() {
         super.onCreate();
 
-        if (Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.O) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
 
             // Register the channel with the system; you can't change the importance
             // or other notification behaviors after this
@@ -391,9 +1088,9 @@ Countly.sharedInstance().setConsentFeatureGroup(groupName, false);</code></pre><
         CountlyPush.init(this, Countly.CountlyMessagingMode.PRODUCTION);
 
         FirebaseInstanceId.getInstance().getInstanceId()
-                .addOnCompleteListener(new OnCompleteListener&lt;InstanceIdResult&gt;() {
+                .addOnCompleteListener(new OnCompleteListener<InstanceIdResult>() {
                     @Override
-                    public void onComplete(@NonNull Task&lt;InstanceIdResult&gt; task) {
+                    public void onComplete(@NonNull Task<InstanceIdResult> task) {
                         if (!task.isSuccessful()) {
                             Log.w(TAG, "getInstanceId failed", task.getException());
                             return;
@@ -405,14 +1102,53 @@ Countly.sharedInstance().setConsentFeatureGroup(groupName, false);</code></pre><
                     }
                 });
     }
-}</code></pre><p><span style="font-weight: 400;">Please note second parameter in </span><code><span style="font-weight: 400;">CountlyPush.init()</span></code><span style="font-weight: 400;"> call, it defines whether a particular device would be handled as a test setup or a production one. It's quite handy to separate test devices from production ones by changing </span><code><span style="font-weight: 400;">CountlyMessagingMode</span></code><span style="font-weight: 400;">,</span><span style="font-weight: 400;"> so you could test your notifications before sending them to all your users.</span></p><p>Please follow provider-specific instructions for Firebase and / or Huawei PushKit below.</p><h2 id="h_01HBJEPJRGZ53HPX966D9C2QTM">Firebase</h2><h3 id="h_01HBJEPJRG3A8ZB8HH6JP7GPDV">Getting FCM credentials</h3><p><span style="font-weight: 400;">In order to be able to send notifications through FCM, Countly server needs a FCM server key. </span>In order to get one, open Project settings in <a href="https://console.firebase.google.com">Firebase console</a>:</p><div class="img-container"><img src="https://count.ly/images/guide/57c5e32-Screenshot_2018-04-21_17.20.16.png"></div><p>Select Cloud Messaging tab</p><div class="img-container"><img src="https://count.ly/images/guide/fb244d1-Screenshot-2018-04-21-17.20.41-x.png"></div><p><span style="font-weight: 400;">Copy &amp; paste the FCM key into your application FCM credentials upload form in the Countly dashboard, select “Validate”, and eventually “Save changes”.</span></p><div class="img-container"><img src="https://count.ly/images/guide/703de0a-Screenshot-2018-04-21-17.30.59-x.png"></div><h3 id="h_01HBJEPJRHSHZ7857Y43J256NK">Integrating FCM into your app</h3><p><span style="font-weight: 400;">Please review our </span><a href="https://github.com/Countly/countly-sdk-android/tree/master/app" target="_self">Demo app</a><span style="font-weight: 400;"> for a complete integration example.</span></p><p><span style="font-weight: 400;">Once you have followed the Google's guide for </span><a href="https://firebase.google.com/docs/android/setup"><span style="font-weight: 400;">Adding Firebase to your project</span></a><span style="font-weight: 400;">, setting up the Countly FCM is quite easy.</span></p><p><strong>Adding dependencies</strong></p><p><span style="font-weight: 400;">Add the following dependency to your </span><code><span style="font-weight: 400;">build.gradle</span></code><span style="font-weight: 400;"> (</span><strong>use latest Firebase version</strong><span style="font-weight: 400;">):</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">
-implementation 'com.google.firebase:firebase-messaging:18.0.0'</code></pre><p><span style="font-weight: 400;">Then add </span><code><span style="font-weight: 400;">CountlyPush.init()</span></code><span style="font-weight: 400;"> call</span><span style="font-weight: 400;"> to your </span><code><span style="font-weight: 400;">Application</span></code><span style="font-weight: 400;"> subclass</span><span style="font-weight: 400;">. </span><span style="font-weight: 400;">Don't forget that Android O and later models require the use of </span><code><span style="font-weight: 400;">NotificationChannel</span></code><span style="font-weight: 400;">s</span><span style="font-weight: 400;">. Use </span><code><span style="font-weight: 400;">CountlyPush.CHANNEL_ID</span></code><span style="font-weight: 400;"> for Countly-displayed notifications:</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">public class App extends Application {
+}
+```
+
+Please note second parameter in `CountlyPush.init()` call, it defines whether a particular device would be handled as a test setup or a production one. It's quite handy to separate test devices from production ones by changing `CountlyMessagingMode`, so you could test your notifications before sending them to all your users.
+
+Please follow provider-specific instructions for Firebase and / or Huawei PushKit below.
+
+### Firebase
+
+#### Getting FCM credentials
+
+In order to be able to send notifications through FCM, Countly server needs a FCM server key. In order to get one, open Project settings in [Firebase console](https://console.firebase.google.com):
+
+![](https://count.ly/images/guide/57c5e32-Screenshot_2018-04-21_17.20.16.png)
+
+Select Cloud Messaging tab
+
+![](https://count.ly/images/guide/fb244d1-Screenshot-2018-04-21-17.20.41-x.png)
+
+Copy & paste the FCM key into your application FCM credentials upload form in the Countly dashboard, select “Validate”, and eventually “Save changes”.
+
+![](https://count.ly/images/guide/703de0a-Screenshot-2018-04-21-17.30.59-x.png)
+
+#### Integrating FCM into your app
+
+Please review our [Demo app](https://github.com/Countly/countly-sdk-android/tree/master/app) for a complete integration example.
+
+Once you have followed the Google's guide for [Adding Firebase to your project](https://firebase.google.com/docs/android/setup), setting up the Countly FCM is quite easy.
+
+**Adding dependencies**
+
+Add the following dependency to your `build.gradle` (**use latest Firebase version**):
+
+```java
+implementation 'com.google.firebase:firebase-messaging:18.0.0'
+```
+
+Then add `CountlyPush.init()` call to your `Application` subclass. Don't forget that Android O and later models require the use of `NotificationChannel`s. Use `CountlyPush.CHANNEL_ID` for Countly-displayed notifications:
+
+```java
+public class App extends Application {
 
     @Override
     public void onCreate() {
         super.onCreate();
 
-        if (Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.O) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
 
             // Register the channel with the system; you can't change the importance
             // or other notification behaviors after this
@@ -432,9 +1168,9 @@ implementation 'com.google.firebase:firebase-messaging:18.0.0'</code></pre><p><s
         CountlyPush.init(this, Countly.CountlyMessagingMode.PRODUCTION);
 
         FirebaseInstanceId.getInstance().getInstanceId()
-                .addOnCompleteListener(new OnCompleteListener&lt;InstanceIdResult&gt;() {
+                .addOnCompleteListener(new OnCompleteListener<InstanceIdResult>() {
                     @Override
-                    public void onComplete(@NonNull Task&lt;InstanceIdResult&gt; task) {
+                    public void onComplete(@NonNull Task<InstanceIdResult> task) {
                         if (!task.isSuccessful()) {
                             Log.w(TAG, "getInstanceId failed", task.getException());
                             return;
@@ -446,12 +1182,25 @@ implementation 'com.google.firebase:firebase-messaging:18.0.0'</code></pre><p><s
                     }
                 });
     }
-}</code></pre><p><span style="font-weight: 400;">Please note that in </span><code><span style="font-weight: 400;">CountlyPush.init()</span></code><span style="font-weight: 400;"> you will also specify the mode of your token - test or production. It's quite handy to separate the test devices from production devices by changing </span><code><span style="font-weight: 400;">CountlyMessagingMode</span></code><span style="font-weight: 400;">,</span><span style="font-weight: 400;"> so you may test your notifications before sending them to all your users.</span></p><p><span style="font-weight: 400;">Now, we will need to add the </span><code><span style="font-weight: 400;">Service</span></code><span style="font-weight: 400;">. Add a service definition to your </span><code><span style="font-weight: 400;">AndroidManifest.xml</span></code><span style="font-weight: 400;">:</span></p><pre class="wysiwyg-code-block"><code class="language-auto xml">&lt;service android:name=".DemoFirebaseMessagingService"&gt;
-    &lt;intent-filter&gt;
-        &lt;action android:name="com.google.firebase.MESSAGING_EVENT" /&gt;
-    &lt;/intent-filter&gt;
-&lt;/service&gt;
-</code></pre><p>... and add a class for it as well:</p><pre class="wysiwyg-code-block"><code class="language-auto java">public class DemoFirebaseMessagingService extends FirebaseMessagingService {
+}
+```
+
+Please note that in `CountlyPush.init()` you will also specify the mode of your token - test or production. It's quite handy to separate the test devices from production devices by changing `CountlyMessagingMode`, so you may test your notifications before sending them to all your users.
+
+Now, we will need to add the `Service`. Add a service definition to your `AndroidManifest.xml`:
+
+```xml
+<service android:name=".DemoFirebaseMessagingService">
+    <intent-filter>
+        <action android:name="com.google.firebase.MESSAGING_EVENT" />
+    </intent-filter>
+</service>
+```
+
+... and add a class for it as well:
+
+```java
+public class DemoFirebaseMessagingService extends FirebaseMessagingService {
     private static final String TAG = "DemoMessagingService";
 
     @Override
@@ -471,7 +1220,7 @@ implementation 'com.google.firebase:firebase-messaging:18.0.0'</code></pre><p><s
         // decode message data and extract meaningful information from it: title, body, badge, etc.
         CountlyPush.Message message = CountlyPush.decodeMessage(remoteMessage.getData());
 
-        if (message != null &amp;&amp; message.has("typ")) {
+        if (message != null && message.has("typ")) {
             // custom handling only for messages with specific "typ" keys
             message.recordAction(getApplicationContext());
             return;
@@ -496,20 +1245,22 @@ implementation 'com.google.firebase:firebase-messaging:18.0.0'</code></pre><p><s
     public void onDeletedMessages() {
         super.onDeletedMessages();
     }
-}</code></pre><p><span style="font-weight: 400;">This class is responsible for token changes and message handling logic. Countly provides default UI for your notifications, which would display a </span><code><span style="font-weight: 400;">Notification</span></code><span style="font-weight: 400;">,</span><span style="font-weight: 400;"> if your app is in the background, or </span><code><span style="font-weight: 400;">Dialog</span></code><span style="font-weight: 400;">,</span><span style="font-weight: 400;"> if your app is active. It will also automatically report button clicks back to the server for Actioned metric conversion tracking. However, it is completely up to you, whether you would like to use this class or not. Let's have an overview of the </span><code><span style="font-weight: 400;">onMessageReceived</span></code><span style="font-weight: 400;"> method:</span></p><ol>
-<li data-list-item-id="e7a8bb672fe29aba38e94997dd99ee5ad">
-<span style="font-weight: 400;">It calls </span><code><span style="font-weight: 400;">CountlyPush.decodeMessage()</span></code><span style="font-weight: 400;"> to decode a message from the Countly-specific format. In this way, you'll have a method of accessing standard fields, such as a badge, URL, or your custom data keys.</span>
-</li>
-<li data-list-item-id="ee8b4ddc5c15644de4ea04d04866d7b9d">
-<span style="font-weight: 400;">Then it checks if the message has a </span><code><span style="font-weight: 400;">typ</span></code><span style="font-weight: 400;">custom data key, and if it does, it only records the Actioned metric. Let's assume your custom notification is to preload some data from a remote server. Our demo app has a more in-depth scenario for this case.</span>
-</li>
-<li data-list-item-id="e64765069ef1461599a5052fe12deb050">
-<span style="font-weight: 400;">In case the message also has </span><code><span style="font-weight: 400;">anotherActivity</span></code><span style="font-weight: 400;"> custom data key, it creates a </span><code><span style="font-weight: 400;">notificationIntent</span></code><span style="font-weight: 400;"> to launch the activity, named </span><code><span style="font-weight: 400;">AnotherActivity</span></code><span style="font-weight: 400;">. This intent is only used as default content intent for the user tap on a </span><code><span style="font-weight: 400;">Notification</span></code><span style="font-weight: 400;">. It is not used for</span><code><span style="font-weight: 400;">Dialog</span></code><span style="font-weight: 400;">.</span>
-</li>
-<li data-list-item-id="e3c182c7884fe81c5247dede0da295762">
-<span style="font-weight: 400;">Then the service calls </span><code><span style="font-weight: 400;">CountlyPush.displayMessage()</span></code><span style="font-weight: 400;">to perform a standard Countly notification displaying logic - </span><code><span style="font-weight: 400;">Notification</span></code><span style="font-weight: 400;">,</span><span style="font-weight: 400;"> assuming your app is in the background or not running, and the </span><code><span style="font-weight: 400;">Dialog</span></code><span style="font-weight: 400;"> is in the foreground. Note that this method takes an </span><code><span style="font-weight: 400;">int</span></code><span style="font-weight: 400;"> resource parameter. It must be compatible with the corresponding version of the Android notification small icon.</span>
-</li>
-</ol><p><span style="font-weight: 400;">Apart from that which is listed above</span>, the SDK also exposes methods <code>CountlyPush.displayNotification()</code> &amp; <code>CountlyPush.displayDialog()</code> <span style="font-weight: 400;">in case you only</span> need <code>Notification</code> and don't want <code>Dialog</code> or vice versa.</p><p><span style="font-weight: 400;">This is an example of a push notification payload sent from the Countly server:</span></p><pre class="wysiwyg-code-block"><code class="language-auto json">{
+}
+```
+
+This class is responsible for token changes and message handling logic. Countly provides default UI for your notifications, which would display a `Notification`, if your app is in the background, or `Dialog`, if your app is active. It will also automatically report button clicks back to the server for Actioned metric conversion tracking. However, it is completely up to you, whether you would like to use this class or not. Let's have an overview of the `onMessageReceived` method:
+
+1. It calls `CountlyPush.decodeMessage()` to decode a message from the Countly-specific format. In this way, you'll have a method of accessing standard fields, such as a badge, URL, or your custom data keys.
+2. Then it checks if the message has a `typ`custom data key, and if it does, it only records the Actioned metric. Let's assume your custom notification is to preload some data from a remote server. Our demo app has a more in-depth scenario for this case.
+3. In case the message also has `anotherActivity` custom data key, it creates a `notificationIntent` to launch the activity, named `AnotherActivity`. This intent is only used as default content intent for the user tap on a `Notification`. It is not used for`Dialog`.
+4. Then the service calls `CountlyPush.displayMessage()`to perform a standard Countly notification displaying logic - `Notification`, assuming your app is in the background or not running, and the `Dialog` is in the foreground. Note that this method takes an `int` resource parameter. It must be compatible with the corresponding version of the Android notification small icon.
+
+Apart from that which is listed above, the SDK also exposes methods `CountlyPush.displayNotification()` & `CountlyPush.displayDialog()` in case you only need `Notification` and don't want `Dialog` or vice versa.
+
+This is an example of a push notification payload sent from the Countly server:
+
+```json
+{
 	collapse_key: “collapse_key”, // if present
 	time_to_live: 123,
 	data: {
@@ -520,7 +1271,7 @@ implementation 'com.google.firebase:firebase-messaging:18.0.0'</code></pre><p><s
 		c.i: “message id string”,
 		c.l: “http://message-wide-url”, // if present
 		c.m: “http://rich.media.url.jpg”, // if present
-		c.s: “true”, // if sound &amp; message absent
+		c.s: “true”, // if sound & message absent
 		c.b: [ // if present
 			{t: “Button 1 title”, l: “http://button.1.url”},
 			{t: “Button 2 title”, l: “http://button.2.url”} // if present
@@ -528,17 +1279,51 @@ implementation 'com.google.firebase:firebase-messaging:18.0.0'</code></pre><p><s
 		// any other data properties if present
 	}
 }
-</code></pre><h2 id="h_01HBJEPJRHJ9N27K3X388ZCKSZ"> </h2><h2 id="h_01HBJEPJRHCNR0T7NTS9TBKQYY"><strong>Huawei PushKit</strong></h2><h3 id="h_01HBJEPJRHJ2AT5BR7C8JMTJ2D">Getting Huawei credentials</h3><p>Assuming you have followed Huawei's guide of <a href="https://developer.huawei.com/consumer/en/doc/development/HMSCore-Guides/android-dev-process-0000001050263396" target="_self">setting up an application</a>, next step would be to <a href="https://developer.huawei.com/consumer/en/doc/distribution/app/agc-enable_service#enable-service" target="_self">enable PushKit</a>. Then <a href="https://developer.huawei.com/consumer/en/doc/development/HMS-Guides/push-receipt" target="_self">enable Receipt status</a>:</p><ul>
-<li data-list-item-id="eba97d9f20c7d42c7225169dddca64789">enter <code>https://YOUR_COUNTLY_SERVER/i/pushes/huawei</code> into the callback address field, while replacing YOUR_COUNTLY_SERVER with actual server address;</li>
-<li data-list-item-id="e3cadace1c5ac6c2ea262a5c531a2e0e8">and enter your certificate in PEM format (only your certificate, without the rest of the chain; usually first one in <code>openssl s_client -connect YOUR_COUNTLY_SERVER:443 -showcerts</code>). </li>
-</ul><p><img src="https://support.countly.com/hc/article_attachments/23524361036313" alt="Screenshot_2020-08-25_at_15.52.49.png"></p><p>Then you'd need to get your App ID &amp; App secret from AppGallery Connect -&gt; My Apps:</p><p><img src="https://support.countly.com/hc/article_attachments/23524346086041" alt="Screenshot_2020-08-25_at_15.49.12.png"></p><p>Copy your App ID &amp; the secret and paste it into Countly dashboard :</p><p><img src="https://support.countly.com/hc/article_attachments/23524346091929" alt="Screenshot_2020-08-25_at_16.04.29.png"></p><h3 id="h_01HBJEPJRHVX29X0KB2YJMDK38">Integrating HMS into your app</h3><p>HMS implementation in Countly SDK looks very much like FCM: add dependencies, add service definition and the service class. Please refer to our <a href="https://github.com/Countly/countly-sdk-android/tree/master/app" target="_self">Demo app</a> for a reference implementation. Assuming you've already integrated <a href="https://developer.huawei.com/consumer/en/doc/development/HMSCore-Guides/android-integrating-sdk-0000001050040084" target="_self">HMS Core</a> into your app, all you need to do is add a dependency into build.gradle (<strong>use latest dependency version!</strong>):</p><pre class="wysiwyg-code-block"><code class="language-auto">implementation 'com.huawei.hms:push:4.0.3.301'
-</code></pre><p>... add service definition into AndroidManifest.xml:</p><pre class="wysiwyg-code-block"><code class="language-auto">&lt;service
+```
+
+### **Huawei PushKit**
+
+#### Getting Huawei credentials
+
+Assuming you have followed Huawei's guide of [setting up an application](https://developer.huawei.com/consumer/en/doc/development/HMSCore-Guides/android-dev-process-0000001050263396), next step would be to [enable PushKit](https://developer.huawei.com/consumer/en/doc/distribution/app/agc-enable_service#enable-service). Then [enable Receipt status](https://developer.huawei.com/consumer/en/doc/development/HMS-Guides/push-receipt):
+
+- enter `https://YOUR_COUNTLY_SERVER/i/pushes/huawei` into the callback address field, while replacing YOUR_COUNTLY_SERVER with actual server address;
+- and enter your certificate in PEM format (only your certificate, without the rest of the chain; usually first one in `openssl s_client -connect YOUR_COUNTLY_SERVER:443 -showcerts`).
+
+![Screenshot_2020-08-25_at_15.52.49.png](https://support.countly.com/hc/article_attachments/23524361036313)
+
+Then you'd need to get your App ID & App secret from AppGallery Connect -> My Apps:
+
+![Screenshot_2020-08-25_at_15.49.12.png](https://support.countly.com/hc/article_attachments/23524346086041)
+
+Copy your App ID & the secret and paste it into Countly dashboard :
+
+![Screenshot_2020-08-25_at_16.04.29.png](https://support.countly.com/hc/article_attachments/23524346091929)
+
+#### Integrating HMS into your app
+
+HMS implementation in Countly SDK looks very much like FCM: add dependencies, add service definition and the service class. Please refer to our [Demo app](https://github.com/Countly/countly-sdk-android/tree/master/app) for a reference implementation. Assuming you've already integrated [HMS Core](https://developer.huawei.com/consumer/en/doc/development/HMSCore-Guides/android-integrating-sdk-0000001050040084) into your app, all you need to do is add a dependency into build.gradle (**use latest dependency version!**):
+
+```
+implementation 'com.huawei.hms:push:4.0.3.301'
+```
+
+... add service definition into AndroidManifest.xml:
+
+```
+<service
     android:name=".DemoHuaweiMessagingService"
-    android:exported="false"&gt;
-    &lt;intent-filter&gt;
-        &lt;action android:name="com.huawei.push.action.MESSAGING_EVENT" /&gt;
-    &lt;/intent-filter&gt;
-&lt;/service&gt;</code></pre><p>... and the service itself:</p><pre class="wysiwyg-code-block"><code class="language-auto">public class DemoHuaweiMessagingService extends HmsMessageService {
+    android:exported="false">
+    <intent-filter>
+        <action android:name="com.huawei.push.action.MESSAGING_EVENT" />
+    </intent-filter>
+</service>
+```
+
+... and the service itself:
+
+```
+public class DemoHuaweiMessagingService extends HmsMessageService {
     private static final String TAG = "DemoHuaweiMessagingService";
 
     @Override
@@ -585,53 +1370,224 @@ implementation 'com.google.firebase:firebase-messaging:18.0.0'</code></pre><p><s
             Log.i(TAG, "Message wasn't handled by Countly SDK because API level is too low for Notification support or because currentActivity is null (not enough lifecycle method calls)");
         }
     }
-}</code></pre><p>... which is almost identical to the FCM demo service. </p><h2 id="h_01HBJEPJRHTMWP4CW3684RC74P">Advanced features</h2><h3 id="h_01HBJEPJRHDK8PQADBHMAXEJ48">Custom notification sound</h3><div class="callout callout--warning"><p>If you would like to use a custom sound in your push notifications, they must be present on the device. They may not be stored somewhere on the internet and then linked from there.</p></div><p><span style="font-weight: 400;">For you to use a custom notification sound, there are 2 things you will need to do.</span></p><p><span style="font-weight: 400;">First, you will need to prepare the URI that will link to the resource on your device. It would look something like this:</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">String soundUri = ContentResolver.SCHEME_ANDROID_RESOURCE + "://"+ getApplicationContext().getPackageName() + "/" + R.raw.notif_sound;</code></pre><p><span style="font-weight: 400;">You would then send this URI as part of the push notification, using the "Send sound" field. This should cover devices with the Android SDK version less than 26.</span></p><p><span style="font-weight: 400;">For devices with the SDK version 26+, you will also need to provide this URI during the notification channel setup. It would look something like this:</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">AudioAttributes audioAttributes = new AudioAttributes.Builder()
+}
+```
+
+... which is almost identical to the FCM demo service.
+
+### Advanced features
+
+#### Custom notification sound
+
+> [!WARNING]
+> If you would like to use a custom sound in your push notifications, they must be present on the device. They may not be stored somewhere on the internet and then linked from there.
+
+For you to use a custom notification sound, there are 2 things you will need to do.
+
+First, you will need to prepare the URI that will link to the resource on your device. It would look something like this:
+
+```java
+String soundUri = ContentResolver.SCHEME_ANDROID_RESOURCE + "://"+ getApplicationContext().getPackageName() + "/" + R.raw.notif_sound;
+```
+
+You would then send this URI as part of the push notification, using the "Send sound" field. This should cover devices with the Android SDK version less than 26.
+
+For devices with the SDK version 26+, you will also need to provide this URI during the notification channel setup. It would look something like this:
+
+```java
+AudioAttributes audioAttributes = new AudioAttributes.Builder()
            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
            .setUsage(AudioAttributes.USAGE_NOTIFICATION)
            .build();
 
-channel.setSound(soundUri, audioAttributes);</code></pre><p>More info about that here: <a href="https://stackoverflow.com/questions/48986856/android-notification-setsound-is-not-working">https://stackoverflow.com/questions/48986856/android-notification-setsound-is-not-working</a></p><h3 id="h_01HBJEPJRHGQJ310YYME1G182A">Automatic message handling</h3><p><span style="font-weight: 400;">Countly handles most common message handling tasks for you. For example, it generates and shows </span><code><span style="font-weight: 400;">Notification</span></code><span style="font-weight: 400;"> or </span><code><span style="font-weight: 400;">Dialog</span></code><span style="font-weight: 400;"> and tracks conversion rates automatically. In most cases, it’s not necessary for you to know how it works, but if you would like to customize the behavior or exchange it with your own implementation, here is a more in-depth explanation of what it does.</span></p><p><span style="font-weight: 400;">First, the received notification payload is analyzed and, if it's a Countly notification (if it has a </span><code><span style="font-weight: 400;">"c"</span></code><span style="font-weight: 400;"> dictionary in the payload), it processes it. Otherwise, or if the notification analysis says it is a </span><code><span style="font-weight: 400;">Data-only</span></code><span style="font-weight: 400;"> notification (you're the one responsible for message processing), it does nothing.</span></p><p><span style="font-weight: 400;">Next, it automatically makes callbacks to the Countly Messaging server to calculate the number of open push notifications which got open and the number of notifications with positive reactions.</span></p><p><span style="font-weight: 400;">Here are the explanations of common usage scenarios that are handled automatically: </span></p><ul>
-<li data-list-item-id="ec7cdd21754bdebeac6ea45dbf086c206">
-<span style="font-weight: 400;">It doesn't do anything, apart from conversion tracking if you specify it as a </span><code><span style="font-weight: 400;">Data-only</span></code><span style="font-weight: 400;"> notification in the dashboard. This effectively sets a special flag in the message payload, so you may process it on your own.</span>
-</li>
-<li data-list-item-id="e56b8c26a40b4c69acaec948c854cc935">
-<span style="font-weight: 400;">It displays a </span><code><span style="font-weight: 400;">Notification</span></code><span style="font-weight: 400;"> whenever a message arrives, and your application is in the background.</span>
-</li>
-<li data-list-item-id="e463bff1ce42f585ef1994d118e3f0b19">
-<span style="font-weight: 400;">It displays </span><code><span style="font-weight: 400;">Dialog</span></code><span style="font-weight: 400;"> when a new message arrives, and your application is in the foreground. </span>
-</li>
-<li data-list-item-id="eb174fafa8a2790e189b4cbab5d2cdae5">
-<span style="font-weight: 400;">It displays </span><code><span style="font-weight: 400;">Dialog</span></code><span style="font-weight: 400;"> when a new message with an action arrives (open URL), and the user responds to it by swiping or tapping the notification.</span>
-</li>
-</ul><p>A <code>Dialog</code> <span style="font-weight: 400;">always has a message, but the set of displayed buttons depends on the message type:</span></p><ul>
-<li data-list-item-id="e455b170d118847f65f2a2204b5764c24"><span style="font-weight: 400;">It displays a single ‘Cancel’ button for notifications without any actions (only a text message).</span></li>
-<li data-list-item-id="e22148811d14bb50e8e90282df1d66c75">
-<span style="font-weight: 400;">For notifications with a </span><strong>URL</strong><span style="font-weight: 400;"> (for instance, you ask the user to open a link to some blog post), it displays both the ‘Cancel’ &amp; ‘Open’ buttons.</span>
-</li>
-<li data-list-item-id="e4128c12b69dd5197981699a8a0294d2c"><span style="font-weight: 400;">It displays the corresponding buttons for notifications with custom buttons.</span></li>
-</ul><h3 id="h_01HBJEPJRHAB9JJ5GX7JWNXQHB">Using Android deep links</h3><p><span style="font-weight: 400;">When using Countly push notifications, you may benefit from Android deep links in your application for the buttons you provide. Those are basically links for specific activities of your application. A link may either be a generic ‘http’ link, such as </span><code><span style="font-weight: 400;">http://www.oneexample.com/survey</span></code><span style="font-weight: 400;">,</span><span style="font-weight: 400;"> or a link with a custom URI (uniform resource indicator) scheme, such as </span><code><span style="font-weight: 400;">otherexample://things</span></code><span style="font-weight: 400;">.</span></p><p><span style="font-weight: 400;">In order for Android deep links to work, you will need to specify the intent filters in your application's manifest for the specific groups of links you would like to use.</span></p><p><span style="font-weight: 400;">A deeper guide on how to configure your application to use deep links may be found </span><a href="https://developer.android.com/training/app-links/deep-linking.html"><span style="font-weight: 400;">here</span></a><span style="font-weight: 400;">.</span></p><h3 id="h_01HBJEPJRH8203QRNW5BES6E78">Developer-overridden message handling</h3><p><span style="font-weight: 400;">You may also completely disable the push notification handling made by the Countly SDK. To do so, just add </span><code><span style="font-weight: 400;">true</span></code><span style="font-weight: 400;"> to the end of your </span><code><span style="font-weight: 400;">initMessaging()</span></code><span style="font-weight: 400;">call:</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">Countly.sharedInstance()
+channel.setSound(soundUri, audioAttributes);
+```
+
+More info about that here: [https://stackoverflow.com/questions/48986856/android-notification-setsound-is-not-working](https://stackoverflow.com/questions/48986856/android-notification-setsound-is-not-working)
+
+#### Automatic message handling
+
+Countly handles most common message handling tasks for you. For example, it generates and shows `Notification` or `Dialog` and tracks conversion rates automatically. In most cases, it’s not necessary for you to know how it works, but if you would like to customize the behavior or exchange it with your own implementation, here is a more in-depth explanation of what it does.
+
+First, the received notification payload is analyzed and, if it's a Countly notification (if it has a `"c"` dictionary in the payload), it processes it. Otherwise, or if the notification analysis says it is a `Data-only` notification (you're the one responsible for message processing), it does nothing.
+
+Next, it automatically makes callbacks to the Countly Messaging server to calculate the number of open push notifications which got open and the number of notifications with positive reactions.
+
+Here are the explanations of common usage scenarios that are handled automatically:
+
+- It doesn't do anything, apart from conversion tracking if you specify it as a `Data-only` notification in the dashboard. This effectively sets a special flag in the message payload, so you may process it on your own.
+- It displays a `Notification` whenever a message arrives, and your application is in the background.
+- It displays `Dialog` when a new message arrives, and your application is in the foreground.
+- It displays `Dialog` when a new message with an action arrives (open URL), and the user responds to it by swiping or tapping the notification.
+
+A `Dialog` always has a message, but the set of displayed buttons depends on the message type:
+
+- It displays a single ‘Cancel’ button for notifications without any actions (only a text message).
+- For notifications with a **URL** (for instance, you ask the user to open a link to some blog post), it displays both the ‘Cancel’ & ‘Open’ buttons.
+- It displays the corresponding buttons for notifications with custom buttons.
+
+#### Using Android deep links
+
+When using Countly push notifications, you may benefit from Android deep links in your application for the buttons you provide. Those are basically links for specific activities of your application. A link may either be a generic ‘http’ link, such as `http://www.oneexample.com/survey`, or a link with a custom URI (uniform resource indicator) scheme, such as `otherexample://things`.
+
+In order for Android deep links to work, you will need to specify the intent filters in your application's manifest for the specific groups of links you would like to use.
+
+A deeper guide on how to configure your application to use deep links may be found [here](https://developer.android.com/training/app-links/deep-linking.html).
+
+#### Developer-overridden message handling
+
+You may also completely disable the push notification handling made by the Countly SDK. To do so, just add `true` to the end of your `initMessaging()`call:
+
+```java
+Countly.sharedInstance()
     .init(this, "YOUR_SERVER", "APP_KEY", null, DeviceId.Type.ADVERTISING_ID)
     .initMessaging(this, CountlyActivity.class, "PROJECT_NUMBER", Countly.CountlyMessagingMode.TEST, true);
+```
 
-</code></pre><p><span style="font-weight: 400;">This parameter effectively disables any UI interactions and </span><code><span style="font-weight: 400;">Activity</span></code><span style="font-weight: 400;"> instantiation from the Countly SDK. To enable the custom processing of push notifications, you may either register your own </span><code><span style="font-weight: 400;">WakefulBroadcastReceiver</span></code><span style="font-weight: 400;"> or use </span><a href="http://resources.count.ly/v1.0/docs/countly-sdk-for-android#section-integrating-push-notifications-into-android-application"><span style="font-weight: 400;">our example with the broadcast action</span></a><span style="font-weight: 400;">. Once you have switched off the default push notification UI, please make sure to call </span><code><span style="font-weight: 400;">CountlyMessaging.recordMessageOpen(id)</span></code>whenever a push notification is delivered to your device, and <code>CountlyMessaging.recordMessageAction(id, index)</code><span style="font-weight: 400;">, </span><span style="font-weight: 400;">whenever a user positively reacts to your notification. </span><code><span style="font-weight: 400;">id</span></code><span style="font-weight: 400;"> is a message ID string you may receive from the </span><code><span style="font-weight: 400;">c.i</span></code><span style="font-weight: 400;"> key of the push notification payload. </span><code><span style="font-weight: 400;">index</span></code><span style="font-weight: 400;"> is optional and used to identify the type of action as follows: 0 for the tap on the notification in drawer, 1 for tap on first button of rich push, 2 for tap on the second button if there is any.</span></p><h3 id="h_01HBJEPJRHRE6V0T062YHYG7F0">Handling button or push clicks</h3><p><span style="font-weight: 400;">When receiving a push notification, the user may click the notification directly or they may click the button. When a user clicks anywhere on the push notification, an intent is launched to open the provided link. This may be a web page URL or a deep link. If you have configured your app, so that opening this intent will open an activity of your app, it should be possible to track which button was pressed.</span></p><p><span style="font-weight: 400;">There is also the option to add additional metadata to those intents. The included meta information contains data, such as which button was pressed, which link was given in the notification, the title, and the message of the notification.</span></p><p><span style="font-weight: 400;">This functionality is disabled by default, and the additional metadata might be added as extras to the intent.</span></p><p><span style="font-weight: 400;">In order to enable this functionality, you will need to call the following function before initializing Countly messaging:</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">Countly.sharedInstance().setPushIntentAddMetadata(true);</code></pre><p><span style="font-weight: 400;">To access those extras from the intent, you should use these names:</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">ProxyActivity.intentExtraButtonLink
+This parameter effectively disables any UI interactions and `Activity` instantiation from the Countly SDK. To enable the custom processing of push notifications, you may either register your own `WakefulBroadcastReceiver` or use [our example with the broadcast action](http://resources.count.ly/v1.0/docs/countly-sdk-for-android#section-integrating-push-notifications-into-android-application). Once you have switched off the default push notification UI, please make sure to call `CountlyMessaging.recordMessageOpen(id)`whenever a push notification is delivered to your device, and `CountlyMessaging.recordMessageAction(id, index)`, whenever a user positively reacts to your notification. `id` is a message ID string you may receive from the `c.i` key of the push notification payload. `index` is optional and used to identify the type of action as follows: 0 for the tap on the notification in drawer, 1 for tap on first button of rich push, 2 for tap on the second button if there is any.
+
+#### Handling button or push clicks
+
+When receiving a push notification, the user may click the notification directly or they may click the button. When a user clicks anywhere on the push notification, an intent is launched to open the provided link. This may be a web page URL or a deep link. If you have configured your app, so that opening this intent will open an activity of your app, it should be possible to track which button was pressed.
+
+There is also the option to add additional metadata to those intents. The included meta information contains data, such as which button was pressed, which link was given in the notification, the title, and the message of the notification.
+
+This functionality is disabled by default, and the additional metadata might be added as extras to the intent.
+
+In order to enable this functionality, you will need to call the following function before initializing Countly messaging:
+
+```java
+Countly.sharedInstance().setPushIntentAddMetadata(true);
+```
+
+To access those extras from the intent, you should use these names:
+
+```java
+ProxyActivity.intentExtraButtonLink
 ProxyActivity.intentExtraMessageText
 ProxyActivity.intentExtraMessageTitle
-ProxyActivity.intentExtraWhichButton</code></pre><p><span style="font-weight: 400;">To read the extra from the intent, you would use something similar to this:</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">String buttonUrl = intent.getStringExtra(ProxyActivity.intentExtraButtonLink);</code></pre><h1 id="h_01HBJEPJRHWM6ZFS5MRARBERNP">Application Performance Monitoring</h1><p>This SDK provides a few mechanisms for APM. To browse some of the provided functionality, check the returned interface from here:</p><pre class="wysiwyg-code-block"><code class="language-auto">Countly.sharedInstance().apm()</code></pre><p>While using APM calls, you have the ability to provide trace keys by which you can track those parameters in your dashboard. Those keys have to abide by the following regex:</p><pre class="wysiwyg-code-block"><code class="language-auto">/^[a-zA-Z][a-zA-Z0-9_]*$/</code></pre><p>In short, only Latin letters, numbers, and underscores can be used. The key can not start with an underscore or number. The key also has to be shorter than 32 characters.</p><h2 id="h_01HBJEPJRHMXVKKZVY4X7YJADR">Custom trace</h2><p>Currently, you can use custom traces to record the duration of application processes. At the end of them, you can also provide any additionally gathered data.</p><p>The trace key uniquely identifies the thing you are tracking and the same name will be shown in the dashboard. The SDK does not support tracking multiple events with the same key.</p><p>To start a custom trace, use:</p><pre class="wysiwyg-code-block"><code class="language-auto">Countly.sharedInstance().apm().startTrace(String traceKey);</code></pre><p>To end a custom trace, use:</p><pre class="wysiwyg-code-block"><code class="language-auto">Map&lt;String, Integer&gt; customMetric = new HashMap();
+ProxyActivity.intentExtraWhichButton
+```
+
+To read the extra from the intent, you would use something similar to this:
+
+```java
+String buttonUrl = intent.getStringExtra(ProxyActivity.intentExtraButtonLink);
+```
+
+## Application Performance Monitoring
+
+This SDK provides a few mechanisms for APM. To browse some of the provided functionality, check the returned interface from here:
+
+```
+Countly.sharedInstance().apm()
+```
+
+While using APM calls, you have the ability to provide trace keys by which you can track those parameters in your dashboard. Those keys have to abide by the following regex:
+
+```
+/^[a-zA-Z][a-zA-Z0-9_]*$/
+```
+
+In short, only Latin letters, numbers, and underscores can be used. The key can not start with an underscore or number. The key also has to be shorter than 32 characters.
+
+### Custom trace
+
+Currently, you can use custom traces to record the duration of application processes. At the end of them, you can also provide any additionally gathered data.
+
+The trace key uniquely identifies the thing you are tracking and the same name will be shown in the dashboard. The SDK does not support tracking multiple events with the same key.
+
+To start a custom trace, use:
+
+```
+Countly.sharedInstance().apm().startTrace(String traceKey);
+```
+
+To end a custom trace, use:
+
+```
+Map<String, Integer> customMetric = new HashMap();
 customMetric.put("ABC", 1233);
 customMetric.put("C44C", 1337);
 
-Countly.sharedInstance().apm().endTrace(String traceKey, customMetric);</code></pre><p>The provided Map of integer values that will be added to that trace in the dashboard.</p><h2 id="h_01HBJEPJRHDK94JY8F9YE5EJW2">Network trace</h2><p>You can use the APM to track your requests.</p><p>Call this just before making your network request:</p><pre class="wysiwyg-code-block"><code class="language-auto">Countly.sharedInstance().apm().startNetworkRequest(String networkTraceKey, String uniqueId);</code></pre><p>`NetworkTraceKey` would be a unique identifier of the API endpoint you are targeting. `UniqueId` is an identifier for requests for a specific traceKey. In case you have overlapping network requests, you would have a unique id for each of the requests. `NetworkTraceKey` and `UniqueId` are used as a pair to uniquely identify the request you are making.</p><p>Call this after your network request is done:</p><pre class="wysiwyg-code-block"><code class="language-auto">Countly.sharedInstance().apm().endNetworkRequest(String networkTraceKey, String uniqueId, int responseCode, int requestPayloadSize, int responsePayloadSize);</code></pre><p>You would provide the same `NetworkTraceKey` and `UniqueId` as starting the request and then also provided the received response code, sent payload size in bytes, and received payload size in bytes.</p><h2 id="h_01HBJEPJRH0Q8Q6BD4ETW46MDW">Automatic device traces</h2><p>Currently, the Android SDK provides 3 automatic traces:</p><ul>
-<li data-list-item-id="e501c3797983d810a69f9ad9e39583469">App start time</li>
-<li data-list-item-id="ea7f08b3314ed53424b6eb2601e325d3a">App time in the background</li>
-<li data-list-item-id="e0055549907c6864a084a4f6da25f0201">App time in foreground</li>
-</ul><p>To record app start time you need to implement 3 things.</p><p>First, you must enable this feature in config on init:</p><pre class="wysiwyg-code-block"><code class="language-auto">config.setRecordAppStartTime(true)</code></pre><p>Second, you must call `Countly.applicationOnCreate();` right after your application classes `onCreate` like:</p><pre class="wysiwyg-code-block"><code class="language-auto">public class App extends Application {
+Countly.sharedInstance().apm().endTrace(String traceKey, customMetric);
+```
+
+The provided Map of integer values that will be added to that trace in the dashboard.
+
+### Network trace
+
+You can use the APM to track your requests.
+
+Call this just before making your network request:
+
+```
+Countly.sharedInstance().apm().startNetworkRequest(String networkTraceKey, String uniqueId);
+```
+
+`NetworkTraceKey` would be a unique identifier of the API endpoint you are targeting. `UniqueId` is an identifier for requests for a specific traceKey. In case you have overlapping network requests, you would have a unique id for each of the requests. `NetworkTraceKey` and `UniqueId` are used as a pair to uniquely identify the request you are making.
+
+Call this after your network request is done:
+
+```
+Countly.sharedInstance().apm().endNetworkRequest(String networkTraceKey, String uniqueId, int responseCode, int requestPayloadSize, int responsePayloadSize);
+```
+
+You would provide the same `NetworkTraceKey` and `UniqueId` as starting the request and then also provided the received response code, sent payload size in bytes, and received payload size in bytes.
+
+### Automatic device traces
+
+Currently, the Android SDK provides 3 automatic traces:
+
+- App start time
+- App time in the background
+- App time in foreground
+
+To record app start time you need to implement 3 things.
+
+First, you must enable this feature in config on init:
+
+```
+config.setRecordAppStartTime(true)
+```
+
+Second, you must call `Countly.applicationOnCreate();` right after your application classes `onCreate` like:
+
+```
+public class App extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
         Countly.applicationOnCreate();
         ...
     }
-}</code></pre><p>Third, you must initialize countly in your apps Application onStart callback.</p><p>If you this, you will get the correct on start times.</p><h2 id="h_01HBJEPJRHYHVD76HF5JKC2BY2">App time in background/foreground</h2><p>Countly will record the time your users spend in the foreground and background. For this to work, your users need to be given any consent. You also need to provide your Application class to your config object with "setApplication" during init.</p><h1 id="h_01HBJEPJRHTHV3V96B3040XY7V">Additional SDK features</h1><h2 id="h_01HBJEPJRH2FX3D7W3DNE3NZNC">Receiving and showing badge numbers from push notifications</h2><p><span style="font-weight: 400;">While showing badges isn't supported natively for versions before Android O, there are some devices and launchers that support it. Therefore, you may want to implement such a feature in your app. However, not all devices will support badges.</span></p><p><span style="font-weight: 400;">While creating a new message in the messaging overview and preparing its content, there is an optional prompt called "Add iOS badge". You may use this prompt to also send badges to Android devices.</span></p><div class="img-container"><img src="https://count.ly/images/guide/5fbc4a2-Ekran_Resmi_2017-01-27_07.15.34.png"></div><p><span style="font-weight: 400;">In order to receive this badge number in your application, you must subscribe to the broadcasts about received messages. There you will be informed about all received push notifications using Message and the bundle. The badge number is sent with the key "badge". You may use it to extract the badge number from the bundle received and then use it to display badge numbers with your implementation of choice.</span></p><p><span style="font-weight: 400;">In the example below we will use a badge library called </span><a href="https://github.com/leolin310148/ShortcutBadger"><span style="font-weight: 400;">ShortcutBadger</span></a><span style="font-weight: 400;">, which is used to show badges on Android. Follow their instructions </span><a href="https://github.com/leolin310148/ShortcutBadger#usage"><span style="font-weight: 400;">in this link</span></a><span style="font-weight: 400;"> on how to implement it in your Android project.</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">/** Register for broadcast action if you need to be notified when Countly message received */
+}
+```
+
+Third, you must initialize countly in your apps Application onStart callback.
+
+If you this, you will get the correct on start times.
+
+### App time in background/foreground
+
+Countly will record the time your users spend in the foreground and background. For this to work, your users need to be given any consent. You also need to provide your Application class to your config object with "setApplication" during init.
+
+## Additional SDK features
+
+### Receiving and showing badge numbers from push notifications
+
+While showing badges isn't supported natively for versions before Android O, there are some devices and launchers that support it. Therefore, you may want to implement such a feature in your app. However, not all devices will support badges.
+
+While creating a new message in the messaging overview and preparing its content, there is an optional prompt called "Add iOS badge". You may use this prompt to also send badges to Android devices.
+
+![](https://count.ly/images/guide/5fbc4a2-Ekran_Resmi_2017-01-27_07.15.34.png)
+
+In order to receive this badge number in your application, you must subscribe to the broadcasts about received messages. There you will be informed about all received push notifications using Message and the bundle. The badge number is sent with the key "badge". You may use it to extract the badge number from the bundle received and then use it to display badge numbers with your implementation of choice.
+
+In the example below we will use a badge library called [ShortcutBadger](https://github.com/leolin310148/ShortcutBadger), which is used to show badges on Android. Follow their instructions [in this link](https://github.com/leolin310148/ShortcutBadger#usage) on how to implement it in your Android project.
+
+```java
+/** Register for broadcast action if you need to be notified when Countly message received */
 messageReceiver = new BroadcastReceiver() {
     @Override
     public void onReceive(Context context, Intent intent) {
@@ -655,13 +1611,61 @@ messageReceiver = new BroadcastReceiver() {
 };
 IntentFilter filter = new IntentFilter();
 filter.addAction(CountlyMessaging.getBroadcastAction(getApplicationContext()));
-registerReceiver(messageReceiver, filter);</code></pre><h2 id="h_01HBJEPJRHJGY3Q2R0KS4RJJ1R">Testing</h2><p><span style="font-weight: 400;">You've probably noticed that we used </span><code><span style="font-weight: 400;">Countly.CountlyMessagingMode.TEST</span></code><span style="font-weight: 400;"> in our example. That is because we are currently building the application only for testing purposes. Countly separates users who run apps built for test and for release. This way you'll be able to test messages before sending them to all your users. When releasing your app, please use </span><code><span style="font-weight: 400;">Countly.CountlyMessagingMode.PRODUCTION</span></code><span style="font-weight: 400;">.</span></p><h2 id="h_01HBJEPJRHQ4XR5XHGSMJC3201">Push Notifications localization</h2><p><span style="font-weight: 400;">While push notification messages in Countly Messaging are properly localized, you may also localize the way notifications are displayed. By default, Countly uses your application name for a title of the notification alert and the English word "Open" for the alert button name. If you would like to customize it, pass an array of </span><code><span style="font-weight: 400;">String</span></code><span style="font-weight: 400;">s to the </span><code><span style="font-weight: 400;">initMessaging</span></code><span style="font-weight: 400;"> call, where the button name is the first value:</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">String[] pushLocalizationArray = new String[]{"Open"};
+registerReceiver(messageReceiver, filter);
+```
+
+### Testing
+
+You've probably noticed that we used `Countly.CountlyMessagingMode.TEST` in our example. That is because we are currently building the application only for testing purposes. Countly separates users who run apps built for test and for release. This way you'll be able to test messages before sending them to all your users. When releasing your app, please use `Countly.CountlyMessagingMode.PRODUCTION`.
+
+### Push Notifications localization
+
+While push notification messages in Countly Messaging are properly localized, you may also localize the way notifications are displayed. By default, Countly uses your application name for a title of the notification alert and the English word "Open" for the alert button name. If you would like to customize it, pass an array of `String`s to the `initMessaging` call, where the button name is the first value:
+
+```java
+String[] pushLocalizationArray = new String[]{"Open"};
 Countly.sharedInstance()
     .init(this, "YOUR_SERVER", "APP_KEY", null, DeviceId.Type.ADVERTISING_ID)
-    .initMessaging(this, CountlyActivity.class, "PROJECT_ID", Countly.CountlyMessagingMode.TEST, pushLocalizationArray);</code></pre><h2 id="h_01HBJEPJRHGQ6TQP1RDJAW764A">Geolocation-aware notifications (Enterprise Edition only)</h2><p><span style="font-weight: 400;">You may send notifications to users located at predefined locations. Countly uses a geo-IP database by default in order to bind your app users to their location. However, if your app has access to better location data, you may submit it to the server:</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">String latitude = "57.708358";
+    .initMessaging(this, CountlyActivity.class, "PROJECT_ID", Countly.CountlyMessagingMode.TEST, pushLocalizationArray);
+```
+
+### Geolocation-aware notifications (Enterprise Edition only)
+
+You may send notifications to users located at predefined locations. Countly uses a geo-IP database by default in order to bind your app users to their location. However, if your app has access to better location data, you may submit it to the server:
+
+```java
+String latitude = "57.708358";
 String longitude = "11.974950";
 
-Countly.sharedInstance().setLocation(null, null, latitude + "," + longitude, null)</code></pre><h2 id="h_01HBJEPJRHCMX0R5GXK05M9F5S">Checking if init has been called</h2><p><span style="font-weight: 400;">In case you would like to check if init has been called, you may use the following function:</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">Countly.sharedInstance().isInitialized();</code></pre><h2 id="h_01HBJEPJRHVFT3JK9J4261248K">Checking if onStart has been called</h2><p><span style="font-weight: 400;">For some applications, there might a use case where the developer would like to check if the Countly SDK </span><code><span style="font-weight: 400;">onStart</span></code><span style="font-weight: 400;"> function has been called. To do so, they may use the following call:</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">Countly.sharedInstance().hasBeenCalledOnStart();</code></pre><h2 id="h_01HBJEPJRH3BPERGKWMQ00H6SM">Ignoring app crawlers</h2><p><span style="font-weight: 400;">Sometimes server data might be polluted with app crawlers which are not real users, and you would like to ignore them. Starting from the 17.05 release, it's possible to ignore app crawlers by filtering on the app level. The current version does that, using device names. Internally, the Countly SDK has a list of crawler device names. If a device name matches one from that list, no information is sent to the server.</span></p><p><span style="font-weight: 400;">At the moment, that list has only one entry: "Calypso AppCrawler". In the future we might add more crawler device names if such are reported. If you have encountered a crawler that is not on that list, and you would like to ignore it, you may add it to your SDK list yourself by calling </span><code><span style="font-weight: 400;">addAppCrawlerName</span></code><span style="font-weight: 400;">.</span></p><p><span style="font-weight: 400;">Currently, the SDK ignores crawlers by default. If you would like to change this setting, use </span><code><span style="font-weight: 400;">ifShouldIgnoreCrawlers</span></code><span style="font-weight: 400;">. If you would like to check if the current device was detected as a crawler, use </span><code><span style="font-weight: 400;">isDeviceAppCrawler</span></code><span style="font-weight: 400;">. Detection is done in the init function, meaning you would have to add the crawler names before that and perform the check after.</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">//set that the sdk should ignore app crawlers
+Countly.sharedInstance().setLocation(null, null, latitude + "," + longitude, null)
+```
+
+### Checking if init has been called
+
+In case you would like to check if init has been called, you may use the following function:
+
+```java
+Countly.sharedInstance().isInitialized();
+```
+
+### Checking if onStart has been called
+
+For some applications, there might a use case where the developer would like to check if the Countly SDK `onStart` function has been called. To do so, they may use the following call:
+
+```java
+Countly.sharedInstance().hasBeenCalledOnStart();
+```
+
+### Ignoring app crawlers
+
+Sometimes server data might be polluted with app crawlers which are not real users, and you would like to ignore them. Starting from the 17.05 release, it's possible to ignore app crawlers by filtering on the app level. The current version does that, using device names. Internally, the Countly SDK has a list of crawler device names. If a device name matches one from that list, no information is sent to the server.
+
+At the moment, that list has only one entry: "Calypso AppCrawler". In the future we might add more crawler device names if such are reported. If you have encountered a crawler that is not on that list, and you would like to ignore it, you may add it to your SDK list yourself by calling `addAppCrawlerName`.
+
+Currently, the SDK ignores crawlers by default. If you would like to change this setting, use `ifShouldIgnoreCrawlers`. If you would like to check if the current device was detected as a crawler, use `isDeviceAppCrawler`. Detection is done in the init function, meaning you would have to add the crawler names before that and perform the check after.
+
+```java
+//set that the sdk should ignore app crawlers
 Countly.sharedInstance().ifShouldIgnoreCrawlers(true);
 
 //set that the sdk should not ignore app crawlers
@@ -671,21 +1675,61 @@ Countly.sharedInstance().ifShouldIgnoreCrawlers(false);
 Countly.sharedInstance().addAppCrawlerName("App crawler");
 
 //returns true if this device is detected as a app crawler and false otherwise
-Countly.sharedInstance().isDeviceAppCrawler();f</code></pre><h2 id="h_01HBJEPJRHTG60JCYMNTF8PJ73">Forcing HTTP POST</h2><p><span style="font-weight: 400;">If the data sent to the server is short enough, the SDK will use HTTP GET requests. In case you would like an override so that HTTP POST is used in all cases, call the "setHttpPostForced" function after you call "init". You may use the same function later in the app’s life cycle to disable the override. This function must be called every time the app starts.</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">//the init call before the override
+Countly.sharedInstance().isDeviceAppCrawler();f
+```
+
+### Forcing HTTP POST
+
+If the data sent to the server is short enough, the SDK will use HTTP GET requests. In case you would like an override so that HTTP POST is used in all cases, call the "setHttpPostForced" function after you call "init". You may use the same function later in the app’s life cycle to disable the override. This function must be called every time the app starts.
+
+```java
+//the init call before the override
 Countly.sharedInstance().init(this, "https://YOUR_SERVER", "YOUR_APP_KEY", "YOUR_DEVICE_ID")
   
 //enabling the override
 Countly.sharedInstance().setHttpPostForced(true);
   
 //disabling the override
-Countly.sharedInstance().setHttpPostForced(false);</code></pre><h2 id="h_01HBJEPJRH2JF74XH0GXXQC164">Setting Custom HTTP header values</h2><p><span style="font-weight: 400;">In case you would like to add custom header key/value pairs to each request sent to the Countly server, you may make the following call:</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">HashMap&lt;String, String&gt; customHeaderValues = new HashMap&lt;&gt;();
+Countly.sharedInstance().setHttpPostForced(false);
+```
+
+### Setting Custom HTTP header values
+
+In case you would like to add custom header key/value pairs to each request sent to the Countly server, you may make the following call:
+
+```java
+HashMap<String, String> customHeaderValues = new HashMap<>();
 customHeaderValues.put("foo", "bar");
 
-Countly.sharedInstance().addCustomNetworkRequestHeaders(customHeaderValues);</code></pre><p><span style="font-weight: 400;">The provided values will override any previously stored value pairs. In case you would like to erase any previously stored pairs, provide </span><code><span style="font-weight: 400;">null</span></code><span style="font-weight: 400;">.</span></p><h2 id="h_01HBJEPJRH1A8MFFSXDVNS9694">SSL certificate pinning</h2><p>Public key and certificate pinning are techniques that improve communication security by eliminating the threat of <a href="https://en.wikipedia.org/wiki/Man-in-the-middle_attack">man-in-the-middle attack (MiM)</a> in SSL connections. </p><p>When you supply a list of acceptable SSL certificates to Countly SDK with either <code>countlyConfig.enablePublicKeyPinning()</code> or <code>countlyConfig.enableCertificatePinning()</code>, it will ensure that connection is made with one of the public keys specified or one of the certificates specified respectively. Using whole certificate pinning is somewhat safer, but using public key pinning is preferred since certificates can be rotated and do expire while public keys don't (assuming you don't change your CA).</p><p>Pinning is done during init through the CountlyConfig object.</p><p>To get the current public key or whole certificate from your server you can use one of these snippets (replace try.count.ly with your server name):</p><pre class="wysiwyg-code-block"><code class="language-auto">//get the public key
+Countly.sharedInstance().addCustomNetworkRequestHeaders(customHeaderValues);
+```
+
+The provided values will override any previously stored value pairs. In case you would like to erase any previously stored pairs, provide `null`.
+
+### SSL certificate pinning
+
+Public key and certificate pinning are techniques that improve communication security by eliminating the threat of [man-in-the-middle attack (MiM)](https://en.wikipedia.org/wiki/Man-in-the-middle_attack) in SSL connections.
+
+When you supply a list of acceptable SSL certificates to Countly SDK with either `countlyConfig.enablePublicKeyPinning()` or `countlyConfig.enableCertificatePinning()`, it will ensure that connection is made with one of the public keys specified or one of the certificates specified respectively. Using whole certificate pinning is somewhat safer, but using public key pinning is preferred since certificates can be rotated and do expire while public keys don't (assuming you don't change your CA).
+
+Pinning is done during init through the CountlyConfig object.
+
+To get the current public key or whole certificate from your server you can use one of these snippets (replace try.count.ly with your server name):
+
+```
+//get the public key
 openssl s_client -connect try.count.ly:443 | openssl x509 -pubkey -noout
 
 //get the list of certificates
-openssl s_client -connect try.count.ly:443 -showcerts</code></pre><p>In the certificate case, the first entry would be the certificate for your server (what you need to enter into SDK configuration) and the rest would be the chain of trust to the root certificate authority.</p><p>Here is an example of public key pinning for the <strong>try.count.ly</strong> server.</p><pre class="wysiwyg-code-block"><code class="language-auto">//sample certificate for the countly try server
+openssl s_client -connect try.count.ly:443 -showcerts
+```
+
+In the certificate case, the first entry would be the certificate for your server (what you need to enter into SDK configuration) and the rest would be the chain of trust to the root certificate authority.
+
+Here is an example of public key pinning for the **try.count.ly** server.
+
+```
+//sample certificate for the countly try server
 String[] certificates = new String[] {
     "MIIGnjCCBYagAwIBAgIRAN73cVA7Y1nD+S8rToAqBpQwDQYJKoZIhvcNAQELBQAwgY8xCzAJ"
         + "BgNVBAYTAkdCMRswGQYDVQQIExJHcmVhdGVyIE1hbmNoZXN0ZXIxEDAOBgNVBAcTB1"
@@ -726,20 +1770,82 @@ String[] certificates = new String[] {
 
 CountlyConfig countlyConfig = new CountlyConfig(getApplicationContext(), "c4608d0a021b1cef0f8cb031f51200e9cbe48dd4", "https://try.count.ly");
 countlyConfig.enablePublicKeyPinning(certificates);
-Countly.sharedInstance().init(countlyConfig);</code></pre><p>In case you get a <code>CertificateException</code> with <code>"Public keys didn't pass checks"</code> that means the certificate or public key for the reached server did not match to any one of the provided ones. Usually, it means that your provided certificate is wrong.</p><p>In case you encounter some other certificate or SSL related exception, <a href="https://developer.android.com/training/articles/security-ssl" target="_blank" rel="noopener noreferrer">here </a>is a list of the common reasons for issues.</p><p>In case of those issues, sometimes a good way of exploring the cause of the problem further is the same openssl certificate command:</p><pre class="wysiwyg-code-block"><code class="language-auto">openssl s_client -connect try.count.ly:443 -showcerts</code></pre><p>It's error codes can sometimes lead you to a solution.</p><p>A common issue, which can be encountered is that the server's certificate does not contain the full chain of trust in it and it shows only 1 entry. In such cases, <a href="https://serverfault.com/questions/875297/verify-return-code-21-unable-to-verify-the-first-certificate-lets-encrypt-apa" target="_blank" rel="noopener noreferrer">this</a> may be helpful.</p><h2 id="h_01HBJEPJRH3372XJZ3HVDMV1GG">Interacting with the internal request queue</h2><p>When recording events or activities, the requests don't always get sent immediately. Events get grouped together and sometimes there is no connection to the server and the requests can't be sent.</p><p>There are two ways how to interact with this request queue at the moment. </p><p>You can force the SDK to try to send the requests immediately:</p><pre class="wysiwyg-code-block"><code class="language-auto">//Doing internally stored requests
-Countly.sharedInstance().doStoredRequests();</code></pre><p>This way the SDK will not wait for its internal triggers and it will try to empty the queue on demand.</p><p>There are some circumstances where you would want to delete all stored requests. Then you would call:</p><pre class="wysiwyg-code-block"><code class="language-auto">//Delete all stored requests in queue
-Countly.sharedInstance().flushRequestQueues();</code></pre><h2 id="h_01HBJEPJRJ32BDJ8ZF1BM8QQ4B">Setting an event queue threshold</h2><p>Events get grouped together and are sent either every minute or after the unsent event count reaches a threshold. By default it is 10. If you would like to change this, call:</p><pre class="wysiwyg-code-block"><code class="language-auto">config.setEventQueueSizeToSend(6);</code></pre><h2 id="h_01HBJEPJRJFG16YJD4T869GYP6">Custom Metrics</h2><p>During some specific circumstances, like beginning a session or requesting remote config, the SDK is sending device metrics.</p><p>It is possible for you to either override the sent metrics (like the application version for some specific variant) or provide either your own custom metrics. If you are providing your own custom metrics, you would need your own custom plugin server-side which would interpret it appropriately. If there is no plugin to handle those custom values, they will be ignored.</p><pre class="wysiwyg-code-block"><code class="language-auto">//provide custom metric values
-Map&lt;String, String&gt; metricOverride = new HashMap&lt;&gt;();
+Countly.sharedInstance().init(countlyConfig);
+```
+
+In case you get a `CertificateException` with `"Public keys didn't pass checks"` that means the certificate or public key for the reached server did not match to any one of the provided ones. Usually, it means that your provided certificate is wrong.
+
+In case you encounter some other certificate or SSL related exception, [here](https://developer.android.com/training/articles/security-ssl)is a list of the common reasons for issues.
+
+In case of those issues, sometimes a good way of exploring the cause of the problem further is the same openssl certificate command:
+
+```
+openssl s_client -connect try.count.ly:443 -showcerts
+```
+
+It's error codes can sometimes lead you to a solution.
+
+A common issue, which can be encountered is that the server's certificate does not contain the full chain of trust in it and it shows only 1 entry. In such cases, [this](https://serverfault.com/questions/875297/verify-return-code-21-unable-to-verify-the-first-certificate-lets-encrypt-apa) may be helpful.
+
+### Interacting with the internal request queue
+
+When recording events or activities, the requests don't always get sent immediately. Events get grouped together and sometimes there is no connection to the server and the requests can't be sent.
+
+There are two ways how to interact with this request queue at the moment.
+
+You can force the SDK to try to send the requests immediately:
+
+```
+//Doing internally stored requests
+Countly.sharedInstance().doStoredRequests();
+```
+
+This way the SDK will not wait for its internal triggers and it will try to empty the queue on demand.
+
+There are some circumstances where you would want to delete all stored requests. Then you would call:
+
+```
+//Delete all stored requests in queue
+Countly.sharedInstance().flushRequestQueues();
+```
+
+### Setting an event queue threshold
+
+Events get grouped together and are sent either every minute or after the unsent event count reaches a threshold. By default it is 10. If you would like to change this, call:
+
+```
+config.setEventQueueSizeToSend(6);
+```
+
+### Custom Metrics
+
+During some specific circumstances, like beginning a session or requesting remote config, the SDK is sending device metrics.
+
+It is possible for you to either override the sent metrics (like the application version for some specific variant) or provide either your own custom metrics. If you are providing your own custom metrics, you would need your own custom plugin server-side which would interpret it appropriately. If there is no plugin to handle those custom values, they will be ignored.
+
+```
+//provide custom metric values
+Map<String, String> metricOverride = new HashMap<>();
 metricOverride.put("SomeKey", "123");
 metricOverride.put("_app_version", "custom_version-123");
 
-setMetricOverride(metricOverride);</code></pre><h1 id="h_01HBJEPJRJGXBYBTQVW17XMZK5">Native C++ Crash Reporting</h1><p><span style="font-weight: 400;">Countly uses </span><a href="https://github.com/google/breakpad"><span style="font-weight: 400;">Google's Breakpad open source library</span></a><span style="font-weight: 400;"> to be able to report crashes that occurred within the C++ components of your application, assuming there are any. Breakpad provides:</span></p><ul>
-<li data-list-item-id="e4453ff20e51c01a06844394ae3918253">
-<span style="font-weight: 400;">a tool for creating symbol files from your object files (</span><code><span style="font-weight: 400;">dump_syms</span></code><span style="font-weight: 400;">)</span>
-</li>
-<li data-list-item-id="e4aa42e444dc627da519ab0f9b080e3a7"><span style="font-weight: 400;">the ability to detect and record crashes via compact minidump files (crash handler)</span></li>
-<li data-list-item-id="e5de8191c521d8b03b983f7715294bc51"><span style="font-weight: 400;">a tool for generating human readable stack traces by using symbol files and crash minidump files.</span></li>
-</ul><div class="img-container"><img src="https://count.ly/images/guide/7cbb985-breakpad.png"></div><p><span style="font-weight: 400;">Countly provides the </span><a href="https://github.com/Countly/countly-sdk-android/tree/master/sdk-native"><span style="font-weight: 400;">sdk_native</span></a><span style="font-weight: 400;"> Android library to add crash handler to your native code and create crash minidump files. The SDK will check for those minidump files and send them automatically to your Countly server upon application start. You may download </span><code><span style="font-weight: 400;">sdk_native</span></code><span style="font-weight: 400;"> from the default JCenter or Bintray Maven repositories and include it in your project, similar to how you included our SDK (please change the </span><code><span style="font-weight: 400;">LATEST_VERSION</span></code><span style="font-weight: 400;"> below by checking our Maven </span><a href="https://bintray.com/countly/maven/sdk-native"><span style="font-weight: 400;">page</span></a><span style="font-weight: 400;">, currently 19.02.3):</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">// build gradle file 
+setMetricOverride(metricOverride);
+```
+
+## Native C++ Crash Reporting
+
+Countly uses [Google's Breakpad open source library](https://github.com/google/breakpad) to be able to report crashes that occurred within the C++ components of your application, assuming there are any. Breakpad provides:
+
+- a tool for creating symbol files from your object files (`dump_syms`)
+- the ability to detect and record crashes via compact minidump files (crash handler)
+- a tool for generating human readable stack traces by using symbol files and crash minidump files.
+
+![](https://count.ly/images/guide/7cbb985-breakpad.png)
+
+Countly provides the [sdk_native](https://github.com/Countly/countly-sdk-android/tree/master/sdk-native) Android library to add crash handler to your native code and create crash minidump files. The SDK will check for those minidump files and send them automatically to your Countly server upon application start. You may download `sdk_native` from the default JCenter or Bintray Maven repositories and include it in your project, similar to how you included our SDK (please change the `LATEST_VERSION` below by checking our Maven [page](https://bintray.com/countly/maven/sdk-native), currently 19.02.3):
+
+```java
+// build gradle file 
 
 repositories {
     maven {
@@ -750,9 +1856,25 @@ repositories {
 
 dependencies {
     implementation 'ly.count.android:sdk-native:LATEST_VERSION'
-}</code></pre><p><span style="font-weight: 400;">Then call our init method as early as possible in your application life cycle to be able to catch crashes that occur during initialization:</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">import ly.count.android.sdknative.CountlyNative;
+}
+```
 
-CountlyNative.initNative(getApplicationContext());</code></pre><p><code>getApplicationContext()</code> is needed to determine a storage place for minidump files.</p><p><strong>Automatic creation and upload of symbol files</strong></p><p><span style="font-weight: 400;">You may create Breakpad symbol files yourself and upload them to your Countly server using our UI. They will be needed to create stack traces from minidump files. Countly also developed a Gradle plugin to automate this process. To use the upload plugin in Studio, you first need to include it (the LATEST_VERSION is currently 19.02.3):</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">apply plugin: ly.count.android.plugins.UploadSymbolsPlugin 
+Then call our init method as early as possible in your application life cycle to be able to catch crashes that occur during initialization:
+
+```java
+import ly.count.android.sdknative.CountlyNative;
+
+CountlyNative.initNative(getApplicationContext());
+```
+
+`getApplicationContext()` is needed to determine a storage place for minidump files.
+
+**Automatic creation and upload of symbol files**
+
+You may create Breakpad symbol files yourself and upload them to your Countly server using our UI. They will be needed to create stack traces from minidump files. Countly also developed a Gradle plugin to automate this process. To use the upload plugin in Studio, you first need to include it (the LATEST_VERSION is currently 19.02.3):
+
+```java
+apply plugin: ly.count.android.plugins.UploadSymbolsPlugin 
 
 buildscript {
     repositories {
@@ -765,18 +1887,46 @@ buildscript {
     dependencies {
         classpath group: 'ly.count.android', 'name': 'sdk-plugin', 'version': 'LATEST_VERSION'
     }
-}</code></pre><p><span style="font-weight: 400;">Then you will need to configure a Gradle Countly block for the plugin:</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">countly {
+}
+```
+
+Then you will need to configure a Gradle Countly block for the plugin:
+
+```java
+countly {
     server "https://YOUR_SERVER", 
     app_key "YOUR_APP_KEY"  
-}</code></pre><p>Next, you will have two new Gradle tasks available to you: <code>uploadJavaSymbols</code> and <code>uploadNativeSymbols</code>. <code>uploadJavaSymbols</code> is for uploading the <code>mapping.txt</code> file generated by Proguard. After building your project, you may run these tasks through Studio's Gradle tool window (1). They will be available under your app (2) and grouped as Countly tasks (3).</p><div class="img-container"><img src="https://count.ly/images/guide/6ddc195-Selection_006.png"></div><p>Another option is to run them from the command line:</p><pre class="wysiwyg-code-block"><code class="language-auto java">./gradlew uploadNativeSymbols
+}
+```
+
+Next, you will have two new Gradle tasks available to you: `uploadJavaSymbols` and `uploadNativeSymbols`. `uploadJavaSymbols` is for uploading the `mapping.txt` file generated by Proguard. After building your project, you may run these tasks through Studio's Gradle tool window (1). They will be available under your app (2) and grouped as Countly tasks (3).
+
+![](https://count.ly/images/guide/6ddc195-Selection_006.png)
+
+Another option is to run them from the command line:
+
+```java
+./gradlew uploadNativeSymbols
 
 // or if you have subprojects
 
-./gradlew :project-name:uploadNativeSymbols</code></pre><p><span style="font-weight: 400;">You may also configure your build so these tasks will run after every build:</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">tasks.whenTaskAdded { task -&gt;
+./gradlew :project-name:uploadNativeSymbols
+```
+
+You may also configure your build so these tasks will run after every build:
+
+```java
+tasks.whenTaskAdded { task ->
     if (task.name.startsWith('assemble')) {
         task.dependsOn('uploadNativeSymbols')
     }
-}</code></pre><p><span style="font-weight: 400;">In addition, you may also override some default values in the Countly block in an effort to specify your server and app info.</span></p><pre class="wysiwyg-code-block"><code class="language-auto java">countly {
+}
+```
+
+In addition, you may also override some default values in the Countly block in an effort to specify your server and app info.
+
+```java
+countly {
   // required by both tasks
   server "https://try.count.ly"
   app_key "XXXXXX"  // same app_key used for SDK integration
@@ -797,31 +1947,24 @@ buildscript {
   nativeObjectFilesDir "intermediates/merged_native_libs/BUILD_TYPE"
   
   // path for breakpad tool dump_syms executable 
-  dumpSymsPath "/usr/bin/dump_syms" // note that will be saved with the upload and can be checked in the UI noteNative "sdk-plugin automatic upload of breakpad symbols" } 
-  </code></pre><p><span style="font-weight: 400;">It is possible that two of these properties will need to be configured manually: </span><code><span style="font-weight: 400;">dumpSymsPath</span></code><span style="font-weight: 400;"> and </span><code><span style="font-weight: 400;">nativeObjectFilesDir</span></code><span style="font-weight: 400;">. The plugin assumes you will run the task after a release build. To test it for debug builds, please change </span><code><span style="font-weight: 400;">nativeObjectFilesDir</span></code><span style="font-weight: 400;"> to </span><code><span style="font-weight: 400;">"intermediates/cmake/debug/obj"</span></code><span style="font-weight: 400;"> (or to wherever your build process puts .so files under the build directory).</span></p><p><span style="font-weight: 400;">We created a </span><a href="https://github.com/Countly/countly-sdk-android/tree/master/app-native"><span style="font-weight: 400;">sample app</span></a><span style="font-weight: 400;"> in our github repo that demonstrates both how to use SDK-native and our upload plugin.</span></p><h1 id="h_01HBJEPJRJ9J8GC3XWF6PSVYYA">Building an Android SDK</h1><p><span style="font-weight: 400;">If you need to customize our Android SDK to fit your needs, you may find it </span><a href="https://github.com/Countly/countly-sdk-android"><span style="font-weight: 400;">here</span></a><span style="font-weight: 400;"> among our Countly Github repositories as an Android Studio project. Modules included in the project are:</span></p><figure class="wysiwyg-table wysiwyg-table-align-left"><table>
-<thead><tr>
-<th>Module Name</th>
-<th>Description</th>
-</tr></thead>
-<tbody>
-<tr>
-<td><code>sdk</code></td>
-<td>Countly Android SDK.</td>
-</tr>
-<tr>
-<td><code>app</code></td>
-<td>Sample app to test <code>sdk</code>
-</td>
-</tr>
-<tr>
-<td><code>sdk-native</code></td>
-<td>Module needed for <a href="https://resources.count.ly/docs/countly-sdk-for-android#section-native-c-crash-reporting">Native C++ crash reporting</a>
-</td>
-</tr>
-<tr>
-<td><code>app-native</code></td>
-<td>Sample app to test <code>sdk-native</code>
-</td>
-</tr>
-</tbody>
-</table></figure><p><span style="font-weight: 400;">Recently, Android Studio versions have a </span><a href="https://github.com/Countly/countly-sdk-android/issues/96#issuecomment-492327285"><span style="font-weight: 400;">bug</span></a><span style="font-weight: 400;"> which</span><span style="font-weight: 400;"> you may encounter when building your project in Studio. If you see a build error such as </span><code><span style="font-weight: 400;">SIMPLE: Error configuring</span></code><span style="font-weight: 400;">,</span><span style="font-weight: 400;"> please check your text view for the build Gradle output. If you see this error </span><code><span style="font-weight: 400;">CMake was unable to find a build program corresponding to "Ninja". CMAKE_MAKE_PROGRAM is not set</span></code><span style="font-weight: 400;">,</span><span style="font-weight: 400;"> then you need to make </span><code><span style="font-weight: 400;">ninja</span></code><span style="font-weight: 400;"> available in your </span><span style="font-weight: 400;">PATH</span><span style="font-weight: 400;">. If you are using </span><code><span style="font-weight: 400;">cmake</span></code><span style="font-weight: 400;"> embedded in Studio, </span><code><span style="font-weight: 400;">ninja</span></code><span style="font-weight: 400;"> may be found in the </span><code><span style="font-weight: 400;">&lt;sdk_location&gt;/cmake/&lt;cmake_version&gt;/bin</span></code><span style="font-weight: 400;"> directory.</span></p><p><span style="font-weight: 400;">There is a build step for the </span><code><span style="font-weight: 400;">sdk-native</span></code><span style="font-weight: 400;"> module which takes place outside of Studio. You may find the related code and build scripts in </span><code><span style="font-weight: 400;">sdk-native/src/cpp_precompilation</span></code><span style="font-weight: 400;">. We are working on building a breakpad library with an appropriate ndk version to integrate this step into your Studio build. Meanwhile, it seems OK to use the library files in </span><code><span style="font-weight: 400;">sdk-native/src/main/jniLibs/</span></code><span style="font-weight: 400;"> that are externally built.</span></p>
+  dumpSymsPath "/usr/bin/dump_syms" // note that will be saved with the upload and can be checked in the UI noteNative "sdk-plugin automatic upload of breakpad symbols" }
+```
+
+It is possible that two of these properties will need to be configured manually: `dumpSymsPath` and `nativeObjectFilesDir`. The plugin assumes you will run the task after a release build. To test it for debug builds, please change `nativeObjectFilesDir` to `"intermediates/cmake/debug/obj"` (or to wherever your build process puts .so files under the build directory).
+
+We created a [sample app](https://github.com/Countly/countly-sdk-android/tree/master/app-native) in our github repo that demonstrates both how to use SDK-native and our upload plugin.
+
+## Building an Android SDK
+
+If you need to customize our Android SDK to fit your needs, you may find it [here](https://github.com/Countly/countly-sdk-android) among our Countly Github repositories as an Android Studio project. Modules included in the project are:
+
+| Module Name | Description |
+|---|---|
+| `sdk` | Countly Android SDK. |
+| `app` | Sample app to test `sdk` |
+| `sdk-native` | Module needed for [Native C++ crash reporting](https://resources.count.ly/docs/countly-sdk-for-android#section-native-c-crash-reporting) |
+| `app-native` | Sample app to test `sdk-native` |
+
+Recently, Android Studio versions have a [bug](https://github.com/Countly/countly-sdk-android/issues/96#issuecomment-492327285) which you may encounter when building your project in Studio. If you see a build error such as `SIMPLE: Error configuring`, please check your text view for the build Gradle output. If you see this error `CMake was unable to find a build program corresponding to "Ninja". CMAKE_MAKE_PROGRAM is not set`, then you need to make `ninja` available in your PATH. If you are using `cmake` embedded in Studio, `ninja` may be found in the `<sdk_location>/cmake/<cmake_version>/bin` directory.
+
+There is a build step for the `sdk-native` module which takes place outside of Studio. You may find the related code and build scripts in `sdk-native/src/cpp_precompilation`. We are working on building a breakpad library with an appropriate ndk version to integrate this step into your Studio build. Meanwhile, it seems OK to use the library files in `sdk-native/src/main/jniLibs/` that are externally built.
