@@ -1,0 +1,73 @@
+name: Help center sync
+
+# Once a day, copies the public help-center SDK Hub and SDK Archive articles into sdk-hub/ and archive/,
+# and opens (or updates) one pull request when an article changed. Opening the pull request needs the
+# repository setting "Allow GitHub Actions to create and approve pull requests".
+
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'tools/**'
+      - '.github/workflows/help-center-sync.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: help-center-sync
+  cancel-in-progress: false
+
+jobs:
+  test:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Unit tests
+        run: python3 -m unittest discover -s tools -v
+      - name: Sync into an empty folder
+        run: python3 tools/sync_help_center.py --out "$RUNNER_TEMP/mirror"
+
+  sync:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      BRANCH: bot/help-center-sync
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Sync from the help center
+        run: python3 tools/sync_help_center.py --summary "$RUNNER_TEMP/summary.md"
+      - name: Open or update the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain -- sdk-hub archive)" ]; then
+            echo "The help center has no change."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          git add -A -- sdk-hub archive
+          git commit -q -m "chore: sync from the help center"
+          git push --force origin "HEAD:refs/heads/$BRANCH"
+          {
+            echo "Articles that changed in the help center since the last merged sync:"
+            echo
+            cat "$RUNNER_TEMP/summary.md"
+          } > "$RUNNER_TEMP/body.md"
+          if [ "$(gh pr view "$BRANCH" --json state --jq .state 2>/dev/null)" = "OPEN" ]; then
+            gh pr edit "$BRANCH" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh pr create --head "$BRANCH" --title "Sync from the help center" --body-file "$RUNNER_TEMP/body.md"
+          fi
