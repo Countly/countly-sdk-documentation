@@ -2,6 +2,7 @@
 import io
 import json
 import os
+import re
 import tempfile
 import unittest
 import urllib.error
@@ -52,6 +53,17 @@ def default_help_center():
         22001374296988: [article(2, "iOS, watchOS, tvOS & macOS", 22001374296988), article(3, "C++", 22001374296988)],
         24303417628828: [article(4, "Android (26.1)", 24303417628828), article(5, "Xamarin.iOS", 24303417628828)],
     }
+
+
+def big_body(parts=3, words=2400):
+    """Return an article body larger than the part limit, with one top-level heading per part."""
+    return "".join(f"<h1>Part {n}</h1><p>{'word ' * words}</p>" for n in range(1, parts + 1))
+
+
+def read(root, path):
+    """Return the text of a file under root."""
+    with open(os.path.join(root, *path.split("/")), encoding="utf-8", newline="") as fh:
+        return fh.read()
 
 
 def run(argv, fetch):
@@ -113,6 +125,49 @@ class NamesTest(unittest.TestCase):
             'section: "SDK Specs"\nedited_at: 2026-11-30T08:57:18Z\n---\n\n# The "quoted" title\n\n## Setup\n\nText\n'))
 
 
+    def test_a_kept_path_survives_a_new_title_and_wins_over_a_newer_article(self):
+        hub = [(article(30, "C++ SDK", 1), "sdk-specs", "SDK Specs"), (article(10, "C++", 1), "sdk-specs", "SDK Specs")]
+        tree = sync.plan(hub, [], {"30": "sdk-hub/sdk-specs/cpp"})
+        self.assertEqual(tree["sdk-hub/sdk-specs/cpp"][0]["id"], 30)
+        self.assertEqual(tree["sdk-hub/sdk-specs/cpp-10"][0]["id"], 10)
+
+    def test_a_kept_path_in_another_folder_is_not_used(self):
+        tree = sync.plan([], [(article(4, "Android (26.1)", 3), "SDK Archive")], {"4": "sdk-hub/sdk-specs/android"})
+        self.assertEqual(list(tree), ["archive/26/android-26-1"])
+
+
+class PartsTest(unittest.TestCase):
+    BODY = ("Intro with [a link](#b).\n\n## A\n\nText A.\n\n### A1\n\nx\n\n### A2\n\ny\n\n"
+            "## B\n\nText B [to A](#a).\n\n```bash\n## not a heading\n```\n")
+
+    def test_parts_list_their_sections_and_point_at_the_full_page(self):
+        files = sync.part_files("sdk-hub/sdk-specs/web", article(7, "Web", 1), "SDK Specs", self.BODY, 999, limit=10)
+        self.assertEqual(sorted(files), [
+            "sdk-hub/sdk-specs/web/README.md", "sdk-hub/sdk-specs/web/a.md", "sdk-hub/sdk-specs/web/a/README.md",
+            "sdk-hub/sdk-specs/web/a/a1.md", "sdk-hub/sdk-specs/web/a/a2.md", "sdk-hub/sdk-specs/web/b.md",
+        ])
+        front = ("---\ntitle: \"{title}\"\nid: 7\nurl: https://support.countly.com/hc/en-us/articles/7\n"
+                 "section: \"SDK Specs\"\nedited_at: 2026-11-30T08:57:18Z\npage: {page}\n---\n\n")
+        self.assertEqual(files["sdk-hub/sdk-specs/web/README.md"], front.format(title="Web", page="../web.md") + (
+            "# Web\n\nIntro with [a link](../web.md#b).\n\nThe full page is [web.md](../web.md) (1 KB). Its 2 parts:\n\n"
+            "1. [A](a.md) (1 KB, [in 2 parts](a/README.md)): A1, A2\n2. [B](b.md) (1 KB)\n"))
+        self.assertEqual(files["sdk-hub/sdk-specs/web/b.md"], front.format(title="Web > B", page="../web.md") + (
+            "## B\n\nText B [to A](../web.md#a).\n\n```bash\n## not a heading\n```\n"))
+        self.assertEqual(files["sdk-hub/sdk-specs/web/a/README.md"], front.format(title="Web > A", page="../../web.md") + (
+            "# A\n\nText A.\n\nThe full section is [a.md](../a.md) (1 KB). Its 2 parts:\n\n1. [A1](a1.md) (1 KB)\n2. [A2](a2.md) (1 KB)\n"))
+        self.assertEqual(files["sdk-hub/sdk-specs/web/a/a1.md"], front.format(title="Web > A > A1", page="../../web.md") + "### A1\n\nx\n")
+
+    def test_long_hint_lists_are_shortened(self):
+        body = "## A\n\n" + "".join(f"### H{n}\n\nx\n\n" for n in range(1, 11)) + "## B\n\nb\n"
+        files = sync.part_files("sdk-hub/sdk-specs/web", article(7, "Web", 1), "SDK Specs", body, 999, limit=10_000)
+        self.assertEqual(files, {})
+        files = sync.part_files("sdk-hub/sdk-specs/web", article(7, "Web", 1), "SDK Specs", body, 999, limit=10)
+        self.assertIn("): H1, H2, H3, H4, H5, H6, H7, H8, and 2 more\n", files["sdk-hub/sdk-specs/web/README.md"])
+
+    def test_a_page_whose_folder_would_be_a_section_folder_keeps_one_file(self):
+        self.assertEqual(sync.part_files("sdk-hub/quick-access", article(8, "Quick Access", 1), "SDK Hub", self.BODY, 999, limit=10), {})
+
+
 class SectionTest(unittest.TestCase):
     def test_drafts_and_restricted_articles_are_left_out(self):
         fake = FakeHelpCenter({22001374296988: [
@@ -171,11 +226,95 @@ class MainTest(unittest.TestCase):
         fake = FakeHelpCenter(default_help_center())
         code, out, _ = run(["--out", self.root], fake)
         self.assertEqual(code, 0)
-        self.assertIn("5 articles, 10 files: 10 added, 0 changed, 0 removed", out)
+        self.assertIn("5 articles, 12 files: 12 added, 0 changed, 0 removed", out)
         names = ["archive/26/android-26-1", "archive/legacy/xamarin-ios", "sdk-hub/sdk-hub-introduction",
                  "sdk-hub/sdk-specs/cpp", "sdk-hub/sdk-specs/ios-watchos-tvos-macos"]
-        self.assertEqual(tree_of(self.root), sorted(n + e for n in names for e in (".html", ".md")))
+        self.assertEqual(tree_of(self.root), sorted([n + e for n in names for e in (".html", ".md")] + [
+            "llms.txt", "tools/article-paths.json"]))
+        self.assertEqual(json.loads(read(self.root, "tools/article-paths.json")), {
+            "1": "sdk-hub/sdk-hub-introduction", "2": "sdk-hub/sdk-specs/ios-watchos-tvos-macos", "3": "sdk-hub/sdk-specs/cpp",
+            "4": "archive/26/android-26-1", "5": "archive/legacy/xamarin-ios"})
         self.assertEqual(run(["--out", self.root, "--check"], fake)[0], 0)
+
+    def test_a_large_page_gets_its_parts_and_loses_them_when_it_shrinks(self):
+        center = default_help_center()
+        center[22001374296988][0]["body"] = big_body()
+        run(["--out", self.root], FakeHelpCenter(center))
+        folder = "sdk-hub/sdk-specs/ios-watchos-tvos-macos/"
+        self.assertEqual([p for p in tree_of(self.root) if p.startswith(folder)],
+                         [folder + n for n in ("README.md", "part-1.md", "part-2.md", "part-3.md")])
+        self.assertIn("Its 3 parts:\n\n1. [Part 1](part-1.md)", read(self.root, folder + "README.md"))
+        self.assertEqual(run(["--out", self.root, "--check"], FakeHelpCenter(center))[0], 0)
+        center[22001374296988][0]["body"] = "<p>short</p>"
+        run(["--out", self.root], FakeHelpCenter(center))
+        self.assertFalse([p for p in tree_of(self.root) if p.startswith(folder)])
+        self.assertFalse(os.path.exists(os.path.join(self.root, *folder.split("/"))))
+
+    def test_llms_txt_lists_every_page_in_reading_order(self):
+        center = default_help_center()
+        center[22001374296988][0]["body"] = big_body()
+        run(["--out", self.root], FakeHelpCenter(center))
+        text = read(self.root, "llms.txt")
+        raw = sync.RAW_BASE
+        self.assertTrue(text.startswith("# Countly SDK documentation\n\n> "))
+        headings = [line for line in text.split("\n") if line.startswith("## ")]
+        self.assertEqual(headings, ["## Section 360007310512", "## Section 22001374296988",
+                                    "## SDK Archive: 26.x versions", "## SDK Archive: legacy SDKs"])
+        self.assertIn(f"- [C++]({raw}sdk-hub/sdk-specs/cpp.md): 1 KB\n", text)
+        self.assertRegex(text, (r"- \[iOS, watchOS, tvOS & macOS\]\(" + re.escape(raw) + r"sdk-hub/sdk-specs/ios-watchos-tvos-macos\.md\): "
+                                r"\d+ KB, parts listed in \[README\.md\]\(" + re.escape(raw) + r"sdk-hub/sdk-specs/ios-watchos-tvos-macos/README\.md\)\n"))
+
+    def test_a_renamed_article_keeps_its_path(self):
+        run(["--out", self.root], FakeHelpCenter(default_help_center()))
+        center = default_help_center()
+        center[22001374296988][1]["title"] = "C++ SDK"
+        code, out, _ = run(["--out", self.root], FakeHelpCenter(center))
+        self.assertEqual(code, 0)
+        self.assertNotIn("cpp-sdk", " ".join(tree_of(self.root)))
+        self.assertIn('title: "C++ SDK"', read(self.root, "sdk-hub/sdk-specs/cpp.md"))
+
+    def test_a_moved_article_takes_the_name_of_its_new_place(self):
+        run(["--out", self.root], FakeHelpCenter(default_help_center()))
+        center = default_help_center()
+        center[24303417628828] = [article(5, "Xamarin.iOS", 24303417628828)]
+        center[22001374296988].append(article(4, "Android", 22001374296988))
+        run(["--out", self.root], FakeHelpCenter(center))
+        self.assertIn("sdk-hub/sdk-specs/android.md", tree_of(self.root))
+        self.assertNotIn("archive/26/android-26-1.md", tree_of(self.root))
+        self.assertEqual(json.loads(read(self.root, "tools/article-paths.json"))["4"], "sdk-hub/sdk-specs/android")
+
+    def test_a_broken_paths_file_writes_nothing(self):
+        os.makedirs(os.path.join(self.root, "tools"))
+        for text, message in (("{", "tools/article-paths.json cannot be read"), ('{"3": 7}', "must map article IDs to paths")):
+            with open(os.path.join(self.root, "tools", "article-paths.json"), "w", encoding="utf-8") as fh:
+                fh.write(text)
+            code, _, err = run(["--out", self.root], FakeHelpCenter(default_help_center()))
+            self.assertEqual(code, 2)
+            self.assertIn(message, err)
+            self.assertEqual(tree_of(self.root), ["tools/article-paths.json"])
+
+    def test_the_size_check_counts_articles_not_parts(self):
+        center = default_help_center()
+        center[22001374296988][0]["body"] = big_body()
+        run(["--out", self.root], FakeHelpCenter(center))
+        del center[24303417628828]
+        code, out, err = run(["--out", self.root], FakeHelpCenter(center))
+        self.assertEqual((code, err), (0, ""))
+        self.assertIn("3 articles", out)
+
+    def test_a_change_inside_a_part_is_summarized_once(self):
+        center = default_help_center()
+        center[22001374296988][0]["body"] = big_body()
+        run(["--out", self.root], FakeHelpCenter(center))
+        center[22001374296988][0]["body"] = big_body().replace("<h1>Part 2</h1><p>word", "<h1>Part 2</h1><p>changed")
+        summary_path = os.path.join(self.root, "summary.md")
+        code, out, _ = run(["--out", self.root, "--check", "--summary", summary_path], FakeHelpCenter(center))
+        self.assertEqual(code, 1)
+        self.assertIn("differs: sdk-hub/sdk-specs/ios-watchos-tvos-macos/part-2.md", out)
+        self.assertNotIn("part-1.md", out)
+        with open(summary_path, encoding="utf-8") as fh:
+            self.assertEqual(fh.read(), ("- Changed: [iOS, watchOS, tvOS & macOS](https://support.countly.com/hc/en-us/articles/2)"
+                                         " (`sdk-hub/sdk-specs/ios-watchos-tvos-macos.md`)\n"))
 
     def test_changes_and_removals_are_applied_and_summarized(self):
         run(["--out", self.root], FakeHelpCenter(default_help_center()))
