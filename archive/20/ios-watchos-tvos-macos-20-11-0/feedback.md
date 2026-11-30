@@ -1,0 +1,187 @@
+---
+title: "iOS, watchOS, tvOS & macOS (20.11.0) > Feedback"
+id: 900004099706
+url: https://support.countly.com/hc/en-us/articles/900004099706-iOS-watchOS-tvOS-macOS-20-11-0
+section: "SDK Archive"
+edited_at: 2023-09-30T16:00:46Z
+page: ../ios-watchos-tvos-macos-20-11-0.md
+---
+
+## Feedback
+
+### Star Rating
+
+Optionally, you may set the Countly iOS SDK to automatically ask users for a 1 to 5-star rating, depending on the app launch count for each version. To do so, you will need to set the `starRatingSessionCount` property on the `CountlyConfig` object. When the total number of sessions reaches the `starRatingSessionCount`, an alert view asking for a 1 to 5-star rating will be displayed automatically, once for each new version of the app.
+
+![](https://count.ly/images/guide/0df53f4-rating-detail-white.png)
+
+**Objective-C**
+
+```objectivec
+config.starRatingSessionCount = 10;
+```
+
+**Swift**
+
+```swift
+config.starRatingSessionCount = 10
+```
+
+If you would like the star-rating dialog to only be displayed once per app lifetime, instead of for each new version, you may set the `starRatingDisableAskingForEachAppVersion` flag on the `CountlyConfig` object.
+
+**Objective-C**
+
+```objectivec
+config.starRatingDisableAskingForEachAppVersion = YES;
+```
+
+**Swift**
+
+```swift
+config.starRatingDisableAskingForEachAppVersion = true
+```
+
+Additionally, you may customize the star-rating dialog message using the `starRatingMessage` property on the `CountlyConfig`object. If you do not explicitly specify this property, the message will read, "*How would you rate the app?*" or a corresponding localized version depending on the device language. Currently supported localizations: English, Turkish, Japanese, Chinese, Russian, Czech, Latvian, and Bengali.
+
+**Objective-C**
+
+```objectivec
+config.starRatingMessage = @"Please rate our app?";
+```
+
+**Swift**
+
+```swift
+config.starRatingMessage = "Please rate our app?"
+config.starRatingDismissButtonTitle = "No, thanks."
+```
+
+Additionally, you may set the `starRatingCompletion`block property on the `CountlyConfig`object to be executed after the star-rating dialog has been automatically shown. The completion block has a single NSInteger parameter that indicates the 1 to 5-star rating given by the user. If the user dismissed the dialog without giving a rating, the value for this rating will be 0, and it will not be reported to the server.
+
+**Objective-C**
+
+```objectivec
+config.starRatingCompletion = ^(NSInteger rating)
+{
+    NSLog(@"rating %d",(int)rating);
+};
+```
+
+**Swift**
+
+```swift
+config.starRatingCompletion = { (rating : Int) in print("rating \(rating)") }
+```
+
+Additionally, you may use the `askForStarRating:` method to ask for a star rating anytime you would like. It displays the 1 to 5-star rating dialog manually and executes the completion block after the user's action. The completion block takes a single NSInteger parameter that indicates the 1 to 5-star rating given by the user. If the user dismissed the dialog without giving a rating, the value for this rating will be 0, and it will not be reported to the server. Manually asking for a star rating does not affect the automatically requested nature of the star rating.
+
+**Objective-C**
+
+```objectivec
+[Countly.sharedInstance askForStarRating:^(NSInteger rating)
+{
+    NSLog(@"rating %li",(long)rating);
+}];
+```
+
+**Swift**
+
+```swift
+Countly.sharedInstance().ask(forStarRating:{ (rating : Int) in print("rating \(rating)") })
+```
+
+### Ratings Widgets
+
+You may use the Countly iOS SDK to display ratings feedback widgets configured on the Countly Server. For more information on ratings feedback widgets, please visit the [Ratings widget documentation](https://resources.count.ly/docs/ratings-and-feedback).
+
+Here is how you may utilize ratings feedback widgets in your iOS apps:
+
+Once you call the `presentFeedbackWidgetWithID:completionHandler:` method, the ratings feedback widget with the given ID will be displayed in a WKWebView, having been placed in the UIViewController.
+
+First, the availability of the ratings feedback widget will be checked asynchronously. If the ratings feedback widget is available, it will be modally presented. Otherwise, the `completionHandler` will be called with an `NSError`. the `completionHandler` will also be called with `nil` when the ratings feedback widget is dismissed by the user.
+
+**Objective-C**
+
+```objectivec
+[Countly.sharedInstance presentFeedbackWidgetWithID:@"RATINGS_FEEDBACK_WIDGET_ID" completionHandler:^(NSError* error)
+{
+    if (error)
+        NSLog(@"Ratings feedback widget presentation failed: \n%@\n%@", error.localizedDescription, error.userInfo);
+    else
+        NSLog(@"Ratings feedback widget presented successfully");
+}];
+```
+
+**Swift**
+
+```swift
+Countly.sharedInstance().presentFeedbackWidget(withID: "RATINGS_FEEDBACK_WIDGET_ID", completionHandler:
+{ (error : Error?) in
+    if (error != nil)
+    {
+        print("Ratings feedback widget presentation failed: \n \(error!.localizedDescription) \n \((error! as NSError).userInfo)")
+    }
+    else
+    {
+        print("Ratings feedback widget presented successfully");
+    }
+})
+```
+
+![](https://count.ly/images/guide/62867b4-feedbackwidgetss.png)
+
+### NPS (Net Promoter Score) and Survey Widgets
+
+Here is how you may utilize [NPS (Net Promoter Score)](https://support.count.ly/hc/en-us/articles/900003407386-NPS-Net-Promoter-Score-) and [survey](https://support.count.ly/hc/en-us/articles/900004337763-Surveys) feedback widgets in your iOS apps: First you need to get the list of all available NPS and survey widgets:
+
+**Objective-C**
+
+```objectivec
+[Countly.sharedInstance getFeedbackWidgets:^(NSArray * feedbackWidgets, NSError * error)
+{
+    if (error)
+    {
+        NSLog(@"Getting widgets list failed. Error: %@", error);
+    }
+    else
+    {
+        NSLog(@"Getting widgets list successfully completed. %@", [feedbackWidgets description]);
+    }
+}];
+```
+
+**Swift**
+
+```swift
+Countly.sharedInstance().getFeedbackWidgets 
+{ (feedbackWidgets: [CountlyFeedbackWidget], error) in
+    if (error != nil)
+    {
+        print("Getting widgets list failed. \n \(error!.localizedDescription) \n \((error! as NSError).userInfo)")
+    }
+    else
+    {
+        print("Getting widgets list successfully completed. \(String(describing: feedbackWidgets))")
+    }
+}
+```
+
+When feedback widgets are fetched successfully, `completionHandler` will be executed with an array of `CountlyFeedbackWidget` objects. Otherwise, `completionHandler` will be executed with an `NSError`.
+
+Calls to this method will be ignored and `completionHandler` will not be executed if: - Consent for `CLYConsentFeedback` is not given, while `requiresConsent` flag is set on initial configuration. - Current device ID is `CLYTemporaryDeviceID`.
+
+Once you get the list, you can inspect `CountlyFeedbackWidget` objects in it, by checking their `type`, `ID`, and `name` properties to decide which one to display. And when you decide, you can use `present` method on `CountlyFeedbackWidget` object to display it.
+
+**Objective-C**
+
+```objectivec
+        CountlyFeedbackWidget * aFeedbackWidget = feedbackWidgets.firstObject; //assuming we want to display the first one in the list
+        [aFeedbackWidget present];
+```
+
+**Swift**
+
+```swift
+        let aFeedbackWidget : CountlyFeedbackWidget? = feedbackWidgets?.first //assuming we want to display the first one in the list
+        aFeedbackWidget?.present()
+```

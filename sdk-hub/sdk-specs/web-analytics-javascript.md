@@ -3,7 +3,7 @@ title: "Web analytics (JavaScript)"
 id: 360037441932
 url: https://support.countly.com/hc/en-us/articles/360037441932-Web-analytics-JavaScript
 section: "SDK Specs"
-edited_at: 2026-11-03T19:15:49Z
+edited_at: 2026-11-30T13:08:56Z
 ---
 
 # Web analytics (JavaScript)
@@ -68,12 +68,12 @@ cdn.jsdelivr.net/npm/countly-sdk-web@latest/lib/countly.min.js
 
 ```javascript
 // 26.8.0 non minified
-cdn.jsdelivr.net/npm/countly-sdk-web@26.8.0/lib/countly.js
+cdn.jsdelivr.net/npm/countly-sdk-web@26.8.1/lib/countly.js
 
 // 26.8.0 minified (JSDelivr or Cloudflare)
-cdn.jsdelivr.net/npm/countly-sdk-web@26.8.0/lib/countly.min.js 
+cdn.jsdelivr.net/npm/countly-sdk-web@26.8.1/lib/countly.min.js 
 or
-cdnjs.cloudflare.com/ajax/libs/countly-sdk-web/26.8.0/countly.min.js
+cdnjs.cloudflare.com/ajax/libs/countly-sdk-web/26.8.1/countly.min.js
 ```
 
 Lastly as an alternative option, you may download [countly.min.js](https://github.com/Countly/countly-sdk-web/tree/master/lib) from our GitHub repository and upload it to any server from where you would like to host it.
@@ -86,7 +86,7 @@ The SDK is a single UMD file which can be loaded directly to your HTML file or c
 
 You may use the Countly Web SDK synchronously or asynchronously. Asynchronous usage would work without blocking content loading. This would also allow you to use Countly while the Countly script has not yet been loaded. This can be done by pushing function calls into the **Countly.q** queue, which SDK will execute after it is initialized.
 
-Here you would also need to provide your Countly server app's application key and server URL. Please check [here](https://support.count.ly/hc/en-us/articles/900000908046-Getting-started-with-SDKs#acquiring-your-application-key-and-server-url) for more information on how to acquire your application key (APP_KEY) and server URL.
+Here you would also need to provide your Countly server app's application key and server URL. Please check [here](https://support.countly.com/hc/en-us/articles/900000908046#h_01HABSX9KX44C9SF48WRPQNCP3) for more information on how to acquire your application key (APP_KEY) and server URL.
 
 > [!NOTE]
 > You can check all the config options you can use to manipulate the SDK behaviour from [here](#sdk-config-parameters-explained).
@@ -179,7 +179,7 @@ With the quick loader you can call Countly methods, such as `Countly.add_event`,
 > [!WARNING]
 > If your pages use the quick loader snippet of an earlier SDK version, replace it with the one above. With the earlier snippet, calling methods such as `add_consent`, `opt_out` or `track_view` before the SDK loaded throws an error.
 
-If you are in doubt about the correctness of your Countly SDK integration you can learn about the verification methods from [here](https://support.count.ly/hc/en-us/articles/900000908046-Getting-started-with-SDKs#how-to-validate-your-countly-integration).
+If you are in doubt about the correctness of your Countly SDK integration you can learn about the verification methods from [here](https://support.countly.com/hc/en-us/articles/21273428876700).
 
 ## SDK Logging
 
@@ -203,7 +203,7 @@ Countly.init({
 });
 ```
 
-For more information on where to find the SDK logs you can check the documentation [here](https://support.countly.com/hc/en-us/articles/900000908046-Getting-Started-with-SDKs#h_01HABSX9KXC5S8Q1NQWDZ33HXC).
+For more information on where to find the SDK logs you can check the documentation [here](https://support.countly.com/hc/en-us/articles/21273428876700#h_01HABSX9KXC5S8Q1NQWDZ33HXC).
 
 ### SDK Log Gathering
 
@@ -352,7 +352,7 @@ Error: Error at depth 3
 
 When using any build tool you will need to choose an option that generates the source map as a separate file and not inline with the final js file ([devtool](https://webpack.js.org/configuration/devtool/) option for webpack for example). If you set it up correctly your builds will produce a source map file ending in `.map`, which is the source map file you will upload to your Countly server.
 
-To start Symbolicating your errors you just need to upload your source map file to your Countly instance via the side menu Crashes > Manage Symbols. In this view, the source map files you have uploaded are listed. To upload one, you click the "Add Debug Symbol File", fill the symbol type and app version fields accordingly and upload your `.map` file. With your source map file uploaded, you can Symbolicate the crash reports for that app version on Countly. For more information, see [Crash Symbolication](https://support.count.ly/hc/en-us/articles/360037261472-Crash-symbolication) documentation.
+To start Symbolicating your errors you just need to upload your source map file to your Countly instance via the side menu Crashes > Manage Symbols. In this view, the source map files you have uploaded are listed. To upload one, you click the "Add Debug Symbol File", fill the symbol type and app version fields accordingly and upload your `.map` file. With your source map file uploaded, you can Symbolicate the crash reports for that app version on Countly. For more information, see [Crash Symbolication](https://support.countly.com/hc/en-us/articles/21316747100953) (Countly 26.01 and earlier) [Crash Symbolication](https://support.countly.com/hc/en-us/articles/30337636385180) (Countly 27.0 and later) documentation.
 
 ## Events
 
@@ -1058,7 +1058,7 @@ Countly.init({
 > [!NOTE]
 > **Device ID Priority**
 >
-> If you have used multiple methods to set a device ID for your users during your first init, Countly would fall back to the device ID priority hierarchy to assign the the correct ID for your user. This hierarchy is as follows:
+> If you have used multiple methods to set a device ID for your users during your first init, Countly would fall back to the device ID priority hierarchy to assign the correct ID for your user. This hierarchy is as follows:
 >
 > URL set ID > Developer set ID > Temp ID (offline mode) > SDK generated ID
 
@@ -1271,7 +1271,7 @@ If consent is required, web push needs the `push` consent. Without it, `enable_p
 
 ## User Location
 
-With the SDK integrated into your website, you might want to track your user location. By default, the Countly Server uses the GeoIP database to deduce a user's location from the coming requests (you can check details of it from [here](https://support.count.ly/hc/en-us/articles/4403281285913-User-Visitor-Profiles#h_01HBPA9VW7HRTFJSMHZBA0X9X4)). However the SDK provides the ability to set custom locations for your users.
+With the SDK integrated into your website, you might want to track your user location. By default, the Countly Server uses the GeoIP database to deduce a user's location from the coming requests (you can check details of it from [here](https://support.countly.com/hc/en-us/articles/4403281285913-User-Visitor-Profiles#h_01HBPA9VW7HRTFJSMHZBA0X9X4)). However the SDK provides the ability to set custom locations for your users.
 
 ### Setting Location
 
@@ -1349,7 +1349,7 @@ Countly.q.push(['track_clicks']);
 Countly.track_clicks();
 ```
 
-In the event you are facing issues with viewing heatmaps, kindly go through this [Troubleshooting guide](https://support.count.ly/hc/en-us/articles/360037639651-Views-and-heatmaps#heatmaps-troubleshooting).
+In the event you are facing issues with viewing heatmaps, kindly go through this [Troubleshooting guide](https://support.countly.com/hc/en-us/articles/31452400738204).
 
 > [!NOTE]
 > **Viewing heatmaps with HTTP/HTTPS content:**
@@ -1382,9 +1382,9 @@ As with Click Heatmaps, collected data is viewable under Analytics > Heatmaps. Y
 
 ## Remote Config
 
-Remote Config feature enables you to fetch data that you have created in your server. Depending on the conditions you have set, you can fetch data from your server for the specific users that fits those conditions and process the Remote Config data in anyway you want. Whether to change the background color of your site to showing a certain message, the possibilities are virtually endless. For more information on Remote Config please check [here](https://support.count.ly/hc/en-us/articles/9895605514009-Remote-Config).
+Remote Config feature enables you to fetch data that you have created in your server. Depending on the conditions you have set, you can fetch data from your server for the specific users that fits those conditions and process the Remote Config data in anyway you want. Whether to change the background color of your site to showing a certain message, the possibilities are virtually endless. For more information on Remote Config please check [here](https://support.countly.com/hc/en-us/articles/9895605514009-Remote-Config).
 
-While fetching Remote Config, the SDK will automatically enroll the user to A/B testing. But you are able to explicitly enroll (or not) your users to the A/B testing while fetching the remote config values or afterwards. For more information on A/B testing please check [here](https://support.count.ly/hc/en-us/articles/4416496362393-A-B-Testing-) (Countly 26.01 and earlier) [here](https://support.countly.com/hc/en-us/articles/30510236105756) (Countly 27.0 and later).
+While fetching Remote Config, the SDK will automatically enroll the user to A/B testing. But you are able to explicitly enroll (or not) your users to the A/B testing while fetching the remote config values or afterwards. For more information on A/B testing please check [here](https://support.countly.com/hc/en-us/articles/4416496362393-A-B-Testing-) (Countly 26.01 and earlier) [here](https://support.countly.com/hc/en-us/articles/30510236105756) (Countly 27.0 and later).
 
 ### Automatic Remote Config
 
@@ -1535,7 +1535,7 @@ If you want to receive feedback from your users, there are a couple of ways you 
 > [!NOTE]
 > Feedback Widgets is a [Countly Enterprise](https://countly.com/enterprise) plugin.
 
-It is possible to display 3 kinds of feedback widgets: [NPS](https://support.count.ly/hc/en-us/articles/4652903481753-Feedback-Surveys-NPS-and-Ratings-#h_01HAY62C2QB9K7CRDJ90DSDM0D) (Countly 26.01 and earlier) [NPS](https://support.countly.com/hc/en-us/articles/30537166942620) (Countly 27.0 and later), [Survey](https://support.count.ly/hc/en-us/articles/4652903481753-Feedback-Surveys-NPS-and-Ratings-#h_01HAY62C2Q965ZDAK31TJ6QDRY) (Countly 26.01 and earlier) [Survey](https://support.countly.com/hc/en-us/articles/30537166942620) (Countly 27.0 and later) and [Rating](https://support.count.ly/hc/en-us/articles/4652903481753-Feedback-Surveys-NPS-and-Ratings-#h_01HAY62C2R4S05V7WJC5DEVM0N) (Countly 26.01 and earlier) [Rating](https://support.countly.com/hc/en-us/articles/30535855337756) (Countly 27.0 and later).
+It is possible to display 3 kinds of feedback widgets: [NPS](https://support.countly.com/hc/en-us/articles/4652903481753-Feedback-Surveys-NPS-and-Ratings-#h_01HAY62C2QB9K7CRDJ90DSDM0D) (Countly 26.01 and earlier) [NPS](https://support.countly.com/hc/en-us/articles/30537166942620) (Countly 27.0 and later), [Survey](https://support.countly.com/hc/en-us/articles/4652903481753-Feedback-Surveys-NPS-and-Ratings-#h_01HAY62C2Q965ZDAK31TJ6QDRY) (Countly 26.01 and earlier) [Survey](https://support.countly.com/hc/en-us/articles/30537166942620) (Countly 27.0 and later) and [Rating](https://support.countly.com/hc/en-us/articles/4652903481753-Feedback-Surveys-NPS-and-Ratings-#h_01HAY62C2R4S05V7WJC5DEVM0N) (Countly 26.01 and earlier) [Rating](https://support.countly.com/hc/en-us/articles/30535855337756) (Countly 27.0 and later).
 
 For more detailed information about Feedback Widgets, you can refer to [here](https://support.countly.com/hc/en-us/articles/4652903481753-Feedback-Overview) (Countly 26.01 and earlier) [here](https://support.countly.com/hc/en-us/articles/30537166942620) (Countly 27.0 and later).
 
@@ -1624,11 +1624,11 @@ At first step, by using the 'get_available_feedback_widgets' function, you can f
   }
 ```
 
-Here you would want to pick a widget according to its type and name or any other information you are looking for. For more information on this data please check [here](https://support.count.ly/hc/en-us/articles/9290669873305-A-deeper-look-at-SDK-concepts#interpreting-retrieved-feedback-widget-lists).
+Here you would want to pick a widget according to its type and name or any other information you are looking for. For more information on this data please check [here](https://support.countly.com/hc/en-us/articles/9290669873305#h_01HABT18WTEHRZTAQ49GRGNBP1).
 
 At second step, by using the 'getFeedbackWidgetData' function, you can fetch the data of the widget of your choice. This functions has two parameters, first one is the widget object obtained from the first step and the second one is a callback with two parameters, one for the retrieved data and second one is for the error. Inside your callback you can process the returned object and gather information necessary for you to provide at the next step.
 
-The third and last step is the part where you would report the results for the widget of your choice by using the 'reportFeedbackWidgetManually' function. This function takes three parameters, first the widget object obtained from the first step, second the widget data from the second step and third the result object that you want to report for your widget. This result object would have different key/value pairs depending on the type of widget you are reporting about so you can reach to an in-depth explanation on how to form this object from [here](https://support.count.ly/hc/en-us/articles/9290669873305#reporting-a-feedback-widget-manually).
+The third and last step is the part where you would report the results for the widget of your choice by using the 'reportFeedbackWidgetManually' function. This function takes three parameters, first the widget object obtained from the first step, second the widget data from the second step and third the result object that you want to report for your widget. This result object would have different key/value pairs depending on the type of widget you are reporting about so you can reach to an in-depth explanation on how to form this object from [here](https://support.countly.com/hc/en-us/articles/9290669873305#h_01HABT18WT0D08H8DR2BAD77T2).
 
 And example implementation of the mentioned concepts can be seen here:
 
@@ -1698,13 +1698,13 @@ The list of possible parameters you may pass:
 
 ```javascript
 Countly.q.push(['user_details',{
-  "name": "Arturs Sosins",
-  "username": "ar2rsawseen",
+  "name": "John Doe",
+  "username": "johndoe",
   "email": "test@test.com",
   "organization": "Countly",
   "phone": "+37112345678",
   //Web URL to picture
-  "picture": "https://pbs.twimg.com/profile_images/1442562237/012_n_400x400.jpg", 
+  "picture": "https://example.com/avatar.jpg", 
   "gender": "M",
   "byear": 1987, //birth year
   "custom":{
@@ -1719,13 +1719,13 @@ Countly.q.push(['user_details',{
 
 ```javascript
 Countly.user_details({
-  "name": "Arturs Sosins",
-  "username": "ar2rsawseen",
+  "name": "John Doe",
+  "username": "johndoe",
   "email": "test@test.com",
   "organization": "Countly",
   "phone": "+37112345678",
   //Web URL pointing to user picture
-  "picture": "https://pbs.twimg.com/profile_images/1442562237/012_n_400x400.jpg", 
+  "picture": "https://example.com/avatar.jpg", 
   "gender": "M",
   "byear": 1987, //birth year
   "custom":{
@@ -2094,6 +2094,7 @@ Here are the properties you may set up upon Countly initialization:
 - **fail_timeout** - set the time to wait in seconds after a failed connection to the server (default: 60 seconds)
 - **disable_sdk_behavior_settings_updates** - set it to true to disable SDK behavior setting updates (default: false)
 - **disable_backoff_mechanism** - set it to true to disable request backoff when server is busy logic (default: false)
+- **disable_health_check** - set it to true to stop the health check request that the SDK sends when it starts (default: false). For more information on this, see SDK Health Check.
 - **inactivity_time** - the time limit after which a user will be considered inactive if no actions have been made. No mouse movement, scrolling, or keys pressed. Expressed in minutes (default: 20 minutes)
 - **session_update** - how often a session should be extended, expressed in seconds (default: 60 seconds)
 - **max_events** - maximum amount of events to send in one batch (default: 100)
@@ -2806,6 +2807,28 @@ Countly.init({
 });
 ```
 
+### SDK Health Check
+
+When it starts, the SDK sends one health check request to the Countly server. It reports the SDK's error and warning counts, the status code and error message of the last failed request, and the backoff counts. In offline mode, the SDK sends it after offline mode ends.
+
+From version 26.8.1, you can turn the health check off with the `disable_health_check` init option (default: false):
+
+**Asynchronous**
+
+```javascript
+Countly.disable_health_check = true;
+```
+
+**Synchronous**
+
+```javascript
+Countly.init({
+  app_key:"YOUR_APP_KEY",
+  url: "https://try.count.ly",
+  disable_health_check: true
+});
+```
+
 ### UTM Tags
 
 If you are providing possible users links to your website, and if you would like to track those users who have clicked those links, you can do so by using some utm tags within your links and Countly web SDK would recognize and record these users for you.
@@ -2858,7 +2881,7 @@ If you are using Google Universal Analytics in your website and you would also l
 
 There are 3 steps you have to follow to enable the GA Adapter plugin:
 
-1. First integrate Countly into your project (You can reach details from [here](https://support.count.ly/hc/en-us/articles/360037441932-Web-analytics-JavaScript-#minimal-setup))
+1. First integrate Countly into your project (You can reach details from [here](https://support.countly.com/hc/en-us/articles/360037441932#h_01HABTQ4360WX3SY413Z3ZSAWZ))
 2. Then declare the plugin script before your Google Analytics implementation block
 3. Finally, add 'CountlyGAAdapter();' into your Google Analytics snippet
 
@@ -3109,7 +3132,7 @@ A change without merge also:
 
 The other open tabs of your site first send what they recorded under the previous device ID, then continue with the new one.
 
-In some other cases, you may also need to change a user's device ID in a way so that that server will merge the data of both user IDs (both the new and existing ID you provided) on the server, e.g. when a user used the website without authenticating and recorded some data and then authenticated, and you would like to change the ID to your internal ID of this user to keep tracking it across multiple devices.
+In some other cases, you may also need to change a user's device ID in a way so that the server will merge the data of both user IDs (both the new and existing ID you provided) on the server, e.g. when a user used the website without authenticating and recorded some data and then authenticated, and you would like to change the ID to your internal ID of this user to keep tracking it across multiple devices.
 
 This call will merge any data recorded for the current ID and save it as a user with a newly provided ID.
 
@@ -3155,4 +3178,4 @@ To mitigate this issue to a certain extent, the SDK sends its requests with the 
 
 ### What Information is Collected by the SDK?
 
-The data that SDKs gather to carry out their tasks and implement the necessary functionalities is mentioned in [here](https://support.count.ly/hc/en-us/articles/9290669873305-A-deeper-look-at-SDK-concepts#h_01HJ5MD0WB97PA9Z04NG2G0AKC)
+The data that SDKs gather to carry out their tasks and implement the necessary functionalities is mentioned in [here](https://support.countly.com/hc/en-us/articles/9290669873305-A-deeper-look-at-SDK-concepts#h_01HJ5MD0WB97PA9Z04NG2G0AKC)

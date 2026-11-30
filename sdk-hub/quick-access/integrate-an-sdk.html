@@ -43,13 +43,13 @@
 # latest minified
 <a href="https://cdn.jsdelivr.net/npm/countly-sdk-web@latest/lib/countly.min.js" target="_blank" rel="noopener noreferrer">cdn.jsdelivr.net/npm/countly-sdk-web@latest/lib/countly.min.js</a>
       
-# 26.8.0 non minified
-<a href="https://cdn.jsdelivr.net/npm/countly-sdk-web@26.8.0/lib/countly.js" target="_blank" rel="noopener noreferrer">cdn.jsdelivr.net/npm/countly-sdk-web@26.8.0/lib/countly.js</a>
+# 26.8.1 non minified
+<a href="https://cdn.jsdelivr.net/npm/countly-sdk-web@26.8.1/lib/countly.js" target="_blank" rel="noopener noreferrer">cdn.jsdelivr.net/npm/countly-sdk-web@26.8.1/lib/countly.js</a>
 
-# 26.8.0 minified (JSDelivr or Cloudflare)
-<a href="https://cdn.jsdelivr.net/npm/countly-sdk-web@26.8.0/lib/countly.min.js" target="_blank" rel="noopener noreferrer">cdn.jsdelivr.net/npm/countly-sdk-web@26.8.0/lib/countly.min.js</a> 
+# 26.8.1 minified (JSDelivr or Cloudflare)
+<a href="https://cdn.jsdelivr.net/npm/countly-sdk-web@26.8.1/lib/countly.min.js" target="_blank" rel="noopener noreferrer">cdn.jsdelivr.net/npm/countly-sdk-web@26.8.1/lib/countly.min.js</a> 
 # or
-<a href="https://cdnjs.cloudflare.com/ajax/libs/countly-sdk-web/26.8.0/countly.min.js" target="_blank" rel="noopener noreferrer">cdnjs.cloudflare.com/ajax/libs/countly-sdk-web/26.8.0/countly.min.js</a></code></pre></div>
+<a href="https://cdnjs.cloudflare.com/ajax/libs/countly-sdk-web/26.8.1/countly.min.js" target="_blank" rel="noopener noreferrer">cdnjs.cloudflare.com/ajax/libs/countly-sdk-web/26.8.1/countly.min.js</a></code></pre></div>
 <div class="tab is-hidden"><pre class="wysiwyg-code-block"><code class="language-bash"><a href="https://github.com/Countly/countly-sdk-web/tree/master/lib">countly.min.js</a></code></pre></div>
 </div>
 </div><div class="automated-tab-item-generated-1">
@@ -193,23 +193,34 @@ git checkout 26.8.1</code></pre></div>
 <p>This line, in the "<strong>manifest.json</strong>" file. After adding the line and saving it, the package would be added automatically. It should also appear in the Package Manager afterward.</p>
 </div><div class="automated-tab-item-generated-11">
 <p>For server-side tracking and for your Java projects you can use Countly Java SDK. Minimum supported target version is Java 8.</p>
-<p><span style="font-weight: 400;">Make sure MavenCentral repository is included in your project and add the dependency </span><code><span style="font-weight: 400;">build.gradle</span></code><span style="font-weight: 400;"> like:</span></p>
-<pre class="wysiwyg-code-block"><code class="language-plaintext">buildscript {
+<p>Add the Countly Maven repository to the <code>dependencyResolutionManagement</code> block of your <code>settings.gradle</code> file, and keep <code>mavenCentral()</code>:</p>
+<pre class="wysiwyg-code-block"><code class="language-java">dependencyResolutionManagement {
   repositories {
     mavenCentral()
+    maven {
+      url = 'https://maven.countly.com'
+      content { includeGroupByRegex 'ly\\.count\\..*' }
+    }
   }
-}
-  
-dependencies {
-  implementation "ly.count.sdk:java:26.8.0"
 }</code></pre>
-<p>Or as:</p>
-<pre class="wysiwyg-code-block"><code class="language-xml">&lt;dependency&gt;
+<p>Then add the Countly SDK dependency to your <code>build.gradle</code> file:</p>
+<pre class="wysiwyg-code-block"><code class="language-java">dependencies {
+  implementation "ly.count.sdk:java:26.12.0"
+}</code></pre>
+<p>Or, for Maven, add the repository and the dependency to your <code>pom.xml</code> file:</p>
+<pre class="wysiwyg-code-block"><code class="language-xml">&lt;repositories&gt;
+  &lt;repository&gt;
+    &lt;id&gt;countly&lt;/id&gt;
+    &lt;url&gt;https://maven.countly.com&lt;/url&gt;
+  &lt;/repository&gt;
+&lt;/repositories&gt;
+
+&lt;dependency&gt;
   &lt;groupId&gt;ly.count.sdk&lt;/groupId&gt;
   &lt;artifactId&gt;java&lt;/artifactId&gt;
-  &lt;version&gt;26.8.0&lt;/version&gt;
-  &lt;type&gt;pom&lt;/type&gt;
+  &lt;version&gt;26.12.0&lt;/version&gt;
 &lt;/dependency&gt;</code></pre>
+<p>Versions up to 26.8.0 are also available on Maven Central. For the Kotlin DSL, the JavaFX UI artifact, and more details, see the <a href="https://support.countly.com/hc/en-us/articles/360037813891#h_01HABV0K6BZ251ANK02RZK3Z5H" target="_blank" rel="noopener noreferrer">Java SDK documentation</a>.</p>
 </div><div class="automated-tab-item-generated-12">
 <p>Countly C++ SDK has been designed to work with very few dependencies in order to run on most platforms. To build this SDK, you need:</p>
 <ul>
@@ -234,7 +245,7 @@ make # you might want to add something like -j8 to parallelize the build process
 ccmake -B build . # this will launch a TUI, configure the build as you see fit
 cd build
 make</code></pre>
-<p>In case you would also need to install the built library, check for more information <a href="#additional-project-install-option" target="_self">here</a>.</p>
+<p>In case you would also need to install the built library, check for more information <a href="https://support.countly.com/hc/en-us/articles/4416163384857#h_01HABV267WA5KC2F54SAK5YC1F" target="_self">here</a>.</p>
 <p>Build with the option <code>COUNTLY_BUILD_TESTS</code> and <code>COUNTLY_BUILD_SAMPLE</code><strong>ON</strong> to build executables to run the tests and the sample app. Also set the <code>COUNTLY_USE_SQLITE</code><strong>ON</strong> to use SQLite in your project.</p>
 <div><pre class="wysiwyg-code-block"><code class="language-plaintext">cmake -DCOUNTLY_BUILD_SAMPLE=ON -DCOUNTLY_BUILD_TESTS=ON -DCOUNTLY_USE_SQLITE=ON -B build . # or do it interactively with cmake
 cd build

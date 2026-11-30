@@ -3,7 +3,7 @@ title: "Getting Started with SDKs"
 id: 900000908046
 url: https://support.countly.com/hc/en-us/articles/900000908046-Getting-Started-with-SDKs
 section: "SDK Hub"
-edited_at: 2026-11-24T18:45:06Z
+edited_at: 2026-11-30T13:34:31Z
 ---
 
 # Getting Started with SDKs
@@ -26,7 +26,7 @@ Countly provides various functionalities through different SDKs targeted for mob
 | **Windows** | ● | ● | - | ● | ● | ● | ● |
 | **C++** | - | ● | - | ● | ● | ● | ● |
 | **Unity** | ● | ● | ● | ● | ● | ● | ● |
-| **Java** | - | ● | - | ● | ● | ● | ● |
+| **Java** | ● | ● | - | ● | ● | ● | ● |
 | **GTM** | ● | ● | - | ● | ● | ● | ● |
 | **Dart** | ● | ● | - | ● | ● | ● | ● |
 | **HarmonyOS** | ● | ● | ● | ● | ● | ● | ● |

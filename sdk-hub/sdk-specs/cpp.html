@@ -340,7 +340,7 @@ cly::Countly::getInstance().updateRemoteConfigExcept(excludeKeys, 2);</code></pr
   {"username", "username123"},
   {"email", "useremail@email.com"},
   {"phone", "222-222-222"},
-  {"picture", "http://webresizer.com/images2/bird1_after.jpg"},
+  {"picture", "https://example.com/avatar.jpg"},
   {"gender", "M"},
   {"byear", "1991"},
   {"organization", "Organization"},
@@ -354,7 +354,7 @@ cly::Countly::getInstance().setUserDetails(userdetail);
 cly::Countly::getInstance().setCustomUserDetails(userdetail);
 </code></pre><h2 id="h_01HABV267WSJFCCY9BTAJCDVCG">Setting User Picture</h2><p>The SDK allows you to set the user's picture URL along with other details using the methods listed below.</p><p>Example:</p><pre class="wysiwyg-code-block"><code class="language-cpp">std::map&lt;std::string, std::string&gt; userdetail = { 
   {"name", "Full name"}, 
-  {"picture", "http://webresizer.com/images2/bird1_after.jpg"},
+  {"picture", "https://example.com/avatar.jpg"},
 };
 
 cly::Countly::getInstance().setUserDetails(userdetail);

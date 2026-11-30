@@ -3,7 +3,7 @@ title: "Android"
 id: 360037754031
 url: https://support.countly.com/hc/en-us/articles/360037754031-Android
 section: "SDK Specs"
-edited_at: 2026-11-30T08:57:18Z
+edited_at: 2026-11-30T13:15:31Z
 ---
 
 # Android
@@ -81,7 +81,7 @@ It is there that you provide the Android context, your appKey, and your Countly 
 To configure the SDK during init, a config object called "CountlyConfig" is used. Configuration is done by creating such an object and then calling it's provided function calls to enable the functionality that you need. Afterwards, the particular config object is provided to the "init" method.
 
 > [!NOTE]
-> If you are in doubt about the correctness of your Countly SDK integration you can learn about the verification methods from [here](https://support.countly.com/hc/en-us/articles/900000908046#h_01HABSX9KXE6YKVETHDWPP8J3K).
+> If you are in doubt about the correctness of your Countly SDK integration you can learn about the verification methods from [here](https://support.countly.com/hc/en-us/articles/21273428876700).
 
 ### Adding callbacks
 
@@ -165,7 +165,7 @@ CountlyConfig config = (new CountlyConfig(appC, COUNTLY_APP_KEY, COUNTLY_SERVER_
 config.setLoggingEnabled(true);
 ```
 
-For more information on where to find the SDK logs you can check the documentation [here](https://support.countly.com/hc/en-us/articles/900000908046#h_01HABSX9KXC5S8Q1NQWDZ33HXC).
+For more information on where to find the SDK logs you can check the documentation [here](https://support.countly.com/hc/en-us/articles/21273428876700#h_01HABSX9KXC5S8Q1NQWDZ33HXC).
 
 If you want to make sure the SDK keeps its console (logcat) logging disabled in production builds, even when logging is enabled through `setLoggingEnabled`, call this on the config object:
 

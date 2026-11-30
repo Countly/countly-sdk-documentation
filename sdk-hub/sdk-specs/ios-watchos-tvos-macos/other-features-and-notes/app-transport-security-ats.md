@@ -1,0 +1,12 @@
+---
+title: "iOS, watchOS, tvOS & macOS > Other Features and Notes > App Transport Security (ATS)"
+id: 360037753511
+url: https://support.countly.com/hc/en-us/articles/360037753511-iOS-watchOS-tvOS-macOS
+section: "SDK Specs"
+edited_at: 2026-11-30T13:15:28Z
+page: ../../ios-watchos-tvos-macos.md
+---
+
+### App Transport Security (ATS)
+
+With **App Transport Security** introduced in iOS 9, connections to non-HTTPS servers which does not meet some requirements will fail with the following error: `Error: Error Domain=NSURLErrorDomain Code=-1022 "The resource could not be loaded because the App Transport Security policy requires the use of a secure connection."`. You can see details of the requirements [here](https://developer.apple.com/library/prerelease/ios/releasenotes/General/WhatsNewIniOS/Articles/iOS9.html#//apple_ref/doc/uid/TP40016198-SW14). If your Countly Server instance does not meet these requirements, you can need to add the `NSAppTransportSecurity` key into your targets' `Info.plist` files, with `NSAllowsArbitraryLoads` or `NSExceptionDomains` as the value, to communicate with your Countly Server.

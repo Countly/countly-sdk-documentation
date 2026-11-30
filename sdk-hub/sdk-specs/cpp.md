@@ -3,7 +3,7 @@ title: "C++"
 id: 4416163384857
 url: https://support.countly.com/hc/en-us/articles/4416163384857-C
 section: "SDK Specs"
-edited_at: 2026-10-30T20:43:26Z
+edited_at: 2026-11-30T13:15:46Z
 ---
 
 # C++
@@ -570,7 +570,7 @@ std::map<std::string, std::string> userdetail = {
   {"username", "username123"},
   {"email", "useremail@email.com"},
   {"phone", "222-222-222"},
-  {"picture", "http://webresizer.com/images2/bird1_after.jpg"},
+  {"picture", "https://example.com/avatar.jpg"},
   {"gender", "M"},
   {"byear", "1991"},
   {"organization", "Organization"},
@@ -602,7 +602,7 @@ Example:
 ```cpp
 std::map<std::string, std::string> userdetail = { 
   {"name", "Full name"}, 
-  {"picture", "http://webresizer.com/images2/bird1_after.jpg"},
+  {"picture", "https://example.com/avatar.jpg"},
 };
 
 cly::Countly::getInstance().setUserDetails(userdetail);

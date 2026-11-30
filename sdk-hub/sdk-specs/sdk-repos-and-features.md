@@ -3,7 +3,7 @@ title: "SDK Repos and Features"
 id: 360037236571
 url: https://support.countly.com/hc/en-us/articles/360037236571-SDK-Repos-and-Features
 section: "SDK Specs"
-edited_at: 2026-11-24T14:45:39Z
+edited_at: 2026-11-30T13:41:22Z
 ---
 
 # SDK Repos and Features
@@ -34,6 +34,7 @@ This table includes a list of all the officially supported SDKs maintained by Co
 | **Java SDK** (Java) | [Click to get](https://github.com/Countly/countly-sdk-java) | [Click for documentation](https://support.countly.com/hc/en-us/articles/360037813891) |
 | **GTM** (JavaScript) | [Click to get](https://github.com/Countly/countly-sdk-gtm) | [Click for documentation](https://support.countly.com/hc/en-us/articles/26404933988121-GTM-Template#h_01HABTQ436ACJV96Q5P2MMNGWZ) |
 | **Dart** (Dart) | [Click to get](https://github.com/Countly/countly-sdk-dart) | [Click for documentation](https://support.countly.com/hc/en-us/articles/25623697635356-Dart) |
+| **HarmonyOS SDK** (ArkTS) | [Click to get](https://github.com/Countly/countly-sdk-hos) | [Click for documentation](https://support.countly.com/hc/en-us/articles/27089854037276-HarmonyOS) |
 
 ## Feature Comparison
 
@@ -51,9 +52,10 @@ This is a feature comparison for officially supported SDKs.
 | **Windows** | ● | ● | - | ● | ● | ● | ● |
 | **C++** | - | ● | - | ● | ● | ● | ● |
 | **Unity** | ● | ● | ● | ● | ● | ● | ● |
-| **Java** | - | ● | - | ● | ● | ● | ● |
+| **Java** | ● | ● | - | ● | ● | ● | ● |
 | **GTM** | ● | ● | - | ● | ● | ● | ● |
 | **Dart** | ● | ● | - | ● | ● | ● | - |
+| **HarmonyOS** | ● | ● | ● | ● | ● | ● | ● |
 
 ## Community Supported SDKs
 

@@ -3,7 +3,7 @@ title: "SDK Development Guide"
 id: 360037753291
 url: https://support.countly.com/hc/en-us/articles/360037753291-SDK-Development-Guide
 section: "Advanced"
-edited_at: 2026-11-09T10:30:07Z
+edited_at: 2026-11-30T13:40:31Z
 ---
 
 # SDK Development Guide
@@ -40,7 +40,7 @@ A problem in this setup must never stop the app. When a required value is missin
 
 **App Key** - The app key must be provided by the developer. It identifies the dashboard application that the data belongs to. The app is created on the Countly server, and after creation the server shows its app key. The same app key is used for the same app on different platforms. The app key must be non-null and non-empty, and it must not be a placeholder from the integration snippet or code generator output, such as "YOUR_APP_KEY", because data sent with it is lost. Otherwise the SDK logs an error and does not start.
 
-**Device ID** - A device ID is required to uniquely identify a device or user. The developer may provide one in the config, for example their own user ID. If the developer does not provide one, the SDK must generate a random identifier (a UUID is recommended) and store it persistently, so that the same device keeps the same ID across app starts. Do not use advertising identifiers or hardware identifiers as the default device ID: they need user permission or are restricted by app store and privacy rules on most platforms, and they can be reset or shared across apps. A device ID stored by an earlier run takes precedence over the one given in the config, unless the developer asks to clear the stored ID. The SDK can also start without a real ID in offline mode. All these cases are described in [Device ID Management](#device-id-management), and the exact init behavior is in its [init rule](#device-id-state-management-during-init).
+**Device ID** - A device ID is required to uniquely identify a device or user. The developer may provide one in the config, for example their own user ID. If the developer does not provide one, the SDK must generate a random identifier (a UUID is recommended) and store it persistently, so that the same device keeps the same ID across app starts (in a memory mode, it is generated again at every init). Do not use advertising identifiers or hardware identifiers as the default device ID: they need user permission or are restricted by app store and privacy rules on most platforms, and they can be reset or shared across apps. A device ID stored by an earlier run takes precedence over the one given in the config, unless the developer asks to clear the stored ID. The SDK can also start without a real ID in offline mode. All these cases are described in [Device ID Management](#device-id-management), and the exact init behavior is in its [init rule](#device-id-state-management-during-init).
 
 **Platform-specific fields** - Some platforms need more than these 3 values, for example the application context on Android. If a required platform field is missing, the SDK logs an error and does not start.
 
@@ -140,6 +140,7 @@ These config options are described in the sections of their features. The table 
 |---|---|---|---|---|
 | `setRequestDropAgeHours(hours: int)` | Drops stored requests older than this many hours | 0 (off) | dort | [Request Drop by Age](#request-drop-by-age) |
 | `setFailedRequestCooldown(seconds: int)` | Wait after a failed request before it is tried again | 60 seconds | - | [Failed Requests](#failed-requests) |
+| `enableRequestCompression()` | Send request bodies between 1 KB and 1 MB gzip-compressed, once the server says that it reads them | off | - | [Request Compression](#request-compression) |
 | `setParameterTamperingProtectionSalt(salt: String)` | Adds the "checksum256" to every request | no salt | - | [Parameter Tampering](#parameter-tampering) |
 | `setEventQueueSizeToSend(threshold: int)` | Number of events that makes a request | 100 | eqs | [Event Queue](#event-queue) |
 | `setMaxRequestQueueSize(size: int)` | Most requests the queue keeps | 1000 | rqs | [Queue Size Limit](#queue-size-limit) |
@@ -160,6 +161,7 @@ These config options are described in the sections of their features. The table 
 | `disableHealthCheck()` | No health check request | health check on | - | [Health Checks](#health-checks) |
 | `setDirectAttribution`, `setIndirectAttribution` | Attribution recorded at the end of init | none | - | [Attribution](#attribution) |
 | `setShouldIgnoreAppCrawlers`, `setAppCrawlerNames` (app SDKs) | Creates no data on known app crawlers | off | - | [Bot/Crawler Detection](#botcrawler-detection) |
+| `enableImmediateRequestOnStop()` | stop() closes directly, without sending (SDKs that can hold up closing) | close by sending | - | [Closing the SDK](#closing-the-sdk) |
 | Sub-configs: crashes, views, content, push, heatmaps, remote config, star rating, experimental, APM | Feature options | - | - | Exposed Methods of each feature |
 
 ### Logging / Debug Mode
@@ -328,9 +330,29 @@ A crash report must never be lost. The SDK stores it in the request queue; becau
 
 Every request is sent as an HTTP POST, with the parameters in the request body, encoded as "application/x-www-form-urlencoded". File uploads (the user profile picture) are sent as "multipart/form-data".
 
-The SDK never puts the request data into the URL; only the endpoint path is there (for example `https://example.count.ly/i`). This avoids the URL length limits of servers and proxies, and keeps the data, which can include personal data such as email addresses, out of their access logs.
+The SDK never puts the request data into the URL; only the endpoint path is there (for example `https://example.count.ly/i`), plus the compression marker for a compressed body (see [Request Compression](#request-compression)). This avoids the URL length limits of servers and proxies, and keeps the data, which can include personal data such as email addresses, out of their access logs.
 
 This applies to every request the SDK sends to the Countly server, queued or immediate, with one exception: the page and file probes of a connection test use GET, because they check what a web view loads (see Connection Test). Pages and files that a web view loads, such as feedback widget and content pages and their images, are not SDK requests: the web view loads them the way a browser does.
+
+#### Request Compression
+
+The SDK can send request bodies compressed with gzip. Event batches and crash reports are URL-encoded JSON text and often shrink to a fifth of their size or less, which saves the user's mobile data and makes the upload faster. Compression is off by default; the developer turns it on in the init config.
+
+```text
+enableRequestCompression()
+```
+
+**Logic:**
+
+- The SDK compresses only after the server said that it reads compressed bodies. With compression on, the behavior settings request carries `gzip=1` (in a JSON body the text `"1"`, not the number 1, because the server compares the text), and a server that reads compressed bodies answers with the top-level key `"gzip": true` next to `c` (see [SDK Behavior Settings](#sdk-behavior-settings)). The SDK keeps this answer in memory only, for the server URL it came from, and every behavior settings answer replaces it: an answer without the key, or with any value other than `true`, means that the server doesn't read compressed bodies. A server that doesn't know the feature never sends the key, so it keeps getting plain requests. Developer-provided behavior settings can't turn compression on, and without behavior settings fetches (`disableSDKBehaviorSettingsUpdates`) the SDK never compresses.
+- A body is compressed only when all of these are true: it is a POST body encoded as "application/x-www-form-urlencoded" or as JSON, never a multipart upload; it is at least 1,024 bytes and at most 1,048,576 bytes (1 MB) long after the checksum was added; the request URL has no query; the current server said that it reads compressed bodies; compression isn't stopped (see below); and the compressed body is smaller than the plain one. Below about 1 KB a request fits in one network packet anyway, so compressing it saves nothing. The server refuses a compressed body over 1 MB, so a larger body goes plain.
+- A compressed request goes to the endpoint with `content_encoding=gzip` as its only URL query, for example `https://example.count.ly/i?content_encoding=gzip`. The body is the gzip data (RFC 1952) of the plain body. The Content-Type stays the one of the plain body, and the SDK sends no Content-Encoding header: in a browser, that header makes every request wait for a CORS preflight request.
+- The SDK compresses a request when it sends it. The request queue, the stored requests, the queue operations, the checksum and the request logs always work on the plain body.
+- When the server, or something in front of it such as a proxy or a firewall, answers a compressed request without accepting it (see [Failed Requests](#failed-requests)), the SDK stops compressing. The request stays first in the queue and goes plain on its next try. For an immediate request, an answer outside 2xx or one that isn't JSON counts as not accepted. Compression starts again when a later behavior settings answer carries `"gzip": true`, which the periodic refresh brings within a few hours, or when the SDK is started again. Network errors and timeouts don't stop compression.
+- This applies to every POST request the SDK sends to the Countly server, queued or immediate.
+- The SDK uses the gzip support of its platform and adds no dependency for it. A browser SDK uses `CompressionStream`; where the browser doesn't have it, bodies stay plain.
+
+**What the server does:** it reads a body as gzip when the request goes to an SDK endpoint (`/i`, `/i/bulk`, `/o/sdk` and every endpoint under it, and the feedback and survey widget endpoints the SDK calls), the URL carries `content_encoding=gzip`, and the body starts with the gzip signature. A marked body without the signature is read as plain text, and other endpoints ignore the marker. It refuses a body that isn't valid gzip with 400. It refuses with 413 a body that is larger than 1 MB, before or after decoding, and a body that decodes to more than 64 KB and to more than 100 times its compressed size, so that a small upload can't make the server hold a large body. Request bodies of SDKs compress far less than that, and a refused body goes plain on its next try. It checks the checksum on the decoded body, so the SDK computes the checksum as for a plain request. Requests without the marker are read as before.
 
 #### SDK Metadata
 
@@ -480,6 +502,8 @@ Events are moved from the event queue into a request:
 - before a request that must come after them is queued: ending a session, sending user details, and changing the device ID. Otherwise the server would process the events after, for example, the session they belong to has ended, or under the wrong user.
 
 A browser SDK, where a page can be closed at any moment, moves pending events into a request on a short internal heartbeat (about every 500 milliseconds), putting at most `setEventQueueSizeToSend` events into one request.
+
+The C++ SDK moves pending events into a request on every pass of its update loop (see Event Heartbeat in SDK Specifics).
 
 The event queue holds at most 1,000 events: when it reaches 1,000, the events are moved into a request, also when setEventQueueSizeToSend is higher. No event is dropped.
 
@@ -640,6 +664,21 @@ Test suites should cover:
 - **Storage tests** to verify persistence and recovery across SDK restarts
 
 Tests are automated and run in CI on every pull request. Coverage reports are kept, so that coverage can be tracked over time.
+
+### Closing the SDK
+
+An SDK that can keep the app, the process or the device from closing while it sends requests offers two ways to close, because only the app knows whether it can wait. For example, an SDK that runs on a server or a desktop is often stopped on the main thread while the app closes, and waiting there for the network holds up the device. The app chooses the way in the init config.
+
+```text
+CountlyInstance.stop()
+CountlyConfig.enableImmediateRequestOnStop()
+```
+
+**Logic:** Closes the SDK.
+
+- Both ways first move the pending events into a request and end the session the SDK tracks automatically, so that everything recorded is queued
+- Close by sending, the default: before its threads stop, the SDK sends the queued requests once more. This send doesn't wait for a backoff pause and starts none (see Backoff Mechanism). A request that failed shortly before still waits for its cool-down, because the server is likely unreachable and trying again would only delay closing. Each request is bound by the request timeout
+- Close directly, with enableImmediateRequestOnStop(): the SDK stops at once and sends nothing more. With persistent storage nothing is lost, because the queue is sent at the next start. In a memory mode the requests that were not sent are lost; choosing this is the developer's decision
 
 ### Halt (Testing Only)
 
@@ -875,7 +914,7 @@ For automatically captured errors, the **_nonfatal** property is false; for erro
 Where the app can contain native (C/C++) code, the SDK should also capture native crashes (signals such as SIGSEGV), usually through a native crash reporter, for example Breakpad on Android or PLCrashReporter on Apple platforms. A native crash ends the process immediately, so the report is saved at crash time and sent at the next start:
 
 - **At crash time** - the native handler saves the crash report (for example a minidump) in the app's private storage. The breadcrumbs that exist at that moment are saved in the same crash report (for example in the native crash reporter's custom data), not in a separate file.
-- **At the next start** - the SDK reads every saved report. If the "crashes" consent is given, it builds a crash report from it ("_nonfatal": false, the breadcrumbs from the report in "_logs"; for a minidump, the base64-encoded dump in "_error" and "_native_cpp": true), passes it through the crash filter, queues it, and deletes the file. Without the consent, the file is deleted without sending.
+- **At the next start** - the SDK reads every saved report. Native crash files belong to the full process: when the SDK has several instances, only the default instance reads and sends them. If the "crashes" consent is given, it builds a crash report from it ("_nonfatal": false, the breadcrumbs from the report in "_logs"; for a minidump, the base64-encoded dump in "_error" and "_native_cpp": true), passes it through the crash filter, queues it, and deletes the file. Without the consent, the file is deleted without sending.
 - **No limits on dumps** - internal limits and stack trace limits are never applied to a native crash dump or to a native crash reporter's report, also not after the filter. A cut dump cannot be read, so the server cannot symbolicate the crash.
 - **No values from the new session** - fields that describe the moment of the crash ("_ram_current", "_disk_current", "_bat", "_run", "_orientation", "_online", "_muted", "_background", "_view", "_cvid") are left out when the report is built at the next start, because the SDK would otherwise report the new session's values.
 
@@ -1595,6 +1634,7 @@ CountlyConfig.content.enableReloadOnStall()
 CountlyConfig.content.setReloadOnStallTimeout(milliseconds: int)
 CountlyConfig.content.disableZoom()
 CountlyConfig.content.disableRotation()
+CountlyConfig.content.disableAutoContentTriggers()
 ```
 
 **Instance Methods**
@@ -1688,6 +1728,14 @@ CountlyConfig.content.disableRotation()
 
 **Logic:** Places content with the portrait layout ("p" of the server's "geo") whatever the device orientation is, and doesn't place it again when the device rotates. By default content follows the device orientation. Feedback widgets are not affected.
 
+For config method **disableAutoContentTriggers**
+
+```text
+CountlyConfig.content.disableAutoContentTriggers()
+```
+
+**Logic:** The SDK doesn't ask the server for the content triggers ("jt", see [Content Triggers](#content-triggers)) and ignores them if they come, so it asks for content only through the content zone and the app's own calls. The journey trigger events and views ("jte", "jtv") then apply. Content triggers are asked for and followed by default.
+
 For instance method **enterContentZone**
 
 ```text
@@ -1761,10 +1809,54 @@ The event's own segmentation keys win, and internal limits apply, so the global 
 
 The server can control the content zone through the [SDK Behavior Settings](#sdk-behavior-settings):
 
-- **"ecz"** (enter content zone) - when on, the SDK enters the content zone by itself, at init or when the setting arrives, and again after leaving offline mode. When turned off, the SDK exits the content zone.
+- **"ecz"** (enter content zone) - decides only whether the SDK enters the content zone at init. When "ecz" is on in the settings in use at init, the SDK enters the content zone by itself, as if the app called enterContentZone. When no settings were stored at init (the first start), the first behavior settings answer of the run decides. Leaving offline mode counts as the end of init, because an SDK that starts in offline mode finishes its start-up only then: the SDK enters the content zone if "ecz" is on in the settings in use at that moment. Any other change of "ecz" takes effect at the next init. "ecz" never exits the content zone and has no other effect.
 - **"czi"** - the zone timer interval in seconds.
 - **"rcz"** - whether refreshContentZone works.
-- **"jte"** and **"jtv"** (journey trigger events and views) - when one of the listed custom events or views is recorded, the SDK sends the event queue right away and refreshes the content zone, so that content triggered by a journey can appear without waiting for the timer.
+- **"jt"** (content triggers) - what makes the SDK ask for content right away, filled by the server from the app's journeys and campaigns. It isn't one of the settings: it comes next to "c" in the answer, when the SDK asks for it. See [Content Triggers](#content-triggers).
+- **"jte"** and **"jtv"** (journey trigger events and views, deprecated) - event keys and view names set by hand that work like those of "jt", followed only while the SDK has no "jt".
+
+### Content Triggers
+
+A journey or a campaign can show content as soon as the user does something, for example right after a purchase or when a new session begins. So that this content doesn't wait for the zone timer, the server lists what starts it in the key "jt" of the SDK Behavior Settings answer, and the SDK asks for content right away when it records one of them.
+
+```text
+"jt": {
+  "e": ["purchase", "[CLY]_view", "[CLY]_session"],
+  "v": ["Checkout"],
+  "p": ["custom.plan"]
+}
+```
+
+- "e" holds keys. The SDK compares each one with what it records:
+
+  - an event key: the app records that event. The SDK's own events count too: "[CLY]_view" (a view of any name, when it starts and when it ends), "[CLY]_star_rating", "[CLY]_nps", "[CLY]_survey" and "[CLY]_push_action"
+  - "[CLY]_session": a new session begins, that is the SDK creates a begin session request. A session that continues, for example on the next page of a website visit, doesn't count
+  - "[CLY]_property_update": the SDK sends user properties of any name (user details or custom user properties)
+  - "[CLY]_crash": the SDK records an error in the running app (a handled exception, a non-fatal error, or an error on a web page). A fatal crash that the SDK saved in an earlier run and sends at the next app start doesn't count
+  - "[CLY]_consent": the SDK sends a consent change
+- "v" holds view names: a view whose whole name is in the list, when it starts and when it ends.
+- "p" holds user properties: the SDK sends one of them, a user detail such as "email", or "custom." and the key of a custom property, such as "custom.plan". The server lists the properties a journey's condition names, and "[CLY]_property_update" only for a journey that reacts to a change of any property.
+- The server leaves out a list that is empty, so each of "e", "v" and "p" can be absent; an absent list is an empty list.
+
+"jt" isn't one of the settings in "c": it comes next to them, and only when the SDK asks for it by adding jt=1 to its behavior settings request (see Networking and Params under [SDK Behavior Settings](#sdk-behavior-settings)), because older SDKs reject an answer with other top-level keys. The server sends it also while behavior settings are turned off for the app, and sends an empty object when there are no content triggers. Unlike the other top-level keys of the answer, it is the same for every user of the app, so it is stored with the answer and can be provided with the behavior settings at init.
+
+Matching is exact, on the event key and the view name as the app passed them, before the internal limits cut them. A key for something the SDK doesn't record is ignored, and so is a value of the wrong type (with a warning). An answer without "jt" (from an older server, or when the server could not read the triggers in time) means there are no content triggers. "jt" isn't set in the dashboard: the server fills it from the app's active journeys and campaigns and leaves out what the SDK can't see happen (for example a cohort entry), so that content keeps coming with the zone timer.
+
+When the SDK records something listed:
+
+1. It moves the events it holds into the request queue and sends the queued requests, in order, right away. Before it sends each queued request, it checks that it may send: no other queued request is on its way, the backoff mechanism doesn't pause the requests, the failed-request cool-down isn't running, and, in a browser SDK, no other tab holds the queue. It checks every 500 milliseconds, at most 5 times (2.5 seconds). In offline mode, when it still may not send after the last check, or when a queued request fails, the round ends without a content request, and the content zone timer picks the content up.
+2. Then it sends a content request (/o/sdk/content, see Networking and Params). When that request displays nothing, because the server answers that there is no content, the request fails, or the answer has no "html" or no "geo", the SDK sends the content request again 1 second later, up to 3 content requests in a round, because the server may still be processing what triggered it. The behavior settings request and the queued requests are not sent again.
+3. Content that arrives is displayed as in the content zone.
+
+- Content triggers apply only while the app wants the content zone, that is after the app called enterContentZone, or after the SDK entered the content zone at init because "ecz" was on, so that content never shows on a page or screen that is not ready for it. They don't enter the zone themselves, and refreshContentZone and "rcz" are not involved.
+- A view is a trigger twice: when it starts (the "[CLY]_view" event with "visit": 1) and when it ends (the "[CLY]_view" event with "dur"), because a journey can depend on the start of a view or on its end, and the server knows how long a view lasted only from the second event.
+- Nothing is asked for while content is displayed, without the "content" consent, or after the app called exitContentZone, until it calls enterContentZone again.
+- Something recorded before the first behavior settings answer of the run arrives is checked again when that answer arrives, if the settings in use did not list it, so that content for a first session, which begins before the answer, is still asked for.
+- The same trigger starts another round only after a gap: 60 seconds for one that can happen often ("[CLY]_view" from "e" for a view of any name, "[CLY]_property_update" for any user property, "[CLY]_crash"), 10 seconds for any other (a listed event key, view name or user property, a new session, a consent change). The start and the end of a view are separate triggers, each with its own gap, so that a journey that depends on the end of a view isn't held back by the gap of its start. The SDK keeps the time of each trigger's last round in its storage, so the gap holds after a restart and across the pages of a website. A trigger inside its gap neither sends the queued requests nor sends a content request; the content zone timer still picks its content up.
+- A trigger recorded while a round is going on doesn't start a second one in parallel and doesn't send the queue early; one more round follows when the current one ends. Only one round asks for content at a time: when a new round asks, the remaining requests of an older one are dropped.
+- With disableAutoContentTriggers, the SDK doesn't ask for "jt" and ignores it.
+
+The journey trigger events and views ("jte" and "jtv", lists of event keys and view names an operator set by hand) are deprecated. They work the same way, with the same gaps, for custom events and for views (a listed view when it starts and when it ends), and, as before, also while the content zone is not wanted, but only while the SDK has no "jt": with an older server, or with disableAutoContentTriggers. Once an answer has "jt", even an empty one, the SDK ignores them. The dashboards mark them deprecated.
 
 ### Networking and Params
 
@@ -2535,7 +2627,7 @@ The device ID is either generated by the SDK or provided by the integrator as pa
 
 Which of them is used at init is decided by the rule in Device ID State Management During Init.
 
-Whatever value is acquired, it must be stored persistently. If another value was already acquired before, that one is used, unless the `enableClearStoredDeviceId` config flag is set (see above).
+Whatever value is acquired, it must be stored persistently, except in a memory mode (see Storage). If another value was already acquired before, that one is used, unless the `enableClearStoredDeviceId` config flag is set (see above).
 
 When acquiring a device ID, the SDK takes note of its source (its type), and sends it with every request in the "t" parameter (see Making Requests).
 
@@ -2602,6 +2694,10 @@ Offline mode always records under the placeholder. It is not a way to pause send
 ### Storage
 
 The device ID and its type must be stored persistently using the platform's preferred storage mechanism (e.g., SharedPreferences, UserDefaults, localStorage). In offline mode, the SDK also keeps the device ID and type it had before offline mode, for disableOfflineMode(). On each subsequent initialization, the stored device ID takes precedence over any config-provided value (unless the "clear stored device ID" flag is set).
+
+Any memory mode, where the SDK keeps its data only in memory (for example a browser's storage mode "none", or a build without persistent storage), can't keep the device ID: a device ID that the developer doesn't give is generated again at every init, so every init counts as a new user. Giving the device ID, or changing it once the user is known (setID), is then the developer's responsibility.
+
+The C++ SDK clears the stored device ID at start by default (see Device ID at Start in SDK Specifics).
 
 ### Consent
 
@@ -4417,6 +4513,12 @@ Legacy star rating preferences are persisted separately (see the Star Rating sec
 
 ### Exposed Methods
 
+**Config Methods**
+
+```text
+CountlyConfig.setUserProperties(userProperties: Map<String, Object>)
+```
+
 **Instance Methods**
 
 ```text
@@ -4454,6 +4556,16 @@ Custom properties support MongoDB-style modifier operations (increment, multiply
 **What the server keeps:** the server stores at most 20 custom properties per user by default (its "Maximum number of custom properties" setting). A new custom property beyond that is dropped; existing ones can still be updated. An array property keeps the latest 50 values by default.
 
 ### Implementation Details
+
+For config method **setUserProperties**
+
+```text
+CountlyConfig.setUserProperties(userProperties: Map<String, Object>)
+```
+
+**Valid values:** the keys and values of setProperties. A null or empty map is ignored with a warning.
+
+**Logic:** Gives user properties that the SDK sends right after init, for example the plan of a user the app already knows at start. At the end of init, the SDK applies the map as setProperties does and then saves it (see save), so the rules of both apply.
 
 For instance method **setProperty**
 
@@ -5433,7 +5545,7 @@ The current request is still processed and removed from the queue, since a respo
 While the pause lasts:
 
 - The SDK keeps recording. Events and other data are still recorded and queued; only sending waits.
-- Calls that ask the SDK to send the stored requests also wait for the pause to end. Server SDKs are the exception: a call that waits until the queue is sent, used before the process ends, sends right away, so that shutting down is not delayed.
+- Calls that ask the SDK to send the stored requests also wait for the pause to end. Closing by sending is the exception (see Closing the SDK): its last send, like a server SDK's call that waits until the queue is sent before the process ends, goes out right away, so that closing is not delayed.
 - The pause is kept only in memory. When the app or the process starts again, sending starts normally.
 
 **Note**: Immediate requests are not subject to the Backoff Mechanism. These are the requests the SDK sends directly instead of through the queue, for example remote config downloads, feedback widget lists, content, and the SDK Behavior Settings fetch.
@@ -5558,6 +5670,7 @@ CountlyConfig.setSDKBehaviorSettings(sdkBehaviorSettings: String)
 **Valid values**
 
 - A JSON object in the same format as the server's answer (see Networking and Params), for example an answer copied from the server: `{"v":2,"t":1742459739383,"c":{"tracking":true,"lkl":64}}`
+- The content triggers ("jt", see [Content Triggers](#content-triggers)) can be given the same way, next to "c".
 - An empty or invalid value is ignored with a warning, and init continues.
 
 **Logic:** In some cases, the behavior settings may not be applied on the app's first run, or the app might temporarily lack internet connectivity. Therefore, providing the behavior settings through a dedicated configuration function becomes necessary.
@@ -5577,7 +5690,7 @@ CountlyConfig.disableSDKBehaviorSettingsUpdates()
 
 The SDK still reads the stored behavior settings and the provided behavior settings.
 
-The feature exposes an internal interface, for example ConfigurationProvider, through which the other components read the settings in effect: one getter per key of the settings table under Storage, typed like its values (for example `Boolean getNetworkingEnabled()` for "networking", `Integer getRequestQueueSize()` for "rqs", `Double getBOMRQPercentage()` for "bom_rqp"). The filters are read as one FilterList per category (eb/ew, upb/upw, sb/sw, esb/esw), and the journey triggers as sets of names (jte, jtv). Getters that only the feature itself uses may stay internal.
+The feature exposes an internal interface, for example ConfigurationProvider, through which the other components read the settings in effect: one getter per key of the settings table under Storage, typed like its values (for example `Boolean getNetworkingEnabled()` for "networking", `Integer getRequestQueueSize()` for "rqs", `Double getBOMRQPercentage()` for "bom_rqp"). The filters are read as one FilterList per category (eb/ew, upb/upw, sb/sw, esb/esw), and the content triggers as sets of keys, view names and user properties (jt, jte, jtv). Getters that only the feature itself uses may stay internal.
 
 Listing Filters are key-value pairs that use either a blacklist or whitelist approach. Blacklist means the listed values are blocked, whitelist means only the listed values are allowed. An empty list is ignored, as if it were missing. If a category has both a non-empty blacklist and a non-empty whitelist, the blacklist applies.
 
@@ -5594,9 +5707,9 @@ FilterList {
 
 Event Segmentation Filters (esb/esw) are structured as a JSON object where each key is an event name and each value is a JSON array of segmentation keys to filter for that specific event.
 
-Journey Trigger Events (jte) is a JSON array of event keys that trigger a content zone refresh when recorded. Only custom events are affected by this. When one of these events is recorded, the SDK sends the queued events right away and, once they have been delivered, asks for content. If no content is shown, it asks again, up to 3 tries in total, 1 second apart.
+Content Triggers (jt) are not one of the settings: they come next to "c" in the answer when the SDK asks for them (see Networking and Params). "jt" is a JSON object that the server fills from the app's journeys and campaigns: "e", a JSON array of keys, "v", a JSON array of view names, and "p", a JSON array of user properties; each array can be absent, and an absent array is an empty one. While the app wants the content zone, when the SDK records something listed, it sends the queued requests right away and then sends a content request (/o/sdk/content), up to 3 content requests in total, 1 second apart. The same trigger does this again only after a gap: 60 seconds for any view, any user property and any error, 10 seconds for anything listed by name. The keys, the rules and the opt-out disableAutoContentTriggers are described in [Content Triggers](#content-triggers) under Content Zone.
 
-Journey Trigger Views (jtv) is a JSON array of view names. When the SDK records a view event ("[CLY]_view") whose name is in the list, it does the same as for a journey trigger event.
+Journey Trigger Events (jte) is a JSON array of event keys set by hand. Only custom events are affected by this. When one of these events is recorded, the SDK does the same as for content triggers. Journey Trigger Views (jtv) is a JSON array of view names; when the SDK records a view event ("[CLY]_view", when the view starts or when it ends) whose whole name is in the list, it does the same. These two settings are deprecated: the SDK follows them only while it has no content triggers ("jt"), that is with an older server or with disableAutoContentTriggers, and ignores them once an answer has "jt", even an empty one.
 
 Filter Application Logic:
 
@@ -5625,13 +5738,15 @@ Event segmentation filter (esb/esw):
 
 #### Networking and Params
 
-Behavior settings fetch request has 1 parameter of its own:
+Behavior settings fetch request has these parameters of its own:
 
 ```text
 method: this is always "sc"
+gzip: "1", only while request compression is on
+jt: "1", unless disableAutoContentTriggers is set
 ```
 
-method parameter is always sent with behavior settings fetch request. The request also carries the common parameters, such as app_key, device_id, sdk_name and sdk_version (see SDK Storage and Requests), and the checksum when a salt is set (see Security and Privacy).
+method parameter is always sent with behavior settings fetch request. With request compression on, the request also carries `gzip=1`, which asks the server to say in the answer whether it reads compressed request bodies (see [Request Compression](#request-compression)); the server adds the `gzip` key only when asked, because older SDKs may reject an answer with an extra top-level key. Unless disableAutoContentTriggers is set, the request also carries `jt=1`, which asks the server for the content triggers (see [Content Triggers](#content-triggers)); the server adds the `jt` key only when asked, for the same reason. The request also carries the common parameters, such as app_key, device_id, sdk_name and sdk_version (see SDK Storage and Requests), and the checksum when a salt is set (see Security and Privacy).
 
 Behavior settings fetch request is sent to the "/o/sdk" endpoint.
 
@@ -5666,7 +5781,7 @@ c - config object (key value pairs)
 
 A valid answer is a JSON object with a numeric `v`, a numeric `t` and an object `c`, which may be empty. The SDK doesn't depend on the value of `v`.
 
-The answer can carry other top-level keys that belong to other features, for example `lg` (see [Log Gathering](#log-gathering)) or `ct` (see [Connection Test](#connection-test)). Such keys are meant for the current user only: they are read from a live answer and never stored. An SDK that doesn't support them ignores them, and it never rejects an answer because of an extra top-level key.
+The answer can carry other top-level keys that belong to other features, for example `lg` (see [Log Gathering](#log-gathering)), `ct` (see [Connection Test](#connection-test)) or `gzip` (see [Request Compression](#request-compression)). Such keys are meant for the current user only: they are read from a live answer and never stored. An SDK that doesn't support them ignores them, and it never rejects an answer because of an extra top-level key. The content triggers (`jt`, see [Content Triggers](#content-triggers)) are the exception: they are the same for every user of the app, so they are stored with the answer, like `c`.
 
 #### Storage
 
@@ -5715,8 +5830,8 @@ Here is the full list of settings, with their defaults and valid values:
 | Segmentation whitelist | sw | [] (empty) | JSON array of segmentation keys |
 | Event segmentation blacklist | esb | {} (empty) | JSON object: event name to JSON array of segmentation keys |
 | Event segmentation whitelist | esw | {} (empty) | JSON object: event name to JSON array of segmentation keys |
-| Journey trigger events | jte | [] (empty) | JSON array of event names |
-| Journey trigger views | jtv | [] (empty) | JSON array of view names |
+| Journey trigger events (deprecated) | jte | [] (empty) | JSON array of event names |
+| Journey trigger views (deprecated) | jtv | [] (empty) | JSON array of view names |
 
 The defaults of `ast`, `avt` and `acr` are the SDK's own defaults: automatic sessions on, automatic views and automatic crash reporting off. When the developer configured them differently, the developer's config applies until the server sends the key.
 
@@ -6705,7 +6820,7 @@ Most platform rules live with the feature they belong to. This section holds the
 Platform rules elsewhere in this guide:
 
 - **App SDKs** - app lifecycle and automatic sessions (Sessions), automatic views (View Tracking), native crashes (Crash Reporting), web view UI (Init Configuration), console logs in production builds (Logging), app crawlers (Bot/Crawler Detection), notification display, intent targets and notification service extensions (Push Notifications).
-- **Server SDKs** - manual sessions only (Sessions), sending the queue before the process ends (Backoff Mechanism), and Backend Mode.
+- **Server SDKs** - manual sessions only (Sessions), the two ways to close (Closing the SDK in General SDK Structure Overview), sending the queue before the process ends (Backoff Mechanism), and Backend Mode.
 - **Browser SDKs** - calls before init (General SDK Structure Overview), request storage across tabs (SDK Storage and Requests), bots and prerendered pages (Bot/Crawler Detection), sessions across page loads (Sessions), the device ID from the page URL (Device ID Management), Web Push through a service worker (Push Notifications), messages from content and widgets through postMessage (Content Zone, User Feedback), and Heatmaps.
 
 ### Browser SDKs
@@ -6793,7 +6908,7 @@ Countly::setHTTPClient(client: HTTPClientFunction)
 
 ```text
 HTTPClientFunction: (usePost: bool, path: String, data: String) -> HTTPResponse
-HTTPResponse:       { success: bool, data: JSON }
+HTTPResponse:       { success: bool, data: JSON, status_code: int, body: String }
 ```
 
 **Logic:** Lets the app send the SDK's requests with its own HTTP client.
@@ -6801,7 +6916,7 @@ HTTPResponse:       { success: bool, data: JSON }
 - In a build without the SDK's own HTTP client (COUNTLY_USE_CUSTOM_HTTP), the app must set it. Without it, no request can be sent: every attempt fails with an error log, and the requests stay in the queue
 - In other builds it is optional. When set, it replaces the built-in client (libcurl, or WinHTTP on Windows)
 - The SDK passes the endpoint path ("/i", "/o/sdk"), the encoded request data, and whether to send it as POST, which is always true (see Using GET or POST). The client sends the data to the server URL plus the path, as the body of a POST with "application/x-www-form-urlencoded", and applies the timeouts, proxy and certificate rules the app needs
-- The client returns success true only for a 2xx status, with the parsed JSON body in data. The SDK applies its usual checks on top, for example the "result" field of a queued request
+- The client returns success true only for a 2xx status, with the parsed JSON body in data. The SDK applies its usual checks on top, for example the "result" field of a queued request. The client also fills status_code with the HTTP status, 0 when no answer arrived, and body with the raw answer: the health check reports both for the last request the server refused (see Health Checks), and without them SDK Manager can't show why requests fail
 - The SDK calls it from its own thread. It must not call back into the SDK
 
 #### App-Supplied SHA-256
@@ -6819,6 +6934,41 @@ SHA256Function: (input: String) -> String
 - In a build without the SDK's own cryptography (COUNTLY_USE_CUSTOM_SHA256, for example a build without OpenSSL), the app must set it when a salt is used. Without it, the SDK logs an error and can't compute the checksum, so the server rejects the requests
 - The function returns the hash of the whole input as hexadecimal text, 64 characters long
 - In other builds, the SDK uses its own implementation and doesn't call it
+
+#### Device ID at Start
+
+```text
+Countly::setClearStoredDeviceID(clear: bool)
+```
+
+**Logic:** The C++ SDK often runs where the app knows the user at every start, for example on a server or in a tool started for one user. It therefore clears the stored device ID at start by default, as if enableClearStoredDeviceId were set (see Device ID Management).
+
+- By default, start() uses the device ID given before it, or generates a new one. Events that the earlier start left in the database are first sent under that start's device ID
+- With setClearStoredDeviceID(false), the stored device ID rule of Device ID Management applies: a device ID stored by an earlier start wins over the one given before start(), which is ignored with a warning
+- Builds without SQLite store no device ID, so the setting changes nothing there (see Storage in Device ID Management)
+
+#### Event Heartbeat
+
+A C++ process, for example a server, can end at any moment, and a request costs little there compared with a phone's battery. The C++ SDK therefore moves the pending events into a request on every pass of its update loop, every 3 seconds by default (setUpdateInterval), instead of on the 60-second update timer (see Event Queue in SDK Storage and Requests). Session updates stay on the update timer. A pass with an empty event queue only checks the queue.
+
+#### Native Crash Capture
+
+```text
+Countly::setCrashDumpDirectory(path: String)
+Countly::enableCrashReporting()
+```
+
+**Logic:** All of a C++ app is native code, and the system may have no crash reporter. The C++ SDK therefore reads native crash reports from a directory, and it can bring its own crash handler as a build option, because the handler adds a third-party library (see [Native Crashes](#native-crashes)).
+
+- setCrashDumpDirectory names the directory of minidump files ("*.dmp"). At start() the SDK sends each dump as Native Crashes describes. The files can come from the SDK's own handler or from another tool, for example Windows Error Reporting with a DumpFolder in the LocalDumps key of the app's executable (the default folder, %LOCALAPPDATA%\CrashDumps, holds the dumps of every program)
+- A dump larger than 10 MB is deleted without being sent, with an error log: such a file is usually a full memory dump, not a minidump. Base64 and URL encoding make the request about 1.4 times larger, and a request that a proxy refuses for its size would stay at the head of the request queue
+- The crash report carries the time of the crash from the dump's header
+- Before a Linux dump is sent, its command line and environment streams are overwritten with zero bytes, and the SDK's Linux handler replaces the values on the thread stacks that are no pointers, because both can carry secrets
+- While the server's "crt" setting is off, the dumps stay in the directory for a later start
+- enableCrashReporting installs the crash handler from start() until stop(), in builds with COUNTLY_USE_BREAKPAD (Windows and Linux), while the "crashes" consent is given and "crt" is on. The server's "acr" setting wins over the app's choice. In other builds, start() logs a warning
+- On Windows, abort(), pure virtual calls and invalid C runtime parameters give a dump only in code that uses the same C runtime DLL as the SDK. On 64-bit Windows, such a dump starts at the frame that called abort(), not in the SDK's handler
+- The handler keeps the crash-time metrics ("_app_version", "_os", "_os_version", "_device", "_resolution") and the breadcrumbs in a memory block that every dump contains. At the next start, these values win over the current ones
+- Only the default instance handles native crashes
 
 ### Bridge SDKs
 

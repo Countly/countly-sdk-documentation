@@ -3,7 +3,7 @@ title: "Unity"
 id: 360037813851
 url: https://support.countly.com/hc/en-us/articles/360037813851-Unity
 section: "SDK Specs"
-edited_at: 2026-11-03T19:15:54Z
+edited_at: 2026-11-30T13:15:38Z
 ---
 
 # Unity
@@ -52,10 +52,10 @@ CountlyConfiguration config = new CountlyConfiguration(appKey, serverUrl);
 Countly.Instance.Init(config);
 ```
 
-In the `CountlyConfiguration` object, you provide appKey and your Countly server URL. Please check [here](https://support.count.ly/hc/en-us/articles/900000908046-Getting-started-with-SDKs#h_01HABSX9KX44C9SF48WRPQNCP3) for more information on how to acquire your application key (APP_KEY) and server URL.
+In the `CountlyConfiguration` object, you provide appKey and your Countly server URL. Please check [here](https://support.countly.com/hc/en-us/articles/900000908046-Getting-started-with-SDKs#h_01HABSX9KX44C9SF48WRPQNCP3) for more information on how to acquire your application key (APP_KEY) and server URL.
 
 > [!NOTE]
-> If you are in doubt about the correctness of your Countly SDK integration you can learn about the verification methods from [here](https://support.count.ly/hc/en-us/articles/900000908046-Getting-started-with-SDKs#how-to-validate-your-countly-integration).
+> If you are in doubt about the correctness of your Countly SDK integration you can learn about the verification methods from [here](https://support.countly.com/hc/en-us/articles/21273428876700).
 
 ### Required App Permissions
 
@@ -98,7 +98,7 @@ CountlyConfiguration config = new CountlyConfiguration(appKey, serverUrl)
   .EnableLogging();
 ```
 
-For more information on where to find the SDK logs you can check the documentation [here](https://support.count.ly/hc/en-us/articles/900000908046-Getting-started-with-SDKs#finding-sdk-logs).
+For more information on where to find the SDK logs you can check the documentation [here](https://support.countly.com/hc/en-us/articles/21273428876700#h_01HABSX9KXC5S8Q1NQWDZ33HXC).
 
 ## Crash Reporting
 
@@ -354,7 +354,7 @@ In the SDK, all view-related functionality can be browsed from the returned inte
 Countly.Instance.Views
 ```
 
-To review the resulting data from view tracking, open the dashboard and go to `Analytics > Views`. For more information on using view tracking data to its fullest potential, click [here](https://support.count.ly/hc/en-us/articles/4431589003545-Analytics#h_01HAWAJ8QP89XMBYDBPWBPQ14C) (Countly 26.01 and earlier) [here](https://support.countly.com/hc/en-us/articles/30020293856156) (Countly 27.0 and later).
+To review the resulting data from view tracking, open the dashboard and go to `Analytics > Views`. For more information on using view tracking data to its fullest potential, click [here](https://support.countly.com/hc/en-us/articles/4431589003545-Analytics#h_01HAWAJ8QP89XMBYDBPWBPQ14C) (Countly 26.01 and earlier) [here](https://support.countly.com/hc/en-us/articles/30020293856156) (Countly 27.0 and later).
 
 ### Manual View Recording
 
@@ -652,7 +652,7 @@ Note that SDK doesn't support Deep linking, Data only push, and Rich push notifi
 
 The Countly server needs an FCM server key to send notifications through FCM.
 
-To set it up, refer to [Android documentation](https://support.count.ly/hc/en-us/articles/360037754031-Android-SDK#getting-fcm-credentials) and follow the following steps:
+To set it up, refer to [Android documentation](https://support.countly.com/hc/en-us/articles/360037754031#h_01HNF9WBDTWYNW05YZ9M5X6HNN) and follow the following steps:
 
 1. Download google-services.json from [Firebase console.](https://console.firebase.google.com/)
 2. Create google-services.xml from google-services.json. You can use an online converter [here](https://dandar3.github.io/android/google-services-json-to-xml.html).
@@ -660,13 +660,13 @@ To set it up, refer to [Android documentation](https://support.count.ly/hc/en-us
 
 **iOS**
 
-The Countly server needs the APNs Auth Key to send notifications. To get the APNs Auth Key and upload it to the County Server, for further information refer to [iOS Documentation.](https://support.count.ly/hc/en-us/articles/360037753511-iOS-watchOS-tvOS-macOS#setting-up-apns-authentication)
+The Countly server needs the APNs Auth Key to send notifications. To get the APNs Auth Key and upload it to the County Server, for further information refer to [iOS Documentation.](https://support.countly.com/hc/en-us/articles/360037753511#h_01HAVHW0RQGBSB4VVFJMK2EB8K)
 
 To set up push for iOS, follow the next two steps:
 
 1. In Unity, go to **Player Settings.** In the **Other Settings** section, add the **"COUNTLY_ENABLE_IOS_PUSH"** symbol in **Scripting Define Symbols.![Screenshot_2020-10-27_at_4.07.16_PM.png](https://support.countly.com/hc/article_attachments/23004376504345)**
 
-2. After exporting the **iOS** project, open the project in **Xcode**, and add **Push Notifications** Capability. For further information regarding iOS app configuring refer to [iOS Documentation.](https://support.count.ly/hc/en-us/articles/360037753511-iOS-watchOS-tvOS-macOS#configuring-ios-app)
+2. After exporting the **iOS** project, open the project in **Xcode**, and add **Push Notifications** Capability. For further information regarding iOS app configuring refer to [iOS Documentation.](https://support.countly.com/hc/en-us/articles/360037753511#h_01HAVHW0RQD3WBN560GAKTB77T)
 
 ### Enabling Push
 
@@ -884,7 +884,7 @@ If consent is required, recording Star Rating requires`StarRating`consent. If co
 
 User Profiles is a tool for identifying users, their devices, event timelines, and application crash information. It may contain any information you collect or that is collected automatically by the Countly SDK.
 
-You may send user-related information to Countly and let the Countly Dashboard show and segment this data. You may also send a notification to a group of users. For more information about User Profiles, review [this documentation](https://support.count.ly/hc/en-us/articles/4403281285913-User-Profiles)
+You may send user-related information to Countly and let the Countly Dashboard show and segment this data. You may also send a notification to a group of users. For more information about User Profiles, review [this documentation](https://support.countly.com/hc/en-us/articles/4403281285913-User-Profiles)
 
 ### Setting User Properties
 
@@ -1004,14 +1004,14 @@ Example usage would be:
 
 ```csharp
 // Set User Picture with SetProperty method
-    Countly.Instance.UserProfile.SetProperty("picture", "https://ExamplePictureUrl.org/geniuses/Richard_Garfield.jpg");
+    Countly.Instance.UserProfile.SetProperty("picture", "https://ExamplePictureUrl.org/geniuses/Ada_Lovelace.jpg");
     // Send recorded value to the server manually if needed
     Countly.Instance.UserProfile.Save();
 
     //Create a dictionary that contains picture URL data
     Dictionary<string, object> userProperties = new Dictionary<string, object>
     {
-      { "picture", "https://ExamplePictureUrl.org/geniuses/Marshall_Mathers.jpg" }
+      { "picture", "https://ExamplePictureUrl.org/geniuses/Alan_Turing.jpg" }
     };
     // Set the user profile picture using the SetProperties method
     Countly.Instance.UserProfile.SetProperties(userProperties);
@@ -1309,7 +1309,7 @@ customMetric.Add("customMetric", "CustomValue");
 configuration.SetMetricOverride(customMetric);
 ```
 
-For more information about metric keys, you can refer [here](https://support.count.ly/hc/en-us/articles/9290669873305-A-deeper-look-at-SDK-concepts#h_01HABT18WWYQ2QYPZY3GHZBA9B) for a comprehensive list and descriptions of available metrics.
+For more information about metric keys, you can refer [here](https://support.countly.com/hc/en-us/articles/9290669873305-A-deeper-look-at-SDK-concepts#h_01HABT18WWYQ2QYPZY3GHZBA9B) for a comprehensive list and descriptions of available metrics.
 
 ### Setting Event Queue Threshold
 
@@ -1368,7 +1368,7 @@ Doing it this way, will not merge the previously acquired data with the new id.
 
 ### What Information is Collected by the SDK
 
-The following description mentions data that is collected by SDK to perform their functions and implement the required features. Before any of it is sent to the server, it is stored locally. For further information please have a look [here](https://support.count.ly/hc/en-us/articles/9290669873305-A-deeper-look-at-SDK-concepts#h_01HJ5MD0WB97PA9Z04NG2G0AKC).
+The following description mentions data that is collected by SDK to perform their functions and implement the required features. Before any of it is sent to the server, it is stored locally. For further information please have a look [here](https://support.countly.com/hc/en-us/articles/9290669873305-A-deeper-look-at-SDK-concepts#h_01HJ5MD0WB97PA9Z04NG2G0AKC).
 
 - When generating a device ID, if no custom ID is provided, the SDK will use:
 

@@ -3,7 +3,7 @@ title: "Privacy and Security"
 id: 21791284726428
 url: https://support.countly.com/hc/en-us/articles/21791284726428-Privacy-and-Security
 section: "Quick Access"
-edited_at: 2026-11-30T08:56:56Z
+edited_at: 2026-11-30T13:08:43Z
 ---
 
 # Privacy and Security
@@ -563,7 +563,7 @@ If you want to learn more about the feature integration and settings, have a loo
 
 **For Windows:**
 
-- [Security and Privacy](https://support.countly.com/hc/en-us/articles/360037754691#h_01K0EMFX4RGV1HY01J8YTNVDTK)
+- [Security and Privacy](https://support.countly.com/hc/en-us/articles/360037754691#h_01KZZGGJWVCGXT49VKT38HFSBD)
 
 **For Unity:**
 

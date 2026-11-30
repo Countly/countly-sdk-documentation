@@ -3,7 +3,7 @@ title: "SDK Hub Introduction"
 id: 21824325274524
 url: https://support.countly.com/hc/en-us/articles/21824325274524-SDK-Hub-Introduction
 section: "SDK Hub"
-edited_at: 2026-11-12T08:56:29Z
+edited_at: 2026-11-30T13:08:45Z
 ---
 
 # SDK Hub Introduction
@@ -82,7 +82,8 @@ Includes information about how SDKs really work, implementation details and cust
 
 A primer on features that needs both server and SDK collaboration:
 
-- [SDK Behavior Settings](https://support.countly.com/hc/en-us/articles/19555307446812)
+- [SDK Behavior Settings](https://support.countly.com/hc/en-us/articles/30459276723353)
+- [SDK Behavior Settings](https://support.countly.com/hc/en-us/articles/30329437229596)
 - [How to Set Up A/B Testing](https://support.countly.com/hc/en-us/articles/22537294124444)
 - [Integrating Journeys](https://support.countly.com/hc/en-us/articles/18995770340380)
 - [Integrating Push Notifications](https://support.countly.com/hc/en-us/articles/26328315198620)

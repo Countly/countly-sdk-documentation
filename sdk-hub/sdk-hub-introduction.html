@@ -180,7 +180,12 @@
     </div>
   </a>
 </div><h1 id="h_01K337XW5G0SB1ZC1JXME7YYJJ">Integration Guides</h1><p>A primer on features that needs both server and SDK collaboration:</p><div class="card-grid">
-  <a href="https://support.countly.com/hc/en-us/articles/19555307446812" class="card-link" target="_blank" rel="noopener noreferrer">
+  <a href="https://support.countly.com/hc/en-us/articles/30459276723353" class="card-link cv-until-26.01" target="_blank" rel="noopener noreferrer">
+    <div class="card">
+      <div class="card-icon"><em class="fa-solid fa-sliders"></em></div>
+      <p class="card-text">SDK Behavior Settings</p>
+    </div>
+  </a> <a href="https://support.countly.com/hc/en-us/articles/30329437229596" class="card-link cv-since-27.0" target="_blank" rel="noopener noreferrer">
     <div class="card">
       <div class="card-icon"><em class="fa-solid fa-sliders"></em></div>
       <p class="card-text">SDK Behavior Settings</p>
@@ -216,4 +221,14 @@
       <p class="card-text">Setting Up Feedback Widgets</p>
     </div>
   </a>
-</div>
+</div><style>
+    /* Cards: keep the theme's look and the whole-card click target if the editor moves the link inside the card */
+    .card-grid > .card { flex: 1 1 calc(50% - 16px); max-width: calc(50% - 16px); box-sizing: border-box; position: relative; }
+    .card-grid.three-cols > .card { flex: 1 1 calc(33.333% - 16px); max-width: calc(33.333% - 16px); }
+    .card-icon a, .card-icon a:hover, .card-icon a:focus { color: inherit; text-decoration: none; }
+    .card-text a, .card-text a:hover, .card-text a:focus { color: var(--color-text-primary, #333); text-decoration: none; }
+    .card-text a::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; }
+    @media (max-width: 768px) {
+      .card-grid > .card { flex: 1 1 100%; max-width: 100%; }
+    }
+  </style>

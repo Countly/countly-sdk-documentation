@@ -3,7 +3,7 @@ title: "Integrate an SDK"
 id: 21624628336028
 url: https://support.countly.com/hc/en-us/articles/21624628336028-Integrate-an-SDK
 section: "Quick Access"
-edited_at: 2026-11-30T08:57:15Z
+edited_at: 2026-11-30T13:35:28Z
 ---
 
 # Integrate an SDK
@@ -50,13 +50,13 @@ cdn.jsdelivr.net/npm/countly-sdk-web@latest/lib/countly.js
 # latest minified
 cdn.jsdelivr.net/npm/countly-sdk-web@latest/lib/countly.min.js
       
-# 26.8.0 non minified
-cdn.jsdelivr.net/npm/countly-sdk-web@26.8.0/lib/countly.js
+# 26.8.1 non minified
+cdn.jsdelivr.net/npm/countly-sdk-web@26.8.1/lib/countly.js
 
-# 26.8.0 minified (JSDelivr or Cloudflare)
-cdn.jsdelivr.net/npm/countly-sdk-web@26.8.0/lib/countly.min.js 
+# 26.8.1 minified (JSDelivr or Cloudflare)
+cdn.jsdelivr.net/npm/countly-sdk-web@26.8.1/lib/countly.min.js 
 # or
-cdnjs.cloudflare.com/ajax/libs/countly-sdk-web/26.8.0/countly.min.js
+cdnjs.cloudflare.com/ajax/libs/countly-sdk-web/26.8.1/countly.min.js
 ```
 
 **Github**
@@ -292,30 +292,46 @@ This line, in the "**manifest.json**" file. After adding the line and saving it,
 
 For server-side tracking and for your Java projects you can use Countly Java SDK. Minimum supported target version is Java 8.
 
-Make sure MavenCentral repository is included in your project and add the dependency `build.gradle` like:
+Add the Countly Maven repository to the `dependencyResolutionManagement` block of your `settings.gradle` file, and keep `mavenCentral()`:
 
-```text
-buildscript {
+```java
+dependencyResolutionManagement {
   repositories {
     mavenCentral()
+    maven {
+      url = 'https://maven.countly.com'
+      content { includeGroupByRegex 'ly\\.count\\..*' }
+    }
   }
-}
-  
-dependencies {
-  implementation "ly.count.sdk:java:26.8.0"
 }
 ```
 
-Or as:
+Then add the Countly SDK dependency to your `build.gradle` file:
+
+```java
+dependencies {
+  implementation "ly.count.sdk:java:26.12.0"
+}
+```
+
+Or, for Maven, add the repository and the dependency to your `pom.xml` file:
 
 ```xml
+<repositories>
+  <repository>
+    <id>countly</id>
+    <url>https://maven.countly.com</url>
+  </repository>
+</repositories>
+
 <dependency>
   <groupId>ly.count.sdk</groupId>
   <artifactId>java</artifactId>
-  <version>26.8.0</version>
-  <type>pom</type>
+  <version>26.12.0</version>
 </dependency>
 ```
+
+Versions up to 26.8.0 are also available on Maven Central. For the Kotlin DSL, the JavaFX UI artifact, and more details, see the [Java SDK documentation](https://support.countly.com/hc/en-us/articles/360037813891#h_01HABV0K6BZ251ANK02RZK3Z5H).
 
 **For C++:**
 
@@ -353,7 +369,7 @@ cd build
 make
 ```
 
-In case you would also need to install the built library, check for more information [here](#additional-project-install-option).
+In case you would also need to install the built library, check for more information [here](https://support.countly.com/hc/en-us/articles/4416163384857#h_01HABV267WA5KC2F54SAK5YC1F).
 
 Build with the option `COUNTLY_BUILD_TESTS` and `COUNTLY_BUILD_SAMPLE`**ON** to build executables to run the tests and the sample app. Also set the `COUNTLY_USE_SQLITE`**ON** to use SQLite in your project.
 

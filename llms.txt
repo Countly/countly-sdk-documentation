@@ -1,0 +1,189 @@
+# Countly SDK documentation
+
+> The SDK documentation of the Countly help center (SDK Hub and SDK Archive) as Markdown, copied every day.
+
+Read the Markdown (`.md`) files. A page larger than 30 KB also has a folder of the same name with one file per section and a `README.md` that lists them. The help center is the source: https://support.countly.com/hc/en-us/sections/360007310512-SDK-Hub
+
+## SDK Hub
+
+- [Getting Started with SDKs](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/getting-started-with-sdks.md): 6 KB
+- [SDK Hub Introduction](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/sdk-hub-introduction.md): 4 KB
+
+## Quick Access
+
+- [Crash Tracking](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/quick-access/crash-tracking.md): 9 KB
+- [Event Tracking](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/quick-access/event-tracking.md): 6 KB
+- [Integrate an SDK](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/quick-access/integrate-an-sdk.md): 25 KB
+- [Interacting with Users](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/quick-access/interacting-with-users.md): 17 KB
+- [Privacy and Security](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/quick-access/privacy-and-security.md): 16 KB
+- [Remote Config and A/B Testing](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/quick-access/remote-config-and-a-b-testing.md): 9 KB
+- [Session and View Tracking](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/quick-access/session-and-view-tracking.md): 16 KB
+- [User Identification and Properties](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/quick-access/user-identification-and-properties.md): 17 KB
+
+## Integrating Features
+
+- [How to Set Up A/B Testing](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/integrating-features/how-to-set-up-a-b-testing.md): 4 KB
+- [How to Set Up Remote Config](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/integrating-features/how-to-set-up-remote-config.md): 10 KB
+- [Integrating Journeys](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/integrating-features/integrating-journeys.md): 11 KB
+- [Integrating Push Notifications](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/integrating-features/integrating-push-notifications.md): 41 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/integrating-features/integrating-push-notifications/README.md)
+- [Setting Up Feedback Widgets](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/integrating-features/setting-up-feedback-widgets.md): 6 KB
+
+## SDK Specs
+
+- [Android](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/sdk-specs/android.md): 172 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/sdk-specs/android/README.md)
+- [C++](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/sdk-specs/cpp.md): 39 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/sdk-specs/cpp/README.md)
+- [Dart](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/sdk-specs/dart.md): 19 KB
+- [Flutter](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/sdk-specs/flutter.md): 86 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/sdk-specs/flutter/README.md)
+- [GTM Template](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/sdk-specs/gtm-template.md): 8 KB
+- [HarmonyOS](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/sdk-specs/harmonyos.md): 37 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/sdk-specs/harmonyos/README.md)
+- [iOS, watchOS, tvOS & macOS](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/sdk-specs/ios-watchos-tvos-macos.md): 191 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/sdk-specs/ios-watchos-tvos-macos/README.md)
+- [Java](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/sdk-specs/java.md): 87 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/sdk-specs/java/README.md)
+- [NodeJS](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/sdk-specs/nodejs.md): 47 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/sdk-specs/nodejs/README.md)
+- [React Native (Bridge)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/sdk-specs/react-native-bridge.md): 70 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/sdk-specs/react-native-bridge/README.md)
+- [SDK Repos and Features](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/sdk-specs/sdk-repos-and-features.md): 6 KB
+- [Swift](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/sdk-specs/swift.md): 52 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/sdk-specs/swift/README.md)
+- [Unity](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/sdk-specs/unity.md): 60 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/sdk-specs/unity/README.md)
+- [Web analytics (JavaScript)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/sdk-specs/web-analytics-javascript.md): 138 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/sdk-specs/web-analytics-javascript/README.md)
+- [Windows](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/sdk-specs/windows.md): 65 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/sdk-specs/windows/README.md)
+
+## Advanced
+
+- [A Deeper Look at SDK Concepts](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/advanced/a-deeper-look-at-sdk-concepts.md): 71 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/advanced/a-deeper-look-at-sdk-concepts/README.md)
+- [SDK Development Guide](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/advanced/sdk-development-guide.md): 415 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/advanced/sdk-development-guide/README.md)
+
+## SDK Archive: 26.x versions
+
+- [Android (26.1)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/26/android-26-1.md): 149 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/26/android-26-1/README.md)
+- [C++ (26.1)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/26/cpp-26-1.md): 32 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/26/cpp-26-1/README.md)
+- [iOS, watchOS, tvOS & macOS (26.1)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/26/ios-watchos-tvos-macos-26-1.md): 179 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/26/ios-watchos-tvos-macos-26-1/README.md)
+- [Java (26.8)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/26/java-26-8.md): 70 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/26/java-26-8/README.md)
+- [Web analytics (JavaScript) (26.1.X)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/26/web-analytics-javascript-26-1-x.md): 105 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/26/web-analytics-javascript-26-1-x/README.md)
+
+## SDK Archive: 25.x versions
+
+- [Android (25.1)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/25/android-25-1.md): 136 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/25/android-25-1/README.md)
+- [Android (25.4)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/25/android-25-4.md): 140 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/25/android-25-4/README.md)
+- [Flutter (25.1)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/25/flutter-25-1.md): 82 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/25/flutter-25-1/README.md)
+- [Flutter (25.4)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/25/flutter-25-4.md): 86 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/25/flutter-25-4/README.md)
+- [iOS, watchOS, tvOS & macOS (25.1)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/25/ios-watchos-tvos-macos-25-1.md): 162 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/25/ios-watchos-tvos-macos-25-1/README.md)
+- [iOS, watchOS, tvOS & macOS (25.4)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/25/ios-watchos-tvos-macos-25-4.md): 166 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/25/ios-watchos-tvos-macos-25-4/README.md)
+- [React Native (Bridge) (25.1.X)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/25/react-native-bridge-25-1-x.md): 64 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/25/react-native-bridge-25-1-x/README.md)
+- [React Native (Bridge) (25.4)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/25/react-native-bridge-25-4.md): 70 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/25/react-native-bridge-25-4/README.md)
+- [Web analytics (JavaScript) (25.1.X)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/25/web-analytics-javascript-25-1-x.md): 103 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/25/web-analytics-javascript-25-1-x/README.md)
+- [Web analytics (JavaScript) (25.4.X)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/25/web-analytics-javascript-25-4-x.md): 105 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/25/web-analytics-javascript-25-4-x/README.md)
+- [Windows (25.4)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/25/windows-25-4.md): 52 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/25/windows-25-4/README.md)
+
+## SDK Archive: 24.x versions
+
+- [Android (24.1)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/24/android-24-1.md): 122 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/24/android-24-1/README.md)
+- [Android (24.4)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/24/android-24-4.md): 127 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/24/android-24-4/README.md)
+- [Android (24.7)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/24/android-24-7.md): 135 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/24/android-24-7/README.md)
+- [Flutter (24.1.X)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/24/flutter-24-1-x.md): 75 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/24/flutter-24-1-x/README.md)
+- [Flutter (24.11)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/24/flutter-24-11.md): 82 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/24/flutter-24-11/README.md)
+- [Flutter (24.4)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/24/flutter-24-4.md): 77 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/24/flutter-24-4/README.md)
+- [Flutter (24.7)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/24/flutter-24-7.md): 78 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/24/flutter-24-7/README.md)
+- [iOS, watchOS, tvOS & macOS (24.1.X)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/24/ios-watchos-tvos-macos-24-1-x.md): 148 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/24/ios-watchos-tvos-macos-24-1-x/README.md)
+- [iOS, watchOS, tvOS & macOS (24.4)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/24/ios-watchos-tvos-macos-24-4.md): 154 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/24/ios-watchos-tvos-macos-24-4/README.md)
+- [iOS, watchOS, tvOS & macOS (24.7)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/24/ios-watchos-tvos-macos-24-7.md): 161 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/24/ios-watchos-tvos-macos-24-7/README.md)
+- [Java (24.1)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/24/java-24-1.md): 61 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/24/java-24-1/README.md)
+- [NodeJS (24.10.X)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/24/nodejs-24-10-x.md): 31 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/24/nodejs-24-10-x/README.md)
+- [React Native (Bridge) (24.4.X)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/24/react-native-bridge-24-4-x.md): 64 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/24/react-native-bridge-24-4-x/README.md)
+- [Web analytics (JavaScript) (24.11.X)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/24/web-analytics-javascript-24-11-x.md): 101 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/24/web-analytics-javascript-24-11-x/README.md)
+- [Web analytics (JavaScript) (24.4.X)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/24/web-analytics-javascript-24-4-x.md): 99 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/24/web-analytics-javascript-24-4-x/README.md)
+- [Windows (24.1)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/24/windows-24-1.md): 50 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/24/windows-24-1/README.md)
+
+## SDK Archive: 23.x versions
+
+- [Android (23.06)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/23/android-23-06.md): 117 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/23/android-23-06/README.md)
+- [Android (23.12)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/23/android-23-12.md): 122 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/23/android-23-12/README.md)
+- [Android (23.8)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/23/android-23-8.md): 122 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/23/android-23-8/README.md)
+- [C++ (23.2)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/23/cpp-23-2.md): 27 KB
+- [Flutter (23.12)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/23/flutter-23-12.md): 73 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/23/flutter-23-12/README.md)
+- [Flutter (23.2)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/23/flutter-23-2.md): 56 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/23/flutter-23-2/README.md)
+- [Flutter (23.6)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/23/flutter-23-6.md): 64 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/23/flutter-23-6/README.md)
+- [Flutter (23.8)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/23/flutter-23-8.md): 72 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/23/flutter-23-8/README.md)
+- [iOS, watchOS, tvOS & macOS (23.06)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/23/ios-watchos-tvos-macos-23-06.md): 138 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/23/ios-watchos-tvos-macos-23-06/README.md)
+- [iOS, watchOS, tvOS & macOS (23.12.1)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/23/ios-watchos-tvos-macos-23-12-1.md): 144 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/23/ios-watchos-tvos-macos-23-12-1/README.md)
+- [iOS, watchOS, tvOS & macOS (23.8)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/23/ios-watchos-tvos-macos-23-8.md): 143 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/23/ios-watchos-tvos-macos-23-8/README.md)
+- [Java (23.10)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/23/java-23-10.md): 50 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/23/java-23-10/README.md)
+- [Java (23.8)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/23/java-23-8.md): 34 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/23/java-23-8/README.md)
+- [React Native (Bridge) (23.02.X)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/23/react-native-bridge-23-02-x.md): 60 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/23/react-native-bridge-23-02-x/README.md)
+- [React Native (Bridge) (23.10)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/23/react-native-bridge-23-10.md): 63 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/23/react-native-bridge-23-10/README.md)
+- [React Native (Bridge) (23.12)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/23/react-native-bridge-23-12.md): 63 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/23/react-native-bridge-23-12/README.md)
+- [React Native (Bridge) (23.8.X)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/23/react-native-bridge-23-8-x.md): 62 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/23/react-native-bridge-23-8-x/README.md)
+- [Unity 23.12](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/23/unity-23-12.md): 48 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/23/unity-23-12/README.md)
+- [Unity(23.06)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/23/unity-23-06.md): 47 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/23/unity-23-06/README.md)
+- [Web analytics (23.12.X)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/23/web-analytics-23-12-x.md): 102 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/23/web-analytics-23-12-x/README.md)
+- [Web analytics (JavaScript) (23.2.X)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/23/web-analytics-javascript-23-2-x.md): 100 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/23/web-analytics-javascript-23-2-x/README.md)
+- [Web analytics (JavaScript) (23.6.X)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/23/web-analytics-javascript-23-6-x.md): 100 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/23/web-analytics-javascript-23-6-x/README.md)
+- [Windows (23.02)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/23/windows-23-02.md): 28 KB
+- [Windows (23.12)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/23/windows-23-12.md): 31 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/23/windows-23-12/README.md)
+
+## SDK Archive: 22.x versions
+
+- [Android (22.02)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/22/android-22-02.md): 97 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/22/android-22-02/README.md)
+- [Android (22.06)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/22/android-22-06.md): 106 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/22/android-22-06/README.md)
+- [Android (22.09)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/22/android-22-09.md): 110 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/22/android-22-09/README.md)
+- [C++ (22.02.X)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/22/cpp-22-02-x.md): 17 KB
+- [C++ (22.06.X)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/22/cpp-22-06-x.md): 21 KB
+- [C++ (22.09)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/22/cpp-22-09.md): 24 KB
+- [Flutter  (22.02.0)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/22/flutter-22-02-0.md): 56 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/22/flutter-22-02-0/README.md)
+- [Flutter (22.09.0)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/22/flutter-22-09-0.md): 56 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/22/flutter-22-09-0/README.md)
+- [iOS, watchOS, tvOS & macOS (22.06.0)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/22/ios-watchos-tvos-macos-22-06-0.md): 122 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/22/ios-watchos-tvos-macos-22-06-0/README.md)
+- [iOS, watchOS, tvOS & macOS (22.09.0)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/22/ios-watchos-tvos-macos-22-09-0.md): 128 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/22/ios-watchos-tvos-macos-22-09-0/README.md)
+- [Java (22.09)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/22/java-22-09.md): 28 KB
+- [NodeJS (22.02.0)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/22/nodejs-22-02-0.md): 18 KB
+- [NodeJS (22.06)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/22/nodejs-22-06.md): 25 KB
+- [React Native (Bridge) (22.02)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/22/react-native-bridge-22-02.md): 53 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/22/react-native-bridge-22-02/README.md)
+- [React Native (Bridge) (22.06)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/22/react-native-bridge-22-06.md): 55 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/22/react-native-bridge-22-06/README.md)
+- [Unity (22.02.0)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/22/unity-22-02-0.md): 46 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/22/unity-22-02-0/README.md)
+- [Unity (22.06)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/22/unity-22-06.md): 48 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/22/unity-22-06/README.md)
+- [Web analytics (JavaScript) (22.02.X)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/22/web-analytics-javascript-22-02-x.md): 85 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/22/web-analytics-javascript-22-02-x/README.md)
+- [Web analytics (JavaScript) (22.06)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/22/web-analytics-javascript-22-06.md): 99 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/22/web-analytics-javascript-22-06/README.md)
+- [Windows (22.02.0)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/22/windows-22-02-0.md): 26 KB
+- [Windows (22.06)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/22/windows-22-06.md): 28 KB
+
+## SDK Archive: 21.x versions
+
+- [Android (21.11)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/21/android-21-11.md): 96 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/21/android-21-11/README.md)
+- [C++ (21.11.X)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/21/cpp-21-11-x.md): 15 KB
+- [Flutter (21.11.0)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/21/flutter-21-11-0.md): 54 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/21/flutter-21-11-0/README.md)
+- [iOS, watchOS, tvOS & macOS (21.11.0)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/21/ios-watchos-tvos-macos-21-11-0.md): 119 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/21/ios-watchos-tvos-macos-21-11-0/README.md)
+- [NodeJS (21.11.0)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/21/nodejs-21-11-0.md): 18 KB
+- [React Native (Bridge) (21.11)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/21/react-native-bridge-21-11.md): 48 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/21/react-native-bridge-21-11/README.md)
+- [Unity 21.11.0](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/21/unity-21-11-0.md): 45 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/21/unity-21-11-0/README.md)
+- [Web analytics (JavaScript) (21.11.X)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/21/web-analytics-javascript-21-11-x.md): 74 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/21/web-analytics-javascript-21-11-x/README.md)
+- [Windows (21.11.X)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/21/windows-21-11-x.md): 24 KB
+
+## SDK Archive: 20.x versions
+
+- [Android (20.04)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/20/android-20-04.md): 91 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/20/android-20-04/README.md)
+- [Android (20.11)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/20/android-20-11.md): 97 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/20/android-20-11/README.md)
+- [Flutter (20.04.2)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/20/flutter-20-04-2.md): 32 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/20/flutter-20-04-2/README.md)
+- [Flutter (20.11.0)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/20/flutter-20-11-0.md): 46 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/20/flutter-20-11-0/README.md)
+- [iOS, watchOS, tvOS & macOS (20.04.3)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/20/ios-watchos-tvos-macos-20-04-3.md): 100 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/20/ios-watchos-tvos-macos-20-04-3/README.md)
+- [iOS, watchOS, tvOS & macOS (20.11.0)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/20/ios-watchos-tvos-macos-20-11-0.md): 104 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/20/ios-watchos-tvos-macos-20-11-0/README.md)
+- [iOS, watchOS, tvOS & macOS (20.11.3)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/20/ios-watchos-tvos-macos-20-11-3.md): 118 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/20/ios-watchos-tvos-macos-20-11-3/README.md)
+- [Java (20.11)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/20/java-20-11.md): 27 KB
+- [NodeJS (20.11)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/20/nodejs-20-11.md): 14 KB
+- [React Native (Bridge) (20.04)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/20/react-native-bridge-20-04.md): 38 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/20/react-native-bridge-20-04/README.md)
+- [React Native (Bridge) (20.11)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/20/react-native-bridge-20-11.md): 46 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/20/react-native-bridge-20-11/README.md)
+- [Unity 20.11.1](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/20/unity-20-11-1.md): 22 KB
+- [Unity 20.11.5](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/20/unity-20-11-5.md): 42 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/20/unity-20-11-5/README.md)
+- [Web analytics (JavaScript) (20.04)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/20/web-analytics-javascript-20-04.md): 59 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/20/web-analytics-javascript-20-04/README.md)
+- [Web analytics (JavaScript) (20.11)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/20/web-analytics-javascript-20-11.md): 63 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/20/web-analytics-javascript-20-11/README.md)
+- [Windows (20.05)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/20/windows-20-05.md): 18 KB
+- [Windows (20.11.0)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/20/windows-20-11-0.md): 21 KB
+
+## SDK Archive: 19.x versions
+
+- [Android SDK (19.02)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/19/android-sdk-19-02.md): 66 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/19/android-sdk-19-02/README.md)
+- [Android SDK (19.09)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/19/android-sdk-19-09.md): 62 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/19/android-sdk-19-09/README.md)
+- [Java (19.09)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/19/java-19-09.md): 8 KB
+
+## SDK Archive: legacy SDKs
+
+- [Cocos2d-x](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/legacy/cocos2d-x.md): 12 KB
+- [Xamarin (Android)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/legacy/xamarin-android.md): 48 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/legacy/xamarin-android/README.md)
+- [Xamarin.Forms (iOS)](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/legacy/xamarin-forms-ios.md): 23 KB
+- [Xamarin.iOS](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/legacy/xamarin-ios.md): 32 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/archive/legacy/xamarin-ios/README.md)

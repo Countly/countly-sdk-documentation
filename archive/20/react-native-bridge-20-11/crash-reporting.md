@@ -1,0 +1,140 @@
+---
+title: "React Native (Bridge) (20.11) > Crash reporting"
+id: 6505713479577
+url: https://support.countly.com/hc/en-us/articles/6505713479577-React-Native-Bridge-20-11
+section: "SDK Archive"
+edited_at: 2023-09-28T19:44:15Z
+page: ../react-native-bridge-20-11.md
+---
+
+## Crash reporting
+
+The Countly SDK has the ability to collect [crash reports](http://resources.count.ly/docs/introduction-to-crash-reporting-and-analytics), which you may examine and resolve later on the server.
+
+### Automatic crash handling
+
+With this feature, the Countly SDK will generate a crash report if your application crashes due to an exception and send it to the Countly server for further inspection.
+
+If a crash report cannot be delivered to the server (e.g., no internet connection, unavailable server, etc.), then the SDK stores the crash report locally in order to try again at a later time.
+
+You will need to call the following method before calling `init` in order to activate automatic crash reporting.
+
+```javascript
+// Using Countly crash reports
+Countly.enableCrashReporting();
+Countly.init(...);
+```
+
+### Automatic crash report segmentation
+
+You may add a key/value segment to crash reports. For example, you could set which specific library or framework version you used in your app. You may then figure out if there is any correlation between the specific library or another segment and the crash reports.
+
+Use the following function for this purpose:
+
+```javascript
+var segment = {"Key": "Value"};
+Countly.setCustomCrashSegments(segment);
+```
+
+### Handled exceptions
+
+You might catch an exception or similar error during your app’s runtime.
+
+You may also log these handled exceptions to monitor how and when they are happening with the following command:
+
+```javascript
+Countly.logException(stack, nonfatal, customSegments);
+```
+
+The method `logException`takes a string for the stack trace, a boolean flag indicating if the crash is considered fatal or not, and a segments dictionary to add additional data to your crash report.
+
+Below are some examples that how to log handled/nonfatal and unhandled/fatal exceptions manually.
+
+**1. Manually report handled exception**
+
+```javascript
+Countly.logException("STACK_TRACE_STRING", true);
+```
+
+**2. Manually report handled exception with segmentation**
+
+```javascript
+Countly.logException("STACK_TRACE_STRING", true, {"_facebook_version": "0.0.1"});
+```
+
+**3. Manually report fatal exception**
+
+```javascript
+Countly.logException("STACK_TRACE_STRING", false);
+```
+
+**4. Manually report fatal exception with segmentation**
+
+```javascript
+Countly.logException("STACK_TRACE_STRING", false, {"_facebook_version": "0.0.1"});
+```
+
+### Crash breadcrumbs
+
+Throughout your app you can leave crash breadcrumbs which would describe previous steps that were taken in your app before the crash. After a crash happens, they will be sent together with the crash report.
+
+Following the command adds crash breadcrumb:
+
+```javascript
+Countly.addCrashLog(String record)
+```
+
+### Native C++ Crash Reporting
+
+If you have C++ libraries in your React Native Android app, the React Native Bridge SDK allows you to record possible crashes in your Countly server by integrating the `sdk-native`developed within our [Android SDK](https://github.com/Countly/countly-sdk-android). Find more information [here](https://support.count.ly/hc/en-us/articles/360037754031-Android-SDK#native-c-crash-reporting).
+
+As this feature is optional, you will need to do some changes in your react native android project files in order to make it available.
+
+Go to `YOUR_REACT_NATIVE_PROJECT_PATH/android/app/build.gradle`and add the package dependency (please change the `LATEST_VERSION` below by checking our Maven [page](https://bintray.com/countly/maven/sdk-native), currently 20.11.6):
+
+```bash
+dependencies {
+    implementation 'ly.count.android:sdk-native:LATEST_VERSION'    
+}
+```
+
+Then call `Countly.initNative()` method as early as possible in your react native android project to be able to catch setup time crashes, it should be preferably in the "onCreate" callback of the Application class.
+
+You may find `MainApplication.java` at this path:
+
+`YOUR_REACT_NATIVE_PROJECT_PATH/android/app/src/main/java/com/PROJECT_NAME`
+
+```
+// import this in your Application class
+import ly.count.android.sdknative.CountlyNative; 
+
+// call this function in "onCreate" callback of Application class
+CountlyNative.initNative(getApplicationContext());
+```
+
+`getApplicationContext()` is needed to determine a storage place for minidump files.
+
+Sending crash dump files to the server will be taken care of by the SDK during the next app initialization. We also provide a Gradle plugin that automatically uploads symbol files to your server (these are needed for the symbolication of crash dumps). Integrate it into your React Native project as explained in the relevant Android documentation [page](https://support.count.ly/hc/en-us/articles/360037754031-Android#native-c-crash-reporting).
+
+This is what the debug logs will look like if you use this feature:
+
+```text
+$ adb logcat -s Countly:V countly_breakpad_cpp:V
+
+# when Countly.initNative() is called 
+
+D/countly_breakpad_cpp(123): breakpad initialize succeeded. dump files will be saved at /Countly/CrashDumps
+
+# when a crash occurs (you may trigger one by Countly.testCrash())
+
+D/countly_breakpad_cpp(123): DumpCallback started
+D/countly_breakpad_cpp(123): DumpCallback ==> succeeded path=/Countly/CrashDumps/30f6d9b8-b3b2-1553-2efe0ba2-36588990.dmp
+
+# when app is run again after the crash 
+
+D/Countly (124): Initializing...
+D/Countly (124): Checking for native crash dumps
+D/Countly (124): Native crash folder exists, checking for dumps
+D/Countly (124): Crash dump folder contains [1] files
+D/Countly (124): Recording native crash dump: [30f6d9b8-b3b2-1553-2efe0ba2-36588990.dmp]
+```
