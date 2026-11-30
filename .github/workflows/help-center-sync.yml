@@ -1,7 +1,8 @@
 name: Help center sync
 
 # Once a day, copies the public help-center SDK Hub and SDK Archive articles into sdk-hub/ and archive/,
-# as Markdown (.md) and as the help center's HTML (.html), and opens (or updates) one pull request when an
+# as Markdown (.md) and as the help center's HTML (.html), divides the Markdown pages larger than 30 KB into
+# parts, writes llms.txt and tools/article-paths.json, and opens (or updates) one pull request when an
 # article changed. Opening the pull request needs the repository setting "Allow GitHub Actions to create
 # and approve pull requests".
 
@@ -52,14 +53,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -z "$(git status --porcelain -- sdk-hub archive)" ]; then
+          if [ -z "$(git status --porcelain -- sdk-hub archive llms.txt tools/article-paths.json)" ]; then
             echo "The help center has no change."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$BRANCH"
-          git add -A -- sdk-hub archive
+          git add -A -- sdk-hub archive llms.txt tools/article-paths.json
           git commit -q -m "chore: sync from the help center"
           git push --force origin "HEAD:refs/heads/$BRANCH"
           {
