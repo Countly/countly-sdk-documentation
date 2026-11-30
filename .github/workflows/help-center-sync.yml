@@ -1,8 +1,9 @@
 name: Help center sync
 
 # Once a day, copies the public help-center SDK Hub and SDK Archive articles into sdk-hub/ and archive/,
-# and opens (or updates) one pull request when an article changed. Opening the pull request needs the
-# repository setting "Allow GitHub Actions to create and approve pull requests".
+# as Markdown (.md) and as the help center's HTML (.html), and opens (or updates) one pull request when an
+# article changed. Opening the pull request needs the repository setting "Allow GitHub Actions to create
+# and approve pull requests".
 
 on:
   schedule:
