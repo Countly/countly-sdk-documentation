@@ -6,316 +6,547 @@ section: "SDK Archive"
 edited_at: 2024-08-08T12:31:07Z
 ---
 
-<p><span>This document will guide you through the process of Countly SDK installation and it applies to version 23.12.x</span></p>
-<p>You can download the latest release from <a href="https://github.com/Countly/countly-sdk-unity/releases/" target="_self" rel="undefined">GitHub</a>.</p>
-<div class="callout callout--info">
-<p>Click <a href="https://support.count.ly/hc/en-us/articles/360037236571-Downloading-and-Installing-SDKs#h_01H9QCP8G8GY2M2KEKK3CSKY3F" target="_self" rel="undefined">here, </a>to access the documentation for older SDK versions.</p>
-</div>
-<p>The SDK requires the .NET profile to be at least ".NET 4.x" (".NET Framework " or ".NET Standard 2.1" are acceptable targets)</p>
-<p>The SDK is validated against the following platforms: Android, iOS, Windows, UWP, Linux, and Mac OSX. The SDK is also validated against the following LTS versions: 2020.X, 2021.X, 2022.X, and 2023.X.</p>
-<p>To look at our sample application, download the sample project from <a href="http://github.com/countly/countly-sdk-unity" target="_self" rel="undefined">GitHub repo</a> and open the 'EntryPoint.unity' scene. 'EntryPoint.unity' located in 'Example' folder under Assets. There is also 'CountlyEntryPoint.cs' script in Example folder, and this script shows how most of the functionality can be used.</p>
-<h1 id="h_01HABTZ314WVHKW01D3RTT1RYX">Adding the SDK to the Project</h1>
-<p>Download the Unity package from <a href="https://github.com/Countly/countly-sdk-unity/releases" target="_blank" rel="noopener">GitHub</a> and import it into your project.</p>
-<p>To import the package (right click on <strong>Assets </strong>=&gt; <strong>Import Package </strong>=&gt; <strong>Custom Package </strong>=&gt; <strong>Path_To_Package</strong>) and leave all the files checked because we need to import all the files in the package.</p>
-<p class="wysiwyg-text-align-center"><img src="https://support.countly.com/hc/article_attachments/15318025953180" alt="Screenshot_2021-03-09_at_6.02.04_PM.png" width="435" height="719"></p>
-<p>This SDK uses the <strong>Newtonsoft Json</strong> package internally and it is required for the SDK to work.</p>
-<p><span data-preserver-spaces="true">Since Unity version 2020 this package is added to your project automatically by Unity. For versions before that, (2018 and 2019) you have to install this package in the project manually. </span></p>
-<p><span data-preserver-spaces="true">One way to do Install the </span><strong><span data-preserver-spaces="true">Newtonsoft Json </span></strong><span data-preserver-spaces="true">package would be to use the built-in package manager. You would go to </span><strong><span data-preserver-spaces="true">Windows </span></strong><span data-preserver-spaces="true">=&gt; </span><strong><span data-preserver-spaces="true">Package Manager</span></strong><span data-preserver-spaces="true">. In there you would see something like this:<img src="https://support.countly.com/hc/article_attachments/15318046521756" alt="image-newtonsoft.png"></span></p>
-<h1 id="h_01HABTZ3143Z9ZY3H02CEV868Z">SDK Integration</h1>
-<h2 id="h_01HABTZ314XCMNWWK698JR773J">Minimal Setup</h2>
-<p>Before you can use any functionality, you have to initiate the SDK. </p>
-<p>The shortest way to initiate the SDK is with this code snippet:</p>
-<pre><code class="!whitespace-pre hljs language-csharp">string appKey = "<span>COUNTLY_APP_KEY";</span>
-string serverUrl = "<span>COUNTLY_SERVER_URL"</span>;
+# Unity 23.12
 
-CountlyConfiguration config = <strong>new</strong> CountlyConfiguration(appKey, serverUrl);<br>Countly.Instance.Init(config);
-</code></pre>
-<p><span>In the </span><code>CountlyConfiguration</code><span> object, you provide appKey and your Countly server URL. Please check <a href="https://support.count.ly/hc/en-us/articles/900000908046-Getting-started-with-SDKs#h_01HABSX9KX44C9SF48WRPQNCP3">here</a> for more information on how to acquire your application key (APP_KEY) and server URL.</span></p>
-<div class="callout callout--info">
-<p>If you are in doubt about the correctness of your Countly SDK integration you can learn about the verification methods from <a href="https://support.count.ly/hc/en-us/articles/900000908046-Getting-started-with-SDKs#how-to-validate-your-countly-integration" target="blank">here</a>.</p>
-</div>
-<h2 id="h_01HABTZ314QNCDAQT0SC5NETCG" class="anchor-heading">SDK Data Storage</h2>
-<p>Countly SDK s<span>tore data that are meant for your app's use only, within an internal storage volume. If your game saves in external storage, SDK will store data within external storage. You may need to add permission to store data on an SD card. Please read the </span><a href="#require-app-permissions" target="_self" rel="undefined">Required app permissions</a> section for more information.</p>
-<p>SDK uses Preferences to keep track of application and user preferences and s<span>tore private, primitive data in key-value pairs. </span>Operational data is stored in<span><a href="https://www.iboxdb.com/" target="_self"> iBoxDB</a> database file, named 'db3.box'. <br></span></p>
-<p><span>The specific path where the database file would be stored is different for different platforms. To determine the specific path where the database is stored, you would look at the value returned by </span><span><code>Application.persistentDataPath</code>.</span></p>
-<div>
-<p><span>Following are the locations of the database file were used in our sample app:</span></p>
-<ul>
-<li><span><strong>Android: </strong>'/storage/emulated/0/Android/data/ly.count.demo/files/db3.box'</span></li>
-<li><span><strong>Linux: </strong>'home/&lt;username&gt;/.config/unity3d/Countly/CountlyDotNetSDK/db3.box'</span></li>
-<li>
-<span><strong>Windows: </strong></span>'C:/Users/&lt;username&gt;/AppData/LocalLow/Countly/CountlyDotNetSDK/db3.box'</li>
-<li>
-<strong>Mac OSX: </strong><span>'~/Library/Application Support/Countly/CountlyDotNetSDK/db3.box'</span>
-</li>
-<li>
-<span><strong>iOS: </strong>'/var/mobile/Containers/Data/Application/&lt;random-folder-name&gt;/Documents/db3.box'</span><span></span>
-</li>
-</ul>
-</div>
-<h2 id="require-app-permissions" class="anchor-heading">Required App Permissions</h2>
-<p>If you expect the game to be saved on an SD card or any other type of external storage, set <strong>Write Permission</strong> to 'External (SDCard). This can be found in your Android platform settings under 'Other Settings'.</p>
-<p>When configuring your app, make sure that it has permission to access the internet.</p>
-<h2 id="h_01HABTZ31446VPCP3M6Y0PWMNY">SDK Notes</h2>
-<p>To access the Countly Global Instance use the following code snippet:</p>
-<pre>Countly.Instance.</pre>
-<h1 id="enabling-logging" class="anchor-heading">SDK Logging / Debug Mode</h1>
-<p><span>The first thing you should do while integrating our SDK is enabling logging. If logging is enabled, then our SDK will print out debug messages about its internal state and encountered problems.</span></p>
-<p>Call <code>EnableLogging</code> on the config object to enable logging:</p>
-<pre><code class="!whitespace-pre hljs language-csharp">CountlyConfiguration config = new CountlyConfiguration(appKey, serverUrl)
-  .EnableLogging();</code></pre>
-<p>For more information on where to find the SDK logs you can check the documentation <a href="https://support.count.ly/hc/en-us/articles/900000908046-Getting-started-with-SDKs#finding-sdk-logs" target="blank">here</a>.</p>
-<h1 id="h_01HABTZ31464JJFMECCZEH8F4C" class="anchor-heading" tabindex="-1">Crash Reporting</h1>
-<p>The Countly SDK for Unity can collect <a href="http://resources.count.ly/docs/introduction-to-crash-reporting-and-analytics">Crash Reports</a>, which you may examine and resolve later on the server.</p>
-<p>In the SDK all crash-related functionalities can be browsed from the returned interface on:</p>
-<pre>countly.CrashReports.</pre>
-<h2 id="h_01HABTZ314AT5KAJCM51D304ZV">Automatic Crash Handling</h2>
-<p>The Unity SDK can automatically report uncaught exceptions/crashes in the application to the Countly server. This feature is enabled by default. In order to, stop reporting uncaught exceptions/crashes automatically, call<strong> DisableAutomaticCrashReporting()</strong><span>, </span><span>in the SDK configuration.</span></p>
-<h2 id="h_01HABTZ314W6CP02BBBHB6FBKJ" class="anchor-heading">Handled Exceptions</h2>
-<p><span>You might catch an exception or similar error during your app’s runtime.</span><span> You may also log these handled exceptions to monitor how and when they are happening. </span>To log exception use the following code snippet:</p>
-<pre><strong>await</strong> countly.CrashReports.SendCrashReportAsync(ex.Message, ex.StackTrace, null, false); </pre>
-<p>Here is the detail of the parameters:</p>
-<ul>
-<li>
-<strong>message -</strong> (<span>Mandatory</span>, string) a string that contains a detailed description of the exception.</li>
-<li>
-<strong>stackTrace -</strong> (<span>Mandatory, </span>string) a string that describes the contents of the call stack.</li>
-<li>
-<strong>segments - </strong>(Optional, IDictionary&lt;string, string&gt;) custom key/values to be reported.</li>
-<li>
-<strong>nonfatal -</strong>  (Optional, bool) set false if the error is fatal.</li>
-</ul>
-<p>Example:</p>
-<pre><strong>try </strong>{
-<strong>  throw</strong> <strong>new</strong> DivideByZeroException();
-} <strong>catch</strong> (Exception ex) {<br>  <strong>await</strong> countly.CrashReports.SendCrashReportAsync(ex.Message, ex.StackTrace);
-}</pre>
-<p class="anchor-heading">You can also send a segmentation with an exception.</p>
-<pre><code class="!whitespace-pre hljs language-csharp"><span>Dictionary&lt;string, object&gt; segmentation = <strong>new</strong> Dictionary&lt;string, object&gt;();<br>segmentation.Add("Action", "click");<br></span>
-<strong>try </strong>{<br><strong>  throw</strong> <strong>new</strong> DivideByZeroException();<br>} <strong>catch</strong> (Exception ex) {<br>  <strong>await</strong> countly.CrashReports.SendCrashReportAsync(ex.Message, ex.StackTrace, segmentation, true);<br>}</code></pre>
-<p><span>If you have handled an exception and it turns out to be fatal to your app, you may use the following calls:</span></p>
-<pre><strong>await</strong> countly.CrashReports.SendCrashReportAsync(ex.Message, ex.StackTrace, null, false); </pre>
-<pre><code class="!whitespace-pre hljs language-csharp"><span>Dictionary&lt;string, object&gt; segmentation = <strong>new</strong> Dictionary&lt;string, object&gt;();<br>segmentation.Add("Action", "click");<br></span></code><br><strong>await</strong> countly.CrashReports.SendCrashReportAsync(ex.Message, ex.StackTrace, segmentation, false);</pre>
-<h2 id="h_01HABTZ314FEB9WM3P718TVMHY" class="anchor-heading">Crash Breadcrumbs</h2>
-<p>Throughout your app, you can leave crash breadcrumbs. They are short logs<span> that </span>would describe the previous steps that were taken in your app before the crash. After a crash happens, they will be sent together with the crash report.</p>
-<p>The following command adds a crash breadcrumb:</p>
-<pre><code class="!whitespace-pre hljs language-csharp">countly.CrashReports.AddBreadcrumbs("breadcrumb");</code></pre>
-<h2 id="h_01HABTZ3140XGZJY6K0J169K5Q" class="anchor-heading">Consent</h2>
-<p>This feature uses <code>Crashes</code><span> consent. No additional crash logs will be recorded if consent is required and not given.</span></p>
-<h1 id="h_01HABTZ3149D9QF1CGYMK66JRV">Events</h1>
-<p><span style="font-weight: 400;">An </span><a href="http://resources.count.ly/docs/custom-events"><span style="font-weight: 400;">event</span></a><span style="font-weight: 400;"> is any type of action that you can send to a Countly instance, e.g. purchases, changed settings, view enabled, and so on, letting you get valuable information about your application.</span></p>
-<p>The Unity SDK helps record as many events as you want (you can set a threshold limit during initialization), and the system will send them automatically to the server once the threshold limit is reached. By default, Countly tracks only up to 100 events. However, this is also configurable.</p>
-<p>In the SDK, all event-related functionalities can be browsed from the returned interface on:</p>
-<pre>countly.Events.</pre>
-<p><span>There are a couple of values that can be set when recording an event. The main one is the <strong>key</strong> property which would be the identifier/name for that event.  For example, in case a user purchased an item in a game, you could create an event with the key 'purchase'.</span></p>
-<p><span>Optionally there are also other properties that you might want to set:</span></p>
-<ul>
-<li>
-<strong>count -</strong>  a whole numerical value that marks how many times this event has happened. The default value for that is <strong>1</strong>.</li>
-<li>
-<strong>sum -</strong> this value would be summed across all events in the dashboard. F<span>or example, in-app purchase events sum of purchased items. Its default value is <strong>0</strong>.</span>
-</li>
-<li>
-<strong>duration - </strong>used to record and track the duration of events. The default value is <strong>0</strong>.</li>
-<li>
-<strong>segments - </strong>a value where you can provide custom segmentation for your events to track additional information. It is a key and value map. The accepted data types for the value are <span style="font-weight: 400;">"String", "Integer", "Double", and "Boolean". All other types will be ignored.</span>
-</li>
-</ul>
-<h2 id="h_01HABTZ314FCF1V827B38D1TEA">Recording Events</h2>
-<p><span>Here is a quick way to </span><span style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;">record an event:</span></p>
-<pre><strong>public</strong> async Task RecordEventAsync(string key, IDictionary&lt;string, object&gt; segmentation = null, int? count = 1, double? sum = 0, double? duration = null);</pre>
-<p><span style="font-weight: 400;">Based on the example below of an event recording a <strong>purchase</strong>, h</span><span style="font-weight: 400;">ere is a quick summary of the information for each usage:</span></p>
-<ul>
-<li>Usage 1: how many times the <strong>purchase</strong> event occurred.</li>
-<li>Usage 2: how many times the <strong>purchase</strong> event occurred + the total amount of those purchases.</li>
-<li>Usage 3: how many times the <strong>purchase</strong> event occurred + <span style="font-weight: 400;">from which countries and application versions those purchases were made.</span>
-</li>
-<li>Usage 4: how many times the <strong>purchase</strong> event occurred + <span style="font-weight: 400;">the total amount, both of which are also available, segmented into countries and application versions.</span>
-</li>
-<li>Usage 5: how many times the <strong>purchase</strong> event occurred + <span style="font-weight: 400;">the total amount, both of which are also available, segmented by countries and application versions + the total duration of those events.</span>
-</li>
-</ul>
-<p><strong>1. Event key and count</strong></p>
-<pre><code class="!whitespace-pre hljs language-csharp"><strong>await</strong> countly.Events.RecordEventAsync(key: "purchase", count: 1);</code></pre>
-<p><strong>2. Event key, count, and sum</strong></p>
-<pre><code class="!whitespace-pre hljs language-csharp"><strong>await</strong> countly.Events.RecordEventAsync(key: "purchase", count: 1, sum: 0.99);</code></pre>
-<p><strong>3. Event key and count with segmentation(s)</strong></p>
-<pre><code class="!whitespace-pre hljs language-csharp">Dictionary&lt;string, object&gt; segmentation = new Dictionary&lt;string, object&gt;();<br>segmentation.Add("country", "Germany");<br>segmentation.Add("app_version", "1.0");<br>
-<strong>await</strong> countly.Events.RecordEventAsync(key: "<span>purchase</span>", segmentation: segmentation, count: 1);</code></pre>
-<p><strong>4. Event key, count, and sum with segmentation(s)</strong></p>
-<pre><code class="!whitespace-pre hljs language-csharp">Dictionary&lt;string, object&gt; segmentation = new Dictionary&lt;string, object&gt;();<br>segmentation.Add("country", "Germany");<br>segmentation.Add("app_version", "1.0");
+This document will guide you through the process of Countly SDK installation and it applies to version 23.12.x
 
-<strong>await</strong> countly.Events.RecordEventAsync(key: "<span>purchase</span>", segmentation: segmentation, count: 1, sum: 0.99);</code></pre>
-<p><strong>5. Event key, count, sum, and duration with segmentation(s)</strong></p>
-<pre><code class="!whitespace-pre hljs language-csharp">Dictionary&lt;string, object&gt; segmentation = new Dictionary&lt;string, object&gt;();<br>segmentation.Add("country", "Germany");<br>segmentation.Add("app_version", "1.0");
+You can download the latest release from [GitHub](https://github.com/Countly/countly-sdk-unity/releases/).
 
-<strong>await</strong> countly.Events.RecordEventAsync(key: "<span>purchase</span>", segmentation: segmentation, count: 1, sum: 0.99, duration: 60);<br></code></pre>
-<p><span style="font-weight: 400;">These are only a few examples of what you can do with Events. You may go beyond those examples and use country, app_version, game_level, time_of_day, and any other segmentation of your choice that will provide you with valuable insights.</span></p>
-<h2 id="h_01HABTZ314NDJQTBAS03YREYZ7">Timed Events</h2>
-<p><span>It's possible to create timed events by defining a start and a stop moment.</span></p>
-<pre><code class="java hljs">string eventName = <span class="hljs-string">"Some event"</span>;
+> [!NOTE]
+> Click [here,](https://support.count.ly/hc/en-us/articles/360037236571-Downloading-and-Installing-SDKs#h_01H9QCP8G8GY2M2KEKK3CSKY3F)to access the documentation for older SDK versions.
 
-<span class="hljs-comment">//start some event</span>
+The SDK requires the .NET profile to be at least ".NET 4.x" (".NET Framework " or ".NET Standard 2.1" are acceptable targets)
+
+The SDK is validated against the following platforms: Android, iOS, Windows, UWP, Linux, and Mac OSX. The SDK is also validated against the following LTS versions: 2020.X, 2021.X, 2022.X, and 2023.X.
+
+To look at our sample application, download the sample project from [GitHub repo](http://github.com/countly/countly-sdk-unity) and open the 'EntryPoint.unity' scene. 'EntryPoint.unity' located in 'Example' folder under Assets. There is also 'CountlyEntryPoint.cs' script in Example folder, and this script shows how most of the functionality can be used.
+
+## Adding the SDK to the Project
+
+Download the Unity package from [GitHub](https://github.com/Countly/countly-sdk-unity/releases) and import it into your project.
+
+To import the package (right click on **Assets** => **Import Package** => **Custom Package** => **Path_To_Package**) and leave all the files checked because we need to import all the files in the package.
+
+![Screenshot_2021-03-09_at_6.02.04_PM.png](https://support.countly.com/hc/article_attachments/15318025953180)
+
+This SDK uses the **Newtonsoft Json** package internally and it is required for the SDK to work.
+
+Since Unity version 2020 this package is added to your project automatically by Unity. For versions before that, (2018 and 2019) you have to install this package in the project manually.
+
+One way to do Install the **Newtonsoft Json** package would be to use the built-in package manager. You would go to **Windows** => **Package Manager**. In there you would see something like this:![image-newtonsoft.png](https://support.countly.com/hc/article_attachments/15318046521756)
+
+## SDK Integration
+
+### Minimal Setup
+
+Before you can use any functionality, you have to initiate the SDK.
+
+The shortest way to initiate the SDK is with this code snippet:
+
+```csharp
+string appKey = "COUNTLY_APP_KEY";
+string serverUrl = "COUNTLY_SERVER_URL";
+
+CountlyConfiguration config = new CountlyConfiguration(appKey, serverUrl);
+Countly.Instance.Init(config);
+```
+
+In the `CountlyConfiguration` object, you provide appKey and your Countly server URL. Please check [here](https://support.count.ly/hc/en-us/articles/900000908046-Getting-started-with-SDKs#h_01HABSX9KX44C9SF48WRPQNCP3) for more information on how to acquire your application key (APP_KEY) and server URL.
+
+> [!NOTE]
+> If you are in doubt about the correctness of your Countly SDK integration you can learn about the verification methods from [here](https://support.count.ly/hc/en-us/articles/900000908046-Getting-started-with-SDKs#how-to-validate-your-countly-integration).
+
+### SDK Data Storage
+
+Countly SDK store data that are meant for your app's use only, within an internal storage volume. If your game saves in external storage, SDK will store data within external storage. You may need to add permission to store data on an SD card. Please read the [Required app permissions](#required-app-permissions) section for more information.
+
+SDK uses Preferences to keep track of application and user preferences and store private, primitive data in key-value pairs. Operational data is stored in[iBoxDB](https://www.iboxdb.com/) database file, named 'db3.box'.
+
+The specific path where the database file would be stored is different for different platforms. To determine the specific path where the database is stored, you would look at the value returned by `Application.persistentDataPath`.
+
+Following are the locations of the database file were used in our sample app:
+
+- **Android:** '/storage/emulated/0/Android/data/ly.count.demo/files/db3.box'
+- **Linux:** 'home/\<username>/.config/unity3d/Countly/CountlyDotNetSDK/db3.box'
+- **Windows:** 'C:/Users/\<username>/AppData/LocalLow/Countly/CountlyDotNetSDK/db3.box'
+- **Mac OSX:** '~/Library/Application Support/Countly/CountlyDotNetSDK/db3.box'
+- **iOS:** '/var/mobile/Containers/Data/Application/\<random-folder-name>/Documents/db3.box'
+
+### Required App Permissions
+
+If you expect the game to be saved on an SD card or any other type of external storage, set **Write Permission** to 'External (SDCard). This can be found in your Android platform settings under 'Other Settings'.
+
+When configuring your app, make sure that it has permission to access the internet.
+
+### SDK Notes
+
+To access the Countly Global Instance use the following code snippet:
+
+```
+Countly.Instance.
+```
+
+## SDK Logging / Debug Mode
+
+The first thing you should do while integrating our SDK is enabling logging. If logging is enabled, then our SDK will print out debug messages about its internal state and encountered problems.
+
+Call `EnableLogging` on the config object to enable logging:
+
+```csharp
+CountlyConfiguration config = new CountlyConfiguration(appKey, serverUrl)
+  .EnableLogging();
+```
+
+For more information on where to find the SDK logs you can check the documentation [here](https://support.count.ly/hc/en-us/articles/900000908046-Getting-started-with-SDKs#finding-sdk-logs).
+
+## Crash Reporting
+
+The Countly SDK for Unity can collect [Crash Reports](http://resources.count.ly/docs/introduction-to-crash-reporting-and-analytics), which you may examine and resolve later on the server.
+
+In the SDK all crash-related functionalities can be browsed from the returned interface on:
+
+```
+countly.CrashReports.
+```
+
+### Automatic Crash Handling
+
+The Unity SDK can automatically report uncaught exceptions/crashes in the application to the Countly server. This feature is enabled by default. In order to, stop reporting uncaught exceptions/crashes automatically, call **DisableAutomaticCrashReporting()**, in the SDK configuration.
+
+### Handled Exceptions
+
+You might catch an exception or similar error during your app’s runtime. You may also log these handled exceptions to monitor how and when they are happening. To log exception use the following code snippet:
+
+```
+await countly.CrashReports.SendCrashReportAsync(ex.Message, ex.StackTrace, null, false);
+```
+
+Here is the detail of the parameters:
+
+- **message -** (Mandatory, string) a string that contains a detailed description of the exception.
+- **stackTrace -** (Mandatory, string) a string that describes the contents of the call stack.
+- **segments -** (Optional, IDictionary\<string, string>) custom key/values to be reported.
+- **nonfatal -** (Optional, bool) set false if the error is fatal.
+
+Example:
+
+```
+try {
+  throw new DivideByZeroException();
+} catch (Exception ex) {
+  await countly.CrashReports.SendCrashReportAsync(ex.Message, ex.StackTrace);
+}
+```
+
+You can also send a segmentation with an exception.
+
+```csharp
+Dictionary<string, object> segmentation = new Dictionary<string, object>();
+segmentation.Add("Action", "click");
+
+try {
+  throw new DivideByZeroException();
+} catch (Exception ex) {
+  await countly.CrashReports.SendCrashReportAsync(ex.Message, ex.StackTrace, segmentation, true);
+}
+```
+
+If you have handled an exception and it turns out to be fatal to your app, you may use the following calls:
+
+```
+await countly.CrashReports.SendCrashReportAsync(ex.Message, ex.StackTrace, null, false);
+```
+
+```csharp
+Dictionary<string, object> segmentation = new Dictionary<string, object>();
+segmentation.Add("Action", "click");
+
+await countly.CrashReports.SendCrashReportAsync(ex.Message, ex.StackTrace, segmentation, false);
+```
+
+### Crash Breadcrumbs
+
+Throughout your app, you can leave crash breadcrumbs. They are short logs that would describe the previous steps that were taken in your app before the crash. After a crash happens, they will be sent together with the crash report.
+
+The following command adds a crash breadcrumb:
+
+```csharp
+countly.CrashReports.AddBreadcrumbs("breadcrumb");
+```
+
+### Consent
+
+This feature uses `Crashes` consent. No additional crash logs will be recorded if consent is required and not given.
+
+## Events
+
+An [event](http://resources.count.ly/docs/custom-events) is any type of action that you can send to a Countly instance, e.g. purchases, changed settings, view enabled, and so on, letting you get valuable information about your application.
+
+The Unity SDK helps record as many events as you want (you can set a threshold limit during initialization), and the system will send them automatically to the server once the threshold limit is reached. By default, Countly tracks only up to 100 events. However, this is also configurable.
+
+In the SDK, all event-related functionalities can be browsed from the returned interface on:
+
+```
+countly.Events.
+```
+
+There are a couple of values that can be set when recording an event. The main one is the **key** property which would be the identifier/name for that event. For example, in case a user purchased an item in a game, you could create an event with the key 'purchase'.
+
+Optionally there are also other properties that you might want to set:
+
+- **count -** a whole numerical value that marks how many times this event has happened. The default value for that is **1**.
+- **sum -** this value would be summed across all events in the dashboard. For example, in-app purchase events sum of purchased items. Its default value is **0**.
+- **duration -** used to record and track the duration of events. The default value is **0**.
+- **segments -** a value where you can provide custom segmentation for your events to track additional information. It is a key and value map. The accepted data types for the value are "String", "Integer", "Double", and "Boolean". All other types will be ignored.
+
+### Recording Events
+
+Here is a quick way to record an event:
+
+```
+public async Task RecordEventAsync(string key, IDictionary<string, object> segmentation = null, int? count = 1, double? sum = 0, double? duration = null);
+```
+
+Based on the example below of an event recording a **purchase**, here is a quick summary of the information for each usage:
+
+- Usage 1: how many times the **purchase** event occurred.
+- Usage 2: how many times the **purchase** event occurred + the total amount of those purchases.
+- Usage 3: how many times the **purchase** event occurred + from which countries and application versions those purchases were made.
+- Usage 4: how many times the **purchase** event occurred + the total amount, both of which are also available, segmented into countries and application versions.
+- Usage 5: how many times the **purchase** event occurred + the total amount, both of which are also available, segmented by countries and application versions + the total duration of those events.
+
+**1. Event key and count**
+
+```csharp
+await countly.Events.RecordEventAsync(key: "purchase", count: 1);
+```
+
+**2. Event key, count, and sum**
+
+```csharp
+await countly.Events.RecordEventAsync(key: "purchase", count: 1, sum: 0.99);
+```
+
+**3. Event key and count with segmentation(s)**
+
+```csharp
+Dictionary<string, object> segmentation = new Dictionary<string, object>();
+segmentation.Add("country", "Germany");
+segmentation.Add("app_version", "1.0");
+
+await countly.Events.RecordEventAsync(key: "purchase", segmentation: segmentation, count: 1);
+```
+
+**4. Event key, count, and sum with segmentation(s)**
+
+```csharp
+Dictionary<string, object> segmentation = new Dictionary<string, object>();
+segmentation.Add("country", "Germany");
+segmentation.Add("app_version", "1.0");
+
+await countly.Events.RecordEventAsync(key: "purchase", segmentation: segmentation, count: 1, sum: 0.99);
+```
+
+**5. Event key, count, sum, and duration with segmentation(s)**
+
+```csharp
+Dictionary<string, object> segmentation = new Dictionary<string, object>();
+segmentation.Add("country", "Germany");
+segmentation.Add("app_version", "1.0");
+
+await countly.Events.RecordEventAsync(key: "purchase", segmentation: segmentation, count: 1, sum: 0.99, duration: 60);
+```
+
+These are only a few examples of what you can do with Events. You may go beyond those examples and use country, app_version, game_level, time_of_day, and any other segmentation of your choice that will provide you with valuable insights.
+
+### Timed Events
+
+It's possible to create timed events by defining a start and a stop moment.
+
+```java
+string eventName = "Some event";
+
+//start some event
 Countly.Instance.Events.StartEvent(eventName);
-<span class="hljs-comment">//wait some time</span>
+//wait some time
 
-<span class="hljs-comment">//end the event </span>
-Countly.Instance.Events.EndEvent(eventName);</code></pre>
-<p><span>You may also provide additional information when ending an event. In that case you can provide the segmentation, count, or sum values. The default values for those are "null", 1, and 0.</span></p>
-<pre><code class="java hljs">string eventName = <span class="hljs-string">"Some event"</span>;
+//end the event 
+Countly.Instance.Events.EndEvent(eventName);
+```
 
-<span class="hljs-comment">//start some event</span>
+You may also provide additional information when ending an event. In that case you can provide the segmentation, count, or sum values. The default values for those are "null", 1, and 0.
+
+```java
+string eventName = "Some event";
+
+//start some event
 Countly.Instance.Events.StartEvent(eventName);
-<span class="hljs-comment">//wait some time</span>
+//wait some time
 
-IDictionary&lt;string, object&gt; segmentation = new Dictionary&lt;string, object&gt;();
-segmentation.Add(<span class="hljs-string">"wall"</span>, <span class="hljs-string">"orange"</span>);
+IDictionary<string, object> segmentation = new Dictionary<string, object>();
+segmentation.Add("wall", "orange");
 
-<span class="hljs-comment">//end the event while also providing segmentation information</span>
+//end the event while also providing segmentation information
 Countly.Instance.Events.EndEvent(eventName, segmentation);
-</code></pre>
-<p>Here are other options to end timed events:</p>
-<pre><code class="java hljs"><span class="hljs-comment">//end the event while providing segmentation information and count</span>
-Countly.Instance.Events.EndEvent("timed-event", segmentation, <span class="hljs-number">4</span>);<br><br><span class="hljs-comment">//end the event while providing segmentation information, count and sum</span>
-Countly.Instance.Events.EndEvent("timed-event", segmentation, <span class="hljs-number">4, 10</span>);</code></pre>
-<p>You may cancel the started timed event in case it is not relevant anymore:</p>
-<pre><code class="java hljs"><span class="hljs-comment">//start some event</span>
-Countly.Instance.Events.StartEvent(eventName);
-<span class="hljs-comment">//wait some time</span>
+```
 
-<span class="hljs-comment">//cancel the event </span>
-Countly.Instance.Events.CancelEvent(eventName);</code></pre>
-<h2 id="h_01HABTZ315TW0Q6G8BFK19SDTM" class="anchor-heading">Consent</h2>
-<p><span>This feature uses <code>Events</code> consent. </span><span>No additional events will be recorded if consent is required and not given.</span></p>
-<p><span>When consent is removed, all previously started timed events will be canceled.</span></p>
-<h1 id="h_01HABTZ315HHZYGQ0HX865WJ5M">Sessions</h1>
-<h2 id="h_01HABTZ3158ADXT4BY5W6G7GWT"><span style="font-weight: 400;">Automatic Session Tracking</span></h2>
-<p>The Unity SDK handles the session automatically. After calling the <strong>Init</strong> method, the SDK starts the session automatically and extending the session after every 60 seconds. This value is configured during initialization. It cannot be modified after initialization.</p>
-<p>The SDK ends the current session whenever the user quits the app or app goes into the background. A session would be started again when the app comes to the foreground.</p>
-<h3 id="h_01HABTZ315VFW4RZCBGE17PX0G"><span style="font-weight: 400;">Disable Automatic Session Tracking</span></h3>
-<p><span>You might want to disable automatic session tracking. To do so, use the following code snippet before</span><span> init call.<br></span></p>
-<pre>config.DisableAutomaticSessionTracking();</pre>
-<p>Note that after disabling session tracking, the following things would happen:</p>
-<ul>
-<li class="p-rich_text_section">Session information would not be recorded</li>
-<li class="p-rich_text_section">Device metrics would not be recorded</li>
-<li class="p-rich_text_section">On dashboard location map would not be updated and, overview and analytics session related to sessions and users would all be empty</li>
-</ul>
-<h2 id="h_01HABTZ315Y9VYNGNW2XBFGREJ" class="anchor-heading">Consent</h2>
-<p><span>This feature requires<code>Sessions</code> consent. Sessions and metrics will not be recorded if consent is required and not given.</span></p>
-<p>If consent was given and then is removed, the current session will not get explicitly ended.</p>
-<p>If consent was removed and then given, and automatic sessions were enabled, a session will automatically be started.<span></span></p>
-<h1 id="h_01HABTZ315E40XEHJHRMQMW0J6">View Tracking</h1>
-<h2 id="h_01HABTZ31504DKRD8DBNE1W400">Manual View Recording</h2>
-<p>The Countly Unity SDK supports manual view (screen) tracking. With this feature, you can report what views a user did and for how long. Thus, whenever there is a screen switch in your app, you can report it to the Countly server by using the following method:</p>
-<pre><code class="!whitespace-pre hljs language-csharp">await Countly.Instance.Views.RecordOpenViewAsync("Home Scene");</code></pre>
-<p>While manually tracking views, you may add your custom segmentation to them like this:</p>
-<pre><code class="!whitespace-pre hljs language-csharp">Dictionary&lt;string, object&gt; viewSegmentation = new Dictionary&lt;string, object&gt;();
+Here are other options to end timed events:
+
+```java
+//end the event while providing segmentation information and count
+Countly.Instance.Events.EndEvent("timed-event", segmentation, 4);
+
+//end the event while providing segmentation information, count and sum
+Countly.Instance.Events.EndEvent("timed-event", segmentation, 4, 10);
+```
+
+You may cancel the started timed event in case it is not relevant anymore:
+
+```java
+//start some event
+Countly.Instance.Events.StartEvent(eventName);
+//wait some time
+
+//cancel the event 
+Countly.Instance.Events.CancelEvent(eventName);
+```
+
+### Consent
+
+This feature uses `Events` consent. No additional events will be recorded if consent is required and not given.
+
+When consent is removed, all previously started timed events will be canceled.
+
+## Sessions
+
+### Automatic Session Tracking
+
+The Unity SDK handles the session automatically. After calling the **Init** method, the SDK starts the session automatically and extending the session after every 60 seconds. This value is configured during initialization. It cannot be modified after initialization.
+
+The SDK ends the current session whenever the user quits the app or app goes into the background. A session would be started again when the app comes to the foreground.
+
+#### Disable Automatic Session Tracking
+
+You might want to disable automatic session tracking. To do so, use the following code snippet before init call.
+
+```
+config.DisableAutomaticSessionTracking();
+```
+
+Note that after disabling session tracking, the following things would happen:
+
+- Session information would not be recorded
+- Device metrics would not be recorded
+- On dashboard location map would not be updated and, overview and analytics session related to sessions and users would all be empty
+
+### Consent
+
+This feature requires`Sessions` consent. Sessions and metrics will not be recorded if consent is required and not given.
+
+If consent was given and then is removed, the current session will not get explicitly ended.
+
+If consent was removed and then given, and automatic sessions were enabled, a session will automatically be started.
+
+## View Tracking
+
+### Manual View Recording
+
+The Countly Unity SDK supports manual view (screen) tracking. With this feature, you can report what views a user did and for how long. Thus, whenever there is a screen switch in your app, you can report it to the Countly server by using the following method:
+
+```csharp
+await Countly.Instance.Views.RecordOpenViewAsync("Home Scene");
+```
+
+While manually tracking views, you may add your custom segmentation to them like this:
+
+```csharp
+Dictionary<string, object> viewSegmentation = new Dictionary<string, object>();
 viewSegmentation.Add("Cats", 123);
 viewSegmentation.Add("Moons", 9.98);
 viewSegmentation.Add("Moose", "Deer");
   
-await Countly.Instance.Views.RecordOpenViewAsync("Better view", viewSegmentation);</code></pre>
-<p><span>Note: The accepted data types for the segmentation value are "String", "Integer", "Double", and "Boolean". All other types will be ignored.</span></p>
-<p>When the screen closes you can report it to the server by using the following method:</p>
-<pre><code class="!whitespace-pre hljs language-csharp">await Countly.Instance.Views.RecordCloseViewAsync("Home Scene");</code></pre>
-<p><span style="font-weight: 400;">To review the resulting data, open the dashboard and go to</span><span style="font-weight: 400;"> <code>Analytics &gt; Views</code></span><span style="font-weight: 400;">. For more information on how to use view tracking data to its fullest potential, click </span><a href="http://resources.count.ly/docs/view-analytics"><span style="font-weight: 400;">here</span></a><span style="font-weight: 400;">.</span></p>
-<h2 id="h_01HABTZ315ECG69VS4DKTX0W2N" class="anchor-heading">Consent</h2>
-<p><span>This feature requires<code>Views</code> consent. No additional views will be recorded if consent is required and not given.</span></p>
-<h1 id="h_01HABTZ315QACRZ219TTBZS5ZN" class="anchor-heading" tabindex="-1">Device ID Management</h1>
-<p><span>A device ID is a unique identifier for your users. </span><span>You may specify the device ID yourself or allow the SDK to generate it. When providing one yourself, keep in mind that it has to be unique for all users. Some potential sources for such an id may be the users username, email or some other internal ID used by your other systems.</span></p>
-<p>You can provide a device ID during initialization like this:</p>
-<pre><code class="!whitespace-pre hljs language-csharp">string DeviceId = "UNIQUE_DEVICE_ID";
+await Countly.Instance.Views.RecordOpenViewAsync("Better view", viewSegmentation);
+```
+
+Note: The accepted data types for the segmentation value are "String", "Integer", "Double", and "Boolean". All other types will be ignored.
+
+When the screen closes you can report it to the server by using the following method:
+
+```csharp
+await Countly.Instance.Views.RecordCloseViewAsync("Home Scene");
+```
+
+To review the resulting data, open the dashboard and go to `Analytics > Views`. For more information on how to use view tracking data to its fullest potential, click [here](http://resources.count.ly/docs/view-analytics).
+
+### Consent
+
+This feature requires`Views` consent. No additional views will be recorded if consent is required and not given.
+
+## Device ID Management
+
+A device ID is a unique identifier for your users. You may specify the device ID yourself or allow the SDK to generate it. When providing one yourself, keep in mind that it has to be unique for all users. Some potential sources for such an id may be the users username, email or some other internal ID used by your other systems.
+
+You can provide a device ID during initialization like this:
+
+```csharp
+string DeviceId = "UNIQUE_DEVICE_ID";
 CountlyConfiguration config = new CountlyConfiguration(appKey, serverUrl)
   .SetDeviceId(DeviceId);
   
-Countly.Instance.Init(config);</code></pre>
-<h2 id="h_01HABTZ315MW7E9560TS40F65Z" class="anchor-heading">Retrieving Current Device ID</h2>
-<p>You may want to see what device id Countly is assigning for the specific device. For that, you may use the following calls.</p>
-<pre><code class="java hljs">string usedId = Countly.Instance.Device.DeviceId;</code></pre>
-<p><span>You can get the current device ID type. The id type is an enum with the possible values of:</span></p>
-<ul>
-<li>SDKGenerated - device ID generated by the SDK</li>
-<li>DeveloperProvided - device ID provided by the host app</li>
-</ul>
-<pre><code class="java hljs">DeviceIdType type = Countly.Instance.Device.DeviceIdType;</code></pre>
-<h2 id="h_01HABTZ3151FMVABED60J1FB2Y">Changing Device ID</h2>
-<p>The SDK allows you to change the Device ID at any point in time. You can use any of the following two methods to changing the Device ID, depending on your needs.</p>
-<p class="anchor-heading"><strong>Changing Device ID with Server Merge</strong></p>
-<p><span>In case your application authenticates users, you might want to change the ID to the one in your backend after he has logged in. This helps you identify a specific user with a specific ID on a device he logs in, and the same scenario can also be used in cases this user logs in using a different way (e.g another tablet, another mobile phone, or web). In this case, any data stored in your Countly server database associated with the current device ID will be transferred (merged) into the user profile with the device id you specified in the following method call:</span></p>
-<pre><code class="!whitespace-pre hljs language-csharp"><strong>await</strong> countly.Device.ChangeDeviceIdWithMerge("New Device Id");</code></pre>
-<p class="anchor-heading"><strong>Changing Device ID without Server Merge</strong></p>
-<p><span>You might want to track information about another separate user that starts using your app (changing apps account), or your app enters a state where you no longer can verify the identity of the current user (user logs out). In that case, you can change the current device ID to a new one without merging their data. You would call:</span></p>
-<pre><code class="!whitespace-pre hljs language-csharp"><strong>await</strong> countly.Device.ChangeDeviceIdWithoutMerge("New Device Id");</code></pre>
-<p><span>Doing it this way, will not merge the previously acquired data with the new id.</span></p>
-<div class="callout callout--warning">
-<p><span style="font-weight: 400;">If device ID is changed without merging and consent was enabled, all previously given consent will be removed. This means that all features will cease to function until new consent has been given again for that new device ID.</span></p>
-</div>
-<p>Do note that every time you change your deviceId without a merge, it will be interpreted as a new user. Therefore implementing id management in a bad way could inflate the users count by quite a lot.</p>
-<h2 id="h_01HABTZ315MARV8KKQMHM9EZBB">Device ID Generation</h2>
-<p><span>If no device ID is provided the first time the SDK is initialised, the SDK will generate a unique device ID. The source of that id is</span><span><code class="java">SystemInfo.deviceUniqueIdentifier</code>which is a value exposed by Unity. It should be unique for every device.</span></p>
-<p><span>Here are the underlying mechanisms used to generate that value for some platforms:</span></p>
-<p><span><strong>IOS:</strong> on pre-iOS7 devices, it will return a hash of the MAC address. On iOS7 devices, it will be</span></p>
-<p><span><code class="java">UIDevice identifierForVendor</code> or, if that fails for any reason,</span></p>
-<p><span><code class="java">ASIdentifierManager advertisingIdentifier</code></span></p>
-<p><span><strong>Android: </strong><code class="java">SystemInfo.deviceUniqueIdentifier</code> returns the md5 of ANDROID_ID.<br>Note that since Android 8.0 (API level 26) ANDROID_ID depends on the app signing key. That means "unsigned" builds (which are by default signed with a debug keystore) will have a different value than signed builds (which are signed with a key provided in the player settings). </span></p>
-<p><span><strong>Windows Store Apps:</strong> uses <code class="java">AdvertisingManager::AdvertisingId</code>for returning unique device identifiers.</span></p>
-<p><span><strong>Windows Standalone</strong>: returns a hash from the concatenation of strings taken from Computer System Hardware Classes.<br>For more information, <a href="https://docs.unity3d.com/ScriptReference/SystemInfo-deviceUniqueIdentifier.html" target="_self">click here</a>.</span><span></span></p>
-<h2 id="h_01HABTZ315T6Z5NV8QWZVYMSCG" class="anchor-heading">Consent</h2>
-<p>No consent is required to change device ID.</p>
-<p>If device ID is changed without merging and consent was enabled, all previously given consent will be removed. This means that all features will cease to function until new consent has been given again for that new device ID.</p>
-<h1 id="h_01HABTZ3157PQZHXH7YT210DJQ">Push Notifications</h1>
-<p><span>The Unity SKD uses FCM and APNs as push notification providers for Android and iOS platforms respectively, and it doesn't support the Huawei Push Kit push service.<br></span></p>
-<p><span>By default, FCM and APNs dependencies are added as part of the SDK. They can be removed in case you don't need them.</span><span></span></p>
-<p><span>Note that SDK doesn't support Deep linking, </span><span>Data only push, and </span><span>Rich push notifications yet. You can send text push notifications only.</span></p>
-<h2 id="h_01HABTZ3152EEE6CDNGW0B29J7">Integration</h2>
-<p><strong><span class="wysiwyg-font-size-large">Android</span></strong></p>
-<p><span>The Countly server needs an FCM server key to send notifications through FCM. </span><span></span></p>
-<p id="integrating-fcm-into-your-app" class="anchor-heading">To set it up, refer to <a href="https://support.count.ly/hc/en-us/articles/360037754031-Android-SDK#getting-fcm-credentials" target="_self" rel="undefined">Android documentation</a> and follow the following steps:</p>
-<ol>
-<li>
-<span>Download google-services.json from </span><a href="https://console.firebase.google.com/">Firebase console.</a>
-</li>
-<li>
-<span>Create google-services.xml from google-services.json. You can use an online converter </span><a href="https://dandar3.github.io/android/google-services-json-to-xml.html" rel="nofollow">here</a><span>.</span>
-</li>
-<li><span>Put your file google-services.xml in /Plugins/Android/Notifications/res/values (replace if necessary).</span></li>
-</ol>
-<p><strong><span class="wysiwyg-font-size-large">iOS</span></strong></p>
-<p>The Countly server needs the APNs Auth Key to send notifications. To get the APNs Auth Key and upload it to the County Server, for further information refer to <a href="https://support.count.ly/hc/en-us/articles/360037753511-iOS-watchOS-tvOS-macOS#setting-up-apns-authentication" target="_self">iOS Documentation.</a></p>
-<p>To set up push for iOS, follow the next two steps:</p>
-<p>1. In Unity, go to <strong>Player Settings. </strong>In the <strong>Other Settings</strong> section, add the <span><strong>"COUNTLY_ENABLE_IOS_PUSH"  </strong>symbol in </span><strong>Scripting Define Symbols.</strong><strong><img src="https://support.countly.com/hc/article_attachments/15318025955612" alt="Screenshot_2020-10-27_at_4.07.16_PM.png"></strong></p>
-<p>2. After exporting the <strong>iOS</strong> project, open the project in <strong>Xcode</strong>, and add <strong>Push Notifications</strong> Capability. For further information regarding iOS app configuring refer to <a href="https://support.count.ly/hc/en-us/articles/360037753511-iOS-watchOS-tvOS-macOS#configuring-ios-app" target="_self" rel="undefined">iOS Documentation.</a></p>
-<h2 id="h_01HABTZ3154KW34FPCX7AEJM86"><span>Enabling Push</span></h2>
-<p><span>By default Push Notifications are disabled. To enable push, set Notification mode other than <code>None</code> in the Configuration before SDK init call.<br></span></p>
-<p><span>Example:</span></p>
-<pre><code class="!whitespace-pre hljs language-csharp">CountlyConfiguration configuration = <strong>new</strong> CountlyConfiguration(appKey, serverUrl)
-  .SetNotificationMode(TestMode.AndroidTestToken);</code></pre>
-<p><span> Here is an overview of notification modes:</span></p>
-<ul>
-<li><span><code>None</code>- it is the default value of notification mode. This mode disables the notification feature.</span></li>
-<li><span><code>AndroidTestToken</code> / <code>iOSTestToken</code>- during development build, use <code>AndroidTestToken</code> and <code>iOSTestToken</code> modes for Android and iOS platforms respectively.</span></li>
-<li><span><code>iOSAdHocToken</code> - use this for distribution of iOS builds on TestFlight and AdHoc.</span></li>
-<li>
-<span><code>ProductionToken</code> - use this mode for the production builds.</span><span></span>
-</li>
-</ul>
-<h2 id="h_01HABTZ315RJBF6DFEK5VPM8C0">Removing Push and Its Dependencies</h2>
-<p><span>By default, push dependencies are part of the SDK. You may remove them, and add them back after removing them.<br>Don't forget to change notification mode to <code>None</code>, after removing push notification dependencies from SDK.<br></span></p>
-<p><strong><span class="wysiwyg-font-size-large">Android</span></strong><span></span></p>
-<p><span>To remove FCM dependencies from the android build, go to the <strong>Assets\Plugins\Android </strong>folder and delete the <strong>Notifications</strong> folder.</span></p>
-<p><span>To</span> add them back after removing<span>, re-import the Unity package.</span><span></span></p>
-<p><span class="wysiwyg-font-size-large"><strong>IOS</strong></span></p>
-<p><span>The <strong>APN's</strong> dependencies are part of the <strong>SDK.</strong> To remove the <strong>APNs</strong> dependencies, go to the <strong>Assets\Plugins </strong>folder and delete the <strong>iOS</strong> folder. Remove the <strong>"COUNTLY_ENABLE_IOS_PUSH"</strong> symbol from <strong>Scripting Define Symbols </strong>in <strong>Player Settings.</strong></span></p>
-<p><span>To</span> add them back after removing<span>, re-import the Unity package and add back the <strong>"COUNTLY_ENABLE_IOS_PUSH"</strong> symbol.</span></p>
-<h2 id="h_01HABTZ315MGGW3YG4RHS97BVY"><span>Customizing Push Messages</span></h2>
-<p><strong><span class="wysiwyg-font-size-large">Android</span></strong></p>
-<p><span>To change the sound and icons of the android notifications, update the sound and icons in the folder Assets/Plugins/Android/Notifications/res. </span></p>
-<p><span><strong>Note</strong>: The Notification channel name and description can be updated through the <strong>strings.xml</strong> file located in the <strong>Assets\Plugins\Android\Notifications\res\values </strong>folder.</span></p>
-<h2 id="h_01HABTZ315PX7MATCGB1H307YY">Handling Push Callbacks</h2>
-<p><span>In order to listen to notification receive and click events, implement <code>INotificationListener</code> interface and its members' methods <code>OnNotificationClicked</code> and <code>OnNotificationReceived</code> into your class. </span><span><br></span></p>
-<p><span>Example:</span></p>
-<pre><code class="!whitespace-pre hljs language-csharp">public class CountlyEntryPoint : MonoBehaviour, INotificationListener
+Countly.Instance.Init(config);
+```
+
+### Retrieving Current Device ID
+
+You may want to see what device id Countly is assigning for the specific device. For that, you may use the following calls.
+
+```java
+string usedId = Countly.Instance.Device.DeviceId;
+```
+
+You can get the current device ID type. The id type is an enum with the possible values of:
+
+- SDKGenerated - device ID generated by the SDK
+- DeveloperProvided - device ID provided by the host app
+
+```java
+DeviceIdType type = Countly.Instance.Device.DeviceIdType;
+```
+
+### Changing Device ID
+
+The SDK allows you to change the Device ID at any point in time. You can use any of the following two methods to changing the Device ID, depending on your needs.
+
+**Changing Device ID with Server Merge**
+
+In case your application authenticates users, you might want to change the ID to the one in your backend after he has logged in. This helps you identify a specific user with a specific ID on a device he logs in, and the same scenario can also be used in cases this user logs in using a different way (e.g another tablet, another mobile phone, or web). In this case, any data stored in your Countly server database associated with the current device ID will be transferred (merged) into the user profile with the device id you specified in the following method call:
+
+```csharp
+await countly.Device.ChangeDeviceIdWithMerge("New Device Id");
+```
+
+**Changing Device ID without Server Merge**
+
+You might want to track information about another separate user that starts using your app (changing apps account), or your app enters a state where you no longer can verify the identity of the current user (user logs out). In that case, you can change the current device ID to a new one without merging their data. You would call:
+
+```csharp
+await countly.Device.ChangeDeviceIdWithoutMerge("New Device Id");
+```
+
+Doing it this way, will not merge the previously acquired data with the new id.
+
+> [!WARNING]
+> If device ID is changed without merging and consent was enabled, all previously given consent will be removed. This means that all features will cease to function until new consent has been given again for that new device ID.
+
+Do note that every time you change your deviceId without a merge, it will be interpreted as a new user. Therefore implementing id management in a bad way could inflate the users count by quite a lot.
+
+### Device ID Generation
+
+If no device ID is provided the first time the SDK is initialised, the SDK will generate a unique device ID. The source of that id is`SystemInfo.deviceUniqueIdentifier`which is a value exposed by Unity. It should be unique for every device.
+
+Here are the underlying mechanisms used to generate that value for some platforms:
+
+**IOS:** on pre-iOS7 devices, it will return a hash of the MAC address. On iOS7 devices, it will be
+
+`UIDevice identifierForVendor` or, if that fails for any reason,
+
+`ASIdentifierManager advertisingIdentifier`
+
+**Android:** `SystemInfo.deviceUniqueIdentifier` returns the md5 of ANDROID_ID.
+Note that since Android 8.0 (API level 26) ANDROID_ID depends on the app signing key. That means "unsigned" builds (which are by default signed with a debug keystore) will have a different value than signed builds (which are signed with a key provided in the player settings).
+
+**Windows Store Apps:** uses `AdvertisingManager::AdvertisingId`for returning unique device identifiers.
+
+**Windows Standalone**: returns a hash from the concatenation of strings taken from Computer System Hardware Classes.
+For more information, [click here](https://docs.unity3d.com/ScriptReference/SystemInfo-deviceUniqueIdentifier.html).
+
+### Consent
+
+No consent is required to change device ID.
+
+If device ID is changed without merging and consent was enabled, all previously given consent will be removed. This means that all features will cease to function until new consent has been given again for that new device ID.
+
+## Push Notifications
+
+The Unity SKD uses FCM and APNs as push notification providers for Android and iOS platforms respectively, and it doesn't support the Huawei Push Kit push service.
+
+By default, FCM and APNs dependencies are added as part of the SDK. They can be removed in case you don't need them.
+
+Note that SDK doesn't support Deep linking, Data only push, and Rich push notifications yet. You can send text push notifications only.
+
+### Integration
+
+**Android**
+
+The Countly server needs an FCM server key to send notifications through FCM.
+
+To set it up, refer to [Android documentation](https://support.count.ly/hc/en-us/articles/360037754031-Android-SDK#getting-fcm-credentials) and follow the following steps:
+
+1. Download google-services.json from [Firebase console.](https://console.firebase.google.com/)
+2. Create google-services.xml from google-services.json. You can use an online converter [here](https://dandar3.github.io/android/google-services-json-to-xml.html).
+3. Put your file google-services.xml in /Plugins/Android/Notifications/res/values (replace if necessary).
+
+**iOS**
+
+The Countly server needs the APNs Auth Key to send notifications. To get the APNs Auth Key and upload it to the County Server, for further information refer to [iOS Documentation.](https://support.count.ly/hc/en-us/articles/360037753511-iOS-watchOS-tvOS-macOS#setting-up-apns-authentication)
+
+To set up push for iOS, follow the next two steps:
+
+1. In Unity, go to **Player Settings.** In the **Other Settings** section, add the **"COUNTLY_ENABLE_IOS_PUSH"** symbol in **Scripting Define Symbols.****![Screenshot_2020-10-27_at_4.07.16_PM.png](https://support.countly.com/hc/article_attachments/15318025955612)**
+
+2. After exporting the **iOS** project, open the project in **Xcode**, and add **Push Notifications** Capability. For further information regarding iOS app configuring refer to [iOS Documentation.](https://support.count.ly/hc/en-us/articles/360037753511-iOS-watchOS-tvOS-macOS#configuring-ios-app)
+
+### Enabling Push
+
+By default Push Notifications are disabled. To enable push, set Notification mode other than `None` in the Configuration before SDK init call.
+
+Example:
+
+```csharp
+CountlyConfiguration configuration = new CountlyConfiguration(appKey, serverUrl)
+  .SetNotificationMode(TestMode.AndroidTestToken);
+```
+
+Here is an overview of notification modes:
+
+- `None`- it is the default value of notification mode. This mode disables the notification feature.
+- `AndroidTestToken` / `iOSTestToken`- during development build, use `AndroidTestToken` and `iOSTestToken` modes for Android and iOS platforms respectively.
+- `iOSAdHocToken` - use this for distribution of iOS builds on TestFlight and AdHoc.
+- `ProductionToken` - use this mode for the production builds.
+
+### Removing Push and Its Dependencies
+
+By default, push dependencies are part of the SDK. You may remove them, and add them back after removing them.
+Don't forget to change notification mode to `None`, after removing push notification dependencies from SDK.
+
+**Android**
+
+To remove FCM dependencies from the android build, go to the **Assets\Plugins\Android** folder and delete the **Notifications** folder.
+
+To add them back after removing, re-import the Unity package.
+
+**IOS**
+
+The **APN's** dependencies are part of the **SDK.** To remove the **APNs** dependencies, go to the **Assets\Plugins** folder and delete the **iOS** folder. Remove the **"COUNTLY_ENABLE_IOS_PUSH"** symbol from **Scripting Define Symbols** in **Player Settings.**
+
+To add them back after removing, re-import the Unity package and add back the **"COUNTLY_ENABLE_IOS_PUSH"** symbol.
+
+### Customizing Push Messages
+
+**Android**
+
+To change the sound and icons of the android notifications, update the sound and icons in the folder Assets/Plugins/Android/Notifications/res.
+
+**Note**: The Notification channel name and description can be updated through the **strings.xml** file located in the **Assets\Plugins\Android\Notifications\res\values** folder.
+
+### Handling Push Callbacks
+
+In order to listen to notification receive and click events, implement `INotificationListener` interface and its members' methods `OnNotificationClicked` and `OnNotificationReceived` into your class.
+
+Example:
+
+```csharp
+public class CountlyEntryPoint : MonoBehaviour, INotificationListener
 {
   public void OnNotificationReceived(string message)
   {
@@ -325,271 +556,559 @@ Countly.Instance.Init(config);</code></pre>
   {
   
   }
-}</code></pre>
-<p><span> There are two ways to register for this class to listen to notification events.</span></p>
-<p><span>1. You may call <code>AddListener(this)</code>on <code>CountlyConfiguration</code> object before the SDK Init call.</span></p>
-<p><span>Example:</span></p>
-<pre><code class="!whitespace-pre hljs language-csharp">private void Awake()
+}
+```
+
+There are two ways to register for this class to listen to notification events.
+
+1. You may call `AddListener(this)`on `CountlyConfiguration` object before the SDK Init call.
+
+Example:
+
+```csharp
+private void Awake()
 {
-  CountlyConfiguration config = <strong>new</strong> CountlyConfiguration(appKey, serverUrl);
+  CountlyConfiguration config = new CountlyConfiguration(appKey, serverUrl);
   config.AddNotificationListener(this);
   Countly.Instance.Init(config);
-}</code></pre>
-<p><span></span><span></span>2. If SDK has been initialized<span style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;">, use the following code snippet to listen to push notification events.</span></p>
-<pre><code>Countly.Instance.Notifications.AddListener(this);</code></pre>
-<p><span>To stop listening notification receive and click events, call</span></p>
-<pre><code>Countly.Instance.Notifications.RemoveListener(this);</code></pre>
-<p><span>For more information, check the sample app on <a href="http://github.com/countly/countly-sdk-unity" target="_blank" rel="noopener">GitHub</a>. <br></span></p>
-<h2 id="h_01HABTZ315P5G15ZP38X4DMB3X" class="anchor-heading">Consent</h2>
-<p><span>This feature requires<code>Push</code> consent. No push notifications will be received if consent is required and not given.</span></p>
-<h1 id="user-location" class="anchor-heading garden-focus-visible" tabindex="-1" data-garden-focus-visible="true"><span>User Location</span></h1>
-<p><span>While integrating this SDK into your application, you might want to track your user location. You could use this information to better know your app’s user base. There are 4 fields that can be provided:</span></p>
-<ul>
-<li><span>Country code (two-letter ISO standard).</span></li>
-<li><span>City name (must be set together with the country code).</span></li>
-<li>
-<span>Latitude and longitude values separated by a comma, e.g.</span><span> </span>"56.42345,123.45325".</li>
-<li>
-<span>Your user’s IP address.</span><span></span>
-</li>
-</ul>
-<h2 id="setting-location" class="anchor-heading">Setting Location</h2>
-<p><span>During init, you can </span><span>set location info in the configuration:</span></p>
-<pre>config.SetLocation(countryCode, city, gpsCoordinates, ipAddress);</pre>
-<p><span>After SDK initialization, this location info will be sent to the server at the start of the user session.</span></p>
-<p><span>Note that the IP address will only be updated if set through the init process.</span></p>
-<p><span>Use <code>Countly.Location.</code> to disable or set the location at any time after the SDK Init call.</span></p>
-<p><span>For example:</span></p>
-<pre><code class="hljs cs"><span><span class="hljs-keyword">string</span> countryCode = </span><span class="hljs-string">"us"</span><span>;<br><span class="hljs-keyword">string</span> city = </span><span class="hljs-string">"Houston"</span><span>;<br><span class="hljs-keyword">string</span> latitude = </span><span class="hljs-string">"29.634933"</span><span>; <br><span class="hljs-keyword">string</span> longitude = </span><span class="hljs-string">"-95.220255"</span><span>; <br><span class="hljs-keyword">string</span> ipAddress = </span><span class="hljs-keyword"><span class="hljs-literal">null</span></span><span>;</span> <br><br><span>Countly.Instance</span>.Location.S<span>etLocation</span>(<span>countryCode, city, latitude + </span><span class="hljs-string">","</span><span> + longitude, ipAddress</span>);</code></pre>
-<p>When those values are set, a separate request will be created to send them. Except for IP address, because Countly server processes IP address only when starting a session.</p>
-<p>If you don't want to set specific fields, set them to null.</p>
-<h2 id="disabling-location" class="anchor-heading">Disabling Location</h2>
-<p><span>Users might want to opt-out of location tracking. To do so, </span><span>you can disable location during init:<br></span></p>
-<pre>config.DisableLocation();</pre>
-<p>To disable location after SDK initialization, call:</p>
-<pre>Countly.Instance.Location.DisableLocation();</pre>
-<p><span>These actions will erase the cached location data from the device and the server.</span><span></span></p>
-<h2 id="h_01HABTZ316DN526NN0V577XVCQ" class="anchor-heading">Consent</h2>
-<p><span>This feature requires<code>Location</code> consent. If consent is not given and is required, no location information will be recorded. No reverse geo IP will be performed server side. SDK will behave as if location tracking is disabled.</span></p>
-<p>If consent was given and then was removed, it will create a request that will clear location information server side.</p>
-<h1 id="remote-config" class="anchor-heading" tabindex="-1">Remote Config</h1>
-<p><span>Available in the Enterprise Edition, Remote Config allows you to modify how your app functions or looks by requesting key-value pairs from your Countly server. The returned values may be modified based on the user profile. For more details, please see the </span><a href="https://resources.count.ly/docs/remote-config"><span>Remote Config documentation</span></a><span>.</span></p>
-<h2 id="manual-remote-config-download" class="anchor-heading">Manual Remote Config</h2>
-<p>To download Remote Config, call <code>Countly.Instance.RemoteConfigs.Update()</code>. After the successful download, the SDK stores the updated config locally.</p>
-<pre><strong>await</strong> Countly.Instance.RemoteConfigs.Update();</pre>
-<h2 id="h_01HABTZ3164Y5JMBXVP1JCMWNK">Accessing Remote Config Values</h2>
-<p>To access the stored config,  call <code>Countly.Instance.RemoteConfigs.Configs</code>. It will return <code>null</code> if there isn't any config stored.</p>
-<pre><strong>Dictionary</strong>&lt;string, object&gt; config = Countly.Instance.RemoteConfigs.Configs;</pre>
-<p><span>The <code>Dictionary&lt;string, object&gt;</code> returns a value of the type <code>object</code> against</span><span> a key</span><span>. The developer then needs to cast it to the appropriate type. </span></p>
-<h2 id="h_01HABTZ316D1SCDFXWV0VMDARS" class="anchor-heading">Consent</h2>
-<p><span>This feature requires<code>RemoteConfig</code> consent. If consent is required and not given, no remote config information will be downloaded and stored.</span></p>
-<p>If consent was given and then is removed, locally stored remote config information will be cleared.</p>
-<h1 id="h_01HABTZ3167DDCYDQ3N6QSRZ6D">User Feedback</h1>
-<h2 id="h_01HABTZ316A3KZFNEG63TSS6GT">Ratings</h2>
-<p><span class="wysiwyg-color-black">Rating is a customer satisfaction tool that collects direct user feedback. For more details</span>, please see the <a href="https://support.countly.com/hc/en-us/articles/360037641291" target="_self">Rating documentation</a>.</p>
-<h3 id="h_01HABTZ316HVHCHJC1E6QCK9BW">Manual Rating Reporting</h3>
-<p><span>When a user rates your application, you can report it to the Countly server.</span><span></span></p>
-<p><span>Example:</span></p>
-<pre><code><strong>await</strong> countly.StarRating.ReportStarRatingAsync(platform: "android", appVersion: "0.1", rating: 3);</code></pre>
-<p><span>All parameters are mandatory.</span></p>
-<ul>
-<li><span><strong>platform -</strong> (string) the name of the platform.</span></li>
-<li><span><strong>appVersion -</strong> (string) the current version of the app.</span></li>
-<li>
-<span><strong>rating -</strong> (int) v</span><span>alue from 0 to 5 that will be set as the rating value.</span><span></span>
-</li>
-</ul>
-<h2 id="h_01HABTZ316JXD672PVFWMTVEMP" class="anchor-heading">Consent</h2>
-<p>If consent is required, recording star rating requires<code>StarRating</code><span>consent. If consent is required and not give, it will not be possible to record star rating.</span><span></span></p>
-<h1 id="h_01HABTZ3164RBD3AC31PH330W9">User Profiles</h1>
-<p><span>For information about User Profiles, review </span><a href="http://resources.count.ly/docs/user-profiles"><span>this documentation</span></a><span>.</span></p>
-<h2 id="h_01HABTZ316D6XXE1MP0RMYV6ZV">Setting Predefined Values</h2>
-<p>The Countly Unity SDK allows you to upload specific data related to a user to the Countly server. You may set the following predefined data for a particular user:</p>
-<ul>
-<li>
-<strong>Name</strong>: full name of the user.</li>
-<li>
-<strong>Username</strong>: username of the user.</li>
-<li>
-<strong>E-mail</strong>: e-mail address of the user.</li>
-<li>
-<strong>Organization</strong>: organization the user is working in.</li>
-<li>
-<strong>Phone</strong>: phone number.</li>
-<li>
-<strong>PictureUrl</strong>: web-based URL for the user’s profile.</li>
-<li>
-<strong>Gender</strong>: gender of the user (use only single char like ‘M’ for Male and ‘F’ for Female).</li>
-<li>
-<strong>BirthYear</strong>: birth year of the user.</li>
-</ul>
-<p>The SDK allows you to upload user details using the methods listed below.</p>
-<p>Example:</p>
-<pre><code>CountlyUserDetailsModel userDetails = <strong>new</strong> CountlyUserDetailsModel(name: "Full Name", username: "username", email: "useremail@email.com", organization: "Organization", phone: "222-222-222", pictureUrl: "http://webresizer.com/images2/bird1_after.jpg", gender: "M", birthYear: "1986", null);<br><strong>await</strong> Countly.Instance.UserDetails.SetUserDetailsAsync(userDetails);</code></pre>
-<h2 id="h_01HABTZ316PCFDVF0EJGXMABY9">Setting Custom Values</h2>
-<p>The SDK gives you the flexibility to send only the custom data to Countly servers, even when you don’t want to send other user-related data. To achieve this, you can generate a custom data segment using a <code>Dictionary&lt;string, object&gt;</code>. You can leave all the parameters in the constructor as null and simply provide your custom data. This allows you to easily send your specific data to Countly servers without unnecessary steps.</p>
-<p>Example:</p>
-<pre><code class="!whitespace-pre hljs language-csharp">Dictionary&lt;string, object&gt; userDetails = <strong>new</strong> Dictionary&lt;string, object&gt;();
+}
+```
+
+2. If SDK has been initialized, use the following code snippet to listen to push notification events.
+
+```
+Countly.Instance.Notifications.AddListener(this);
+```
+
+To stop listening notification receive and click events, call
+
+```
+Countly.Instance.Notifications.RemoveListener(this);
+```
+
+For more information, check the sample app on [GitHub](http://github.com/countly/countly-sdk-unity).
+
+### Consent
+
+This feature requires`Push` consent. No push notifications will be received if consent is required and not given.
+
+## User Location
+
+While integrating this SDK into your application, you might want to track your user location. You could use this information to better know your app’s user base. There are 4 fields that can be provided:
+
+- Country code (two-letter ISO standard).
+- City name (must be set together with the country code).
+- Latitude and longitude values separated by a comma, e.g. "56.42345,123.45325".
+- Your user’s IP address.
+
+### Setting Location
+
+During init, you can set location info in the configuration:
+
+```
+config.SetLocation(countryCode, city, gpsCoordinates, ipAddress);
+```
+
+After SDK initialization, this location info will be sent to the server at the start of the user session.
+
+Note that the IP address will only be updated if set through the init process.
+
+Use `Countly.Location.` to disable or set the location at any time after the SDK Init call.
+
+For example:
+
+```csharp
+string countryCode = "us";
+string city = "Houston";
+string latitude = "29.634933"; 
+string longitude = "-95.220255"; 
+string ipAddress = null; 
+
+Countly.Instance.Location.SetLocation(countryCode, city, latitude + "," + longitude, ipAddress);
+```
+
+When those values are set, a separate request will be created to send them. Except for IP address, because Countly server processes IP address only when starting a session.
+
+If you don't want to set specific fields, set them to null.
+
+### Disabling Location
+
+Users might want to opt-out of location tracking. To do so, you can disable location during init:
+
+```
+config.DisableLocation();
+```
+
+To disable location after SDK initialization, call:
+
+```
+Countly.Instance.Location.DisableLocation();
+```
+
+These actions will erase the cached location data from the device and the server.
+
+### Consent
+
+This feature requires`Location` consent. If consent is not given and is required, no location information will be recorded. No reverse geo IP will be performed server side. SDK will behave as if location tracking is disabled.
+
+If consent was given and then was removed, it will create a request that will clear location information server side.
+
+## Remote Config
+
+Available in the Enterprise Edition, Remote Config allows you to modify how your app functions or looks by requesting key-value pairs from your Countly server. The returned values may be modified based on the user profile. For more details, please see the [Remote Config documentation](https://resources.count.ly/docs/remote-config).
+
+### Manual Remote Config
+
+To download Remote Config, call `Countly.Instance.RemoteConfigs.Update()`. After the successful download, the SDK stores the updated config locally.
+
+```
+await Countly.Instance.RemoteConfigs.Update();
+```
+
+### Accessing Remote Config Values
+
+To access the stored config, call `Countly.Instance.RemoteConfigs.Configs`. It will return `null` if there isn't any config stored.
+
+```
+Dictionary<string, object> config = Countly.Instance.RemoteConfigs.Configs;
+```
+
+The `Dictionary<string, object>` returns a value of the type `object` against a key. The developer then needs to cast it to the appropriate type.
+
+### Consent
+
+This feature requires`RemoteConfig` consent. If consent is required and not given, no remote config information will be downloaded and stored.
+
+If consent was given and then is removed, locally stored remote config information will be cleared.
+
+## User Feedback
+
+### Ratings
+
+Rating is a customer satisfaction tool that collects direct user feedback. For more details, please see the [Rating documentation](https://support.countly.com/hc/en-us/articles/360037641291).
+
+#### Manual Rating Reporting
+
+When a user rates your application, you can report it to the Countly server.
+
+Example:
+
+```
+await countly.StarRating.ReportStarRatingAsync(platform: "android", appVersion: "0.1", rating: 3);
+```
+
+All parameters are mandatory.
+
+- **platform -** (string) the name of the platform.
+- **appVersion -** (string) the current version of the app.
+- **rating -** (int) value from 0 to 5 that will be set as the rating value.
+
+### Consent
+
+If consent is required, recording star rating requires`StarRating`consent. If consent is required and not give, it will not be possible to record star rating.
+
+## User Profiles
+
+For information about User Profiles, review [this documentation](http://resources.count.ly/docs/user-profiles).
+
+### Setting Predefined Values
+
+The Countly Unity SDK allows you to upload specific data related to a user to the Countly server. You may set the following predefined data for a particular user:
+
+- **Name**: full name of the user.
+- **Username**: username of the user.
+- **E-mail**: e-mail address of the user.
+- **Organization**: organization the user is working in.
+- **Phone**: phone number.
+- **PictureUrl**: web-based URL for the user’s profile.
+- **Gender**: gender of the user (use only single char like ‘M’ for Male and ‘F’ for Female).
+- **BirthYear**: birth year of the user.
+
+The SDK allows you to upload user details using the methods listed below.
+
+Example:
+
+```
+CountlyUserDetailsModel userDetails = new CountlyUserDetailsModel(name: "Full Name", username: "username", email: "useremail@email.com", organization: "Organization", phone: "222-222-222", pictureUrl: "http://webresizer.com/images2/bird1_after.jpg", gender: "M", birthYear: "1986", null);
+await Countly.Instance.UserDetails.SetUserDetailsAsync(userDetails);
+```
+
+### Setting Custom Values
+
+The SDK gives you the flexibility to send only the custom data to Countly servers, even when you don’t want to send other user-related data. To achieve this, you can generate a custom data segment using a `Dictionary<string, object>`. You can leave all the parameters in the constructor as null and simply provide your custom data. This allows you to easily send your specific data to Countly servers without unnecessary steps.
+
+Example:
+
+```csharp
+Dictionary<string, object> userDetails = new Dictionary<string, object>();
 userDetails.Add("Height", "5.8");
 userDetails.Add("Mole", "Lower Left Cheek");
-Countly.Instance.UserDetails.SetCustomUserDetails(userDetails);</code></pre>
-<h2 id="h_01HABTZ3166RSMTP5JC3Y2PVZC">Setting User Picture</h2>
-<p>The SDK allows you to set the user's picture URL along with other details using the methods listed below.</p>
-<p>Example:</p>
-<pre><code>CountlyUserDetailsModel userDetails = <strong>new</strong> CountlyUserDetailsModel(name: "Full Name", username: "username", email: "useremail@email.com", organization: "Organization", phone: "222-222-222", pictureUrl: "http://webresizer.com/images2/bird1_after.jpg", gender: "M", birthYear: "1986", null);<br><strong>await</strong> Countly.Instance.UserDetails.SetUserDetailsAsync(userDetails);</code></pre>
-<h2 id="h_01HABTZ3160SY1KJCM2G1JPYK0">Modifying Data</h2>
-<p><span>You may also perform different manipulations to your custom data values, such as incrementing the current value on a server or storing an array of values under the same property.</span></p>
-<p><span>You will find the list of available manipulations below:</span></p>
-<pre><code class="java hljs"><span class="hljs-comment">//set one custom properties</span>
-<strong>await</strong> <span>Countly.Instance</span>.UserDetails.Set(<span class="hljs-string">"test"</span>, <span class="hljs-string">"test"</span>);<br>
-<span class="hljs-comment">//increment used value by 1</span>
-<strong>await</strong> <span>Countly.Instance</span>.UserDetails.Increment(<span class="hljs-string">"used"</span>);<br>
-<span class="hljs-comment">//increment used value by provided value</span>
-<strong>await</strong> <span>Countly.Instance</span>.UserDetails.IncrementBy(<span class="hljs-string">"used"</span>, <span class="hljs-number">2</span>);<br>
-<span class="hljs-comment">//multiply value by provided value</span>
-<strong>await</strong> <span>Countly.Instance</span>.UserDetails.Multiply(<span class="hljs-string">"used"</span>, <span class="hljs-number">3</span>);<br>
-<span class="hljs-comment">//save maximal value</span>
-<strong>await</strong> <span>Countly.Instance</span>.UserDetails.Max(<span class="hljs-string">"highscore"</span>, <span class="hljs-number">300</span>);<br>
-<span class="hljs-comment">//save minimal value</span>
-<strong>await</strong> <span>Countly.Instance</span>.UserDetails.Min(<span class="hljs-string">"best_time"</span>,<span class="hljs-number">60</span>);<br>
-<span class="hljs-comment">//set value if it does not exist</span>
-<strong>await</strong> <span>Countly.Instance</span>.UserDetails.SetOnce(<span class="hljs-string">"tag"</span>, <span class="hljs-string">"test"</span>);<br>
-<span class="hljs-comment">//insert value to array of unique values</span>
-<strong>await</strong> <span>Countly.Instance</span>.UserDetails.PushUnique(<span class="hljs-string">"type"</span>, new string[] { <span class="hljs-string">"morning" </span>});<br>
-<span class="hljs-comment">//insert value to array which can have duplicates</span>
-<strong>await</strong> <span>Countly.Instance</span>.UserDetails.Push(<span class="hljs-string">"type"</span>, new string[] { <span class="hljs-string">"morning" </span>});<br>
-<span class="hljs-comment">//remove value from array</span>
-<strong>await</strong> <span>Countly.Instance</span>.UserDetails.Pull(<span class="hljs-string">"type"</span>, new string[] { <span class="hljs-string">"morning" </span>});
+Countly.Instance.UserDetails.SetCustomUserDetails(userDetails);
+```
 
-<span class="hljs-comment">//send provided values to server</span>
-<strong>await</strong> <span>Countly.Instance</span>.UserDetails.SaveAsync()<br></code></pre>
-<p>In the end, always call <code><strong>await</strong> <span>Countly.Instance</span>.UserDetails.SaveAsync();</code> to send them to the server.</p>
-<p>Apart from updating a single property in one request, you can modify multiple (unique) properties in one single request. This way you can increment Weight and multiply Height in the same request. Similarly, you can record any number of modified requests and Save them all together in one single request instead of multiple requests.</p>
-<p>Note that if you are going to modify multiple properties in one request, make sure your properties are unique, i.e. a property shouldn’t be modified more than once in a single request. However, if you record a property more than once, only the latest value will be posted to the server. </p>
-<p>Example:</p>
-<pre><code class="!whitespace-pre hljs language-csharp"><span>Countly.Instance</span>.UserDetails.Max("Weight", 90);<br><span>Countly.Instance</span>.UserDetails.SetOnce("Distance", "10KM");<br><span>Countly.Instance</span>.UserDetails.Push("Mole", new string[] { "Left Cheek", "Back", "Toe" });<br><strong>await</strong> <span>Countly.Instance</span>.UserDetails.SaveAsync();</code></pre>
-<h2 id="h_01HABTZ316445B91Y1ZHCS6DGK" class="anchor-heading">Consent</h2>
-<p>This feature requires<code>User</code><span>consent. If consent is required and not given, it will not be possible to record user profile information.</span></p>
-<h1 id="user-consent-management" class="anchor-heading" tabindex="-1">User Consent</h1>
-<p><span>In an effort to comply with GDPR, starting from 20.11.1, Unity Countly SDK provides ways to toggle different Countly features on/off depending on the given consent.</span></p>
-<p>More information about GDPR can be found<span> </span><a href="https://medium.com/countly/countly-the-gdpr-how-worlds-leading-mobile-and-web-analytics-platform-can-help-organizations-5015042fab27">here</a>.</p>
-<h2 id="h_01HABTZ3166JHBX2JCSEG70T78">Setup During Init</h2>
-<p><span>The requirement for consent is disabled by default. To enable it, you will have to set <code>RequiresConsent</code></span><span> value <code>true</code></span><span> before initializing Countly.</span></p>
-<pre><code>CountlyConfiguration configuration = new CountlyConfiguration(appKey, serverUrl)
+### Setting User Picture
+
+The SDK allows you to set the user's picture URL along with other details using the methods listed below.
+
+Example:
+
+```
+CountlyUserDetailsModel userDetails = new CountlyUserDetailsModel(name: "Full Name", username: "username", email: "useremail@email.com", organization: "Organization", phone: "222-222-222", pictureUrl: "http://webresizer.com/images2/bird1_after.jpg", gender: "M", birthYear: "1986", null);
+await Countly.Instance.UserDetails.SetUserDetailsAsync(userDetails);
+```
+
+### Modifying Data
+
+You may also perform different manipulations to your custom data values, such as incrementing the current value on a server or storing an array of values under the same property.
+
+You will find the list of available manipulations below:
+
+```java
+//set one custom properties
+await Countly.Instance.UserDetails.Set("test", "test");
+
+//increment used value by 1
+await Countly.Instance.UserDetails.Increment("used");
+
+//increment used value by provided value
+await Countly.Instance.UserDetails.IncrementBy("used", 2);
+
+//multiply value by provided value
+await Countly.Instance.UserDetails.Multiply("used", 3);
+
+//save maximal value
+await Countly.Instance.UserDetails.Max("highscore", 300);
+
+//save minimal value
+await Countly.Instance.UserDetails.Min("best_time",60);
+
+//set value if it does not exist
+await Countly.Instance.UserDetails.SetOnce("tag", "test");
+
+//insert value to array of unique values
+await Countly.Instance.UserDetails.PushUnique("type", new string[] { "morning" });
+
+//insert value to array which can have duplicates
+await Countly.Instance.UserDetails.Push("type", new string[] { "morning" });
+
+//remove value from array
+await Countly.Instance.UserDetails.Pull("type", new string[] { "morning" });
+
+//send provided values to server
+await Countly.Instance.UserDetails.SaveAsync()
+```
+
+In the end, always call `await Countly.Instance.UserDetails.SaveAsync();` to send them to the server.
+
+Apart from updating a single property in one request, you can modify multiple (unique) properties in one single request. This way you can increment Weight and multiply Height in the same request. Similarly, you can record any number of modified requests and Save them all together in one single request instead of multiple requests.
+
+Note that if you are going to modify multiple properties in one request, make sure your properties are unique, i.e. a property shouldn’t be modified more than once in a single request. However, if you record a property more than once, only the latest value will be posted to the server.
+
+Example:
+
+```csharp
+Countly.Instance.UserDetails.Max("Weight", 90);
+Countly.Instance.UserDetails.SetOnce("Distance", "10KM");
+Countly.Instance.UserDetails.Push("Mole", new string[] { "Left Cheek", "Back", "Toe" });
+await Countly.Instance.UserDetails.SaveAsync();
+```
+
+### Consent
+
+This feature requires`User`consent. If consent is required and not given, it will not be possible to record user profile information.
+
+## User Consent
+
+In an effort to comply with GDPR, starting from 20.11.1, Unity Countly SDK provides ways to toggle different Countly features on/off depending on the given consent.
+
+More information about GDPR can be found [here](https://medium.com/countly/countly-the-gdpr-how-worlds-leading-mobile-and-web-analytics-platform-can-help-organizations-5015042fab27).
+
+### Setup During Init
+
+The requirement for consent is disabled by default. To enable it, you will have to set `RequiresConsent` value `true` before initializing Countly.
+
+```
+CountlyConfiguration configuration = new CountlyConfiguration(appKey, serverUrl)
   .EnableLogging()
   .SetNotificationMode(TestMode.AndroidTestToken)
   .SetRequiresConsent(true);
   
-Countly.Instance.Init(configuration);</code></pre>
-<p><span>By default, when consent is required, no consent is given. If no consent is given, SDK will not work and no network requests related to its features will be sent. When the consent status of a feature is changed, that change will be sent to the Countly server.</span></p>
-<p><span>Set consent is not persistent and will have to be set each time before Countly init. Therefore, the storage and persistence of the given consent fall on the SDK integrator.</span></p>
-<p><span>Consent for features may be given and revoked at any time, but if it is given after Countly init, some features may only work in part.</span></p>
-<p><span>Feature names in the <strong>Unity SDK,</strong> are stored as <strong>Enum</strong> called <code>Consents</code></span><span>.</span></p>
-<p>The current features are:</p>
-<p>*<span> </span><code>Sessions</code><span> </span>- tracking when, how often, and how long users use your app</p>
-<p>*<span> </span><code>Events</code><span> </span>- allow sending events to the server</p>
-<p>*<span> </span><code>Views</code><span> </span>- allow the tracking of which views user visits</p>
-<p>*<span> </span><code>Location</code><span> </span>- allow the sending of location information</p>
-<p>*<span> </span><code>Crashes</code><span> </span>- allow the tracking of crashes, exceptions, and errors</p>
-<p>*<span> </span><code>Users</code><span> </span>- allow the collecting/providing of user information, including custom properties</p>
-<p>*<span> </span><code>Push</code><span> </span>- allow push notifications</p>
-<p>*<span> </span><code>StarRating</code><span> </span>- allow their rating and feedback to be sent</p>
-<p>*<span> </span><code>RemoteConfig</code><span> </span>- allow downloading remote config values from your server</p>
-<p>In case consent is required, you may give consent to features before the SDK Init call. These features consents are not persistent and must be given on every restart.</p>
-<pre><code class="!whitespace-pre hljs language-csharp">// prepare consents that should be given
-Consents[] consents = new Consents[] { Consents.Users, Consents.Location };<br><br>// give consents to the features
-configuration.GiveConsent(consents);</code></pre>
-<h2 id="changing-consent" class="anchor-heading">Changing Consent</h2>
-<p>After init call, use<span> <code class="java">Countly.Instance.Consents.</code> to change co</span>nsent.</p>
-<p><span>There are 2 ways of changing feature consent: </span></p>
-<ul>
-<li>
-<span> <code>GiveConsent</code>/<code>RemoveConsent</code></span><span> - gives or removes consent to a specific feature.</span>
-</li>
-</ul>
-<pre><code class="!whitespace-pre hljs language-csharp">// give consent to "sessions" feature
-Countly.Instance.Consents.GiveConsent(new Consents[] { Consents.Sessions });<br><br>// remove consent from "sessions" feature
-Countly.Instance.Consents.RemoveConsent(new Consents[] { Consents.Sessions });</code></pre>
-<ul>
-<li>
-<code>GiveConsentAll</code> / <code>RemoveAllConsent</code>- <span>gives or removes</span> all consents.</li>
-</ul>
-<pre><code class="!whitespace-pre hljs language-csharp">// give consent to all features
-Countly.Instance.Consent.GiveConsentAll();<br><br>// remove consent from all features
-Countly.Instance.Consent.RemoveAllConsent();</code></pre>
-<h2 id="h_01HABTZ316CNJB7T2VB4A5ASSW"><span style="font-weight: 400;">Feature Groups</span></h2>
-<p><span>Consents may be put into groups. By doing this, you may give/remove consent to multiple features in the same call. Groups may be created using <code>CreateConsentGroup</code> call during SDK configuration</span><span>. Those groups are not persistent and must be created on every restart. During SDK configuration consents to groups may be given by using <code class="java">GiveConsentToGroup</code>.</span></p>
-<pre><code class="!whitespace-pre hljs language-csharp">// prepare consents that should be added to the group 
-Consents[] consents = <strong>new</strong> Consents[] { Consents.Users, Consents.Location };<br><br>// create the Consent group
-configuration.CreateConsentGroup("User-Consents", consents);<br><br>// give consent to the provide consent group
-configuration.GiveConsentToGroup("User-Consents");</code></pre>
-<p>After init has been called, use <code>GiveConsentToGroup</code> / <code>RemoveConsentOfGroup</code> to <span>give or remove </span>consent for a feature group.</p>
-<p>Example:</p>
-<pre><code class="!whitespace-pre hljs language-csharp">// prepare array of groups 
-string[] groupName = new string[] { "User-Consents", "Events-Consents" };<br><br>// give consent to groups
-Countly.Instance.Consent.GiveConsentToGroup(groupName);<br><br>// remove consent of groups
-Countly.Instance.Consent.RemoveConsentOfGroup(groupName);</code></pre>
-<h1 id="h_01HABTZ316AYQFEVA6BEXF711V">Security and Privacy</h1>
-<h2 id="parameter-tampering-protection" class="anchor-heading">Parameter Tamper Protection</h2>
-<p><span>You may set the optional <code>salt</code></span><span> to be used for calculating the checksum of requested data which will be sent with each request, using the <code>&amp;checksum</code></span><span> field. You will need to set exactly the same <code>salt</code></span><span> on the Countly server. If the <code>salt</code></span><span> on the Countly server is set, all requests would be checked for the validity of the <code>&amp;checksum</code></span><span> field before being processed.</span></p>
-<pre><code class="!whitespace-pre hljs language-csharp">CountlyConfiguration configuration = new CountlyConfiguration(appKey, serverUrl)<br>  .SetParameterTamperingProtectionSalt("Salt");</code></pre>
-<h1 id="h_01HABTZ317YY21TT4G68H4VJM4">Other Features</h1>
-<h2 id="h_01HCHSPK9JJC6GC35NHZJQ4F4Y">SDK Config Parameters Explained</h2>
-<p><span>To change the Configuration, update the values of parameters in the "<strong>CountlyConfiguration" </strong>object. These are the methods that lets you set values in your "<strong>CountlyConfiguration</strong>" object:</span><span></span></p>
-<p><strong>SetDeviceId(string deviceId)</strong> - your Device ID. It is an optional parameter. <strong>Example:</strong> f16e5af2-8a2a-4f37-965d-qwer5678ui98.</p>
-<p><strong>SetParameterTamperingProtectionSalt(string salt)</strong> - used to prevent parameter tampering. The default value is <strong>NULL</strong>.</p>
-<p><strong>EnableForcedHttpPost()</strong> - when enabled, all requests made to the Countly server will be done using HTTP POST. Otherwise, the SDK sends all requests using the HTTP GET method. In some cases, if the data to be sent exceeds the 1800-character limit, the SDK uses the POST method.The default value is <strong>false</strong></p>
-<p><strong>SetRequiresConsent(bool enable)</strong> - this is useful during the app run when the user wants to opt-out of SDK features.</p>
-<p><strong>EnableLogging()</strong> - this parameter is useful when you are debugging your application. When set to<span> </span><strong>true</strong>, it basically turns on Logging. </p>
-<p><strong>SetUpdateSessionTimerDelay(int duration)</strong> - sets the interval (in seconds) after which the application will automatically extend the session, providing the manual session is disabled. This interval is also used to process requests in the queue. The default value is<strong><span> </span>60<span> </span></strong>(seconds).</p>
-<p><strong>SetEventQueueSizeToSend(int threshold)</strong> - sets a threshold value that limits the number of events that can be recorded internally by the system before they can all be sent together in one request. Once the threshold limit is reached, the system groups all recorded events and sends them to the server. The default value is<span> </span><strong>100.</strong><span> </span></p>
-<p><strong>SetMaxRequestQueueSize(int limit)</strong> - sets a threshold value that limits the number of requests that can be stored internally by the system. The system processes these requests after every session duration interval has passed. The default value is<span> </span><strong>1000.</strong></p>
-<p><strong>SetNotificationMode(TestMode mode)</strong> - when <strong>None</strong>, the SDK disables Push Notifications for the device. Use an<span> </span><strong>iOS Test Token<span> </span></strong>or an<span> </span><strong>Android Test Token</strong><span> </span>for testing purposes, and in production use a<span> </span><strong>Production</strong><span> </span><strong>Token.</strong><span> </span>The SDK uses the supplied mode for sending Push Notifications. The default value is<span> </span><strong>None.</strong></p>
-<p><strong>DisableAutomaticCrashReporting()</strong> - turns off Automatic Crash Reporting. When<span> </span><strong>enabled</strong>, the SDK will catch exceptions and automatically report them to the Countly server. It's enabled by default.</p>
-<h2 id="01HFEMPN4D6V1PJ7R9WC6WZ17H">Custom Metrics</h2>
-<p>In certain situations, such as beginning a session or requesting remote config, the SDK sends device metrics. You have the flexibility to override the sent metrics, such as the operating system for a specific variant, or to provide your own custom metrics by using <code>SetMetricOverride</code>.</p>
-<p>Example:</p>
-<pre><code class="!whitespace-pre hljs language-csharp">// overriding default metrics
-Dictionary&lt;string, string&gt; overridenMetrics = new Dictionary&lt;string, string&gt;();
+Countly.Instance.Init(configuration);
+```
+
+By default, when consent is required, no consent is given. If no consent is given, SDK will not work and no network requests related to its features will be sent. When the consent status of a feature is changed, that change will be sent to the Countly server.
+
+Set consent is not persistent and will have to be set each time before Countly init. Therefore, the storage and persistence of the given consent fall on the SDK integrator.
+
+Consent for features may be given and revoked at any time, but if it is given after Countly init, some features may only work in part.
+
+Feature names in the **Unity SDK,** are stored as **Enum** called `Consents`.
+
+The current features are:
+
+* `Sessions` - tracking when, how often, and how long users use your app
+
+* `Events` - allow sending events to the server
+
+* `Views` - allow the tracking of which views user visits
+
+* `Location` - allow the sending of location information
+
+* `Crashes` - allow the tracking of crashes, exceptions, and errors
+
+* `Users` - allow the collecting/providing of user information, including custom properties
+
+* `Push` - allow push notifications
+
+* `StarRating` - allow their rating and feedback to be sent
+
+* `RemoteConfig` - allow downloading remote config values from your server
+
+In case consent is required, you may give consent to features before the SDK Init call. These features consents are not persistent and must be given on every restart.
+
+```csharp
+// prepare consents that should be given
+Consents[] consents = new Consents[] { Consents.Users, Consents.Location };
+
+// give consents to the features
+configuration.GiveConsent(consents);
+```
+
+### Changing Consent
+
+After init call, use `Countly.Instance.Consents.` to change consent.
+
+There are 2 ways of changing feature consent:
+
+- `GiveConsent`/`RemoveConsent` - gives or removes consent to a specific feature.
+
+```csharp
+// give consent to "sessions" feature
+Countly.Instance.Consents.GiveConsent(new Consents[] { Consents.Sessions });
+
+// remove consent from "sessions" feature
+Countly.Instance.Consents.RemoveConsent(new Consents[] { Consents.Sessions });
+```
+
+- `GiveConsentAll` / `RemoveAllConsent`- gives or removes all consents.
+
+```csharp
+// give consent to all features
+Countly.Instance.Consent.GiveConsentAll();
+
+// remove consent from all features
+Countly.Instance.Consent.RemoveAllConsent();
+```
+
+### Feature Groups
+
+Consents may be put into groups. By doing this, you may give/remove consent to multiple features in the same call. Groups may be created using `CreateConsentGroup` call during SDK configuration. Those groups are not persistent and must be created on every restart. During SDK configuration consents to groups may be given by using `GiveConsentToGroup`.
+
+```csharp
+// prepare consents that should be added to the group 
+Consents[] consents = new Consents[] { Consents.Users, Consents.Location };
+
+// create the Consent group
+configuration.CreateConsentGroup("User-Consents", consents);
+
+// give consent to the provide consent group
+configuration.GiveConsentToGroup("User-Consents");
+```
+
+After init has been called, use `GiveConsentToGroup` / `RemoveConsentOfGroup` to give or remove consent for a feature group.
+
+Example:
+
+```csharp
+// prepare array of groups 
+string[] groupName = new string[] { "User-Consents", "Events-Consents" };
+
+// give consent to groups
+Countly.Instance.Consent.GiveConsentToGroup(groupName);
+
+// remove consent of groups
+Countly.Instance.Consent.RemoveConsentOfGroup(groupName);
+```
+
+## Security and Privacy
+
+### Parameter Tamper Protection
+
+You may set the optional `salt` to be used for calculating the checksum of requested data which will be sent with each request, using the `&checksum` field. You will need to set exactly the same `salt` on the Countly server. If the `salt` on the Countly server is set, all requests would be checked for the validity of the `&checksum` field before being processed.
+
+```csharp
+CountlyConfiguration configuration = new CountlyConfiguration(appKey, serverUrl)
+  .SetParameterTamperingProtectionSalt("Salt");
+```
+
+## Other Features
+
+### SDK Config Parameters Explained
+
+To change the Configuration, update the values of parameters in the "**CountlyConfiguration"** object. These are the methods that lets you set values in your "**CountlyConfiguration**" object:
+
+**SetDeviceId(string deviceId)** - your Device ID. It is an optional parameter. **Example:** f16e5af2-8a2a-4f37-965d-qwer5678ui98.
+
+**SetParameterTamperingProtectionSalt(string salt)** - used to prevent parameter tampering. The default value is **NULL**.
+
+**EnableForcedHttpPost()** - when enabled, all requests made to the Countly server will be done using HTTP POST. Otherwise, the SDK sends all requests using the HTTP GET method. In some cases, if the data to be sent exceeds the 1800-character limit, the SDK uses the POST method.The default value is **false**
+
+**SetRequiresConsent(bool enable)** - this is useful during the app run when the user wants to opt-out of SDK features.
+
+**EnableLogging()** - this parameter is useful when you are debugging your application. When set to **true**, it basically turns on Logging.
+
+**SetUpdateSessionTimerDelay(int duration)** - sets the interval (in seconds) after which the application will automatically extend the session, providing the manual session is disabled. This interval is also used to process requests in the queue. The default value is **60** (seconds).
+
+**SetEventQueueSizeToSend(int threshold)** - sets a threshold value that limits the number of events that can be recorded internally by the system before they can all be sent together in one request. Once the threshold limit is reached, the system groups all recorded events and sends them to the server. The default value is **100.**
+
+**SetMaxRequestQueueSize(int limit)** - sets a threshold value that limits the number of requests that can be stored internally by the system. The system processes these requests after every session duration interval has passed. The default value is **1000.**
+
+**SetNotificationMode(TestMode mode)** - when **None**, the SDK disables Push Notifications for the device. Use an **iOS Test Token** or an **Android Test Token** for testing purposes, and in production use a **Production** **Token.** The SDK uses the supplied mode for sending Push Notifications. The default value is **None.**
+
+**DisableAutomaticCrashReporting()** - turns off Automatic Crash Reporting. When **enabled**, the SDK will catch exceptions and automatically report them to the Countly server. It's enabled by default.
+
+### Custom Metrics
+
+In certain situations, such as beginning a session or requesting remote config, the SDK sends device metrics. You have the flexibility to override the sent metrics, such as the operating system for a specific variant, or to provide your own custom metrics by using `SetMetricOverride`.
+
+Example:
+
+```csharp
+// overriding default metrics
+Dictionary<string, string> overridenMetrics = new Dictionary<string, string>();
 overridenMetrics.Add("_os", "CustomOS");
 configuration.SetMetricOverride(overridenMetrics);
 
 // providing custom metrics
-Dictionary&lt;string, string&gt; customMetric = new Dictionary&lt;string, string&gt;();
+Dictionary<string, string> customMetric = new Dictionary<string, string>();
 customMetric.Add("customMetric", "CustomValue");
-configuration.SetMetricOverride(customMetric);</code></pre>
-<p class="anchor-heading">For more information about metric keys, you can refer <a href="https://support.count.ly/hc/en-us/articles/9290669873305-A-deeper-look-at-SDK-concepts#h_01HABT18WWYQ2QYPZY3GHZBA9B">here</a> for a comprehensive list and descriptions of available metrics.</p>
-<h2 id="sdk-internal-limits" class="anchor-heading">SDK Internal Limits</h2>
-<p>SDK does have configurable fields to manipulate the internal SDK value and key limits. If values or keys provided by the user, would exceed the limits, they would be truncated. These are the methods that let's you set limits.<span></span></p>
-<p><span><strong>SetMaxKeyLength(int length) - </strong>maximum size of all string keys. The default value is <strong>128</strong>. </span></p>
-<p><span><strong>SetMaxValueSize(int size) - </strong>maximum size of all values in our key-value pairs. The default value is <strong>256</strong>. </span></p>
-<p><span><strong>SetMaxSegmentationValues(int values) - </strong>maximum amount of custom (dev provided) segmentation in one event. The default value is <strong>30</strong>. </span></p>
-<p><span><strong>SetMaxStackTraceLinesPerThread(int lines) - </strong>limits how many stack trace lines would be recorded per thread. The default value is <strong>30</strong>. </span></p>
-<p><span><strong>SetMaxStackTraceLineLength(int length) - </strong>limits how many characters are allowed per stack trace line. The default value is <strong>200</strong>.</span></p>
-<p><strong>SetMaxBreadcrumbCount(int amount) </strong>- maximum amount of breadcrumbs. The default value is <strong>100</strong>.</p>
-<p>Example:</p>
-<pre><code class="!whitespace-pre hljs language-csharp">CountlyConfiguration configuration = new CountlyConfiguration(appKey, serverUrl)<br>  .SetMaxKeyLength(120)<br>  .SetMaxValueSize(240)<br>  .SetMaxSegmentationValues(35)<br>  .SetMaxStackTraceLinesPerThread(32)<br>  .SetMaxStackTraceLineLength(230)<br>  .SetMaxBreadcrumbCount(101);</code></pre>
-<h2 id="h_01HCHSPK9K615SPYZP2NF2KXN0">Setting Event Queue Threshold</h2>
-<p>In SDK configuration, you may limit the number of events that can be recorded internally by the system before they can all be sent together in one request. <br>Example:</p>
-<pre><code class="!whitespace-pre hljs language-csharp">CountlyConfiguration configuration = new CountlyConfiguration(appKey, serverUrl)<br>  .SetEventQueueSizeToSend(1222);<br><br>Countly.Instance.Init(configuration);</code></pre>
-<p>Once the threshold limit is reached, the system groups all recorded events and sends them to the server.</p>
-<h2 id="h_01HCHSPK9KGDDVYABV77TPEDFM">Setting Maximum Request Queue Size</h2>
-<p>When you initialize Countly, you can specify a value for the StoredRequestLimit flag. This flag limits the number of requests that can be stored in the request queue when the Countly server is unavailable or experiencing connection problems.</p>
-<p>If the server is down, requests sent to it will be queued on the device. If the number of queued requests becomes excessive, it can cause problems with delivering the requests to the server, and can also take up valuable storage space on the device. To prevent this from happening, the StoredRequestLimit flag limits the number of requests that can be stored in the queue.</p>
-<p>If the number of requests in the queue reaches the StoredRequestLimit limit, the oldest requests in the queue will be dropped, and the newest requests will take their place. This ensures that the queue doesn't become too large, and that the most recent requests are prioritized for delivery.</p>
-<p>If you do not specify a value for the StoredRequestLimit flag, the default setting of 1,000 will be used.</p>
-<pre><code class="!whitespace-pre hljs language-csharp">CountlyConfiguration configuration = new CountlyConfiguration(appKey, serverUrl)<br>  .SetMaxRequestQueueSize(500);</code></pre>
-<h2 id="h_01HCHSPK9K9CM6204WD2Z06WTZ">Checking If the SDK Has Been Initialized</h2>
-<p><span>In case you would like to check if init has been called, you may use the following property:</span></p>
-<pre><code class="!whitespace-pre hljs language-csharp">Countly.Instance.IsSDKInitialized;</code></pre>
-<h1 id="h_01HCHSPK9KVEWVKRB0CRY25S8K">FAQ</h1>
-<h2 id="h_01HCHSPK9KTK4V1CCZXVND2TSV">What Information is Collected by the SDK</h2>
-<p>The following description mentions data that is collected by SDK to perform their functions and implement the required features. Before any of it is sent to the server, it is stored locally.</p>
-<p>* When sending any network requests to the server, the following things are sent in addition to the main data:<br>- Timestamp of when the request is created<br>- Current hour<br>- Current day of week<br>- Current timezone<br>- SDK version<br>- SDK name</p>
-<p>* If sessions are used then it would record the session start time, end time, and duration</p>
-<p>* If sessions are used then also device metrics are collected which contains:<br>- Device model<br>- Screen resolution<br>- Screen density<br>- OS name<br>- OS version<br>- App version<br><span>- Locale identifier</span></p>
-<p><span></span><span>* When generating a device ID, if no custom ID is provided, the SDK will use:</span><br><span>- Android: md5 of ANDROID_ID <br></span><span>- iOS: I</span><span>t will be vendor id and </span><span>advertising id as a fallback<br></span><span>- Windows stores apps: It will be advertising id<br></span><span>- Windows Standalone: It will be hash from the concatenation of strings taken from computer system hardware classes.</span><span></span></p>
-<p>* If push notification is used:<br>- The devices push notification token<br>- If the user clicks on the notification then the time of the click and on which button the user has clicked on </p>
-<p>* When events are recorded, the following information collected:<br>- Time of event<br>- Current hour<br>- Current day of week</p>
-<p><span>* If crash tracking is enabled, it will collect the following information at the time of the crash:<br>- OS name<br>- OS version<br>- Device model<br>- Device architecture<br></span>- The graphics API type<br><span>- Device resolution<br>- App version<br>- Time of the crash<br>- Crash stack trace<br>- Error description<br>- Total RAM<br>- Device battery level<br>- Device orientation<br></span>- The type of Internet reachability<br><span>- If there is a network connection<br>- If the app is in the background<br>- How long has the application been running<br></span></p>
-<p><span>Any other information like data in events, location, user profile information, or other manual requests depends on what the developer decides to provide and is not collected by the SDK itself.</span></p>
+configuration.SetMetricOverride(customMetric);
+```
+
+For more information about metric keys, you can refer [here](https://support.count.ly/hc/en-us/articles/9290669873305-A-deeper-look-at-SDK-concepts#h_01HABT18WWYQ2QYPZY3GHZBA9B) for a comprehensive list and descriptions of available metrics.
+
+### SDK Internal Limits
+
+SDK does have configurable fields to manipulate the internal SDK value and key limits. If values or keys provided by the user, would exceed the limits, they would be truncated. These are the methods that let's you set limits.
+
+**SetMaxKeyLength(int length) -** maximum size of all string keys. The default value is **128**.
+
+**SetMaxValueSize(int size) -** maximum size of all values in our key-value pairs. The default value is **256**.
+
+**SetMaxSegmentationValues(int values) -** maximum amount of custom (dev provided) segmentation in one event. The default value is **30**.
+
+**SetMaxStackTraceLinesPerThread(int lines) -** limits how many stack trace lines would be recorded per thread. The default value is **30**.
+
+**SetMaxStackTraceLineLength(int length) -** limits how many characters are allowed per stack trace line. The default value is **200**.
+
+**SetMaxBreadcrumbCount(int amount)** - maximum amount of breadcrumbs. The default value is **100**.
+
+Example:
+
+```csharp
+CountlyConfiguration configuration = new CountlyConfiguration(appKey, serverUrl)
+  .SetMaxKeyLength(120)
+  .SetMaxValueSize(240)
+  .SetMaxSegmentationValues(35)
+  .SetMaxStackTraceLinesPerThread(32)
+  .SetMaxStackTraceLineLength(230)
+  .SetMaxBreadcrumbCount(101);
+```
+
+### Setting Event Queue Threshold
+
+In SDK configuration, you may limit the number of events that can be recorded internally by the system before they can all be sent together in one request.
+Example:
+
+```csharp
+CountlyConfiguration configuration = new CountlyConfiguration(appKey, serverUrl)
+  .SetEventQueueSizeToSend(1222);
+
+Countly.Instance.Init(configuration);
+```
+
+Once the threshold limit is reached, the system groups all recorded events and sends them to the server.
+
+### Setting Maximum Request Queue Size
+
+When you initialize Countly, you can specify a value for the StoredRequestLimit flag. This flag limits the number of requests that can be stored in the request queue when the Countly server is unavailable or experiencing connection problems.
+
+If the server is down, requests sent to it will be queued on the device. If the number of queued requests becomes excessive, it can cause problems with delivering the requests to the server, and can also take up valuable storage space on the device. To prevent this from happening, the StoredRequestLimit flag limits the number of requests that can be stored in the queue.
+
+If the number of requests in the queue reaches the StoredRequestLimit limit, the oldest requests in the queue will be dropped, and the newest requests will take their place. This ensures that the queue doesn't become too large, and that the most recent requests are prioritized for delivery.
+
+If you do not specify a value for the StoredRequestLimit flag, the default setting of 1,000 will be used.
+
+```csharp
+CountlyConfiguration configuration = new CountlyConfiguration(appKey, serverUrl)
+  .SetMaxRequestQueueSize(500);
+```
+
+### Checking If the SDK Has Been Initialized
+
+In case you would like to check if init has been called, you may use the following property:
+
+```csharp
+Countly.Instance.IsSDKInitialized;
+```
+
+## FAQ
+
+### What Information is Collected by the SDK
+
+The following description mentions data that is collected by SDK to perform their functions and implement the required features. Before any of it is sent to the server, it is stored locally.
+
+* When sending any network requests to the server, the following things are sent in addition to the main data:
+- Timestamp of when the request is created
+- Current hour
+- Current day of week
+- Current timezone
+- SDK version
+- SDK name
+
+* If sessions are used then it would record the session start time, end time, and duration
+
+* If sessions are used then also device metrics are collected which contains:
+- Device model
+- Screen resolution
+- Screen density
+- OS name
+- OS version
+- App version
+- Locale identifier
+
+* When generating a device ID, if no custom ID is provided, the SDK will use:
+- Android: md5 of ANDROID_ID
+- iOS: It will be vendor id and advertising id as a fallback
+- Windows stores apps: It will be advertising id
+- Windows Standalone: It will be hash from the concatenation of strings taken from computer system hardware classes.
+
+* If push notification is used:
+- The devices push notification token
+- If the user clicks on the notification then the time of the click and on which button the user has clicked on
+
+* When events are recorded, the following information collected:
+- Time of event
+- Current hour
+- Current day of week
+
+* If crash tracking is enabled, it will collect the following information at the time of the crash:
+- OS name
+- OS version
+- Device model
+- Device architecture
+- The graphics API type
+- Device resolution
+- App version
+- Time of the crash
+- Crash stack trace
+- Error description
+- Total RAM
+- Device battery level
+- Device orientation
+- The type of Internet reachability
+- If there is a network connection
+- If the app is in the background
+- How long has the application been running
+
+Any other information like data in events, location, user profile information, or other manual requests depends on what the developer decides to provide and is not collected by the SDK itself.

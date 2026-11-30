@@ -6,15 +6,56 @@ section: "SDK Archive"
 edited_at: 2026-05-19T16:01:54Z
 ---
 
-<p>This document will guide you through the process of Countly SDK installation and it applies to version 22.09.0</p><div class="callout callout--info"><p>Click <a href="https://support.count.ly/hc/en-us/articles/360037236571-Downloading-and-Installing-SDKs#flutter-sdk" target="_self" rel="undefined">here, </a>to access the documentation for older SDK versions.</p></div><p>This document includes the necessary information for integrating Countly Flutter SDK in your application. Flutter SDK requires Android and iOS SDKs, hence all the features and limitations regarding those platforms also apply to Countly Flutter SDK.</p><p>Countly is an open source SDK, you can take a look at our SDK code in the <a href="https://github.com/Countly/countly-sdk-flutter-bridge" target="_self" rel="undefined">Github repo</a></p><p><strong>Supported Platforms:</strong> Countly SDK supports iOS and Android.</p><p>Below you can see steps to download a Flutter example application:</p><pre class="wysiwyg-code-block"><code class="language-auto shell">git clone https://github.com/Countly/countly-sdk-flutter-bridge.git
+# Flutter (22.09.0)
+
+This document will guide you through the process of Countly SDK installation and it applies to version 22.09.0
+
+> [!NOTE]
+> Click [here,](https://support.count.ly/hc/en-us/articles/360037236571-Downloading-and-Installing-SDKs#flutter-sdk)to access the documentation for older SDK versions.
+
+This document includes the necessary information for integrating Countly Flutter SDK in your application. Flutter SDK requires Android and iOS SDKs, hence all the features and limitations regarding those platforms also apply to Countly Flutter SDK.
+
+Countly is an open source SDK, you can take a look at our SDK code in the [Github repo](https://github.com/Countly/countly-sdk-flutter-bridge)
+
+**Supported Platforms:** Countly SDK supports iOS and Android.
+
+Below you can see steps to download a Flutter example application:
+
+```bash
+git clone https://github.com/Countly/countly-sdk-flutter-bridge.git
 cd countly-sdk-flutter-bridge/example
 flutter pub get
-flutter run</code></pre><p>This example application has all the methods mentioned in this documentation. It is a great way of understanding how different methods work, like events, custom user profiles and views.</p><h1 id="h_01KS0FH9VD77YWXSYH1YT0ZB51">Adding the SDK to the project</h1><p>Add this to your package's <code>pubspec.yaml</code> file:</p><pre class="wysiwyg-code-block"><code class="language-auto yaml">dependencies:
+flutter run
+```
+
+This example application has all the methods mentioned in this documentation. It is a great way of understanding how different methods work, like events, custom user profiles and views.
+
+## Adding the SDK to the project
+
+Add this to your package's `pubspec.yaml` file:
+
+```yaml
+dependencies:
   countly_flutter:
     git: 
       url: https://github.com/Countly/countly-sdk-flutter-bridge.git
       ref: master
-</code></pre><p>You can install packages from the command line with Flutter:</p><pre class="wysiwyg-code-block"><code class="language-auto shell">flutter pub get</code></pre><h1 id="h_01KS0FH9VDE9C6AGP050J9CQPV">SDK Integration</h1><h2 id="h_01KS0FH9VDJN2NFDW5E463SBTJ">Minimal setup</h2><p>The shortest way to initiate the SDK if you want Countly SDK to take care of device ID seamlessly, use the code below. You can find your app key on your Countly dashboard, under the "Applications" menu item.</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">Countly.isInitialized().then((bool isInitialized){
+```
+
+You can install packages from the command line with Flutter:
+
+```bash
+flutter pub get
+```
+
+## SDK Integration
+
+### Minimal setup
+
+The shortest way to initiate the SDK if you want Countly SDK to take care of device ID seamlessly, use the code below. You can find your app key on your Countly dashboard, under the "Applications" menu item.
+
+```javascript
+Countly.isInitialized().then((bool isInitialized){
     if(!isInitialized){
       CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
       Countly.initWithConfig(config).then((value){
@@ -23,71 +64,217 @@ flutter run</code></pre><p>This example application has all the methods mentione
     }else{
       print("Countly: Already initialized.");
     }
-  });</code></pre><p>Please check <a href="https://support.count.ly/hc/en-us/articles/900000908046-Getting-started-with-SDKs#acquiring-your-application-key-and-server-url">here</a> for more information on how to acquire your application key (APP_KEY) and server URL.</p><p>To configure the SDK during init, a config object called "CountlyConfig" is used. Configuration is done by creating such an object and then calling it's provided function calls to enable functionality you need.<br>Click <a href="https://support.count.ly/hc/en-us/articles/360037944212-Flutter#sdk-config-parameters-explained" target="_self">here</a> for more detail about "CountlyConfig" functionalities.</p><div class="callout callout--info"><p>If you are in doubt about the correctness of your Countly SDK integration you can learn about the verification methods from <a href="https://support.count.ly/hc/en-us/articles/900000908046-Getting-started-with-SDKs#how-to-validate-your-countly-integration" target="blank">here</a>.</p></div><h2 id="h_01KS0FH9VDQ8MTG9W2WP2SJT80">Enable logging</h2><p>If logging is enabled, then our SDK will print out debug messages about its internal state and encountered problems.</p><p>We advise doing this while implementing Countly features in your application.</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
-config.setLoggingEnabled(true);</code></pre><h2 id="h_01KS0FH9VDSBCZ1TTKFAHR6DMK">Device ID</h2><p>When the SDK is initialized for the first time and no device ID is provided, a device ID will be generated by SDK.</p><p>For iOS: the device ID generated by SDK is the Identifier For Vendor (IDFV).<br>For Android: the device ID generated by SDK is the OpenUDID.</p><p>You may provide your own custom device ID when initializing the SDK</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
-config.setDeviceId(DEVICE_ID);</code></pre><h2 id="h_01KS0FH9VDRD10S9SPF407CEYJ">SDK data storage</h2><p>For iOS: SDK data is stored in Application Support Directory in file named "Countly.dat"<br>For Android: SDK data is stored in SharedPreferences. A SharedPreferences object points to a file containing key-value pairs and provides simple methods to read and write them.</p><h1 id="h_01KS0FH9VEFC4XK4MGKPJQT1RJ">Crash reporting</h1><p>This feature allows the Countly SDK to record crash reports of either encountered issues or exceptions which cause your application to crash. Those reports will be sent to your Countly server for further inspection.</p><p>If a crash report can not be delivered to the server (e.g. no internet connection, unavailable server), then SDK stores the crash report locally in order to try again later.</p><h2 id="h_01KS0FH9VENZ5XMN95Q9SKKA1J">Automatic crash handling</h2><p>If you want to enable automatic unhandled crash reporting, you need to call this before init:</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
-config.enableCrashReporting()</code></pre><p>By doing that it will automatically catch all errors that are thrown from within the Flutter framework.</p><p><br>If you want to catch Dart errors, run your app inside a Zone and supply <code>Countly.recordDartError</code> to the <code>onError</code> parameter:</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">void main() {
-  runZonedGuarded&lt;Future&lt;void&gt;&gt;(() async {
+  });
+```
+
+Please check [here](https://support.count.ly/hc/en-us/articles/900000908046-Getting-started-with-SDKs#acquiring-your-application-key-and-server-url) for more information on how to acquire your application key (APP_KEY) and server URL.
+
+To configure the SDK during init, a config object called "CountlyConfig" is used. Configuration is done by creating such an object and then calling it's provided function calls to enable functionality you need.
+Click [here](https://support.count.ly/hc/en-us/articles/360037944212-Flutter#sdk-config-parameters-explained) for more detail about "CountlyConfig" functionalities.
+
+> [!NOTE]
+> If you are in doubt about the correctness of your Countly SDK integration you can learn about the verification methods from [here](https://support.count.ly/hc/en-us/articles/900000908046-Getting-started-with-SDKs#how-to-validate-your-countly-integration).
+
+### Enable logging
+
+If logging is enabled, then our SDK will print out debug messages about its internal state and encountered problems.
+
+We advise doing this while implementing Countly features in your application.
+
+```javascript
+CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
+config.setLoggingEnabled(true);
+```
+
+### Device ID
+
+When the SDK is initialized for the first time and no device ID is provided, a device ID will be generated by SDK.
+
+For iOS: the device ID generated by SDK is the Identifier For Vendor (IDFV).
+For Android: the device ID generated by SDK is the OpenUDID.
+
+You may provide your own custom device ID when initializing the SDK
+
+```javascript
+CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
+config.setDeviceId(DEVICE_ID);
+```
+
+### SDK data storage
+
+For iOS: SDK data is stored in Application Support Directory in file named "Countly.dat"
+For Android: SDK data is stored in SharedPreferences. A SharedPreferences object points to a file containing key-value pairs and provides simple methods to read and write them.
+
+## Crash reporting
+
+This feature allows the Countly SDK to record crash reports of either encountered issues or exceptions which cause your application to crash. Those reports will be sent to your Countly server for further inspection.
+
+If a crash report can not be delivered to the server (e.g. no internet connection, unavailable server), then SDK stores the crash report locally in order to try again later.
+
+### Automatic crash handling
+
+If you want to enable automatic unhandled crash reporting, you need to call this before init:
+
+```javascript
+CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
+config.enableCrashReporting()
+```
+
+By doing that it will automatically catch all errors that are thrown from within the Flutter framework.
+
+If you want to catch Dart errors, run your app inside a Zone and supply `Countly.recordDartError` to the `onError` parameter:
+
+```javascript
+void main() {
+  runZonedGuarded<Future<void>>(() async {
     runApp(MyApp());
   }, Countly.recordDartError);
-}</code></pre><h2 id="h_01KS0FH9VE5AHW6MWN0WA788S1">Automatic crash report segmentation</h2><p>You may add a key/value segment to crash reports. For example, you could set which specific library or framework version you used in your app. You may then figure out if there is any correlation between the specific library or another segment and the crash reports.</p><p>The following call will add the provided segmentation to all recorded crashes. Use the following function for this purpose:</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
-config.setCustomCrashSegment(Map&lt;String, Object&gt; segments);</code></pre><h2 id="h_01KS0FH9VEZQFYP44E3MMYJCRM">Handled exceptions</h2><p class="p1">There are multiple ways you could report a handled exception/error to Countly.</p><p class="p1">This call does not add a stacktrace automatically. If it is required, it should be provided to the function. A potential use case would be to <code>exception.toString()</code></p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">Countly.logException(String exception, bool nonfatal, [Map&lt;String, Object&gt; segmentation])</code></pre><p>The issue is recorded with a provided Exception object. If no stacktrace is set,<code>StackTrace.current</code> will be used.</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">Countly.logExceptionEx(Exception exception, bool nonfatal, {StackTrace stacktrace, Map&lt;String, Object&gt; segmentation})</code></pre><p class="p1">The exception/error is recorded through a string message. If no stack trace is provided, <code>StackTrace.current</code> will be used.</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">Countly.logExceptionManual(String message, bool nonfatal, {StackTrace stacktrace, Map&lt;String, Object&gt; segmentation})</code></pre><p>Below are some examples that how to log handled/nonfatal and unhandled/fatal exceptions manually.</p><p><strong>1. Manually report exception</strong></p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">bool nonfatal = true; // Set it false in case of fatal exception
+}
+```
+
+### Automatic crash report segmentation
+
+You may add a key/value segment to crash reports. For example, you could set which specific library or framework version you used in your app. You may then figure out if there is any correlation between the specific library or another segment and the crash reports.
+
+The following call will add the provided segmentation to all recorded crashes. Use the following function for this purpose:
+
+```javascript
+CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
+config.setCustomCrashSegment(Map<String, Object> segments);
+```
+
+### Handled exceptions
+
+There are multiple ways you could report a handled exception/error to Countly.
+
+This call does not add a stacktrace automatically. If it is required, it should be provided to the function. A potential use case would be to `exception.toString()`
+
+```javascript
+Countly.logException(String exception, bool nonfatal, [Map<String, Object> segmentation])
+```
+
+The issue is recorded with a provided Exception object. If no stacktrace is set,`StackTrace.current` will be used.
+
+```javascript
+Countly.logExceptionEx(Exception exception, bool nonfatal, {StackTrace stacktrace, Map<String, Object> segmentation})
+```
+
+The exception/error is recorded through a string message. If no stack trace is provided, `StackTrace.current` will be used.
+
+```javascript
+Countly.logExceptionManual(String message, bool nonfatal, {StackTrace stacktrace, Map<String, Object> segmentation})
+```
+
+Below are some examples that how to log handled/nonfatal and unhandled/fatal exceptions manually.
+
+**1. Manually report exception**
+
+```javascript
+bool nonfatal = true; // Set it false in case of fatal exception
 // With Exception object
 Countly.logExceptionEx(EXCEPTION_OBJECT, nonfatal);
 
 // With String message
 Countly.logExceptionManual("MESSAGE_STRING", nonfatal);
-</code></pre><p><strong>2. Manually report exception with stack trace</strong></p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">bool nonfatal = true; // Set it false in case of fatal exception
+```
+
+**2. Manually report exception with stack trace**
+
+```javascript
+bool nonfatal = true; // Set it false in case of fatal exception
 // With Exception object
 Countly.logExceptionEx(EXCEPTION_OBJECT, nonfatal, stacktrace: STACK_TRACE_OBJECT);
 
 // With String message
 Countly.logExceptionManual("MESSAGE_STRING", nonfatal, stacktrace: STACK_TRACE_OBJECT);
-</code></pre><p><strong>3. Manually report exception with segmentation</strong></p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">bool nonfatal = true; // Set it false in case of fatal exception
+```
+
+**3. Manually report exception with segmentation**
+
+```javascript
+bool nonfatal = true; // Set it false in case of fatal exception
 // With Exception object
 Countly.logExceptionEx(EXCEPTION_OBJECT, nonfatal, segmentation: {"_facebook_version": "0.0.1"});
 
 // With String message
 Countly.logExceptionManual("MESSAGE_STRING", nonfatal, segmentation: {"_facebook_version": "0.0.1"});
-</code></pre><p><strong>4. Manually report exception with stack trace and segmentation</strong></p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">bool nonfatal = true; // Set it false in case of fatal exception
+```
+
+**4. Manually report exception with stack trace and segmentation**
+
+```javascript
+bool nonfatal = true; // Set it false in case of fatal exception
 // With Exception object
 Countly.logExceptionEx(EXCEPTION_OBJECT, nonfatal, STACK_TRACE_OBJECT, {"_facebook_version": "0.0.1"});
 
 // With String message
 Countly.logExceptionManual("MESSAGE_STRING", nonfatal, STACK_TRACE_OBJECT, {"_facebook_version": "0.0.1"});
-</code></pre><h2 id="h_01KS0FH9VEVB9VYKDT20JZF8E3">Crash breadcrumbs</h2><p>Throughout your app, you can leave crash breadcrumbs which would describe previous steps that were taken in your app before the crash. After a crash happens, they will be sent together with the crash report.</p><p>The following function call adds a crash breadcrumb:</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">Countly.addCrashLog(String logs)</code></pre><h1 id="h_01KS0FH9VE1FCV1WZQYRW3MM04">Events</h1><p><a href="http://resources.count.ly/docs/custom-events">Event</a> is any type of action that you can send to a Countly instance, e.g purchase, settings changed, view enabled and so. This way it's possible to get much more information from your application compared to what is sent from Flutter SDK to Countly instance by default.</p><p>Here are the detail about properties which we can use with event:</p><ul>
-<li data-list-item-id="eb49ed5619b6b9081b32dd19898a15e96">
-<code>key</code> identifies the event.</li>
-<li data-list-item-id="e2cf9835d03a646104f67d0136779e22b">
-<code>count</code> is the number of times this event occurred.</li>
-<li data-list-item-id="ef5fd510f1f218a6494d401d5986d6292">
-<code>sum</code> is an overall numerical data set tied to an event. For example, total amount of in-app purchase event.</li>
-<li data-list-item-id="e35e08507f4ae75c2f4dd5aea8d09f4ad">
-<code class="JavaScript">duration</code> is used to record and track the duration of events.</li>
-<li data-list-item-id="e2924d623afacfbf6df6fe5d0d4ef9e73">
-<code>segmentation</code> is a key-value pairs, we can use <code>segmentation</code> to track additional information. The only valid data types are: "String", "Integer", "Double" and "Boolean". All other types will be ignored.</li>
-</ul><div class="callout callout--info">
-<p><strong>Data passed should be in UTF-8</strong></p>
-<p>All data passed to the Countly server via SDK or API should be in UTF-8.</p>
-</div><h2 id="h_01KS0FH9VECE0GF51GQR2BYFSN">Recording events</h2><p>We will be recording a <strong>purchase</strong> event. Here is a quick summary of what information each usage will provide us:</p><ul>
-<li data-list-item-id="e2f6334f5741c1a4def1eb5e1639ce4e5">Usage 1: how many times a <strong>purchase</strong> event occurred.</li>
-<li data-list-item-id="e99375d00937efda07a2967cae37027ae">Usage 2: how many times a <strong>purchase</strong> event occurred + the total amount of those purchases.</li>
-<li data-list-item-id="e31284a05da91ceefd58ca872ea631e1e">Usage 3: how many times a <strong>purchase</strong> event occurred + which countries and application versions those purchases were made from.</li>
-<li data-list-item-id="e095617f2a5504e2a4d768d9011dc7c5e">Usage 4: how many times a <strong>purchase</strong> event occurred + the total amount both of which are also available segmented into countries and application versions.</li>
-<li data-list-item-id="e071825ea671b9c2c681abbac060bd5f9">Usage 5: how many times <strong>purchase</strong> event occurred + the total amount both of which are also available segmented into countries and application versions + the total duration of those events (under Timed Events topic below).</li>
-</ul><p><span class="wysiwyg-font-size-large">1. Event key and count</span></p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">// example for sending basic event
+```
+
+### Crash breadcrumbs
+
+Throughout your app, you can leave crash breadcrumbs which would describe previous steps that were taken in your app before the crash. After a crash happens, they will be sent together with the crash report.
+
+The following function call adds a crash breadcrumb:
+
+```javascript
+Countly.addCrashLog(String logs)
+```
+
+## Events
+
+[Event](http://resources.count.ly/docs/custom-events) is any type of action that you can send to a Countly instance, e.g purchase, settings changed, view enabled and so. This way it's possible to get much more information from your application compared to what is sent from Flutter SDK to Countly instance by default.
+
+Here are the detail about properties which we can use with event:
+
+- `key` identifies the event.
+- `count` is the number of times this event occurred.
+- `sum` is an overall numerical data set tied to an event. For example, total amount of in-app purchase event.
+- `duration` is used to record and track the duration of events.
+- `segmentation` is a key-value pairs, we can use `segmentation` to track additional information. The only valid data types are: "String", "Integer", "Double" and "Boolean". All other types will be ignored.
+
+> [!NOTE]
+> **Data passed should be in UTF-8**
+>
+> All data passed to the Countly server via SDK or API should be in UTF-8.
+
+### Recording events
+
+We will be recording a **purchase** event. Here is a quick summary of what information each usage will provide us:
+
+- Usage 1: how many times a **purchase** event occurred.
+- Usage 2: how many times a **purchase** event occurred + the total amount of those purchases.
+- Usage 3: how many times a **purchase** event occurred + which countries and application versions those purchases were made from.
+- Usage 4: how many times a **purchase** event occurred + the total amount both of which are also available segmented into countries and application versions.
+- Usage 5: how many times **purchase** event occurred + the total amount both of which are also available segmented into countries and application versions + the total duration of those events (under Timed Events topic below).
+
+1. Event key and count
+
+```javascript
+// example for sending basic event
 var event = {
   "key": "Basic Event",
   "count": 1
 };
-Countly.recordEvent(event);</code></pre><p><span class="wysiwyg-font-size-large">2. Event key, count and sum</span></p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">// example for event with sum
+Countly.recordEvent(event);
+```
+
+2. Event key, count and sum
+
+```javascript
+// example for event with sum
 var event = {
   "key": "Event With Sum",
   "count": 1,
   "sum": "0.99",
 };
 Countly.recordEvent(event);
-</code></pre><p><span class="wysiwyg-font-size-large">3. Event key and count with segmentation(s)</span></p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">// example for event with segment
+```
+
+3. Event key and count with segmentation(s)
+
+```javascript
+// example for event with segment
 var event = {
   "key": "Event With Segment",
   "count": 1
@@ -97,7 +284,11 @@ event["segmentation"] = {
   "Age": "28"
 };
 Countly.recordEvent(event);
-</code></pre><p><span class="wysiwyg-font-size-large">4. Event key, count and sum with segmentation(s)</span></p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">
+```
+
+4. Event key, count and sum with segmentation(s)
+
+```javascript
 // example for event with segment and sum
 var event = {
   "key": "Event With Sum And Segment",
@@ -109,7 +300,11 @@ event["segmentation"] = {
   "Age": "28"
 };
 Countly.recordEvent(event);
-</code></pre><p><span class="wysiwyg-font-size-large">5. Event key, count, sum and duration with segmentation(s)</span></p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">
+```
+
+5. Event key, count, sum and duration with segmentation(s)
+
+```javascript
 // example for event with segment and sum
 var event = {
   "key": "Event With Sum And Segment",
@@ -122,17 +317,36 @@ event["segmentation"] = {
   "Age": "28"
 };
 Countly.recordEvent(event);
-</code></pre><h2 id="h_01KS0FH9VEKTS4KQQNGSFYY496">Timed events</h2><p>It's possible to create timed events by defining a start and a stop moment.</p><p><span class="wysiwyg-font-size-large">1.Timed event with key</span></p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">// Basic event
+```
+
+### Timed events
+
+It's possible to create timed events by defining a start and a stop moment.
+
+1.Timed event with key
+
+```javascript
+// Basic event
 Countly.startEvent("Timed Event");
 Timer timer = Timer(new Duration(seconds: 5), () {
     Countly.endEvent({ "key": "Timed Event" });
 });
-</code></pre><p><span class="wysiwyg-font-size-large">2.Timed event with key and sum</span></p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">// Event with sum
+```
+
+2.Timed event with key and sum
+
+```javascript
+// Event with sum
 Countly.startEvent("Timed Event With Sum");
 Timer timer = Timer(new Duration(seconds: 5), () {
     Countly.endEvent({ "key": "Timed Event With Sum", "sum": "0.99" });
 });
-</code></pre><p><span class="wysiwyg-font-size-large">3.Timed event with key, count and segmentation</span></p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">// Event with segment
+```
+
+3.Timed event with key, count and segmentation
+
+```javascript
+// Event with segment
 Countly.startEvent("Timed Event With Segment");
 Timer timer = Timer(new Duration(seconds: 5), () {
     var event = {
@@ -144,7 +358,13 @@ Timer timer = Timer(new Duration(seconds: 5), () {
         "Age": "28"
     };
     Countly.endEvent(event);
-});</code></pre><p><span class="wysiwyg-font-size-large">4.Timed event with key, count, sum and segmentation</span></p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">// Event with Segment, sum and count
+});
+```
+
+4.Timed event with key, count, sum and segmentation
+
+```javascript
+// Event with Segment, sum and count
 Countly.startEvent("Timed Event With Segment, Sum and Count");
 Timer timer = Timer(new Duration(seconds: 5), () {
     var event = {
@@ -157,64 +377,262 @@ Timer timer = Timer(new Duration(seconds: 5), () {
         "Age": "28"
     };
     Countly.endEvent(event);
-});</code></pre><h1 id="h_01KS0FH9VEZG2SMGTXF6D97ZVF">Sessions</h1><h2 id="h_01KS0FH9VEBA87JTFJ039XD67E">Automatic session tracking</h2><p>To start recording an automatic session tracking you would call:</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">Countly.start();</code></pre><p><code class="JavaScript">Countly.start();</code> will handle the start session, update session and end session automatically.<br>This is how it works:</p><ul>
-<li data-list-item-id="e5b99c1d5b0c62a73cba0a54eb60d1c56">
-<strong>Start/Begin session Request:</strong> It is sent on <code class="JavaScript">Countly.start();</code> call and when the app comes back to the foreground from the background, and it includes basic metrics.</li>
-<li data-list-item-id="e512914ec77ec4e3a8e607acf0d1f9b6c">
-<strong>Update Session Request:</strong> It automatically sends a periodical (60 sec by default) update session request while the app is in the foreground.</li>
-<li data-list-item-id="e5a6afe7d571bedd1c7a275842793406c">
-<strong>End Session Request:</strong> It is sent at the end of a session when the app goes to the background or terminates.</li>
-</ul><p>If you want to end automatic session tracking you would call:</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">Countly.stop();</code></pre><h2 class="anchor-heading" id="manual-sessions">Manual sessions</h2><p>Sometimes, it might be preferable to control the session manually instead of relying on the SDK.</p><p>It can be enabled during init with:</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);</code></pre><pre><br> </pre><p>Afterwards it is up to the implementer to make calls to:</p><ul>
-<li data-list-item-id="ec02fb854d65563529ff8b767992adc6f">Begin session</li>
-<li data-list-item-id="e9e014ba04809f43ec9e3d2ce460d9ac8">Update session duration. By default, you would call this every 60 seconds after beginning a session so that it is not closed server side. If you would want to increase that duration, you would have to increase the "Maximal Session Duration" in your server API configuration.</li>
-<li data-list-item-id="eae414ad4e5406a2897e29d80a3d43bfb">End session (also updates duration)</li>
-</ul><p>The approprate call to do that are:</p><pre class="wysiwyg-code-block"><code class="language-auto">Countly.beginSession();
+});
+```
+
+## Sessions
+
+### Automatic session tracking
+
+To start recording an automatic session tracking you would call:
+
+```javascript
+Countly.start();
+```
+
+`Countly.start();` will handle the start session, update session and end session automatically.
+This is how it works:
+
+- **Start/Begin session Request:** It is sent on `Countly.start();` call and when the app comes back to the foreground from the background, and it includes basic metrics.
+- **Update Session Request:** It automatically sends a periodical (60 sec by default) update session request while the app is in the foreground.
+- **End Session Request:** It is sent at the end of a session when the app goes to the background or terminates.
+
+If you want to end automatic session tracking you would call:
+
+```javascript
+Countly.stop();
+```
+
+### Manual sessions
+
+Sometimes, it might be preferable to control the session manually instead of relying on the SDK.
+
+It can be enabled during init with:
+
+```javascript
+CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
+```
+
+Afterwards it is up to the implementer to make calls to:
+
+- Begin session
+- Update session duration. By default, you would call this every 60 seconds after beginning a session so that it is not closed server side. If you would want to increase that duration, you would have to increase the "Maximal Session Duration" in your server API configuration.
+- End session (also updates duration)
+
+The approprate call to do that are:
+
+```
+Countly.beginSession();
 Countly.updateSession();
-Countly.endSession();</code></pre><h1 id="h_01KS0FH9VEYGNWE4VH4P37QFWX">View tracking</h1><h2 id="h_01KS0FH9VERQDC55ZBP8CZXR9Q">Manual view recording</h2><p>You can manually add your own views in your application, and each view will be visible under Views menu item. Below you can see two examples of sending a view using <code>Countly.recordview</code> function.</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">// record a view on your application
+Countly.endSession();
+```
+
+## View tracking
+
+### Manual view recording
+
+You can manually add your own views in your application, and each view will be visible under Views menu item. Below you can see two examples of sending a view using `Countly.recordview` function.
+
+```javascript
+// record a view on your application
 Countly.recordView("HomePage");
-Countly.recordView("Dashboard");</code></pre><p>While manually tracking views, you may want to add custom segmentation to them.</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">Map&lt;String, Object&gt; segments = {
+Countly.recordView("Dashboard");
+```
+
+While manually tracking views, you may want to add custom segmentation to them.
+
+```javascript
+Map<String, Object> segments = {
   "Cats": 123,
   "Moons": 9.98,
   "Moose": "Deer"
 };
-Countly.recordView("HomePage", segments);</code></pre><h1 id="h_01KS0FH9VEEFFTEFVMAQ42ZXS9">Device ID management</h1><p>A device ID is a unique identifier for your users. You may specify the device ID yourself or allow the SDK to generate it. When providing one yourself, keep in mind that it has to be unique for all users. Some potential sources for such an id could be the username, email or some other internal ID used by your other systems.</p><h2 id="h_01KS0FH9VEJR9EB2M34AD00Q20">Device ID generation</h2><p>When the SDK is initialized for the first time with no device ID, then SDK will generate a device ID.</p><p>Here are the underlying mechanisms used to generate that value for some platforms:</p><p>For iOS: the device ID generated by SDK is the Identifier For Vendor (IDFV)<br>For Android: the device ID generated by SDK is the OpenUDID.</p><h2 id="h_01KS0FH9VEP7AVF6FXV9D6YNVX">Changing the Device ID</h2><p>You may configure/change the device ID anytime using:</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">Countly.changeDeviceId(DEVICE_ID, ON_SERVER);</code></pre><p>You may either allow the device to be counted as a new device or merge existing data on the server. If the<code>onServer</code> bool is set to <code>true</code>, the old device ID on the server will be replaced with the new one, and data associated with the old device ID will be merged automatically.<br>Otherwise, if <code>onServer</code> bool is set to <code>false</code>, the device will be counted as a new device on the server.</p><h2 id="h_01KS0FH9VEFK25X1WFBY1Y3V7K">Temporary Device ID</h2><p>You may use a temporary device ID mode for keeping all requests on hold until the real device ID is set later.</p><p>You can enable temporary device ID when initializing the SDK:</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">Countly.init(SERVER_URL, APP_KEY, Countly.deviceIDType["TemporaryDeviceID"])</code></pre><p>To enable a temporary device ID after init, you would call:</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">Countly.changeDeviceId(Countly.deviceIDType["TemporaryDeviceID"], ON_SERVER);</code></pre><p><strong>Note:</strong> When passing <code>TemporaryDeviceID</code> for <code>deviceID</code> parameter, argument for <code>onServer</code>parameter does not matter.</p><p>As long as the device ID value is <code>TemporaryDeviceID</code>, the SDK will be in temporary device ID mode and all requests will be on hold, but they will be persistently stored.</p><p>When in temporary device ID mode, method calls for presenting feedback widgets and updating remote config will be ignored.</p><p>Later, when the real device ID is set using <code>Countly.changeDeviceId(DEVICE_ID, ON_SERVER);</code> method, all requests which have been kept on hold until that point will start with the real device ID</p><h2 id="h_01KS0FH9VEF964N6N8QRXW39VK">Retrieving current device ID</h2><p>You may want to see what device id Countly is assigning for the specific device. For that, you may use the following call:</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">String currentDeviceId = Countly.getCurrentDeviceId();</code></pre><p>You can use <code>getDeviceIDType</code> method which returns a <code>DeviceIDType</code> to get the current device ID type. The id type is an enum with the possible values of:</p><ul>
-<li data-list-item-id="ef201bb6ef38b2d4dc9f2417a7dcc03a3">"DEVELOPER_SUPPLIED" - device ID was supplied by the host app.</li>
-<li data-list-item-id="eb530c90ca4c790ffbdc4a81b31587e9d">"SDK_GENERATED" - device ID was generated by the SDK.</li>
-<li data-list-item-id="eedcc668dd70f6e6e026ea9b05efe8339">"TEMPORARY_ID" - the SDK is in temporary device ID mode.</li>
-</ul><pre class="wysiwyg-code-block"><code class="language-auto">DeviceIdType? deviceIdType = await Countly.getDeviceIDType();</code></pre><h1 id="h_01KS0FH9VE42C3K1FT2CNNN48C">Push notifications</h1><p>Countly Flutter SDK comes with push notification capabilities embedded. For the flavor without the push notifications features (like Firebase libraries) please check <a href="https://pub.dev/packages/countly_flutter_np">here</a>.</p><h2 id="h_01KS0FH9VERQ2SX75YF4PV9M13">Integration</h2><h3 id="h_01KS0FH9VE9NT4RBK386N3ZKDZ">Android setup</h3><p>Step 1: For FCM credentials setup please follow the instruction from this URL <a class="c-link" href="https://support.count.ly/hc/en-us/articles/360037754031-Android#getting-fcm-credentials" target="_blank" rel="noopener noreferrer" data-stringify-link="https://support.count.ly/hc/en-us/articles/360037754031-Android#getting-fcm-credentials" data-sk="tooltip_parent">https://support.count.ly/hc/en-us/articles/360037754031-Android#getting-fcm-credentials</a>.</p><p>Step 2: Make sure you have <code>google-services.json</code> from <a href="https://firebase.google.com/">https://firebase.google.com/</a></p><p>Step 3: Make sure the app package name and the <code>google-services.json</code> <code>package_name</code> matches.</p><p>Step 4: Place the <code>google-services.json</code> file inside <code>android/app</code></p><p>Step 5: Add the following line in file <code>android/app/src/main/AndroidManifest.xml</code> inside <code>application</code> tag.</p><pre class="wysiwyg-code-block"><code class="language-auto xml">&lt;service android:name="ly.count.dart.countly_flutter.CountlyMessagingService"&gt;
-    &lt;intent-filter&gt;
-        &lt;action android:name="com.google.firebase.MESSAGING_EVENT" /&gt;
-    &lt;/intent-filter&gt;
-&lt;/service&gt;
-</code></pre><p>Step 7: Use the latest version from this link <a href="https://firebase.google.com/support/release-notes/android#latest_sdk_versions">https://firebase.google.com/support/release-notes/android#latest_sdk_versions</a> and this link <a href="https://developers.google.com/android/guides/google-services-plugin">https://developers.google.com/android/guides/google-services-plugin</a></p><p>Step 6: Add the following line in file <code>android/build.gradle</code></p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">buildscript {
+Countly.recordView("HomePage", segments);
+```
+
+## Device ID management
+
+A device ID is a unique identifier for your users. You may specify the device ID yourself or allow the SDK to generate it. When providing one yourself, keep in mind that it has to be unique for all users. Some potential sources for such an id could be the username, email or some other internal ID used by your other systems.
+
+### Device ID generation
+
+When the SDK is initialized for the first time with no device ID, then SDK will generate a device ID.
+
+Here are the underlying mechanisms used to generate that value for some platforms:
+
+For iOS: the device ID generated by SDK is the Identifier For Vendor (IDFV)
+For Android: the device ID generated by SDK is the OpenUDID.
+
+### Changing the Device ID
+
+You may configure/change the device ID anytime using:
+
+```javascript
+Countly.changeDeviceId(DEVICE_ID, ON_SERVER);
+```
+
+You may either allow the device to be counted as a new device or merge existing data on the server. If the`onServer` bool is set to `true`, the old device ID on the server will be replaced with the new one, and data associated with the old device ID will be merged automatically.
+Otherwise, if `onServer` bool is set to `false`, the device will be counted as a new device on the server.
+
+### Temporary Device ID
+
+You may use a temporary device ID mode for keeping all requests on hold until the real device ID is set later.
+
+You can enable temporary device ID when initializing the SDK:
+
+```javascript
+Countly.init(SERVER_URL, APP_KEY, Countly.deviceIDType["TemporaryDeviceID"])
+```
+
+To enable a temporary device ID after init, you would call:
+
+```javascript
+Countly.changeDeviceId(Countly.deviceIDType["TemporaryDeviceID"], ON_SERVER);
+```
+
+**Note:** When passing `TemporaryDeviceID` for `deviceID` parameter, argument for `onServer`parameter does not matter.
+
+As long as the device ID value is `TemporaryDeviceID`, the SDK will be in temporary device ID mode and all requests will be on hold, but they will be persistently stored.
+
+When in temporary device ID mode, method calls for presenting feedback widgets and updating remote config will be ignored.
+
+Later, when the real device ID is set using `Countly.changeDeviceId(DEVICE_ID, ON_SERVER);` method, all requests which have been kept on hold until that point will start with the real device ID
+
+### Retrieving current device ID
+
+You may want to see what device id Countly is assigning for the specific device. For that, you may use the following call:
+
+```javascript
+String currentDeviceId = Countly.getCurrentDeviceId();
+```
+
+You can use `getDeviceIDType` method which returns a `DeviceIDType` to get the current device ID type. The id type is an enum with the possible values of:
+
+- "DEVELOPER_SUPPLIED" - device ID was supplied by the host app.
+- "SDK_GENERATED" - device ID was generated by the SDK.
+- "TEMPORARY_ID" - the SDK is in temporary device ID mode.
+
+```
+DeviceIdType? deviceIdType = await Countly.getDeviceIDType();
+```
+
+## Push notifications
+
+Countly Flutter SDK comes with push notification capabilities embedded. For the flavor without the push notifications features (like Firebase libraries) please check [here](https://pub.dev/packages/countly_flutter_np).
+
+### Integration
+
+#### Android setup
+
+Step 1: For FCM credentials setup please follow the instruction from this URL [https://support.count.ly/hc/en-us/articles/360037754031-Android#getting-fcm-credentials](https://support.count.ly/hc/en-us/articles/360037754031-Android#getting-fcm-credentials).
+
+Step 2: Make sure you have `google-services.json` from [https://firebase.google.com/](https://firebase.google.com/)
+
+Step 3: Make sure the app package name and the `google-services.json` `package_name` matches.
+
+Step 4: Place the `google-services.json` file inside `android/app`
+
+Step 5: Add the following line in file `android/app/src/main/AndroidManifest.xml` inside `application` tag.
+
+```xml
+<service android:name="ly.count.dart.countly_flutter.CountlyMessagingService">
+    <intent-filter>
+        <action android:name="com.google.firebase.MESSAGING_EVENT" />
+    </intent-filter>
+</service>
+```
+
+Step 7: Use the latest version from this link [https://firebase.google.com/support/release-notes/android#latest_sdk_versions](https://firebase.google.com/support/release-notes/android#latest_sdk_versions) and this link [https://developers.google.com/android/guides/google-services-plugin](https://developers.google.com/android/guides/google-services-plugin)
+
+Step 6: Add the following line in file `android/build.gradle`
+
+```javascript
+buildscript {
     dependencies {
         classpath 'com.google.gms:google-services:4.3.2'
     }
 }
-</code></pre><p>Step 7: Add the following line in file <code>android/app/build.gradle</code></p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">dependencies {
+```
+
+Step 7: Add the following line in file `android/app/build.gradle`
+
+```javascript
+dependencies {
     implementation 'ly.count.android:sdk:20.04'
     implementation 'com.google.firebase:firebase-messaging:20.0.0'
 }
 // Add this at the bottom of the file
 apply plugin: 'com.google.gms.google-services'
-</code></pre><h3 id="h_01KS0FH9VEN0SKTFZ5TFMNAKAE">iOS setup</h3><p>By default push notification is enabled for iOS, to disable you need to call <code>disablePushNotifications</code> method:</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">// // Disable push notifications feature for iOS, by default it is enabled.
-Countly.disablePushNotifications();</code></pre><p>For iOS push notification please follow the instruction from this URL <a href="https://support.count.ly/hc/en-us/articles/360037753511-iOS-watchOS-tvOS-macOS#push-notifications">https://resources.count.ly/docs/countly-sdk-for-ios-and-os-x#section-push-notifications</a></p><p>For Flutter you can find <code>CountlyNotificationService.h/m</code> file under <code>Pods/Development Pods/Countly/{PROJECT_NAME}/ios/.symlinks/plugins/countly_flutter/ios/Classes/CountlyiOS/CountlyNotificationService.h/m</code><br><br><strong>Pro Tips to find the files from deep hierarchy:</strong><br> </p><ul>
-<li data-list-item-id="e47579285567b510f8bcb3a449a007305">You can filter the files in the navigator using a shortcut ⌥⌘J (Option-Command-J), in the filter box type "CountlyNotificationService" and it will show the related files only.</li>
-<li data-list-item-id="e5457d22150908020bba5728cca1941e0">You can find the file using the shortcut ⇧⌘O (Shift-Command-O) and then navigate to that file using the shortcut ⇧⌘J (Shift-Command-J)<br> </li>
-</ul><p>You can drag and drop the file from Pod to Compile Sources.</p><div class="img-container"><img src="https://support.countly.com/hc/article_attachments/27569354195484" alt="Flutter_iOS_Notifications.png"></div><h2 id="h_01KS0FH9VEA53YCH6TJW9ZP6CC">Enabling push</h2><p>First, when setting up push for the Flutter SDK, you would first select the push token mode. This would allow you to choose either test or production modes, push token mode should be set before init.</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">// Set messaging mode for push notifications
-Countly.pushTokenType(Countly.messagingMode["TEST"]);</code></pre><p>When you are finally ready to initialise Countly push, you would call this:</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">// This method will ask for permission, enables push notification and send push token to countly server.
-Countly.askForNotificationPermission();</code></pre><h2 id="h_01KS0FH9VEPB89E9VHMYWTFVV3">Handling push callbacks</h2><p>To register a Push Notification callback after initializing the SDK, use the method below.</p><pre class="wysiwyg-code-block"><code class="language-auto">Countly.onNotification((String notification) {
+```
+
+#### iOS setup
+
+By default push notification is enabled for iOS, to disable you need to call `disablePushNotifications` method:
+
+```javascript
+// // Disable push notifications feature for iOS, by default it is enabled.
+Countly.disablePushNotifications();
+```
+
+For iOS push notification please follow the instruction from this URL [https://resources.count.ly/docs/countly-sdk-for-ios-and-os-x#section-push-notifications](https://support.count.ly/hc/en-us/articles/360037753511-iOS-watchOS-tvOS-macOS#push-notifications)
+
+For Flutter you can find `CountlyNotificationService.h/m` file under `Pods/Development Pods/Countly/{PROJECT_NAME}/ios/.symlinks/plugins/countly_flutter/ios/Classes/CountlyiOS/CountlyNotificationService.h/m`
+
+**Pro Tips to find the files from deep hierarchy:**
+
+- You can filter the files in the navigator using a shortcut ⌥⌘J (Option-Command-J), in the filter box type "CountlyNotificationService" and it will show the related files only.
+- You can find the file using the shortcut ⇧⌘O (Shift-Command-O) and then navigate to that file using the shortcut ⇧⌘J (Shift-Command-J)
+
+You can drag and drop the file from Pod to Compile Sources.
+
+![Flutter_iOS_Notifications.png](https://support.countly.com/hc/article_attachments/27569354195484)
+
+### Enabling push
+
+First, when setting up push for the Flutter SDK, you would first select the push token mode. This would allow you to choose either test or production modes, push token mode should be set before init.
+
+```javascript
+// Set messaging mode for push notifications
+Countly.pushTokenType(Countly.messagingMode["TEST"]);
+```
+
+When you are finally ready to initialise Countly push, you would call this:
+
+```javascript
+// This method will ask for permission, enables push notification and send push token to countly server.
+Countly.askForNotificationPermission();
+```
+
+### Handling push callbacks
+
+To register a Push Notification callback after initializing the SDK, use the method below.
+
+```
+Countly.onNotification((String notification) {
    print(notification);
-});</code></pre><p>In order to listen to notification receive and click events, Place below code in <code>AppDelegate.swift</code> </p><p>Add header files</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">import countly_flutter
-</code></pre><p>Add these methods:</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">// Required for the notification event. You must call the completion handler after handling the remote notification.
-func application(application: UIApplication,  didReceiveRemoteNotification userInfo: [NSObject : AnyObject],  fetchCompletionHandler completionHandler: (UIBackgroundFetchResult) -&gt; Void) {
+});
+```
+
+In order to listen to notification receive and click events, Place below code in `AppDelegate.swift`
+
+Add header files
+
+```javascript
+import countly_flutter
+```
+
+Add these methods:
+
+```javascript
+// Required for the notification event. You must call the completion handler after handling the remote notification.
+func application(application: UIApplication,  didReceiveRemoteNotification userInfo: [NSObject : AnyObject],  fetchCompletionHandler completionHandler: (UIBackgroundFetchResult) -> Void) {
     CountlyFlutterPlugin.onNotification(userInfo);
     completionHandler(.newData);
 
 }
 
 @available(iOS 10.0, \*)
-override func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification, withCompletionHandler completionHandler: @escaping (_ options: UNNotificationPresentationOptions) -&gt; Void) {
+override func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification, withCompletionHandler completionHandler: @escaping (_ options: UNNotificationPresentationOptions) -> Void) {
 
     //Called when a notification is delivered to a foreground app.
 
@@ -224,7 +642,7 @@ override func userNotificationCenter(_ center: UNUserNotificationCenter, willPre
 }
 
 @available(iOS 10.0, \*)
-override func userNotificationCenter(\_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping () -&gt; Void) {
+override func userNotificationCenter(\_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping () -> Void) {
 
     // Called to let your app know which action was selected by the user for a given notification.
     let userInfo: NSDictionary = response.notification.request.content.userInfo as NSDictionary
@@ -232,7 +650,16 @@ override func userNotificationCenter(\_ center: UNUserNotificationCenter, didRec
     CountlyFlutterPlugin.onNotification(userInfo as? [AnyHashable : Any])
 
 }
-</code></pre><h3 id="h_01KS0FH9VE9FGVYXN9B4W07BH2">Data Structure Received in Push Callbacks</h3><p>Here is the example of how data will receive in push callbacks:<img src="https://support.countly.com/hc/article_attachments/7830011337369/Screenshot_2022-06-24_at_7.04.23_PM.png" alt="Screenshot_2022-06-24_at_7.04.23_PM.png"><br><br>Data Received for Android platform:</p><pre class="wysiwyg-code-block"><code class="language-auto">{
+```
+
+#### Data Structure Received in Push Callbacks
+
+Here is the example of how data will receive in push callbacks:![Screenshot_2022-06-24_at_7.04.23_PM.png](https://support.countly.com/hc/article_attachments/7830011337369/Screenshot_2022-06-24_at_7.04.23_PM.png)
+
+Data Received for Android platform:
+
+```
+{
 "c.e.cc": "TR",
 "c.e.dt": "mobile",
 "Key": "value",
@@ -244,7 +671,13 @@ override func userNotificationCenter(\_ center: UNUserNotificationCenter, didRec
 "sound": "custom",
 "title": "title",
 "message": "Message"
-}</code></pre><p>Data Received for iOS platform:</p><pre class="wysiwyg-code-block"><code class="language-auto">{
+}
+```
+
+Data Received for iOS platform:
+
+```
+{
 Key = value;
  aps = {
   alert = {
@@ -265,62 +698,263 @@ Key = value;
   i = 62b5b945cabedb0870e9f217;
   l = "https://www.google.com/";
  };
-}</code></pre><h1 id="h_01KS0FH9VF03T0SHQSKG3S6DH9">User Location</h1><p>Countly allows you to send geolocation-based push notifications to your users. By default, the Countly Server uses the GeoIP database to deduce a user's location.</p><h2 id="h_01KS0FH9VFVXZ48PKBEE68KCFH">Set User Location</h2><p>If your app has a different way of detecting location, you may send this information to the Countly Server by using the <code>setLocation</code> of  <code>CountlyConfig</code> during init or<code>setUserLocation</code> method after init.</p><p>When setting user location information, you would be setting these values:</p><ul>
-<li data-list-item-id="ef3740f841707d93fe5b299e214481997">
-<code>countryCode</code> a string in ISO 3166-1 alpha-2 format country code</li>
-<li data-list-item-id="e301d397edfef23e519ca4f6e912b15cd">
-<code>city</code> a string specifying city name</li>
-<li data-list-item-id="e0361a91092b21d5b773b279dda1820d5">
-<code>location</code> a string comma-separated latitude and longitude</li>
-<li data-list-item-id="e4666bfc5e45a6d97a2cea629beaffe48">
-<code>IP</code> a string specifying an IP address in IPv4 or IPv6 formats</li>
-</ul><p>All values are optional, but at least one should be set.</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">// Example for setLocation
+}
+```
+
+## User Location
+
+Countly allows you to send geolocation-based push notifications to your users. By default, the Countly Server uses the GeoIP database to deduce a user's location.
+
+### Set User Location
+
+If your app has a different way of detecting location, you may send this information to the Countly Server by using the `setLocation` of `CountlyConfig` during init or`setUserLocation` method after init.
+
+When setting user location information, you would be setting these values:
+
+- `countryCode` a string in ISO 3166-1 alpha-2 format country code
+- `city` a string specifying city name
+- `location` a string comma-separated latitude and longitude
+- `IP` a string specifying an IP address in IPv4 or IPv6 formats
+
+All values are optional, but at least one should be set.
+
+```javascript
+// Example for setLocation
 CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
-config.setLocation(country_code: 'TR', city: 'Istanbul', gpsCoordinates: '41.0082,28.9784', ipAddress: '10.2.33.12')</code></pre><p>Geolocation recording methods may also be called at any time after the Countly SDK has started.<br>To do so, use the <code>setUserLocation</code> method as shown below.</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">// Example for setUserLocation
+config.setLocation(country_code: 'TR', city: 'Istanbul', gpsCoordinates: '41.0082,28.9784', ipAddress: '10.2.33.12')
+```
+
+Geolocation recording methods may also be called at any time after the Countly SDK has started.
+To do so, use the `setUserLocation` method as shown below.
+
+```javascript
+// Example for setUserLocation
 Countly.setUserLocation(countryCode: 'TR', city: 'Istanbul', gpsCoordinates: '41.0082,28.9784', ipAddress: '10.2.33.12');
-</code></pre><h2 id="h_01KS0FH9VF2P1PTPCGFRQFN4Q3">Disable Location</h2><p>To erase any cached location data from the device and stop further location tracking, use the following method. Note that if after disabling location, the <code>setUserLocation</code> is called with any non-null value, tracking will resume.</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">//disable location tracking
-Countly.disableLocation();</code></pre><h1 id="h_01KS0FH9VFFZEPDPJJVV9SX556">Remote config</h1><p>Remote config allows you to modify how your app functions or looks by requesting key-value pairs from your Countly server. The returned values can be modified based on the user profile. For more details please see Remote Config documentation.</p><h2 id="h_01KS0FH9VFT140NESPR23DB1ZW">Automatic remote config</h2><p>There are two ways of acquiring remote config data, by automatic download or manual request. By default, automatic remote config is disabled and therefore without developer intervention no remote config values will be requested.</p><p>Automatic value download happens when the SDK is initiated or when the device ID is changed. To enable it, you have to call <code>setRemoteConfigAutomaticDownload</code> before init. As an optional value you can provide a callback to be informed when the request is finished.</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
+```
+
+### Disable Location
+
+To erase any cached location data from the device and stop further location tracking, use the following method. Note that if after disabling location, the `setUserLocation` is called with any non-null value, tracking will resume.
+
+```javascript
+//disable location tracking
+Countly.disableLocation();
+```
+
+## Remote config
+
+Remote config allows you to modify how your app functions or looks by requesting key-value pairs from your Countly server. The returned values can be modified based on the user profile. For more details please see Remote Config documentation.
+
+### Automatic remote config
+
+There are two ways of acquiring remote config data, by automatic download or manual request. By default, automatic remote config is disabled and therefore without developer intervention no remote config values will be requested.
+
+Automatic value download happens when the SDK is initiated or when the device ID is changed. To enable it, you have to call `setRemoteConfigAutomaticDownload` before init. As an optional value you can provide a callback to be informed when the request is finished.
+
+```javascript
+CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
 config.setRemoteConfigAutomaticDownload(true, (error) {
    print(error);
-});</code></pre><p>If the callback returns a non-null value, then you can expect that the request failed and no values were updated.</p><p>When doing an automatic update, all locally stored values are replaced with the ones received (all locally stored ones are deleted and in their place are put new ones). It is possible that a previously valid key returns no value after an update.</p><h2 id="h_01KS0FH9VF6RR5548V2TFAQ35Z">Manual remote config</h2><p>There are three ways for manually requesting remote config update:</p><ul>
-<li data-list-item-id="eec9504ffff62807d621c1c2d0c66682b">Manually updating everything</li>
-<li data-list-item-id="e6c3015aff46b317821c4e57b0697ced3">Manually updating specific keys</li>
-<li data-list-item-id="ea1b92dca707b02c4a9e789e554106b2b">Manually updating everything except specific keys</li>
-</ul><p>Each of these requests also has a callback. If that returns a non-null value, the request encountered some error and failed.</p><p>Functionally the manual update for everything <code>remoteConfigUpdate</code> is the same as the automatic update - replaces all stored values with the ones from the server (all locally stored ones are deleted and in their place are put new ones). The advantage is that you can make the request whenever it is desirable for you. It has a callback to let you know when it has finished.</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">Countly.remoteConfigUpdate((result){
+});
+```
+
+If the callback returns a non-null value, then you can expect that the request failed and no values were updated.
+
+When doing an automatic update, all locally stored values are replaced with the ones received (all locally stored ones are deleted and in their place are put new ones). It is possible that a previously valid key returns no value after an update.
+
+### Manual remote config
+
+There are three ways for manually requesting remote config update:
+
+- Manually updating everything
+- Manually updating specific keys
+- Manually updating everything except specific keys
+
+Each of these requests also has a callback. If that returns a non-null value, the request encountered some error and failed.
+
+Functionally the manual update for everything `remoteConfigUpdate` is the same as the automatic update - replaces all stored values with the ones from the server (all locally stored ones are deleted and in their place are put new ones). The advantage is that you can make the request whenever it is desirable for you. It has a callback to let you know when it has finished.
+
+```javascript
+Countly.remoteConfigUpdate((result){
   print(result);
-});</code></pre><p>You might want to update only specific key values. For that you need to call <code>updateRemoteConfigForKeysOnly</code> with a list of keys you want to be updated. That list is an array with string values of those keys. It has a callback to let you know when the request has finished.</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">Countly.updateRemoteConfigForKeysOnly(["name"],(result){
+});
+```
+
+You might want to update only specific key values. For that you need to call `updateRemoteConfigForKeysOnly` with a list of keys you want to be updated. That list is an array with string values of those keys. It has a callback to let you know when the request has finished.
+
+```javascript
+Countly.updateRemoteConfigForKeysOnly(["name"],(result){
   print(result);
-});</code></pre><p>You might want to update all values except a few defined keys, for that call <code>updateRemoteConfigExceptKeys</code>. The key list is an array with string values of the keys. It has a callback to let you know when the request has finished.</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">Countly.updateRemoteConfigExceptKeys(["url"],(result){
+});
+```
+
+You might want to update all values except a few defined keys, for that call `updateRemoteConfigExceptKeys`. The key list is an array with string values of the keys. It has a callback to let you know when the request has finished.
+
+```javascript
+Countly.updateRemoteConfigExceptKeys(["url"],(result){
   print(result);
-});</code></pre><p>When making requests with an "inclusion" or "exclusion" array, if those arrays are empty or null, they will function the same as a simple manual request and will update all values. This means that it will also erase all keys not returned by the server.</p><h2 id="h_01KS0FH9VFMJAA52AKSAAE2ETA">Getting remote config values</h2><p>To request a stored value, call getRemoteConfigValueForKey with the specified key. If it returns null then no value was found. The SDK has no knowledge of the returned value type and therefore returns an Object. The developer needs to cast it to the appropriate type. The returned values can also be a JSONArray, JSONObject or just a simple value like int.</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">Countly.getRemoteConfigValueForKey("name", (result){
+});
+```
+
+When making requests with an "inclusion" or "exclusion" array, if those arrays are empty or null, they will function the same as a simple manual request and will update all values. This means that it will also erase all keys not returned by the server.
+
+### Getting remote config values
+
+To request a stored value, call getRemoteConfigValueForKey with the specified key. If it returns null then no value was found. The SDK has no knowledge of the returned value type and therefore returns an Object. The developer needs to cast it to the appropriate type. The returned values can also be a JSONArray, JSONObject or just a simple value like int.
+
+```javascript
+Countly.getRemoteConfigValueForKey("name", (result){
   print(result);
-});</code></pre><h2 id="h_01KS0FH9VF25A0QGY6CPSDEV6A">Clearing stored remote config values</h2><p>At some point you might want to erase all values downloaded from the server. To achieve that you need to call one function.</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">Countly.remoteConfigClearValues((result){
+});
+```
+
+### Clearing stored remote config values
+
+At some point you might want to erase all values downloaded from the server. To achieve that you need to call one function.
+
+```javascript
+Countly.remoteConfigClearValues((result){
   print(result);
-});</code></pre><h1 id="h_01KS0FH9VFECFD7N6S3N93PYCX">User feedback</h1><p>There are a couple ways of receiving feedback from your users: star-rating dialog, the rating widget and the feedback widgets (survey, nps).</p><p>Star-rating dialog allows users to give feedback as a rating from 1 to 5. The rating widget allows users to rate using the same 1 to 5 rating system as well as leave a text comment. Feedback widgets (survey, nps) allow for even more textual feedback from users.</p><h2 id="h_01KS0FH9VF3R0ST0ZMQYMXVKVJ">Ratings</h2><h3 id="h_01KS0FH9VFEP18RM197Y8KR3J5">Star Rating Dialog</h3><p>Star rating integration provides a dialog for getting user's feedback about the application. It contains a title, simple message explaining what it is for, a 1-to-5 star meter for getting users rating and a dismiss button in case the user does not want to give a rating.</p><p>This star-rating has nothing to do with Google Play Store ratings and reviews. It is just for getting brief feedback from users, to be displayed on the Countly dashboard. If the user dismisses star rating dialog without giving a rating, the event will not be recorded.</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">Countly.askForStarRating();</code></pre><p>The star-rating dialog's title, message, and dismiss button text may be customized either through the following functions:</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
+});
+```
+
+## User feedback
+
+There are a couple ways of receiving feedback from your users: star-rating dialog, the rating widget and the feedback widgets (survey, nps).
+
+Star-rating dialog allows users to give feedback as a rating from 1 to 5. The rating widget allows users to rate using the same 1 to 5 rating system as well as leave a text comment. Feedback widgets (survey, nps) allow for even more textual feedback from users.
+
+### Ratings
+
+#### Star Rating Dialog
+
+Star rating integration provides a dialog for getting user's feedback about the application. It contains a title, simple message explaining what it is for, a 1-to-5 star meter for getting users rating and a dismiss button in case the user does not want to give a rating.
+
+This star-rating has nothing to do with Google Play Store ratings and reviews. It is just for getting brief feedback from users, to be displayed on the Countly dashboard. If the user dismisses star rating dialog without giving a rating, the event will not be recorded.
+
+```javascript
+Countly.askForStarRating();
+```
+
+The star-rating dialog's title, message, and dismiss button text may be customized either through the following functions:
+
+```javascript
+CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
 config.setStarRatingTextTitle("Custom title"); // Only available for Android
 config.setStarRatingTextMessage("Custom message");
-config.setStarRatingTextDismiss("Custom message"); // Only available for Android</code></pre><h3 id="h_01KS0FH9VFT5SF0DYVWZRTTYVK">Rating Widget</h3><p>Feedback widget shows a server configured widget to your user devices.</p><div class="img-container"><img src="https://support.countly.com/hc/article_attachments/27569332675100" alt="001.png"></div><p>It's possible to configure any of the shown text fields and replace them with a custom string of your choice.</p><p>In addition to a 1 to 5 rating, it is possible for users to leave a text comment and also leave an email in case the user would want some contact from the app developer.</p><p>Trying to show the rating widget is a single call, but underneath is a two-step process. Before it is shown, the SDK tries to contact the server to get more information about the dialog. Therefore a network connection to it is needed.</p><p>You can try to show the widget after you have initialized the SDK. To do that, you first have to get the widget ID from your server:</p><div class="img-container"><img src="https://support.countly.com/hc/article_attachments/27569354198812" alt="002.png"></div><p>Using that you can call the function to show the widget popup:</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">Countly.presentRatingWidgetWithID(RATING_WIDGET_ID, closeButtonText: "close", ratingWidgetCallback: (error) {
+config.setStarRatingTextDismiss("Custom message"); // Only available for Android
+```
+
+#### Rating Widget
+
+Feedback widget shows a server configured widget to your user devices.
+
+![001.png](https://support.countly.com/hc/article_attachments/27569332675100)
+
+It's possible to configure any of the shown text fields and replace them with a custom string of your choice.
+
+In addition to a 1 to 5 rating, it is possible for users to leave a text comment and also leave an email in case the user would want some contact from the app developer.
+
+Trying to show the rating widget is a single call, but underneath is a two-step process. Before it is shown, the SDK tries to contact the server to get more information about the dialog. Therefore a network connection to it is needed.
+
+You can try to show the widget after you have initialized the SDK. To do that, you first have to get the widget ID from your server:
+
+![002.png](https://support.countly.com/hc/article_attachments/27569354198812)
+
+Using that you can call the function to show the widget popup:
+
+```javascript
+Countly.presentRatingWidgetWithID(RATING_WIDGET_ID, closeButtonText: "close", ratingWidgetCallback: (error) {
 if(error != null) {
    print(error);
 }
-});</code></pre><p><code class="JavaScript">closeButtonText</code> and <code class="JavaScript">ratingWidgetCallback</code> are optional.</p><h2 id="h_01KS0FH9VFZYK00M3ZTDMPA2P1">Feedback Widget</h2><p>It is possible to display 2 kinds of Surveys widgets: <a href="https://support.count.ly/hc/en-us/articles/900003407386-NPS-Net-Promoter-Score-" target="_blank" rel="noopener noreferrer">NPS</a> and <a href="https://support.count.ly/hc/en-us/articles/900004337763-Surveys" target="_blank" rel="noopener noreferrer">Surveys</a>. Both widgets are shown as webviews and they both use the same code methods.</p><p>Before any Surveys widget can be shown, you need to create them in your Countly Dashboard.</p><p>When the widgets are created, you need to use 2 calls in your SDK: one to get all available widgets for a user and another to display a chosen widget.</p><p>To get your available widget list, use the call below.</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">FeedbackWidgetsResponse feedbackWidgetsResponse = await Countly.getAvailableFeedbackWidgets() ;</code></pre><p>From the callback you would get <code class="JavaScript">FeedbackWidgetsResponse</code> object which contains the list of all available widgets that apply to the current device id.</p><p>The objects in the returned list look like this:</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">class CountlyPresentableFeedback {
+});
+```
+
+`closeButtonText` and `ratingWidgetCallback` are optional.
+
+### Feedback Widget
+
+It is possible to display 2 kinds of Surveys widgets: [NPS](https://support.count.ly/hc/en-us/articles/900003407386-NPS-Net-Promoter-Score-) and [Surveys](https://support.count.ly/hc/en-us/articles/900004337763-Surveys). Both widgets are shown as webviews and they both use the same code methods.
+
+Before any Surveys widget can be shown, you need to create them in your Countly Dashboard.
+
+When the widgets are created, you need to use 2 calls in your SDK: one to get all available widgets for a user and another to display a chosen widget.
+
+To get your available widget list, use the call below.
+
+```javascript
+FeedbackWidgetsResponse feedbackWidgetsResponse = await Countly.getAvailableFeedbackWidgets() ;
+```
+
+From the callback you would get `FeedbackWidgetsResponse` object which contains the list of all available widgets that apply to the current device id.
+
+The objects in the returned list look like this:
+
+```javascript
+class CountlyPresentableFeedback {
     public String widgetId;
     public String type;
     public String name;
-}</code></pre><p>To determine what kind of widget that is, check the "type" value. The potential values are <code>"survey"</code> and <code>"nps"</code>.</p><p>Then use the widget type and description (which is the same as provided in the Dashboard) to decide which widget to show.</p><p>After you have decided which widget you want to display, call the function below.</p><p>You would then use the widget type and description (which is the same as provided in the dashboard) to decide which widget to show.</p><p>After you have decided which widget you want to display, you would provide that object to the following function:</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">await Countly.presentFeedbackWidget(widgets.first, 'Close', widgetShown: () {
+}
+```
+
+To determine what kind of widget that is, check the "type" value. The potential values are `"survey"` and `"nps"`.
+
+Then use the widget type and description (which is the same as provided in the Dashboard) to decide which widget to show.
+
+After you have decided which widget you want to display, call the function below.
+
+You would then use the widget type and description (which is the same as provided in the dashboard) to decide which widget to show.
+
+After you have decided which widget you want to display, you would provide that object to the following function:
+
+```javascript
+await Countly.presentFeedbackWidget(widgets.first, 'Close', widgetShown: () {
    print('Widget Appeared');
 }, widgetClosed: () {
    print('Widget Dismissed');
-});</code></pre><p><code class="JavaScript">widgetShown</code> and <code class="JavaScript">widgetClosed</code> are optional callbacks, you can pass these callbacks if you want to perform some actions when widget appear or dismiss.</p><h3 id="h_01KS0FH9VFBZSA2TRQZN9EK3X8">Manual Reporting</h3><p>There might be some use-cases where you might to use the native UI or a custom UI you have created instead of our webview solution. In those cases you would have to request all the widget related information and then report the result manually.</p><p>For a sample integration, have a look at our sample app in the repo.</p><p>First you would need to retrieve the available widget list with the previously mentioned <code>getAvailableFeedbackWidgets</code> call. After that you would have a list of possible <code>CountlyPresentableFeedback</code> objects. You would pick the one widget you would want to display.</p><p>Having the <code>CountlyPresentableFeedback</code> object of the widget you would want to display, you could use the '<code class="JavaScript">getFeedbackWidgetData</code>'  method to retrieve the widget information with an optional 'onFinished' callback.<br>In case you want to use with callback then you can call '<code class="JavaScript">getFeedbackWidgetData</code>' in this way:</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">Countly.getFeedbackWidgetData(chosenWidget, onFinished: (retrievedWidgetData, error) {
+});
+```
+
+`widgetShown` and `widgetClosed` are optional callbacks, you can pass these callbacks if you want to perform some actions when widget appear or dismiss.
+
+#### Manual Reporting
+
+There might be some use-cases where you might to use the native UI or a custom UI you have created instead of our webview solution. In those cases you would have to request all the widget related information and then report the result manually.
+
+For a sample integration, have a look at our sample app in the repo.
+
+First you would need to retrieve the available widget list with the previously mentioned `getAvailableFeedbackWidgets` call. After that you would have a list of possible `CountlyPresentableFeedback` objects. You would pick the one widget you would want to display.
+
+Having the `CountlyPresentableFeedback` object of the widget you would want to display, you could use the '`getFeedbackWidgetData`' method to retrieve the widget information with an optional 'onFinished' callback.
+In case you want to use with callback then you can call '`getFeedbackWidgetData`' in this way:
+
+```javascript
+Countly.getFeedbackWidgetData(chosenWidget, onFinished: (retrievedWidgetData, error) {
 if (error == null) {
 }
-});</code></pre><p>If you want to use it without a callback then you can call '<code class="JavaScript">getFeedbackWidgetData</code>' in this way:</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">List result = await Countly.getFeedbackWidgetData(chosenWidget) {
+});
+```
+
+If you want to use it without a callback then you can call '`getFeedbackWidgetData`' in this way:
+
+```javascript
+List result = await Countly.getFeedbackWidgetData(chosenWidget) {
     error = result[1];
     if(error == null) {
-       Map&lt;String, dynamic&gt; retrievedWidgetData = result[0];
+       Map<String, dynamic> retrievedWidgetData = result[0];
     }
-}</code></pre><p><code>retrievedWidgetData</code> would contain a Map with all of the required information to present the widget yourself.</p><p>After you have collected the required information from your users, you would package the responses into a <code>Map&lt;String, Object&gt;</code> and then use it, the widgetInformation and the widgetData to report the feedback result with the following call:</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">//this contains the reported results
-Map&lt;String, Object&gt; reportedResult = {};
+}
+```
+
+`retrievedWidgetData` would contain a Map with all of the required information to present the widget yourself.
+
+After you have collected the required information from your users, you would package the responses into a `Map<String, Object>` and then use it, the widgetInformation and the widgetData to report the feedback result with the following call:
+
+```javascript
+//this contains the reported results
+Map<String, Object> reportedResult = {};
 
 //
 // You would fill out the results here. That step is not displayed in this sample
@@ -328,14 +962,43 @@ Map&lt;String, Object&gt; reportedResult = {};
 
 //report the results to the SDK
 Countly.reportFeedbackWidgetManually(chosenWidget, retrievedWidgetData , reportedResult);
-</code></pre><p>If the user would have closed the widget, you would report that by passing a "null" reportedResult.</p><p>For more information regarding how to structure the reported result, you would look <a href="https://support.count.ly/hc/en-us/articles/9290669873305-A-deeper-look-at-SDK-concepts" target="_self">here</a>.</p><h1 id="h_01KS0FH9VFAH93JPP53ADWXAXT">User Profiles</h1><p>Using the following calls, you can set key/value to the visitors user profile. After you send user data, it can be viewed under the User Profiles menu.</p><p>Note that this feature is available only for Enterprise Edition.</p><h2 id="h_01KS0FH9VFYYCYQ418P6MPF116">Setting User profile values during init</h2><p>We recommend to set the user properties during initialization. This way they would be reflected when the session is started shortly.</p><p>Using the following call, you can set both the predefined and the custom user properties during initialization:</p><pre class="wysiwyg-code-block"><code class="language-auto “JavaScript”">var userProperties = {
+```
+
+If the user would have closed the widget, you would report that by passing a "null" reportedResult.
+
+For more information regarding how to structure the reported result, you would look [here](https://support.count.ly/hc/en-us/articles/9290669873305-A-deeper-look-at-SDK-concepts).
+
+## User Profiles
+
+Using the following calls, you can set key/value to the visitors user profile. After you send user data, it can be viewed under the User Profiles menu.
+
+Note that this feature is available only for Enterprise Edition.
+
+### Setting User profile values during init
+
+We recommend to set the user properties during initialization. This way they would be reflected when the session is started shortly.
+
+Using the following call, you can set both the predefined and the custom user properties during initialization:
+
+```javascript
+var userProperties = {
     ‘customProperty’: ‘custom Value’,
     ‘username’: ‘USER_NAME’,
     ‘email’: ‘USER_EMAIL’
 };
 CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
-config.setUserProperties(userProperties); </code></pre><h2 id="h_01KS0FH9VF5AMSJ5JBFJPDFJTC">Setting Predefined Values</h2><p>If you want to set the user data after init, you can use <code class="“JavaScript”">Countly.setUserData(USER_DATA);</code></p><p>Using the call you can only set the following predefined keys.</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">// example for setting user data
-Map&lt;String, Object&gt; options = {
+config.setUserProperties(userProperties);
+```
+
+### Setting Predefined Values
+
+If you want to set the user data after init, you can use `Countly.setUserData(USER_DATA);`
+
+Using the call you can only set the following predefined keys.
+
+```javascript
+// example for setting user data
+Map<String, Object> options = {
     "name": "Nicola Tesla",
     "username": "nicola",
     "email": "info@nicola.tesla",
@@ -346,7 +1009,17 @@ Map&lt;String, Object&gt; options = {
     "gender": "M", // "F"
     "byear": "1919",
 };
-Countly.setUserData(options);</code></pre><p> </p><h2 id="h_01KS0FH9VFHTJTV1Y3Y76V27EY">Modifying custom data</h2><p>Additionally, you can do different manipulations on your custom data values, like increment current value on the server or store an array of values under the same property.</p><p>Below is the list of available methods:</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">//set one custom properties
+Countly.setUserData(options);
+```
+
+### Modifying custom data
+
+Additionally, you can do different manipulations on your custom data values, like increment current value on the server or store an array of values under the same property.
+
+Below is the list of available methods:
+
+```javascript
+//set one custom properties
 Countly.setProperty("setProperty", "My Property");
 //increment used value by 1
 Countly.increment("increment");
@@ -367,101 +1040,269 @@ Countly.pushUniqueValue("type", "morning");;
 Countly.pushValue("type", "morning");
 //remove value from array
 Countly.pullValue("type", "morning");
-</code></pre><h1 id="h_01KS0FH9VFBR90VM3G6BZSA549">Application Performance Monitoring</h1><p>This SDK provides a few mechanisms for APM. To start using them you would first need to enable this feature and give the required consent if it was required.</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
-config</code></pre><p>While using APM calls, you have the ability to provide trace keys by which you can track those parameters in your dashboard.</p><h2 id="h_01KS0FH9VFP7K2ZPE5TQGNJ9RZ">App Start Time</h2><p>For the app start time to be recorded, you need to call the <code>appLoadingFinished</code> method. Make sure this method is called after <code>init</code>.</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">//Example of appLoadingFinished
+```
+
+## Application Performance Monitoring
+
+This SDK provides a few mechanisms for APM. To start using them you would first need to enable this feature and give the required consent if it was required.
+
+```javascript
+CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
+config
+```
+
+While using APM calls, you have the ability to provide trace keys by which you can track those parameters in your dashboard.
+
+### App Start Time
+
+For the app start time to be recorded, you need to call the `appLoadingFinished` method. Make sure this method is called after `init`.
+
+```javascript
+//Example of appLoadingFinished
 CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
 Countly.initWithConfig(config ).then((value){
 Countly.appLoadingFinished();
 });
-</code></pre><p>This calculates and records the app launch time for performance monitoring. It should be called when the app is loaded and it successfully displayed its first user-facing view. The time passed since the app has started to launch will be automatically calculated and recorded for performance monitoring. Note that the app launch time can be recorded only once per app launch. So, the second and following calls to this method will be ignored.</p><h2 id="h_01KS0FH9VFFKCZ56D13MNH78XX">Custom trace</h2><p>Currently, you can use custom traces to record the duration of application processes. At the end of them, you can also provide any additionally gathered data.</p><p>The trace key uniquely identifies the thing you are tracking and the same name will be shown in the dashboard. The SDK does not support tracking multiple events with the same key.</p><p>To start a custom trace, use:</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">Countly.startTrace(traceKey);</code></pre><p>To end a custom trace, use:</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">String traceKey = "Trace Key";
-Map&lt;String, int&gt; customMetric = {
+```
+
+This calculates and records the app launch time for performance monitoring. It should be called when the app is loaded and it successfully displayed its first user-facing view. The time passed since the app has started to launch will be automatically calculated and recorded for performance monitoring. Note that the app launch time can be recorded only once per app launch. So, the second and following calls to this method will be ignored.
+
+### Custom trace
+
+Currently, you can use custom traces to record the duration of application processes. At the end of them, you can also provide any additionally gathered data.
+
+The trace key uniquely identifies the thing you are tracking and the same name will be shown in the dashboard. The SDK does not support tracking multiple events with the same key.
+
+To start a custom trace, use:
+
+```javascript
+Countly.startTrace(traceKey);
+```
+
+To end a custom trace, use:
+
+```javascript
+String traceKey = "Trace Key";
+Map<String, int> customMetric = {
   "ABC": 1233,
   "C44C": 1337
 };
-Countly.endTrace(traceKey, customMetric);</code></pre><p>In this sample, a Map of integer values is provided when ending a trace. Those will be added to that trace in the dashboard.</p><h2 id="h_01KS0FH9VF0YVFGKX4R8Y1TB9N">Network trace</h2><p>You can use the APM to track your requests. You would record the required info for your selected approach of making network requests and then call this after your network request is done:</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">Countly.recordNetworkTrace(networkTraceKey, responseCode, requestPayloadSize, responsePayloadSize, startTime, endTime);</code></pre><p><code>networkTraceKey</code> is a unique identifier of the API endpoint you are targeting or just the url you are targeting, all params should be stripped. You would also provide the received response code, sent payload size in bytes, received payload size in bytes, request start time timestamp in milliseconds, and request end finish timestamp in milliseconds.</p><h1 id="h_01KS0FH9VF6QWMTCATASKN35Q8">User consent</h1><p>For compatibility with data protection regulations, such as GDPR, the Countly iOS SDK allows developers to enable/disable any feature at any time depending on user consent.</p><p>By default the requirement for consent is disabled. To enable it, you have to call <code>setRequiresConsent</code> with true, before initializing Countly.</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
-config.setRequiresConsent(true);</code></pre><p>By default, no consent is given. That means that if no consent is enabled, Countly will not work and no network requests, related to features, will be sent. When the consent status of a feature is changed, that change will be sent to the Countly server.</p><p>The Countly SDK does not persistently store the status of given consents except push notifications. You are expected to handle receiving consent from end-users using proper UIs depending on your app's context. You are also expected to store them either locally or remotely. Following this step, you will need to call the<code>giveConsent/giveConsentInit</code> method on each app launch depending on the permissions you managed to get from the end-users.</p><p>The ideal location for giving consent is after <code>Countly.init</code> and before <code>Countly.start()</code>. Consent for features can be given and revoked at any time, but if it is given after<code>Countly.start()</code> , some features might work partially.</p><p>If consent is removed, but the appropriate function can't be called before the app closes, it should be done at next app start so that any relevant server-side features could be disabled (like reverse geo ip for location)</p><p>Currently, available features with consent control are as follows:</p><ul>
-<li data-list-item-id="e4ac501823adc0094ef7eaa18119ee5f8">sessions - tracking when, how often and how long users use your app.</li>
-<li data-list-item-id="e4eccd35f62364daf24c7ef472da6fca4">events - allow sending events to the server.</li>
-<li data-list-item-id="e8279b9f1517fa835208f61b0ee0a98a4">views - allow tracking which views user visits.</li>
-<li data-list-item-id="e9cc191ccc6149061dccf9444f79047d4">location - allow sending location information.</li>
-<li data-list-item-id="e3171e143f408de106133af06c3569d61">crashes - allow tracking crashes, exceptions and errors.</li>
-<li data-list-item-id="ea54afd5fb63ff1e246ad23a807d80c69">attribution - allow tracking from which campaign did user come.</li>
-<li data-list-item-id="e6378f91f0a0f4c819f2ac814d8fbfb0b">users - allow collecting/providing user information, including custom properties.</li>
-<li data-list-item-id="e7b3bd88c4b2d7af99289d4ee9ae13f06">push - allow push notifications</li>
-<li data-list-item-id="ecedc8e2435bfb699c0e135d71b306308">star-rating - allow sending their rating and feedback</li>
-<li data-list-item-id="e6c3d588b685c9dca521d62ac0f98cf88">apm - allow application performance monitoring</li>
-<li data-list-item-id="e7575f43a4e860b4cef7a6ff645e85fcc">remote-config - allows downloading remote config values from your server</li>
-</ul><h2 id="h_01KS0FH9VFS161FC784B703D60">Giving consents</h2><p>To give consent for features, you can use the <code>setConsentEnabled</code>of <code>CountlyConfig</code> class or <code>giveConsent</code> after <code>init</code> by passing the feature names as an Array.<br>We recommend using the<code>setConsentEnabled</code>of <code>CountlyConfig</code> because some features require consents before <code>init</code></p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
-config.setConsentEnabled(["location", "sessions", "attribution", "push", "events", "views", "crashes", "users", "push", "star-rating", "apm", "feedback", "remote-config"]);
-</code></pre><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">Countly.giveConsent(["events", "views", "star-rating", "crashes"]);</code></pre><h2 id="h_01KS0FH9VF46V25KMZ4G882X3E">Removing consents</h2><p>If the end-user changes his/her mind about consents at a later time, you will need to reflect this in the Countly SDK using the <code>removeConsent</code>method:</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">Countly.removeConsent(["events", "views", "star-rating", "crashes"]);</code></pre><h2 id="h_01KS0FH9VF250KKVXEA84Y2AVY">Giving all consents</h2><p>If you would like to give consent for all the features, you can use the <code>giveAllConsent</code> method:</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">Countly.giveAllConsent();</code></pre><h2 id="h_01KS0FH9VFZ32V1EA9JVBRFBHM">Removing all consents</h2><p>If you would like to remove consent for all the features, you can use the <code>removeAllConsent</code> method:</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">Countly.removeAllConsent();</code></pre><h1 id="h_01KS0FH9VFWD8DBHYH9ZF9NKFJ">Security and privacy</h1><h2 id="h_01KS0FH9VFZWYQ1JXXEDEJ1PKW">Parameter tampering protection</h2><p>You can set optional <code>salt</code> to be used for calculating checksum of request data, which will be sent with each request using <code>&amp;checksum</code> field. You need to set exactly the same <code>salt</code> on the Countly server. If <code>salt</code> on Countly server is set, all requests would be checked for the validity of <code>&amp;checksum</code> field before being processed.</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">// sending data with salt
+Countly.endTrace(traceKey, customMetric);
+```
+
+In this sample, a Map of integer values is provided when ending a trace. Those will be added to that trace in the dashboard.
+
+### Network trace
+
+You can use the APM to track your requests. You would record the required info for your selected approach of making network requests and then call this after your network request is done:
+
+```javascript
+Countly.recordNetworkTrace(networkTraceKey, responseCode, requestPayloadSize, responsePayloadSize, startTime, endTime);
+```
+
+`networkTraceKey` is a unique identifier of the API endpoint you are targeting or just the url you are targeting, all params should be stripped. You would also provide the received response code, sent payload size in bytes, received payload size in bytes, request start time timestamp in milliseconds, and request end finish timestamp in milliseconds.
+
+## User consent
+
+For compatibility with data protection regulations, such as GDPR, the Countly iOS SDK allows developers to enable/disable any feature at any time depending on user consent.
+
+By default the requirement for consent is disabled. To enable it, you have to call `setRequiresConsent` with true, before initializing Countly.
+
+```javascript
 CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
-config.setParameterTamperingProtectionSalt("salt");</code></pre><p>Make sure not to use salt on the Countly server and not on the SDK side, otherwise, Countly won't accept any incoming requests.</p><h2 id="h_01KS0FH9VFJBVZ8B4CDP0ZFD5B">Using Proguard</h2><p>Proguard obfuscates the Countly Messaging classes. If you use Countly Messaging in your application, find <strong class="ib cf">app/proguard-rules.pro</strong> file which sits inside <strong class="ib cf">/android/app/</strong> folder and adds the following lines:</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">-keep class ly.count.android.sdk.** { *; }</code></pre><p>If Proguard is not already configured then first, enable shrinking and obfuscation in the build file. Find <strong class="ib cf">build.gradle</strong> file which sits inside <strong class="ib cf">/android/app/</strong> folder and adds lines in bold.</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">android {
-    buildTypes {
-        release {
-            // Enables code shrinking, obfuscation, and optimization for only
-            // your project's release build type.
-            minifyEnabled true
+config.setRequiresConsent(true);
+```
 
-            // Enables resource shrinking, which is performed by the
-            // Android Gradle plugin.
-            shrinkResources true
+By default, no consent is given. That means that if no consent is enabled, Countly will not work and no network requests, related to features, will be sent. When the consent status of a feature is changed, that change will be sent to the Countly server.
 
-            // Includes the default ProGuard rules files that are packaged with
-            // the Android Gradle plugin. To learn more, go to the section about
-            // R8 configuration files.
-            proguardFiles getDefaultProguardFile(
-                    'proguard-android-optimize.txt'),
-                    'proguard-rules.pro'
-        }
-    }
+The Countly SDK does not persistently store the status of given consents except push notifications. You are expected to handle receiving consent from end-users using proper UIs depending on your app's context. You are also expected to store them either locally or remotely. Following this step, you will need to call the`giveConsent/giveConsentInit` method on each app launch depending on the permissions you managed to get from the end-users.
+
+The ideal location for giving consent is after `Countly.init` and before `Countly.start()`. Consent for features can be given and revoked at any time, but if it is given after`Countly.start()` , some features might work partially.
+
+If consent is removed, but the appropriate function can't be called before the app closes, it should be done at next app start so that any relevant server-side features could be disabled (like reverse geo ip for location)
+
+Currently, available features with consent control are as follows:
+
+- sessions - tracking when, how often and how long users use your app.
+- events - allow sending events to the server.
+- views - allow tracking which views user visits.
+- location - allow sending location information.
+- crashes - allow tracking crashes, exceptions and errors.
+- attribution - allow tracking from which campaign did user come.
+- users - allow collecting/providing user information, including custom properties.
+- push - allow push notifications
+- star-rating - allow sending their rating and feedback
+- apm - allow application performance monitoring
+- remote-config - allows downloading remote config values from your server
+
+### Giving consents
+
+To give consent for features, you can use the `setConsentEnabled`of `CountlyConfig` class or `giveConsent` after `init` by passing the feature names as an Array.
+We recommend using the`setConsentEnabled`of `CountlyConfig` because some features require consents before `init`
+
+```javascript
+CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
+config.setConsentEnabled(["location", "sessions", "attribution", "push", "events", "views", "crashes", "users", "push", "star-rating", "apm", "feedback", "remote-config"]);
+```
+
+```javascript
+Countly.giveConsent(["events", "views", "star-rating", "crashes"]);
+```
+
+### Removing consents
+
+If the end-user changes his/her mind about consents at a later time, you will need to reflect this in the Countly SDK using the `removeConsent`method:
+
+```javascript
+Countly.removeConsent(["events", "views", "star-rating", "crashes"]);
+```
+
+### Giving all consents
+
+If you would like to give consent for all the features, you can use the `giveAllConsent` method:
+
+```javascript
+Countly.giveAllConsent();
+```
+
+### Removing all consents
+
+If you would like to remove consent for all the features, you can use the `removeAllConsent` method:
+
+```javascript
+Countly.removeAllConsent();
+```
+
+## Security and privacy
+
+### Parameter tampering protection
+
+You can set optional `salt` to be used for calculating checksum of request data, which will be sent with each request using `&checksum` field. You need to set exactly the same `salt` on the Countly server. If `salt` on Countly server is set, all requests would be checked for the validity of `&checksum` field before being processed.
+
+```javascript
+// sending data with salt
+CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
+config.setParameterTamperingProtectionSalt("salt");
+```
+
+Make sure not to use salt on the Countly server and not on the SDK side, otherwise, Countly won't accept any incoming requests.
+
+### Using Proguard
+
+Proguard obfuscates the Countly Messaging classes. If you use Countly Messaging in your application, find **app/proguard-rules.pro** file which sits inside **/android/app/** folder and adds the following lines:
+
+```javascript
+-keep class ly.count.android.sdk.** { *; }
+```
+
+If Proguard is not already configured then first, enable shrinking and obfuscation in the build file. Find **build.gradle** file which sits inside **/android/app/** folder and adds lines in bold.
+
+```javascript
+android {
+    buildTypes {
+        release {
+            // Enables code shrinking, obfuscation, and optimization for only
+            // your project's release build type.
+            minifyEnabled true
+
+            // Enables resource shrinking, which is performed by the
+            // Android Gradle plugin.
+            shrinkResources true
+
+            // Includes the default ProGuard rules files that are packaged with
+            // the Android Gradle plugin. To learn more, go to the section about
+            // R8 configuration files.
+            proguardFiles getDefaultProguardFile(
+                    'proguard-android-optimize.txt'),
+                    'proguard-rules.pro'
+        }
+    }
 ...
 }
-</code></pre><p>Next create a configuration that will preserve the entire Flutter wrapper code. Create<strong class="ib cf"> /android/app/proguard-rules.pro</strong> file and insert inside:</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">#Flutter Wrapper
+```
+
+Next create a configuration that will preserve the entire Flutter wrapper code. Create **/android/app/proguard-rules.pro** file and insert inside:
+
+```javascript
+#Flutter Wrapper
 -keep class io.flutter.app.** { *; }
 -keep class io.flutter.plugin.**  { *; }
 -keep class io.flutter.util.**  { *; }
 -keep class io.flutter.view.**  { *; }
 -keep class io.flutter.**  { *; }
--keep class io.flutter.plugins.**  { *; }</code></pre><p>More info related to code shrinking can be found here for <a href="https://flutter.dev/docs/deployment/android#shrinking-your-code-with-r8">flutter</a> and <a href="https://developer.android.com/studio/build/shrink-code#keep-code" target="_blank" rel="noopener noreferrer">android</a>.</p><h1 id="h_01KS0FH9VFMRBW7MZT4PX073A1">Other Features and Notes</h1><h2 id="h_01KS0FH9VGV4H2WTZZBVWTRCRJ">SDK Config Parameters Explained</h2><p>To configure the SDK during init, a config object called "CountlyConfig" is used. Configuration is done by creating such an object and then calling it's provided function calls to enable functionality you need.<br>Here is the list of functionalities "CountlyConfig" provided:</p><ul>
-<li data-list-item-id="e8d58799b666e4b591d3e565745389424">
-<a href="https://support.count.ly/hc/en-us/articles/360037944212-Flutter#device-id-management" target="_self"><strong>Device Id</strong></a><strong> - </strong>A device ID is a unique identifier for your users. You may specify the device ID yourself or allow the SDK to generate it.<br> </li>
-<li data-list-item-id="ed0266e6ef21942becaf138c67270c2c6">
-<a href="https://support.count.ly/hc/en-us/articles/360037944212-Flutter#enable-logging" target="_self"><strong>Enable Logging</strong></a><strong> -</strong> To enable countly internal debugging logs.</li>
-<li data-list-item-id="ec5ee3d171cd7849ddfa59d875bcb8a3d">
-<a href="https://support.count.ly/hc/en-us/articles/360037944212-Flutter#automatic-crash-handling" target="_self" rel="undefined"><strong>Enable Crash Reporting</strong></a><strong> -</strong> To enable uncaught crash reporting.</li>
-<li data-list-item-id="e0cc3509fffec00cfd443cdad7ad4f2ab">
-<a href="https://support.count.ly/hc/en-us/articles/360037944212-Flutter#parameter-tampering-protection" target="_self"><strong>Salt</strong></a><strong> -</strong> Set the optional salt to be used for calculating the checksum of requested data which will be sent with each request.</li>
-<li data-list-item-id="e61a589d3493130efe9b05dff198bd960">
-<a href="https://support.count.ly/hc/en-us/articles/360037944212-Flutter#setting-an-event-queue-threshold" target="_self" rel="undefined"><strong>Event queue threshold</strong></a><strong> -</strong> Set the threshold for event grouping. Event count that is bellow the threshold will be sent on update ticks.</li>
-<li data-list-item-id="e532563250c140f3f395d5471014cffe6">
-<strong>Update Session Timer -</strong> Sets the interval for the automatic session update calls.</li>
-<li data-list-item-id="e8278a4e30bbdda1d471bf1bc896d12c5">
-<a href="https://support.count.ly/hc/en-us/articles/360037944212-Flutter#automatic-crash-report-segmentation" target="_self"><strong>Custom Crash Segment</strong></a><strong> -</strong>Set custom crash segmentation which will be added to all recorded crashes.</li>
-<li data-list-item-id="ec72d622c43216ecef4054b3097b911e4">
-<a href="https://support.count.ly/hc/en-us/articles/360037944212-Flutter#user-consent" target="_self"><strong>User consent</strong></a> - Set if consent should be required and give consents.</li>
-<li data-list-item-id="ec9f57902652f59f2d6823e4c404ed752">
-<a href="https://support.count.ly/hc/en-us/articles/360037944212-Flutter#forcing-http-post" target="_self"><strong>Forcing HTTP POST</strong></a><strong> - </strong>When set to <strong>true</strong>, all requests made to the Countly server will be done using HTTP POST. Otherwise, the SDK sends all requests using the HTTP GET method. In some cases, if the data to be sent exceeds the 1800-character limit, the SDK uses the POST method. The default value is <strong>false</strong>.</li>
-<li data-list-item-id="ed1f0d95a62a3d4f269a8c11b877a0dc7">
-<a href="https://support.count.ly/hc/en-us/articles/360037944212-Flutter#star-rating-dialog" target="_self"><strong>Star Rating Text</strong></a><strong> -</strong> Set shown title, message and dismiss buttim text for the star rating dialogs.</li>
-<li data-list-item-id="e9e36bbbe7dc969169c623a0113d5eb93">
-<a href="https://support.count.ly/hc/en-us/articles/360037944212-Flutter#application-performance-monitoring" target="_self"><strong>Application Performance Monitoring</strong></a><strong> -</strong> Enable APM features, which includes the recording of app start time.</li>
-<li data-list-item-id="e4fe3fc5c97bcb152ab8bcde78ed3e035">
-<a href="https://support.count.ly/hc/en-us/articles/360037944212-Flutter#set-user-location" target="_self"><strong>Set User Location</strong></a><strong> -</strong> Set user location manually instead of using Countly server to use GeoIP database to deduce a user's location.<br> </li>
-<li data-list-item-id="e3a65449909980e5f2fd4078d29ffd8bb">
-<a href="https://support.count.ly/hc/en-us/articles/360037944212-Flutter#setting-max-queue-size-limit" target="_self"><strong>Max Queue Size Limit</strong></a><strong> - </strong>Set maximum size for the request queue.</li>
-<li data-list-item-id="ef757c634397f812cc34647becf9e3ee7">
-<a href="https://support.count.ly/hc/en-us/articles/360037944212-Flutter#manual-sessions" target="_self"><strong>Manual Sessions</strong></a><strong> -</strong> To enable manual session handling</li>
-<li data-list-item-id="e5dcc6975b2dce2a5faa412d9e6ab328e">
-<a href="https://support.count.ly/hc/en-us/articles/360037944212-Flutter#automatic-remote-config" target="_self"><strong>Automatic Remote Config</strong></a><strong> - </strong>If enabled, will automatically download newest remote config values.</li>
-<li data-list-item-id="e11624ff5c2ce755057e4f2721d2c7d9a">
-<a href="https://support.count.ly/hc/en-us/articles/360037944212-Flutter#direct-attribution" target="_self"><strong>Direct Attribution</strong></a><strong> -</strong> Report direct user attribution</li>
-<li data-list-item-id="e24fbc487d32921dcd58574b3823639c5">
-<a href="https://support.count.ly/hc/en-us/articles/360037944212-Flutter#indirect-attribution" target="_self" rel="undefined"><strong>Indirect Attribution</strong></a><strong> -</strong> Report indirect user attribution</li>
-</ul><h2 id="h_01KS0FH9VGVSMT22T323PBDD45">Attribution</h2><p><a href="https://count.ly/attribution-analytics">Countly Attribution Analytics</a> allows you to measure your marketing campaign performance by attributing installs from specific campaigns. This feature is available for the Enterprise Edition.</p><p>There are 2 forms of attribution: direct Attribution and indirect Attribution.</p><h3 id="h_01KS0FH9VG00PZ75A6BVJ0AJ0H">Direct Attribution</h3><div class="callout callout--info"><p>Currently, direct attribution is only available for Android.</p></div><p>You can pass "Campaign type" and "Campaign data". The "type" determines for what purpose the attribution data is provided. Depending on the type, the expected data will differ, but usually that will be a string representation of a JSON object.</p><p>You can use <code>recordDirectAttribution</code> to set attribution values during initialization.</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">String campaignData = 'JSON_STRING';
+-keep class io.flutter.plugins.**  { *; }
+```
+
+More info related to code shrinking can be found here for [flutter](https://flutter.dev/docs/deployment/android#shrinking-your-code-with-r8) and [android](https://developer.android.com/studio/build/shrink-code#keep-code).
+
+## Other Features and Notes
+
+### SDK Config Parameters Explained
+
+To configure the SDK during init, a config object called "CountlyConfig" is used. Configuration is done by creating such an object and then calling it's provided function calls to enable functionality you need.
+Here is the list of functionalities "CountlyConfig" provided:
+
+- [**Device Id**](https://support.count.ly/hc/en-us/articles/360037944212-Flutter#device-id-management) **-** A device ID is a unique identifier for your users. You may specify the device ID yourself or allow the SDK to generate it.
+- [**Enable Logging**](https://support.count.ly/hc/en-us/articles/360037944212-Flutter#enable-logging) **-** To enable countly internal debugging logs.
+- [**Enable Crash Reporting**](https://support.count.ly/hc/en-us/articles/360037944212-Flutter#automatic-crash-handling) **-** To enable uncaught crash reporting.
+- [**Salt**](https://support.count.ly/hc/en-us/articles/360037944212-Flutter#parameter-tampering-protection) **-** Set the optional salt to be used for calculating the checksum of requested data which will be sent with each request.
+- [**Event queue threshold**](https://support.count.ly/hc/en-us/articles/360037944212-Flutter#setting-an-event-queue-threshold) **-** Set the threshold for event grouping. Event count that is bellow the threshold will be sent on update ticks.
+- **Update Session Timer -** Sets the interval for the automatic session update calls.
+- [**Custom Crash Segment**](https://support.count.ly/hc/en-us/articles/360037944212-Flutter#automatic-crash-report-segmentation) **-**Set custom crash segmentation which will be added to all recorded crashes.
+- [**User consent**](https://support.count.ly/hc/en-us/articles/360037944212-Flutter#user-consent) - Set if consent should be required and give consents.
+- [**Forcing HTTP POST**](https://support.count.ly/hc/en-us/articles/360037944212-Flutter#forcing-http-post) **-** When set to **true**, all requests made to the Countly server will be done using HTTP POST. Otherwise, the SDK sends all requests using the HTTP GET method. In some cases, if the data to be sent exceeds the 1800-character limit, the SDK uses the POST method. The default value is **false**.
+- [**Star Rating Text**](https://support.count.ly/hc/en-us/articles/360037944212-Flutter#star-rating-dialog) **-** Set shown title, message and dismiss buttim text for the star rating dialogs.
+- [**Application Performance Monitoring**](https://support.count.ly/hc/en-us/articles/360037944212-Flutter#application-performance-monitoring) **-** Enable APM features, which includes the recording of app start time.
+- [**Set User Location**](https://support.count.ly/hc/en-us/articles/360037944212-Flutter#set-user-location) **-** Set user location manually instead of using Countly server to use GeoIP database to deduce a user's location.
+- [**Max Queue Size Limit**](https://support.count.ly/hc/en-us/articles/360037944212-Flutter#setting-max-queue-size-limit) **-** Set maximum size for the request queue.
+- [**Manual Sessions**](https://support.count.ly/hc/en-us/articles/360037944212-Flutter#manual-sessions) **-** To enable manual session handling
+- [**Automatic Remote Config**](https://support.count.ly/hc/en-us/articles/360037944212-Flutter#automatic-remote-config) **-** If enabled, will automatically download newest remote config values.
+- [**Direct Attribution**](https://support.count.ly/hc/en-us/articles/360037944212-Flutter#direct-attribution) **-** Report direct user attribution
+- [**Indirect Attribution**](https://support.count.ly/hc/en-us/articles/360037944212-Flutter#indirect-attribution) **-** Report indirect user attribution
+
+### Attribution
+
+[Countly Attribution Analytics](https://count.ly/attribution-analytics) allows you to measure your marketing campaign performance by attributing installs from specific campaigns. This feature is available for the Enterprise Edition.
+
+There are 2 forms of attribution: direct Attribution and indirect Attribution.
+
+#### Direct Attribution
+
+> [!NOTE]
+> Currently, direct attribution is only available for Android.
+
+You can pass "Campaign type" and "Campaign data". The "type" determines for what purpose the attribution data is provided. Depending on the type, the expected data will differ, but usually that will be a string representation of a JSON object.
+
+You can use `recordDirectAttribution` to set attribution values during initialization.
+
+```javascript
+String campaignData = 'JSON_STRING';
 CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
-config.recordDirectAttribution('CAMPAIN_TYPE', campaignData);</code></pre><pre><br> </pre><p>You can also use <code>recordDirectAttribution</code> function to manually report attribution later:</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">String campaignData = 'JSON_STRING';
-Countly.recordDirectAttribution('CAMPAIN_TYPE', campaignData);</code></pre><p>Currently this feature is limited and accepts data only in a specific format and for a single type. That type is "countly". It will be used to record install attribution. The data also needs to be formatted in a specific way. Either with the campaign id or with the campaign id and campaign user id.</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">String campaignData = '{cid:"[PROVIDED_CAMPAIGN_ID]", cuid:"[PROVIDED_CAMPAIGN_USER_ID]"}';
-Countly.recordDirectAttribution('countly', campaignData);</code></pre><h3 id="h_01KS0FH9VG54XC5G2Q5Q2AYH3Y">Indirect Attribution</h3><p>This feature would be used to report things like advertising ID's. For each platform those would be different values. For the most popular keys we have a class with predefined values to use, it is called "AttributionKey".</p><p>You can use <code>recordDirectAttribution</code> to set attribution values during initialization.</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">Map&lt;String, String&gt; attributionValues = {};
+config.recordDirectAttribution('CAMPAIN_TYPE', campaignData);
+```
+
+You can also use `recordDirectAttribution` function to manually report attribution later:
+
+```javascript
+String campaignData = 'JSON_STRING';
+Countly.recordDirectAttribution('CAMPAIN_TYPE', campaignData);
+```
+
+Currently this feature is limited and accepts data only in a specific format and for a single type. That type is "countly". It will be used to record install attribution. The data also needs to be formatted in a specific way. Either with the campaign id or with the campaign id and campaign user id.
+
+```javascript
+String campaignData = '{cid:"[PROVIDED_CAMPAIGN_ID]", cuid:"[PROVIDED_CAMPAIGN_USER_ID]"}';
+Countly.recordDirectAttribution('countly', campaignData);
+```
+
+#### Indirect Attribution
+
+This feature would be used to report things like advertising ID's. For each platform those would be different values. For the most popular keys we have a class with predefined values to use, it is called "AttributionKey".
+
+You can use `recordDirectAttribution` to set attribution values during initialization.
+
+```javascript
+Map<String, String> attributionValues = {};
 if(Platform.isIOS){
   attributionValues[AttributionKey.IDFA] = 'IDFA';
 }
@@ -470,7 +1311,13 @@ else {
 }
 
 CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
-config.recordIndirectAttribution(attributionValues);</code></pre><p>You can also use <code>recordIndirectAttribution</code> function to manually report attribution later</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">Map&lt;String, String&gt; attributionValues = {};
+config.recordIndirectAttribution(attributionValues);
+```
+
+You can also use `recordIndirectAttribution` function to manually report attribution later
+
+```javascript
+Map<String, String> attributionValues = {};
 if(Platform.isIOS){
   attributionValues[AttributionKey.IDFA] = 'IDFA';
 }
@@ -478,9 +1325,64 @@ else {
   attributionValues[AttributionKey.AdvertisingID] = 'AdvertisingID';
 }
 
-Countly.recordIndirectAttribution(attributionValues);</code></pre><p>In case you would be accessing IDFA for ios, for iOS 14+ due to the changes made by Apple, regarding Application Tracking, you need to ask the user for permission to track the Application.</p><h2 id="h_01KS0FH9VGVJBAZ0QSQ7FQZQV7">Forcing HTTP POST</h2><p>If the data sent to the server is short enough, the SDK will use HTTP GET requests. In case you want an override so that HTTP POST is used in all cases, call the <code>setHttpPostForced</code> function after you called <code>init</code>. You can use the same function later in the app's life cycle to disable the override. This function has to be called every time the app starts.</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript"> CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
-config.setHttpPostForced(true); // default is false</code></pre><h2 id="h_01KS0FH9VG0SHGPX9ZR7HHZW6M">Interacting with the internal request queue</h2><p>When recording events or activities, the requests don't always get sent immediately. Events get grouped together. All the requests contain the same app key which is provided in the <code>init</code> function.</p><p>There are two ways to interact with the app key in the request queue at the moment.</p><p>1. You can replace all requests with a different app key with the current app key:</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">//Replaces all requests with a different app key with the current app key.
-Countly.replaceAllAppKeysInQueueWithCurrentAppKey();</code></pre><p>In the request queue, if there are any requests whose app key is different than the current app key, these requests app key will be replaced with the current app key. 2. You can remove all requests with a different app key in the request queue:</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">//Removes all requests with a different app key in request queue.
-Countly.removeDifferentAppKeysFromQueue();</code></pre><p>In the request queue, if there are any requests whose app key is different than the current app key, these requests will be removed from the request queue.</p><h2 id="h_01KS0FH9VGHY2DMXCV997GD211">Setting an event queue threshold</h2><p>Events get grouped together and are sent either every minute or after the unsent event count reaches a threshold. By default it is 10. If you would like to change this, call:</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
-config.setEventQueueSizeToSend(6);</code></pre><h2 id="h_01KS0FH9VGXGXKNE6B859Z0KGM">Setting max queue size limit</h2><p>You can specify the max request queue size by calling <code>setMaxRequestQueueSize</code> of the <code>CountlyConfig</code> object before starting Countly. It is used to limit the number of requests stored when there is no connection to your Countly Server. If the max queue size limit is not explicitly set, the default setting will be at <strong>1000</strong>.</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
-config.setMaxRequestQueueSize(2500);</code></pre><pre><br> </pre><h2 id="h_01KS0FH9VGM7RYPK1S36VXD49Z">Checking if the SDK has been initialized</h2><p>In case you would like to check if init has been called, you may use the following function:</p><pre class="wysiwyg-code-block"><code class="language-auto JavaScript">Countly.isInitialized();</code></pre>
+Countly.recordIndirectAttribution(attributionValues);
+```
+
+In case you would be accessing IDFA for ios, for iOS 14+ due to the changes made by Apple, regarding Application Tracking, you need to ask the user for permission to track the Application.
+
+### Forcing HTTP POST
+
+If the data sent to the server is short enough, the SDK will use HTTP GET requests. In case you want an override so that HTTP POST is used in all cases, call the `setHttpPostForced` function after you called `init`. You can use the same function later in the app's life cycle to disable the override. This function has to be called every time the app starts.
+
+```javascript
+ CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
+config.setHttpPostForced(true); // default is false
+```
+
+### Interacting with the internal request queue
+
+When recording events or activities, the requests don't always get sent immediately. Events get grouped together. All the requests contain the same app key which is provided in the `init` function.
+
+There are two ways to interact with the app key in the request queue at the moment.
+
+1. You can replace all requests with a different app key with the current app key:
+
+```javascript
+//Replaces all requests with a different app key with the current app key.
+Countly.replaceAllAppKeysInQueueWithCurrentAppKey();
+```
+
+In the request queue, if there are any requests whose app key is different than the current app key, these requests app key will be replaced with the current app key. 2. You can remove all requests with a different app key in the request queue:
+
+```javascript
+//Removes all requests with a different app key in request queue.
+Countly.removeDifferentAppKeysFromQueue();
+```
+
+In the request queue, if there are any requests whose app key is different than the current app key, these requests will be removed from the request queue.
+
+### Setting an event queue threshold
+
+Events get grouped together and are sent either every minute or after the unsent event count reaches a threshold. By default it is 10. If you would like to change this, call:
+
+```javascript
+CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
+config.setEventQueueSizeToSend(6);
+```
+
+### Setting max queue size limit
+
+You can specify the max request queue size by calling `setMaxRequestQueueSize` of the `CountlyConfig` object before starting Countly. It is used to limit the number of requests stored when there is no connection to your Countly Server. If the max queue size limit is not explicitly set, the default setting will be at **1000**.
+
+```javascript
+CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
+config.setMaxRequestQueueSize(2500);
+```
+
+### Checking if the SDK has been initialized
+
+In case you would like to check if init has been called, you may use the following function:
+
+```javascript
+Countly.isInitialized();
+```
