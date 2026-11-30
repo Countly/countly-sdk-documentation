@@ -16,13 +16,16 @@ The help center is the source. A daily job reads its public API and opens a pull
 | `archive/<major>/` | Documentation of earlier SDK versions, by major version (`26` holds the 26.x releases) |
 | `archive/legacy/` | Documentation of SDKs that are no longer maintained |
 
-Each file starts with the article's title, ID, help-center URL, section and last edit time. The article body follows, as the help center stores it (HTML).
+Each article has two files:
+
+- `<name>.md`: Markdown, for reading on GitHub and by AI agents. It starts with the article's title, ID, help-center URL, section and last edit time. Tabbed content follows each tab's label, the code of the Quick Access guides follows the names of the SDKs it is for, and callouts are GitHub alerts.
+- `<name>.html`: the article body exactly as the help center stores it.
 
 ## Changes
 
 Change the articles in the help center, not here: the next sync replaces edits made in this repository. To report a problem in the documentation, open an issue.
 
-`tools/sync_help_center.py` builds the copy. Run `python tools/sync_help_center.py --check` to compare this repository with the help center, and `python -m unittest discover -s tools` for its tests.
+`tools/sync_help_center.py` builds the copy, and `tools/html_to_markdown.py` writes the Markdown files. Run `python tools/sync_help_center.py --check` to compare this repository with the help center, and `python -m unittest discover -s tools` for the tests.
 
 ## SDK repositories
 

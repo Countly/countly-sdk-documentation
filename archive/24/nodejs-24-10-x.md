@@ -6,70 +6,149 @@ section: "SDK Archive"
 edited_at: 2026-11-03T19:15:23Z
 ---
 
-<p>This documentation is for the Countly NodeJS SDK version 24.10.X. The SDK source code repository can be found <a href="https://github.com/Countly/countly-sdk-nodejs" target="_blank" rel="noopener noreferrer">here.</a></p><p>Countly NodeJS runs with the following node versions and up:</p><style>
-    .browser-table { width: 100% !important; table-layout: fixed; border-collapse: collapse; border: none !important; }
-    .browser-table th { text-align: center; border: none !important; font-size: 14px !important; padding: 12px; background: #23ad6a; color: #ffffff; }
-    .browser-table th + th { border-left: 1px solid #ddd !important; }
-    .browser-table td { text-align: center; border: 1px solid #ddd !important; padding: 10px; font-size: 14px; color: #333; }
-  </style>
-  <figure class="wysiwyg-table" style="width: 100%;">
-    <table class="browser-table table--color-header">
-      <thead>
-        <tr>
-          <th colspan="5">Node Versions</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>^18</td>
-          <td>^17</td>
-          <td>^16</td>
-          <td>^14.5</td>
-          <td>^12.22</td>
-        </tr>
-      </tbody>
-    </table>
-  </figure><p>To examine the example integrations, please have a look <a href="#h_01HPK9ZBQXA5AYYG2CVHWWWVHB" target="_blank" rel="noopener noreferrer">here.</a></p><h1 id="h_01HABTSEDFXYDEN0QDRY7DEVR7">Adding the SDK to the project</h1><p>You can reach Countly NodeJS SDK npm package <a href="https://www.npmjs.com/package/countly-sdk-nodejs" target="_blank" rel="noopener noreferrer">here</a>. To add it to your project, you would use a command similar to these with your preferred package manager:</p><div class="tabs">
-<div class="tabs-menu">
-<span class="tabs-link is-active">npm</span> <span class="tabs-link">yarn</span>
-</div>
-<div class="tab"><pre class="language-shell">npm install countly-sdk-nodejs</pre></div>
-<div class="tab is-hidden"><pre class="language-shell">yarn add countly-sdk-nodejs</pre></div>
-</div><p>After this, you can import and use Countly as you wish inside your project as described below.</p><h1 id="h_01HABTSEDFJ0AZN0699VJPKZJX">SDK Integration</h1><h2 id="h_01HABTSEDFVJHWVBK7YJKB7CSZ">Minimal Setup</h2><p>Wherever you want to integrate Countly NodeJS SDK, you should import 'countly-sdk-nodejs' and initialize Countly. Here, you would also need to provide your application key and server URL. Please check <a href="https://support.count.ly/hc/en-us/articles/900000908046-Getting-started-with-SDKs#h_01HABSX9KX44C9SF48WRPQNCP3" target="_blank" rel="noopener noreferrer">here</a> for more information on how to acquire your application key (APP_KEY) and server URL.</p><p>Example basic setup would look like this:</p><pre class="language-javascript">var Countly = require('countly-sdk-nodejs');
+# NodeJS (24.10.X)
+
+This documentation is for the Countly NodeJS SDK version 24.10.X. The SDK source code repository can be found [here.](https://github.com/Countly/countly-sdk-nodejs)
+
+Countly NodeJS runs with the following node versions and up:
+
+| Node Versions |  |  |  |  |
+|---|---|---|---|---|
+| ^18 | ^17 | ^16 | ^14.5 | ^12.22 |
+
+To examine the example integrations, please have a look [here.](#example-integrations)
+
+## Adding the SDK to the project
+
+You can reach Countly NodeJS SDK npm package [here](https://www.npmjs.com/package/countly-sdk-nodejs). To add it to your project, you would use a command similar to these with your preferred package manager:
+
+**npm**
+
+```bash
+npm install countly-sdk-nodejs
+```
+
+**yarn**
+
+```bash
+yarn add countly-sdk-nodejs
+```
+
+After this, you can import and use Countly as you wish inside your project as described below.
+
+## SDK Integration
+
+### Minimal Setup
+
+Wherever you want to integrate Countly NodeJS SDK, you should import 'countly-sdk-nodejs' and initialize Countly. Here, you would also need to provide your application key and server URL. Please check [here](https://support.count.ly/hc/en-us/articles/900000908046-Getting-started-with-SDKs#h_01HABSX9KX44C9SF48WRPQNCP3) for more information on how to acquire your application key (APP_KEY) and server URL.
+
+Example basic setup would look like this:
+
+```javascript
+var Countly = require('countly-sdk-nodejs');
 
 Countly.init({
   app_key: "YOUR-APP-KEY",
   url: "https://your_server_url/"
-});</pre><div class="callout callout--info"><p>If you are in doubt about the correctness of your Countly SDK integration you can learn about the verification methods from <a href="https://support.count.ly/hc/en-us/articles/900000908046-Getting-started-with-SDKs#h_01HABSX9KXE6YKVETHDWPP8J3K" target="_blank" rel="noopener noreferrer">here</a>.</p></div><h2 id="h_01HABTSEDFRBJ54MX797V7QV2K">SDK Data Storage</h2><p>Countly stores information like requests, events and device ID locally as JSON objects before using it to ensure data consistency. Default location of this stored data is at the base of your project under a folder called Data. You can change the location or file name during the initialization by using the storage_path flag:</p><pre class="language-javascript">var Countly = require('countly-sdk-nodejs');
+});
+```
+
+> [!NOTE]
+> If you are in doubt about the correctness of your Countly SDK integration you can learn about the verification methods from [here](https://support.count.ly/hc/en-us/articles/900000908046-Getting-started-with-SDKs#h_01HABSX9KXE6YKVETHDWPP8J3K).
+
+### SDK Data Storage
+
+Countly stores information like requests, events and device ID locally as JSON objects before using it to ensure data consistency. Default location of this stored data is at the base of your project under a folder called Data. You can change the location or file name during the initialization by using the storage_path flag:
+
+```javascript
+var Countly = require('countly-sdk-nodejs');
 
 Countly.init({
   app_key: "YOUR-APP-KEY",
   url: "https://your_server_url/",
   // by default it is "../data/"
   storage_path: "../your_storage/path" 
-});</pre><h1 id="h_01HABTSEDFSJWTK0GZKKTYSBMK">SDK Logging</h1><p>If you encounter a problem or want to see if everything is working smoothly just turning on the logs during the initialization is all you really need. You can do so by setting the debug flag as true, during the init. This way you can see the inner workings of the Countly from your console.</p><pre class="language-javascript">var Countly = require('countly-sdk-nodejs');
+});
+```
+
+## SDK Logging
+
+If you encounter a problem or want to see if everything is working smoothly just turning on the logs during the initialization is all you really need. You can do so by setting the debug flag as true, during the init. This way you can see the inner workings of the Countly from your console.
+
+```javascript
+var Countly = require('countly-sdk-nodejs');
 
 Countly.init({
   app_key: "YOUR-APP-KEY",
   url: "https://your_server_url/",
   debug: true
-});</pre><p>But sometimes you might want to see the logs only for a small time frame or some particular operation. In those situations, you can simply use setLoggingEnabled function to turn the logs on or off as you wish, just like this:</p><pre class="language-javascript">//to turn on the logs
+});
+```
+
+But sometimes you might want to see the logs only for a small time frame or some particular operation. In those situations, you can simply use setLoggingEnabled function to turn the logs on or off as you wish, just like this:
+
+```javascript
+//to turn on the logs
 Countly.setLoggingEnabled(true);
 
 //some code in between
-//&lt;...&gt;
+//<...>
 
 //to turn off the logs
-Countly.setLoggingEnabled(false);</pre><h1 id="h_01HABTSEDF3VWA2BT8QJQH6NJ7">Crash Reporting</h1><p>Countly also provides a way to track NodeJS errors on your server.</p><p>To automatically capture and report Javascript errors on your server, call the following function:</p><pre class="language-javascript">Countly.track_errors()</pre><p>You can additionally, add more segments or properties/values to track with error reports, by providing an object with key/values to add to error reports.</p><pre class="language-javascript">Countly.track_errors({
+Countly.setLoggingEnabled(false);
+```
+
+## Crash Reporting
+
+Countly also provides a way to track NodeJS errors on your server.
+
+To automatically capture and report Javascript errors on your server, call the following function:
+
+```javascript
+Countly.track_errors()
+```
+
+You can additionally, add more segments or properties/values to track with error reports, by providing an object with key/values to add to error reports.
+
+```javascript
+Countly.track_errors({
   "facebook_sdk": "2.3",
   "jquery": "1.8"
-})</pre><p>Apart from reporting unhandled errors automatically, you can also report handled exceptions to server too, so you can figure out how and even if you need to handle them later on. And optionally you can again provide custom segments to be used in the report (or use the ones provided with <strong>track_error</strong> method as default ones).</p><p><strong>Countly.log_error(error, segments);</strong></p><pre class="language-javascript">try{
+})
+```
+
+Apart from reporting unhandled errors automatically, you can also report handled exceptions to server too, so you can figure out how and even if you need to handle them later on. And optionally you can again provide custom segments to be used in the report (or use the ones provided with **track_error** method as default ones).
+
+**Countly.log_error(error, segments);**
+
+```javascript
+try{
   //do something here
 }
 catch(ex){
   //report error to Countly
   Countly.log_error(ex);
-}</pre><p>To better understand what happened prior to getting an error, you can leave out breadcrumbs through out the code, on different actions. This breadcrumb will be then combined in single log and reported to server too.</p><pre class="language-javascript">Countly.add_log("user clicked button a");</pre><h1 id="h_01HABTSEDFRP0KEF7CKVC9F0EN">Events</h1><h2 id="h_01HABTSEDFBFYNW9KRYV3E4WNS">Recording Events</h2><p>An event is a way to track any custom actions or other data you want to track from your website. You can also provide segments to be able to view breakdown of action by provided segment values.</p><p>An event consists of Javascript object with keys: * key - the name of the event (mandatory) * count - number of events (default: 1) * sum - sum to report with event (optional) * dur - duration to report with event (optional) * segmentation - an object with key/value pairs to report with event as segments</p><p>Here is an example of adding an event with all possible properties:</p><pre class="language-javascript">Countly.add_event({
+}
+```
+
+To better understand what happened prior to getting an error, you can leave out breadcrumbs through out the code, on different actions. This breadcrumb will be then combined in single log and reported to server too.
+
+```javascript
+Countly.add_log("user clicked button a");
+```
+
+## Events
+
+### Recording Events
+
+An event is a way to track any custom actions or other data you want to track from your website. You can also provide segments to be able to view breakdown of action by provided segment values.
+
+An event consists of Javascript object with keys: * key - the name of the event (mandatory) * count - number of events (default: 1) * sum - sum to report with event (optional) * dur - duration to report with event (optional) * segmentation - an object with key/value pairs to report with event as segments
+
+Here is an example of adding an event with all possible properties:
+
+```javascript
+Countly.add_event({
   "key": "click",
   "count": 1,
   "sum": 1.5,
@@ -78,10 +157,28 @@ catch(ex){
     "key1": "value1",
     "key2": "value2"
   }
-});</pre><div class="callout callout--warning">
-<p><strong>Data passed should be in UTF-8</strong></p>
-<p>All data passed to Countly instance via SDK or API should be in UTF-8.</p>
-</div><h2 id="h_01HABTSEDFJK3D4ZZ1SGQT5N3E">Timed Events</h2><p>You can report time or duration with every event by providing <strong>dur</strong> property of the events object. But if you want, you can also let Web SDK to track duration of some specific event for you, you can use <strong>start_event</strong> and <strong>end_event</strong> methods.</p><p>First, you can start tracking event time by providing name of the event (which later on will be used as key for event object)</p><pre class="language-javascript">Countly.start_event("timedEvent")</pre><p>Countly will internally mark the start of event and will wait until you end event with <strong>end_event</strong> method, setting up <strong>dur</strong> property based on how much time has passed since <strong>start_event</strong> for same event name was called.</p><pre class="language-javascript">//end event
+});
+```
+
+> [!WARNING]
+> **Data passed should be in UTF-8**
+>
+> All data passed to Countly instance via SDK or API should be in UTF-8.
+
+### Timed Events
+
+You can report time or duration with every event by providing **dur** property of the events object. But if you want, you can also let Web SDK to track duration of some specific event for you, you can use **start_event** and **end_event** methods.
+
+First, you can start tracking event time by providing name of the event (which later on will be used as key for event object)
+
+```javascript
+Countly.start_event("timedEvent")
+```
+
+Countly will internally mark the start of event and will wait until you end event with **end_event** method, setting up **dur** property based on how much time has passed since **start_event** for same event name was called.
+
+```javascript
+//end event
 Countly.end_event("timedEvent")
 
 //or end event with additional data
@@ -93,28 +190,126 @@ Countly.end_event({
     "key1": "value1",
     "key2": "value2"
   }
-});</pre><h1 id="h_01HABTSEDFMAR3E3AT8DGSRZ98">Session</h1><h2 id="h_01HABTSEDF4A4P0ZKPFN0MNXYR">Manual Sessions</h2><p>This method would allow you to control sessions manually. Use it only, if you don't call track_sessions method.</p><p>If <strong>noHeartBeat</strong> is true, then Countly SDK won't extend session automatically, and you will need to do that manually.</p><pre class="language-javascript">Countly.begin_session(noHeartBeat);</pre><h2 id="h_01HABTSEDFV69Z7DB61R3HYK5N">Extending a Session</h2><p>By default (if <strong>noHeartBeat</strong> was not provided in <strong>begin_session</strong>) Countly SDK will extend session itself, but if you chose not to, then you can extend is using this method and provide seconds since last call <strong>begin_session</strong> or <strong>session_duration</strong> call, whatever was the last one.</p><pre class="language-javascript">Countly.session_duration(sec)</pre><h2 id="h_01HABTSEDFZ22Z8Q8SH0DDMRGS">Ending a Session</h2><p>When visitor is leaving your app or website, you should end his session with this method, optionally providing amount of seconds since last <strong>begin session</strong> or <strong>session_duration</strong> calls, whatever was the last one.</p><pre class="language-javascript">Countly.end_session(sec)</pre><h1 id="h_01HABTSEDGBS3Z9EX21HVYSCVS">View Tracking</h1><p>This method allows you to track different parts of your application, called views. You can track how much time is spent on each part of the application.</p><pre class="language-javascript">Countly.track_view("viewname");</pre><p>And optionally, as the third parameter, you can provide view segments (key/value pairs) to track together with the view. There is a list of reserved segment keys that should not be used:</p><ul>
-<li data-list-item-id="e4edc63d7c33b3e4cbcfc61ffa935487d">start</li>
-<li data-list-item-id="e4847bf8708d16d3359a4f2b283c46da8">visit</li>
-<li data-list-item-id="e60e816459b4ca337f840e9699f2b6e6f">bounce</li>
-<li data-list-item-id="e888437f07c984ff50c9610366d91d7fd">end</li>
-<li data-list-item-id="e16efcee48b00edac612ef4c22dad1e33">name</li>
-<li data-list-item-id="ee962a8a780a77e2834389a479818d0bc">domain</li>
-<li data-list-item-id="e0e91d1d240c55b3a2779bce75f90af2f">view</li>
-<li data-list-item-id="e648794a1e1c7824beedf4eaf9c9b3010">segment</li>
-<li data-list-item-id="e34e8bd193b251390e55ad011e95fbb41">platform</li>
-</ul><pre class="language-javascript">//Provide view segments
-Countly.track_view("viewname", {theme:"red", mode:"fullscreen"});</pre><h1 id="h_01HABTSEDGC162BVG9Y5PZY0YE">Device ID Management</h1><h2 id="h_01JBXH7RBDWXGCPS8T8DQP91FE">Retrieving Current Device ID</h2><p>Countly offers a convenience method (<code>get_device_id</code>) for you to get the current user's device ID:</p><pre class="language-javascript">var id = Countly.get_device_id();</pre><p>SDK records the type of an ID. These types are:</p><ul>
-<li data-list-item-id="eae51fc908e94245fbb4145d26220a4b7"><code>DEVELOPER_SUPPLIED</code></li>
-<li data-list-item-id="e8435a2218088232eefca927f122f15cc"><code>SDK_GENERATED</code></li>
-</ul><p><code>DEVELOPER_SUPPLIED</code> device ID means this ID was assigned by your internal logic. <code>SDK_GENERATED</code> device ID means the ID was generated randomly by the SDK.</p><p>You can get the device ID type of a user by calling the <code>get_device_id_type</code> function:</p><pre class="language-javascript">var idType = Countly.get_device_id_type();</pre><p>You can use the <code>DeviceIdType</code> enums to evaluate the device ID type you retrieved:</p><pre class="language-javascript">var idType = Countly.get_device_id_type();
+});
+```
+
+## Session
+
+### Manual Sessions
+
+This method would allow you to control sessions manually. Use it only, if you don't call track_sessions method.
+
+If **noHeartBeat** is true, then Countly SDK won't extend session automatically, and you will need to do that manually.
+
+```javascript
+Countly.begin_session(noHeartBeat);
+```
+
+### Extending a Session
+
+By default (if **noHeartBeat** was not provided in **begin_session**) Countly SDK will extend session itself, but if you chose not to, then you can extend is using this method and provide seconds since last call **begin_session** or **session_duration** call, whatever was the last one.
+
+```javascript
+Countly.session_duration(sec)
+```
+
+### Ending a Session
+
+When visitor is leaving your app or website, you should end his session with this method, optionally providing amount of seconds since last **begin session** or **session_duration** calls, whatever was the last one.
+
+```javascript
+Countly.end_session(sec)
+```
+
+## View Tracking
+
+This method allows you to track different parts of your application, called views. You can track how much time is spent on each part of the application.
+
+```javascript
+Countly.track_view("viewname");
+```
+
+And optionally, as the third parameter, you can provide view segments (key/value pairs) to track together with the view. There is a list of reserved segment keys that should not be used:
+
+- start
+- visit
+- bounce
+- end
+- name
+- domain
+- view
+- segment
+- platform
+
+```javascript
+//Provide view segments
+Countly.track_view("viewname", {theme:"red", mode:"fullscreen"});
+```
+
+## Device ID Management
+
+### Retrieving Current Device ID
+
+Countly offers a convenience method (`get_device_id`) for you to get the current user's device ID:
+
+```javascript
+var id = Countly.get_device_id();
+```
+
+SDK records the type of an ID. These types are:
+
+- `DEVELOPER_SUPPLIED`
+- `SDK_GENERATED`
+
+`DEVELOPER_SUPPLIED` device ID means this ID was assigned by your internal logic. `SDK_GENERATED` device ID means the ID was generated randomly by the SDK.
+
+You can get the device ID type of a user by calling the `get_device_id_type` function:
+
+```javascript
+var idType = Countly.get_device_id_type();
+```
+
+You can use the `DeviceIdType` enums to evaluate the device ID type you retrieved:
+
+```javascript
+var idType = Countly.get_device_id_type();
 if (idType === Countly.DeviceIdType.SDK_GENERATED) {
   // ...do something
 }
-</pre><h2 id="h_01JBXH7RBD0G8QM2FV7EBE6488">Changing Device ID</h2><p>You can change the device ID of a user with set_id method:</p><pre class="language-javascript">Countly.set_id("newId");</pre><p>This method's effect on the server will be different according to the type of the current ID stored in the SDK at the time you call it:</p><ul>
-<li data-list-item-id="e516678d95dfe0bb47398421b082ab2aa">If current stored ID is <code>SDK_GENERATED</code> then in the server all the information recorded for that device ID will be merged to the new ID you provide and old user with the <code>SDK_GENERATED</code> ID will be erased.</li>
-<li data-list-item-id="eff954d80e140322152da4b4b70022106">If the current stored ID is <code>DEVELOPER_SUPPLIED</code> then in the server it will also create a new user with this new ID if it does not exist.</li>
-</ul><div class="callout callout--info"><p>If you need a more complicated logic or using the SDK version 24.10.0 and below then you will need to use this method mentioned <a href="#h_01JCGJTXJW98QZKXSCEWEG9DFN">here</a> instead.</p></div><p>NOTE: The call will reject invalid device ID values. A valid value is not null, not undefined, of type string and is not an empty string.</p><h1 id="h_01HABTSEDG6E0VY2C0FHBGVMGV">Remote Config</h1><p><span style="font-weight: 400;">Remote Config feature enables you to fetch data that you have created in your server. Depending on the conditions you have set, you can fetch data from your server for the specific users that fits those conditions and process the Remote Config data in anyway you want. Whether to change the background color of your site to showing a certain message, the possibilities are virtually endless. For more information on Remote Config please check </span><a href="https://support.count.ly/hc/en-us/articles/9895605514009-Remote-Config" target="_blank" rel="noopener noreferrer"><span style="font-weight: 400;">here</span></a><span style="font-weight: 400;">.</span><span style="font-weight: 400;"></span></p><h2 id="h_01HABTSEDGR7ACMEZQA35GFTTW">Automatic Remote Config</h2><p><span style="font-weight: 400;">Automatic Remote Config functionality is disabled by default and needs to be explicitly enabled. When automatic Remote Config is enabled, the SDK will try to fetch it upon some specific triggers. For example, after SDK initialization, changing device ID.</span></p><p><span style="font-weight: 400;">You may enable this feature by providing to the </span><em><span style="font-weight: 400;">remote_config</span></em><span style="font-weight: 400;"> flag a callback function or by setting it to true while initializing the SDK.</span></p><p><span style="font-weight: 400;">If you provide a callback, the callback will be called when the Remote Config is initially loaded and when it is reloaded if you change the device_id. This callback should have two parameters, first is for error, and second is for the Remote Config object.</span></p><pre class="language-javascript">// in your Countly init script
+```
+
+### Changing Device ID
+
+You can change the device ID of a user with set_id method:
+
+```javascript
+Countly.set_id("newId");
+```
+
+This method's effect on the server will be different according to the type of the current ID stored in the SDK at the time you call it:
+
+- If current stored ID is `SDK_GENERATED` then in the server all the information recorded for that device ID will be merged to the new ID you provide and old user with the `SDK_GENERATED` ID will be erased.
+- If the current stored ID is `DEVELOPER_SUPPLIED` then in the server it will also create a new user with this new ID if it does not exist.
+
+> [!NOTE]
+> If you need a more complicated logic or using the SDK version 24.10.0 and below then you will need to use this method mentioned [here](#extended-device-id-management) instead.
+
+NOTE: The call will reject invalid device ID values. A valid value is not null, not undefined, of type string and is not an empty string.
+
+## Remote Config
+
+Remote Config feature enables you to fetch data that you have created in your server. Depending on the conditions you have set, you can fetch data from your server for the specific users that fits those conditions and process the Remote Config data in anyway you want. Whether to change the background color of your site to showing a certain message, the possibilities are virtually endless. For more information on Remote Config please check [here](https://support.count.ly/hc/en-us/articles/9895605514009-Remote-Config).
+
+### Automatic Remote Config
+
+Automatic Remote Config functionality is disabled by default and needs to be explicitly enabled. When automatic Remote Config is enabled, the SDK will try to fetch it upon some specific triggers. For example, after SDK initialization, changing device ID.
+
+You may enable this feature by providing to the *remote_config* flag a callback function or by setting it to true while initializing the SDK.
+
+If you provide a callback, the callback will be called when the Remote Config is initially loaded and when it is reloaded if you change the device_id. This callback should have two parameters, first is for error, and second is for the Remote Config object.
+
+```javascript
+// in your Countly init script
 Countly.init({
   app_key:"YOUR_APP_KEY",
   url: "https://try.count.ly",
@@ -135,7 +330,21 @@ Countly.init({
       console.log(remoteConfigs);
     }
   }
-});</pre><h2 id="h_01HABTSEDGQV4P1MM5W7HABRCE">Manual Remote Config</h2><p><span style="font-weight: 400;">If you want, you can manually fetch the Remote Config in order to receive the latest value anytime after the initialization. To do so you have to use the </span><em><span style="font-weight: 400;">fetch_remote_config</span></em><span style="font-weight: 400;"> call. This method is also used for reloading the values for updating them according to the latest changes you made on your server.</span></p><p><span style="font-weight: 400;">By using this method, you can simply load the entire object or load some specific keys or omit some specific keys in order to decrease the amount of data transfer needed, assuming the values for some of the keys are large. This call will automatically save the fetched keys internally.</span></p><h3 id="h_01HABTSEDGVWNJFBFXNFD5AS9K">Fetch All Keys</h3><p>Here you so not need to provide any parameters to the call but providing a callback is the recommended practice. <span style="font-weight: 400;">This callback should have two parameters, first is for error, and second is for the Remote Config object.</span></p><pre class="language-javascript">// load the whole configuration object with a callback
+});
+```
+
+### Manual Remote Config
+
+If you want, you can manually fetch the Remote Config in order to receive the latest value anytime after the initialization. To do so you have to use the *fetch_remote_config* call. This method is also used for reloading the values for updating them according to the latest changes you made on your server.
+
+By using this method, you can simply load the entire object or load some specific keys or omit some specific keys in order to decrease the amount of data transfer needed, assuming the values for some of the keys are large. This call will automatically save the fetched keys internally.
+
+#### Fetch All Keys
+
+Here you so not need to provide any parameters to the call but providing a callback is the recommended practice. This callback should have two parameters, first is for error, and second is for the Remote Config object.
+
+```javascript
+// load the whole configuration object with a callback
 Countly.fetch_remote_config(function(err, remoteConfigs){
   if (!err) {
     console.log(remoteConfigs);
@@ -144,32 +353,89 @@ Countly.fetch_remote_config(function(err, remoteConfigs){
 });
 
 // or whole configuration object with no params
-Countly.fetch_remote_config();</pre><h3 id="h_01HABTSEDG5EKWQAJS4ZBJFDN9">Fetch Specific Keys</h3><p>Here the keys should be provided as string values in an array, as the first parameter in <em>fetch_remote_config</em> call. You can provide a callback function as a second parameter. <span style="font-weight: 400;">This callback should have two parameters, first is for error, and second is for the Remote Config object.</span></p><pre class="language-javascript">// load specific keys only, as `key1` and `key2`
+Countly.fetch_remote_config();
+```
+
+#### Fetch Specific Keys
+
+Here the keys should be provided as string values in an array, as the first parameter in *fetch_remote_config* call. You can provide a callback function as a second parameter. This callback should have two parameters, first is for error, and second is for the Remote Config object.
+
+```javascript
+// load specific keys only, as `key1` and `key2`
 Countly.fetch_remote_config(["key1","key2"], function(err, remoteConfigs){
   if (!err) {
     console.log(remoteConfigs);
     // or do something else here if you want with remoteConfigs object
   }
 });
+```
 
-</pre><h3 id="h_01HABTSEDG0NX9JDM5XT7CGHTB">Fetch All Except Specific Keys</h3><p>Here the first parameter should be set to 'null' or 'undefined' and the keys that you want to omit must be provided as the second parameter as an array of keys as string. As a third parameter you can provide a callback function. <span style="font-weight: 400;">This callback should have two parameters, first is for error, and second is for the Remote Config object.</span></p><pre class="language-javascript">// load all key values except specific keys, as `key1` and `key2'
+#### Fetch All Except Specific Keys
+
+Here the first parameter should be set to 'null' or 'undefined' and the keys that you want to omit must be provided as the second parameter as an array of keys as string. As a third parameter you can provide a callback function. This callback should have two parameters, first is for error, and second is for the Remote Config object.
+
+```javascript
+// load all key values except specific keys, as `key1` and `key2'
 Countly.fetch_remote_config(null, ["key1","key2"], function(err, remoteConfigs){
   if (!err) {
     console.log(remoteConfigs);
     // or do something else here if you want with remoteConfigs object
   }
-});</pre><h2 id="h_01HABTSEDG68FV1AGWAMPM9XP7">Accessing Remote Config Values</h2><p><span style="font-weight: 400;">You may call </span><em><span style="font-weight: 400;">get_remote_config</span></em><span style="font-weight: 400;"> each time you would like to receive the Remote Config object of a value for a specific key or all keys from your local storage.</span></p><p><span style="font-weight: 400;">This method should be called once the Remote Config have been successfully loaded, or it will simply return an empty object or undefined values.</span></p><pre class="language-javascript">//get whole Remote Config object
+});
+```
+
+### Accessing Remote Config Values
+
+You may call *get_remote_config* each time you would like to receive the Remote Config object of a value for a specific key or all keys from your local storage.
+
+This method should be called once the Remote Config have been successfully loaded, or it will simply return an empty object or undefined values.
+
+```javascript
+//get whole Remote Config object
 var remoteConfig = Countly.get_remote_config();
 
 //or get value for specific key like 'test'
-var test = Countly.get_remote_config("test");</pre><pre class="language-javascript"> </pre><h2 id="h_01HABTSEDGWZWG88ZMC5YAZY9G">A/B Testing</h2><p>While fetching Remote Config, the SDK will automatically enroll the user to A/B testing. For more information on A/B testing please check <a class="cv-until-26.01" href="https://support.count.ly/hc/en-us/articles/4416496362393-A-B-Testing-" target="_blank" rel="noopener noreferrer">here</a> <a class="cv-since-27.0" href="https://support.countly.com/hc/en-us/articles/30510236105756" target="_blank" rel="noopener noreferrer">here</a>.</p><h2 id="h_01HABTSEDGB39R2HAXPYK2AM4G">Consent</h2><p>If consents are enabled, to fetch the Remote Config data you have to provide the 'remote-config' consent for this feature to work.</p><h1 id="h_01HABTSEDG3ZAZTK7ARF28M1FH">User Feedback</h1><p>If there is any way you can get some user feedback, there is not a simple method to report collected data to Countly.</p><pre class="language-javascript">//user feedback
+var test = Countly.get_remote_config("test");
+```
+
+### A/B Testing
+
+While fetching Remote Config, the SDK will automatically enroll the user to A/B testing. For more information on A/B testing please check [here](https://support.count.ly/hc/en-us/articles/4416496362393-A-B-Testing-) (Countly 26.01 and earlier) [here](https://support.countly.com/hc/en-us/articles/30510236105756) (Countly 27.0 and later).
+
+### Consent
+
+If consents are enabled, to fetch the Remote Config data you have to provide the 'remote-config' consent for this feature to work.
+
+## User Feedback
+
+If there is any way you can get some user feedback, there is not a simple method to report collected data to Countly.
+
+```javascript
+//user feedback
 Countly.report_feedback({
   widget_id:"1234567890",
   contactMe: true,
   rating: 5,
   email: "user@domain.com",
   comment: "Very good"
-});</pre><h1 id="h_01HABTSEDG0TDK1PCNWM8QENG0">User Profiles</h1><div class="callout callout--info"><p>User Profiles is a <a href="https://countly.com/enterprise" target="_blank" rel="noopener noreferrer">Countly Enterprise</a> plugin and built-in <a href="https://countly.com/flex" target="_blank" rel="noopener noreferrer">Flex</a>.</p></div><h2 id="h_01HABTSEDG9HV99DN895KFJRCY">Setting User Properties</h2><p>If you have any details about the user/visitor, you can provide that information to Countly. This will allow you to track each and every specific user on the "User Profiles" tab.</p><p>If a parameter is set as an empty string, it will be deleted on the server side.</p><p>The list of possible parameters you can pass is:</p><pre class="language-javascript">Countly.user_details({
+});
+```
+
+## User Profiles
+
+> [!NOTE]
+> User Profiles is a [Countly Enterprise](https://countly.com/enterprise) plugin and built-in [Flex](https://countly.com/flex).
+
+### Setting User Properties
+
+If you have any details about the user/visitor, you can provide that information to Countly. This will allow you to track each and every specific user on the "User Profiles" tab.
+
+If a parameter is set as an empty string, it will be deleted on the server side.
+
+The list of possible parameters you can pass is:
+
+```javascript
+Countly.user_details({
   "name": "Arturs Sosins",
   "username": "ar2rsawseen",
   "email": "test@test.com",
@@ -184,7 +450,17 @@ Countly.report_feedback({
     "key2":"value2",
     ...
   }
- });</pre><h2 id="h_01HABTSEDGZJXM38TNGRZDK69F">Modifying Data</h2><p>Additionally, you can manipulate custom data values in different ways, like incrementing the current value on the server or storing an array of values under the same property.</p><p>Below is the list of available methods:</p><pre class="language-javascript">Countly.userData.set(key, value) //set custom property
+ });
+```
+
+### Modifying Data
+
+Additionally, you can manipulate custom data values in different ways, like incrementing the current value on the server or storing an array of values under the same property.
+
+Below is the list of available methods:
+
+```javascript
+Countly.userData.set(key, value) //set custom property
 Countly.userData.set_once(key, value) //set custom property only if property does not exist
 Countly.userData.increment(key) //increment value in key by one
 Countly.userData.increment_by(key, value) //increment value in key by provided value
@@ -194,7 +470,17 @@ Countly.userData.min(key, value) //save min value between current and provided
 Countly.userData.push(key, value) //add value to key as array element
 Countly.userData.push_unique(key, value) //add value to key as array element, but only store unique values in array
 Countly.userData.pull(key, value) //remove value from array under property with key as name
-Countly.userData.save() //send userData to server</pre><h1 id="h_01HABTSEDGD3AXBPQCKMA0PN95">Application Performance Monitoring</h1><p>You can report a trace using <strong>report_trace</strong> method. Contents of it depend on which trace you report.</p><p>Here is an example of how to report network trace:</p><pre class="language-javascript">//report network trace
+Countly.userData.save() //send userData to server
+```
+
+## Application Performance Monitoring
+
+You can report a trace using **report_trace** method. Contents of it depend on which trace you report.
+
+Here is an example of how to report network trace:
+
+```javascript
+//report network trace
 Countly.report_trace({
   type: "network", //device or network
   name: "/some/endpoint", //use name to identify trace and group them by
@@ -206,7 +492,13 @@ Countly.report_trace({
     response_payload_size: 12345,
     request_payload_size: 5432
   }
-});</pre><p> And here is an example of device trace:</p><pre class="language-javascript">//user built in method to report app start time
+});
+```
+
+And here is an example of device trace:
+
+```javascript
+//user built in method to report app start time
 Countly.report_app_start();
 
 //or report device trace manually
@@ -218,7 +510,13 @@ Countly.report_trace({
   app_metrics: {
     duration: 1000,
   }
-});</pre><p>Or you can report any custom traces to provide duration:</p><pre class="language-javascript">//or report device trace manually
+});
+```
+
+Or you can report any custom traces to provide duration:
+
+```javascript
+//or report device trace manually
 Countly.report_trace({
   type: "device", //device or network
   name: "Some process we launched", //use name to identify trace and group them by
@@ -227,64 +525,52 @@ Countly.report_trace({
   app_metrics: {
     duration: 1000,
   }
-});</pre><h1 id="h_01HABTSEDHGNE0G3EBG6XX39ZE">Other Features and Notes</h1><h2 id="h_01HAXVDTRGE7AP3385T2HSWWT0">SDK Config Parameters Explained</h2><p>Here are the properties you can setup on Countly initialization</p><ul>
-<li data-list-item-id="e8182a7a94ab8d1d1f6eff949a7a1798a">
-<strong>app_key</strong> - Mandatory! The App Key for your app which created in Countly.</li>
-<li data-list-item-id="e12bb1130be58725961ee387073fbd44f">
-<strong>url</strong> - Mandatory! Countly server URL. You must use your server URL here!</li>
-<li data-list-item-id="e827c7026d6c681465d5f1830471f8167">
-<strong>device_id</strong> - To identify a visitor, SDK will auto-generate if not provided!</li>
-<li data-list-item-id="e277a69b971051f1a5cee6eebb34b45e7">
-<strong>app_version</strong> - Version of your app or website.</li>
-<li data-list-item-id="e6429e2b3dc8938d14798a1c05a5693ca">
-<strong>country_code</strong> - Country code for your visitor.</li>
-<li data-list-item-id="e46062be9cfe9db9bf91dc540895687aa">
-<strong>city</strong> - Name of the city of your visitor.</li>
-<li data-list-item-id="eb5c8a22657836f39a08cebe9ebfbbb48">
-<strong>ip_address</strong> - IP address of your visitor.</li>
-<li data-list-item-id="e1bddff05fdb91a56bb8fd6a6218991de">
-<strong>debug</strong> - Output debug info into the console (default: false).</li>
-<li data-list-item-id="e5a554e62c0269e1446c4c51f802f2b31">
-<strong>interval</strong> - Set an interval how often to check if there is any data to report and report it (default: 500 ms).</li>
-<li data-list-item-id="e212b75221619ecf94e91fde37fe868a5">
-<strong>fail_timeout</strong> - Set time in seconds to wait after a failed connection to the server (default: 60 seconds).</li>
-<li data-list-item-id="e2b0e81a63cffe2ad44de12824a5790b5">
-<strong>session_update</strong> - How often in seconds should session be extended (default: 60 seconds).</li>
-<li data-list-item-id="e864ea45d6b2e65674ac2fcef3ee959e2">
-<strong>max_events</strong> - Maximum amount of events to send in one batch (default: 10).</li>
-<li data-list-item-id="e996004cbc33cd19b4d6199e4b3987dfe">
-<strong>force_post</strong> - Force using the post method for all requests (default: false)</li>
-<li data-list-item-id="e9da7445b051cf145c54122d52a3a17ae">
-<strong>storage_path</strong> - Where SDK would store data, including id, queues, etc. (default: "../data/").</li>
-<li data-list-item-id="ea48040071e30e5195204ee445144728a">
-<p><strong>storage_type</strong> - Determines which storage type will be applied. Built-in storage type options are:</p>
-<ul>
-<li data-list-item-id="ebde569dc42b1d8431e44505c1d9203aa">File Storage: <code>Countly.StorageTypes.FILE</code>
-</li>
-<li data-list-item-id="ecdef0828ab7a167d9a1dbb8b90f4fc68">Memory Storage: <code>Countly.StorageTypes.MEMORY</code>
-</li>
-</ul>
-<p>If custom_storage_method will be used, do not use the storage type. If the user didn't set the storage type, SDK applies the default. Default is: <code>Countly.StorageTypes.FILE</code></p>
-</li>
-<li data-list-item-id="e901a3723794bb75b33fb112f74f3db30">
-<p><strong>custom_storage_method</strong> - User-given storage methods that can be used instead of the default File Storage or the optional Memory Storage methods.</p>
-<ul>
-<li data-list-item-id="e1243a6aced7c15ad15b35151a54a6ea6">If no storage_path is provided with the custom method, the storage path will be the default path! (default: "../data/")</li>
-<li data-list-item-id="ec54b9e52aed64b4e13b8febf0fabf8f1">The object must contain storeGet, storeSet, and storeRemove functions!</li>
-</ul>
-<div class="callout callout--info"><p>Before applying this configuration option, read <a href="#h_01J9XWNKSARED5HETGGR52XGBK">this section of the document</a> to get more information about providing your storage methods</p></div>
-</li>
-<li data-list-item-id="e9571b095ef1cb9a1af033f0527357839">
-<strong>require_consent</strong> - pass true if you are implementing GDPR compatible consent management. It would prevent running any functionality without proper consent (default: false).</li>
-<li data-list-item-id="e9833a93f7c465a77265a495355968429">
-<strong>remote_config</strong> - Enable automatic remote config fetching, provide callback function to be notified when fetching done (default: false).</li>
-<li data-list-item-id="e59044c0d87174d58bb178e96d0fffe98">
-<strong>http_options</strong> - Function to get http options by reference and overwrite them, before running each request.</li>
-<li data-list-item-id="e8dbcb4f90140b6f43c70a7f5363f0da4">
-<strong>max_breadcrumb_count</strong> - Maximum amount of breadcrumbs to store for crash logs (default: 100)</li>
-<li data-list-item-id="e8f6926deb2474b0d76f86ce0cc085cc6">
-<strong>metrics</strong> - Provide metrics override or custom metrics for this user. For more information on the specific metric keys used by Countly, check <a href="https://support.count.ly/hc/en-us/articles/9290669873305#h_01HABT18WWYQ2QYPZY3GHZBA9B" target="_blank" rel="noopener noreferrer">here</a>.</li>
-</ul><p>Setting up properties in Countly NodeJS SDK is as follows</p><pre class="language-javascript">Countly.init({
+});
+```
+
+## Other Features and Notes
+
+### SDK Config Parameters Explained
+
+Here are the properties you can setup on Countly initialization
+
+- **app_key** - Mandatory! The App Key for your app which created in Countly.
+- **url** - Mandatory! Countly server URL. You must use your server URL here!
+- **device_id** - To identify a visitor, SDK will auto-generate if not provided!
+- **app_version** - Version of your app or website.
+- **country_code** - Country code for your visitor.
+- **city** - Name of the city of your visitor.
+- **ip_address** - IP address of your visitor.
+- **debug** - Output debug info into the console (default: false).
+- **interval** - Set an interval how often to check if there is any data to report and report it (default: 500 ms).
+- **fail_timeout** - Set time in seconds to wait after a failed connection to the server (default: 60 seconds).
+- **session_update** - How often in seconds should session be extended (default: 60 seconds).
+- **max_events** - Maximum amount of events to send in one batch (default: 10).
+- **force_post** - Force using the post method for all requests (default: false)
+- **storage_path** - Where SDK would store data, including id, queues, etc. (default: "../data/").
+- **storage_type** - Determines which storage type will be applied. Built-in storage type options are:
+
+  - File Storage: `Countly.StorageTypes.FILE`
+  - Memory Storage: `Countly.StorageTypes.MEMORY`
+
+  If custom_storage_method will be used, do not use the storage type. If the user didn't set the storage type, SDK applies the default. Default is: `Countly.StorageTypes.FILE`
+- **custom_storage_method** - User-given storage methods that can be used instead of the default File Storage or the optional Memory Storage methods.
+
+  - If no storage_path is provided with the custom method, the storage path will be the default path! (default: "../data/")
+  - The object must contain storeGet, storeSet, and storeRemove functions!
+
+  > [!NOTE]
+  > Before applying this configuration option, read [this section of the document](#providing-custom-storage-methods) to get more information about providing your storage methods
+- **require_consent** - pass true if you are implementing GDPR compatible consent management. It would prevent running any functionality without proper consent (default: false).
+- **remote_config** - Enable automatic remote config fetching, provide callback function to be notified when fetching done (default: false).
+- **http_options** - Function to get http options by reference and overwrite them, before running each request.
+- **max_breadcrumb_count** - Maximum amount of breadcrumbs to store for crash logs (default: 100)
+- **metrics** - Provide metrics override or custom metrics for this user. For more information on the specific metric keys used by Countly, check [here](https://support.count.ly/hc/en-us/articles/9290669873305#h_01HABT18WWYQ2QYPZY3GHZBA9B).
+
+Setting up properties in Countly NodeJS SDK is as follows
+
+```javascript
+Countly.init({
   debug:false,
   app_key:"YOUR_APP_KEY",
   device_id:"1234-1234-1234-1234",
@@ -302,69 +588,178 @@ Countly.report_trace({
     _os_version: "16.04",
     _device: "aws-server"
   }
-});</pre><h2 id="h_01HPK9ZBQXA5AYYG2CVHWWWVHB">Example Integrations</h2><p><a href="https://github.com/Countly/countly-sdk-nodejs/blob/master/examples/apm_example.js" target="_blank" rel="noopener noreferrer">apm_example</a> is a simple APM integration.<br><a href="https://github.com/Countly/countly-sdk-nodejs/blob/master/examples/bulk_import_example.js" target="_blank" rel="noopener noreferrer">bulk_import_example</a> is a simple bulk import example.<br><a href="https://github.com/Countly/countly-sdk-nodejs/blob/master/examples/example.js" target="_blank" rel="noopener noreferrer">example</a> covers most of the functionalities.<br><a href="https://github.com/Countly/countly-sdk-nodejs/blob/master/examples/multi-process.js" target="_blank" rel="noopener noreferrer">multi-process</a> is a simple demonstration for multi-instancing the Countly SDK.</p><h2 id="h_01HABTSEDHW6BSYV7VT45G2KFZ">SDK Internal Limits</h2><p>If values or keys provided by the user exceeds certain internal limits, they will be truncated. Please have a look <a href="https://support.countly.com/hc/en-us/articles/9290669873305#sdk_internal_limits" target="_blank" rel="noopener noreferrer">here</a> for the list of properties effected by these limits.</p><p>You can override these internal limits during initialization.</p><h3 id="h_01HRY51Q9K26ZGFWJS9R87N0WQ">Key Length</h3><p><code class="javascript">max_key_length</code> - 128 chars by default. Keys that exceed this limit will be truncated.</p><pre class="language-javascript">Countly.init({
+});
+```
+
+### Example Integrations
+
+[apm_example](https://github.com/Countly/countly-sdk-nodejs/blob/master/examples/apm_example.js) is a simple APM integration.
+[bulk_import_example](https://github.com/Countly/countly-sdk-nodejs/blob/master/examples/bulk_import_example.js) is a simple bulk import example.
+[example](https://github.com/Countly/countly-sdk-nodejs/blob/master/examples/example.js) covers most of the functionalities.
+[multi-process](https://github.com/Countly/countly-sdk-nodejs/blob/master/examples/multi-process.js) is a simple demonstration for multi-instancing the Countly SDK.
+
+### SDK Internal Limits
+
+If values or keys provided by the user exceeds certain internal limits, they will be truncated. Please have a look [here](https://support.countly.com/hc/en-us/articles/9290669873305#sdk_internal_limits) for the list of properties effected by these limits.
+
+You can override these internal limits during initialization.
+
+#### Key Length
+
+`max_key_length` - 128 chars by default. Keys that exceed this limit will be truncated.
+
+```javascript
+Countly.init({
   app_key:"YOUR_APP_KEY",
   url: "YOUR_SERVER_URL",
   max_key_length: 50
-});</pre><h3 id="h_01HRY51XC20ZVT47JN7GYTAZ7D">Value Size</h3><p><code class="javascript">max_value_size</code> - 256 chars by default. Values that exceed this limit will be truncated.</p><pre class="language-javascript">Countly.init({
+});
+```
+
+#### Value Size
+
+`max_value_size` - 256 chars by default. Values that exceed this limit will be truncated.
+
+```javascript
+Countly.init({
   app_key:"YOUR_APP_KEY",
   url: "YOUR_SERVER_URL",
   max_value_size: 12
-});</pre><h3 id="h_01HRY521MHG6HD8P7JQ0BE7S8K">Segmentation Values</h3><p><code class="javascript">max_segmentation_values</code> - 100 dev entries by default. Key/value pairs that exceed this limit in a single event will be removed.</p><pre class="language-javascript">Countly.init({
+});
+```
+
+#### Segmentation Values
+
+`max_segmentation_values` - 100 dev entries by default. Key/value pairs that exceed this limit in a single event will be removed.
+
+```javascript
+Countly.init({
   app_key:"YOUR_APP_KEY",
   url: "YOUR_SERVER_URL",
   max_segmentation_values: 67
-});</pre><h3 id="h_01HRY526FQC2R9BQRTYB1B2VF0">Breadcrumb Count</h3><p><code class="javascript">max_breadcrumb_count</code> - 100 entries by default. If the limit is exceeded, the oldest entry will be removed from stored breadcrumbs.</p><pre class="language-javascript">Countly.init({
+});
+```
+
+#### Breadcrumb Count
+
+`max_breadcrumb_count` - 100 entries by default. If the limit is exceeded, the oldest entry will be removed from stored breadcrumbs.
+
+```javascript
+Countly.init({
   app_key:"YOUR_APP_KEY",
   url: "YOUR_SERVER_URL",
   max_breadcrumb_count: 45
-});</pre><h3 id="h_01HRY52BYPANSEJ27WFFMWNR1F">Stack Trace Lines Per Thread</h3><p><code class="javascript">max_stack_trace_lines_per_thread</code> - 30 lines by default. Crash stack trace lines that exceed this limit (per thread) will be removed.</p><pre class="language-javascript">Countly.init({
+});
+```
+
+#### Stack Trace Lines Per Thread
+
+`max_stack_trace_lines_per_thread` - 30 lines by default. Crash stack trace lines that exceed this limit (per thread) will be removed.
+
+```javascript
+Countly.init({
   app_key:"YOUR_APP_KEY",
   url: "YOUR_SERVER_URL",
   max_stack_trace_lines_per_thread: 23
-});</pre><h3 id="h_01HRY52J9BCCYQ00XJ9PWY9PFZ">Stack Trace Line Length</h3><p><code class="javascript">max_stack_trace_line_length</code> - 200 chars by default. Crash stack trace lines that exceed this limit will be truncated.</p><pre class="language-javascript">Countly.init({
+});
+```
+
+#### Stack Trace Line Length
+
+`max_stack_trace_line_length` - 200 chars by default. Crash stack trace lines that exceed this limit will be truncated.
+
+```javascript
+Countly.init({
   app_key:"YOUR_APP_KEY",
   url: "YOUR_SERVER_URL",
   max_stack_trace_line_length: 10
-});</pre><h2 id="h_01HAXVDTRGNHGD4SW5XH7NBE8W">Setting Maximum Request Queue Size</h2><p>When you initialize Countly, you can specify a value for the queueSize flag. This flag limits the number of requests that can be stored in the request queue when the Countly server is unavailable or experiencing connection problems.</p><p>If the server is down, requests sent to it will be queued on the device. If the number of queued requests becomes excessive, it can cause problems with delivering the requests to the server, and can also take up valuable storage space on the device. To prevent this from happening, the queueSize flag limits the number of requests that can be stored in the queue.</p><p>If the number of requests in the queue reaches the queueSize limit, the oldest requests in the queue will be dropped, and the newest requests will take their place. This ensures that the queue doesn't become too large, and that the most recent requests are prioritized for delivery.</p><p>If you do not specify a value for the queueSize flag, the default setting of 1,000 will be used.</p><div class="javascript"><pre class="language-javascript">Countly.init({
+});
+```
+
+### Setting Maximum Request Queue Size
+
+When you initialize Countly, you can specify a value for the queueSize flag. This flag limits the number of requests that can be stored in the request queue when the Countly server is unavailable or experiencing connection problems.
+
+If the server is down, requests sent to it will be queued on the device. If the number of queued requests becomes excessive, it can cause problems with delivering the requests to the server, and can also take up valuable storage space on the device. To prevent this from happening, the queueSize flag limits the number of requests that can be stored in the queue.
+
+If the number of requests in the queue reaches the queueSize limit, the oldest requests in the queue will be dropped, and the newest requests will take their place. This ensures that the queue doesn't become too large, and that the most recent requests are prioritized for delivery.
+
+If you do not specify a value for the queueSize flag, the default setting of 1,000 will be used.
+
+```javascript
+Countly.init({
   app_key:"YOUR_APP_KEY",
   url: "https://try.count.ly",
   queueSize: 5000
-});</pre></div><h2 id="h_01HAXVDTRK5DCMFC9FKEDKD529">Attribution</h2><p>When using Countly attribution analytics, you can also report conversion to Countly server, for e.g., when visitor purchased something or registered.</p><p>Note: that conversion for each user may be reported only once, all other conversions will be ignored for this same user</p><pre class="language-javascript">//or provide campaign id yourself
-Countly.report_conversion("MyCampaignID");</pre><h2 id="h_01HAXVDTRKE32GSAT0EJ4MF7G1">Make Direct Request</h2><p>If you are switching between users a lot, or changing some other data, which is hard to handle over multiple processes, etc. You can simply make a raw request with all possible SDK parameters described in <a href="https://api.count.ly/api/core/bulk/ingestion" target="_blank" rel="noopener noreferrer">API reference</a></p><pre class="language-javascript">Countly.request({
+});
+```
+
+### Attribution
+
+When using Countly attribution analytics, you can also report conversion to Countly server, for e.g., when visitor purchased something or registered.
+
+Note: that conversion for each user may be reported only once, all other conversions will be ignored for this same user
+
+```javascript
+//or provide campaign id yourself
+Countly.report_conversion("MyCampaignID");
+```
+
+### Make Direct Request
+
+If you are switching between users a lot, or changing some other data, which is hard to handle over multiple processes, etc. You can simply make a raw request with all possible SDK parameters described in [API reference](https://api.count.ly/api/core/bulk/ingestion)
+
+```javascript
+Countly.request({
   app_key:"somekey", 
   devide_id:"someid", 
   events:"[{'key':'val','count':1}]", 
   metrics:"{'_os':'Linux'}",
   begin_session:1
-});</pre><h2 id="h_01J9XWNKSARED5HETGGR52XGBK">Providing Custom Storage Methods</h2><p>Countly NodeJS SDK permits the user to use their storage methods. To replace the SDK's built-in storage options (File and Memory) during configuration, you can provide preferred storage methods within an object to the <code>custom_storage_method</code> parameter.</p><p>The custom object must contain the storeSet, storeGet, and storeRemove functions for the SDK to accept the user-given methods and function correctly!</p><p>Objects containing the methods with correct naming will be evaluated as valid objects, and the SDK will use the provided custom methods as internal storage methods.</p><p>While evaluating objects, SDK checks for, if:</p><ul>
-<li data-list-item-id="effbd242d8ee8ce18391d8c085dda4298">an object is provided</li>
-<li data-list-item-id="ea1a4d101a4106e3345982a63b5612c3a">that object has the valid keys (storeSet, storeGet, storeRemove)</li>
-<li data-list-item-id="e3cf34e0c827e20c3ba6fc21f46d7e172">the values are functions</li>
-</ul><p>In cases where an invalid object is provided as the custom method, SDK will ignore the provided object and switch back to the default storage type, File storage.</p><p>Keep in mind that passing the internal validity check for the methods does not guarantee that the custom logic applied is correct. You must ensure that your custom implementation functions properly and that the SDK runs without issues when integrated with the custom methods.</p><p>If custom storage methods are provided, do not fill <code>storage_type</code> parameters during configuration.</p><p>If, during configuration, <code>storage_path</code> parameter is not provided, SDK will use the default storage path. The default storage path is ("../data/"). This parameter must be provided to use custom methods with other desired paths!</p><p>Custom Storage Object must contain the 3 main methods SDK uses internally;</p><ul>
-<li data-list-item-id="e14d5e0baacda77edf59df8fa4b80137e">
-<strong>storeSet(key, value, callback)</strong> - must save the provided key/value pair into the storage. Callback is a function that is invoked to indicate the result of the operation after the operation is complete or failed. Parameters:<ul>
-<li data-list-item-id="e2faab34f38458d0e293509c941567539">
-<strong>key(string)</strong> - the key to associate with the value.</li>
-<li data-list-item-id="e465ea59584fa8c890742cdfd952ce7c3">
-<strong>value(null | boolean | number | string | object)</strong> - the value to store (can be null, primitive, or an object).</li>
-<li data-list-item-id="e25b673c57eaa9d2b090fabc55303b56c">
-<strong>callback(function)</strong> - after the value is stored under the given key, you should call the callback if given, with the error object of the failed operation or with null if the operation succeeds.</li>
-</ul>
-</li>
-<li data-list-item-id="ed0c793b77a82c58456e7f48aa321c9ec">
-<strong>storeGet(key, def)</strong> - must return the value for the provided key. If the value for the key does not exist, it should return the def value. Parameters:<ul>
-<li data-list-item-id="ea543fa3a2d16edb767dcc6485753e389">
-<strong>key(string)</strong> - the key that's associated with the value.</li>
-<li data-list-item-id="ec3dc6539597444904ebfdcd9179fdacd">
-<strong>def(null | boolean | number | string | object)</strong> - default value to use if it doesn't set (can be null, primitive, or an object).</li>
-</ul>
-</li>
-<li data-list-item-id="eed5db697e637b5092a5bffb6a3c54c55">
-<strong>storeRemove(key)</strong> - must remove the key and value from the storage for the provided key. Parameters:<ul><li data-list-item-id="ec9f3bea95a2476a59a449d85ae6e1039">
-<strong>key(string)</strong> - the key that's associated with the value to remove.</li></ul>
-</li>
-</ul><p>Custom Storage Method object should be like this:</p><pre class="language-javascript">const customStorageMethods = {
+});
+```
+
+### Providing Custom Storage Methods
+
+Countly NodeJS SDK permits the user to use their storage methods. To replace the SDK's built-in storage options (File and Memory) during configuration, you can provide preferred storage methods within an object to the `custom_storage_method` parameter.
+
+The custom object must contain the storeSet, storeGet, and storeRemove functions for the SDK to accept the user-given methods and function correctly!
+
+Objects containing the methods with correct naming will be evaluated as valid objects, and the SDK will use the provided custom methods as internal storage methods.
+
+While evaluating objects, SDK checks for, if:
+
+- an object is provided
+- that object has the valid keys (storeSet, storeGet, storeRemove)
+- the values are functions
+
+In cases where an invalid object is provided as the custom method, SDK will ignore the provided object and switch back to the default storage type, File storage.
+
+Keep in mind that passing the internal validity check for the methods does not guarantee that the custom logic applied is correct. You must ensure that your custom implementation functions properly and that the SDK runs without issues when integrated with the custom methods.
+
+If custom storage methods are provided, do not fill `storage_type` parameters during configuration.
+
+If, during configuration, `storage_path` parameter is not provided, SDK will use the default storage path. The default storage path is ("../data/"). This parameter must be provided to use custom methods with other desired paths!
+
+Custom Storage Object must contain the 3 main methods SDK uses internally;
+
+- **storeSet(key, value, callback)** - must save the provided key/value pair into the storage. Callback is a function that is invoked to indicate the result of the operation after the operation is complete or failed. Parameters:
+
+  - **key(string)** - the key to associate with the value.
+  - **value(null | boolean | number | string | object)** - the value to store (can be null, primitive, or an object).
+  - **callback(function)** - after the value is stored under the given key, you should call the callback if given, with the error object of the failed operation or with null if the operation succeeds.
+- **storeGet(key, def)** - must return the value for the provided key. If the value for the key does not exist, it should return the def value. Parameters:
+
+  - **key(string)** - the key that's associated with the value.
+  - **def(null | boolean | number | string | object)** - default value to use if it doesn't set (can be null, primitive, or an object).
+- **storeRemove(key)** - must remove the key and value from the storage for the provided key. Parameters:
+
+  - **key(string)** - the key that's associated with the value to remove.
+
+Custom Storage Method object should be like this:
+
+```javascript
+const customStorageMethods = {
     /**
      * @example
      * customStorageMethods.storeSet('myKey', 'myValue', function(error) {
@@ -393,4 +788,30 @@ Countly.report_conversion("MyCampaignID");</pre><h2 id="h_01HAXVDTRKE32GSAT0EJ4M
     storeRemove: function(key) {
         // your storeRemove method
     },
-};</pre><h2 id="h_01JCGJTXJW98QZKXSCEWEG9DFN">Extended Device ID Management</h2><p>In some cases you may want to change the ID of the user/device that you provided or Countly generated automatically, for example, when user was changed.</p><pre class="language-javascript">Countly.change_id("myNewId");</pre><div class="callout callout--warning"><p><span style="font-weight: 400;">If device ID is changed without merging and consent was enabled, all previously given consent will be removed. This means that all features will cease to function until new consent has been given again for that new device ID.</span></p></div><p>In some cases, you may also need to change user's device ID in a way, that server will merge data of both user IDs (existing and new ID you provided) on the server, for e.g., when user used website without authenticating and have recorded some data, and then authenticated and you want to change ID to your internal id of this user, to keep tracking it across multiple devices.</p><p>This call will merge any data recorded for current ID and save it as user with new provided ID.</p><pre class="language-javascript">Countly.change_id("myNewId", true);</pre><h1 id="h_01HNANT8H3P3W2PXB0CCY2FNBW">FAQ</h1><h2 id="h_01HNANK3XPZ7429V5Z2FJ9MMZ5">What Information is Collected by the SDK?</h2><p>The data that SDKs gather to carry out their tasks and implement the necessary functionalities is mentioned <a href="https://support.count.ly/hc/en-us/articles/9290669873305-A-deeper-look-at-SDK-concepts#h_01HJ5MD0WB97PA9Z04NG2G0AKC" target="_blank" rel="noopener noreferrer">here</a></p>
+};
+```
+
+### Extended Device ID Management
+
+In some cases you may want to change the ID of the user/device that you provided or Countly generated automatically, for example, when user was changed.
+
+```javascript
+Countly.change_id("myNewId");
+```
+
+> [!WARNING]
+> If device ID is changed without merging and consent was enabled, all previously given consent will be removed. This means that all features will cease to function until new consent has been given again for that new device ID.
+
+In some cases, you may also need to change user's device ID in a way, that server will merge data of both user IDs (existing and new ID you provided) on the server, for e.g., when user used website without authenticating and have recorded some data, and then authenticated and you want to change ID to your internal id of this user, to keep tracking it across multiple devices.
+
+This call will merge any data recorded for current ID and save it as user with new provided ID.
+
+```javascript
+Countly.change_id("myNewId", true);
+```
+
+## FAQ
+
+### What Information is Collected by the SDK?
+
+The data that SDKs gather to carry out their tasks and implement the necessary functionalities is mentioned [here](https://support.count.ly/hc/en-us/articles/9290669873305-A-deeper-look-at-SDK-concepts#h_01HJ5MD0WB97PA9Z04NG2G0AKC)
