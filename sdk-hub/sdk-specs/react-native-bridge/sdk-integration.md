@@ -1,0 +1,30 @@
+---
+title: "React Native (Bridge) > SDK Integration"
+id: 360037813231
+url: https://support.countly.com/hc/en-us/articles/360037813231-React-Native-Bridge
+section: "SDK Specs"
+edited_at: 2026-11-30T13:15:36Z
+page: ../react-native-bridge.md
+---
+
+## SDK Integration
+
+### Minimal Setup
+
+We will need to call `initWithConfig` in order to set up our SDK. This method should only be called once during the app's lifecycle and should be done as early as possible. Your main app component's `componentDidMount`method may be a good place.
+
+```javascript
+import Countly from 'countly-sdk-react-native-bridge';
+import CountlyConfig from 'countly-sdk-react-native-bridge/CountlyConfig';
+
+// create Countly config object
+const countlyConfig = new CountlyConfig("Server_URL", "YOUR_APP_KEY");
+await Countly.initWithConfig(countlyConfig); // Initialize the Countly SDK with config.
+```
+
+Please check [here](https://support.countly.com/hc/en-us/articles/900000908046-Getting-started-with-SDKs#h_01HABSX9KX44C9SF48WRPQNCP3) for more information on how to acquire your application key (APP_KEY) and server URL.
+
+After `initWithConfig` has been called once, you may use the commands in the rest of this document to send additional data and metrics to your server.
+
+> [!NOTE]
+> If you are in doubt about the correctness of your Countly SDK integration you can learn about the verification methods from [here](https://support.countly.com/hc/en-us/articles/21273428876700).

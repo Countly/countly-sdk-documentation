@@ -3,7 +3,7 @@ title: "React Native (Bridge)"
 id: 360037813231
 url: https://support.countly.com/hc/en-us/articles/360037813231-React-Native-Bridge
 section: "SDK Specs"
-edited_at: 2026-11-19T09:57:02Z
+edited_at: 2026-11-30T13:15:36Z
 ---
 
 # React Native (Bridge)
@@ -57,12 +57,12 @@ const countlyConfig = new CountlyConfig("Server_URL", "YOUR_APP_KEY");
 await Countly.initWithConfig(countlyConfig); // Initialize the Countly SDK with config.
 ```
 
-Please check [here](https://support.count.ly/hc/en-us/articles/900000908046-Getting-started-with-SDKs#h_01HABSX9KX44C9SF48WRPQNCP3) for more information on how to acquire your application key (APP_KEY) and server URL.
+Please check [here](https://support.countly.com/hc/en-us/articles/900000908046-Getting-started-with-SDKs#h_01HABSX9KX44C9SF48WRPQNCP3) for more information on how to acquire your application key (APP_KEY) and server URL.
 
 After `initWithConfig` has been called once, you may use the commands in the rest of this document to send additional data and metrics to your server.
 
 > [!NOTE]
-> If you are in doubt about the correctness of your Countly SDK integration you can learn about the verification methods from [here](https://support.count.ly/hc/en-us/articles/900000908046-Getting-started-with-SDKs#h_01HABSX9KXE6YKVETHDWPP8J3K).
+> If you are in doubt about the correctness of your Countly SDK integration you can learn about the verification methods from [here](https://support.countly.com/hc/en-us/articles/21273428876700).
 
 ## SDK Logging
 
@@ -78,11 +78,11 @@ countlyConfig.setLoggingEnabled(true); // Enable countly internal debugging logs
 await Countly.initWithConfig(countlyConfig); // Initialize the countly SDK with config.
 ```
 
-For more information on where to find the SDK logs you can check the documentation [here](https://support.count.ly/hc/en-us/articles/900000908046-Getting-started-with-SDKs#h_01HABSX9KXC5S8Q1NQWDZ33HXC).
+For more information on where to find the SDK logs you can check the documentation [here](https://support.countly.com/hc/en-us/articles/21273428876700#h_01HABSX9KXC5S8Q1NQWDZ33HXC).
 
 ## Crash Reporting
 
-The Countly SDK has the ability to collect [crash reports](https://support.count.ly/hc/en-us/articles/4404213566105), which you may examine and resolve later on the server.
+The Countly SDK has the ability to collect [crash reports](https://support.countly.com/hc/en-us/articles/4404213566105), which you may examine and resolve later on the server.
 
 ### Automatic Crash Handling
 
@@ -161,7 +161,7 @@ Countly.addCrashLog(String record)
 
 ### Native C++ Crash Reporting
 
-If you have C++ libraries in your React Native Android app, the React Native Bridge SDK allows you to record possible crashes in your Countly server by integrating the `sdk-native`developed within our [Android SDK](https://github.com/Countly/countly-sdk-android). Find more information [here](https://support.count.ly/hc/en-us/articles/360037754031-Android-SDK#h_01HAVQDM5TFKEHBN5G8J9VSP37).
+If you have C++ libraries in your React Native Android app, the React Native Bridge SDK allows you to record possible crashes in your Countly server by integrating the `sdk-native`developed within our [Android SDK](https://github.com/Countly/countly-sdk-android). Find more information [here](https://support.countly.com/hc/en-us/articles/360037754031-Android-SDK#h_01HAVQDM5TFKEHBN5G8J9VSP37).
 
 As this feature is optional, you will need to do some changes in your react native android project files, to make it available.
 
@@ -175,7 +175,7 @@ dependencies {
 
 Versions of `sdk-native` up to 26.1.6 are on [Maven Central](https://central.sonatype.com/artifact/ly.count.android/sdk-native/versions). Newer versions are published only to the Countly Maven repository, so add that repository to your Android project first, as the [Android SDK documentation](https://support.countly.com/hc/en-us/articles/360037754031#h_01HAVQDM5SZRDX323EDDTNNMEF) shows.
 
-Then call `Countly.initNative()` method as early as possible in your react native android project to be able to catch setup time crashes, it should be preferably in the "onCreate" callback of the Application class.
+Then call `CountlyNative.initNative(getApplicationContext())` method as early as possible in your react native android project to be able to catch setup time crashes, it should be preferably in the "onCreate" callback of the Application class.
 
 You may find `MainApplication.java` at this path:
 
@@ -191,14 +191,14 @@ CountlyNative.initNative(getApplicationContext());
 
 `getApplicationContext()` is needed to determine a storage place for minidump files.
 
-Sending crash dump files to the server will be taken care of by the SDK during the next app initialization. We also provide a Gradle plugin that automatically uploads symbol files to your server (these are needed for the symbolication of crash dumps). Integrate it into your React Native project as explained in the relevant Android documentation [page](https://support.count.ly/hc/en-us/articles/360037754031-Android#h_01HAVQDM5TFKEHBN5G8J9VSP37).
+Sending crash dump files to the server will be taken care of by the SDK during the next app initialization. We also provide a Gradle plugin that automatically uploads symbol files to your server (these are needed for the symbolication of crash dumps). Integrate it into your React Native project as explained in the relevant Android documentation [page](https://support.countly.com/hc/en-us/articles/360037754031-Android#h_01HAVQDM5TFKEHBN5G8J9VSP37).
 
 This is what the debug logs will look like if you use this feature:
 
 ```bash
 $ adb logcat -s Countly:V countly_breakpad_cpp:V
 
-# when Countly.initNative() is called
+# when CountlyNative.initNative() is called
 
 D/countly_breakpad_cpp(123): breakpad initialize succeeded. dump files will be saved at /Countly/CrashDumps
 
@@ -218,7 +218,7 @@ D/Countly (124): Recording native crash dump: [30f6d9b8-b3b2-1553-2efe0ba2-36588
 
 ## Events
 
-An [Event](https://support.count.ly/hc/en-us/articles/4403721560857-Events) is any type of action or data that you can send to a Countly instance, e.g. purchases, changed settings, view enabled, and so on. This way it's possible to get much more information from your application compared to what is sent from the SDK to the Countly instance by default.
+An [Event](https://support.countly.com/hc/en-us/articles/4403721560857-Events) is any type of action or data that you can send to a Countly instance, e.g. purchases, changed settings, view enabled, and so on. This way it's possible to get much more information from your application compared to what is sent from the SDK to the Countly instance by default.
 
 Here are the details about the properties which you can send with an event:
 
@@ -575,7 +575,7 @@ When the SDK is initialized the first time and no custom device ID is provided, 
 
 ## Push Notifications
 
-Please first check our [Push Notifications documentation](https://support.count.ly/hc/en-us/articles/4405405459225-Push-Notifications) to see how you can use this feature. Since Android and iOS handles notifications differently (from how you can send them externally to how they are handled in native code), we need to provide different instructions for these two platforms.
+Please first check our [Push Notifications documentation](https://support.countly.com/hc/en-us/articles/26328315198620) to see how you can use this feature. Since Android and iOS handles notifications differently (from how you can send them externally to how they are handled in native code), we need to provide different instructions for these two platforms.
 
 ### General Setup
 
@@ -642,7 +642,7 @@ We recommend to add the custom sound file in your Android project res/raw folder
 Your custom sound path will be like this after adding it in res/raw folder:
 "android.resource://PACKAGE_NAME/raw/NAME_OF_SOUND_WITHOUT_EXTENSION";
 
-For more information about custom push notification sounds in Android check [this section](https://support.count.ly/hc/en-us/articles/360037754031-Android#h_01HAVQDM5TZ37DMR7CVMDRHDX6) of Android article.
+For more information about custom push notification sounds in Android check [this section](https://support.countly.com/hc/en-us/articles/360037754031-Android#h_01HAVQDM5TZ37DMR7CVMDRHDX6) of Android article.
 
 ### Android Setup
 
@@ -710,7 +710,7 @@ Push notifications are enabled by default for iOS, but if you wish to disable th
 
 For example, in Xcode, you can define this macro by navigating to the project settings, selecting the build target, and then selecting the "Build Settings" tab. Under the "Apple LLVM - Preprocessing" section, you will find the "Preprocessor Macros" where you can add the macro "COUNTLY_EXCLUDE_PUSHNOTIFICATIONS" to the Debug and/or Release fields. This will exclude push notifications from the build.
 
-For iOS push notification integration please follow the instructions from [here](https://support.count.ly/hc/en-us/articles/360037753511-iOS-watchOS-tvOS-macOS#h_01HAVHW0RQD3WBN560GAKTB77T)
+For iOS push notification integration please follow the instructions from [here](https://support.countly.com/hc/en-us/articles/360037753511-iOS-watchOS-tvOS-macOS#h_01HAVHW0RQD3WBN560GAKTB77T)
 
 For React Native you can find `CountlyNotificationService.h/m` file under `Pods/Development Pods/CountlyReactNative/CountlyNotificationService.h/m`
 
@@ -884,7 +884,7 @@ Countly.disableLocation();
 
 ## Remote Config
 
-Remote config allows you to modify how your app functions or looks by requesting key-value pairs from your Countly server. The returned values may be modified based on the user profile. For more details, please see the [Remote Config documentation](https://support.count.ly/hc/en-us/articles/9895605514009-Remote-Config).
+Remote config allows you to modify how your app functions or looks by requesting key-value pairs from your Countly server. The returned values may be modified based on the user profile. For more details, please see the [Remote Config documentation](https://support.countly.com/hc/en-us/articles/9895605514009-Remote-Config).
 
 In the React Native bridge, Remote Config is exposed through the async `Countly.remoteConfig` interface.
 
@@ -953,7 +953,7 @@ await Countly.initWithConfig(countlyConfig); // Initialize the countly SDK with 
 > [!NOTE]
 > Feedback Widgets is a [Countly Enterprise](https://countly.com/enterprise) plugin.
 
-It is possible to display 3 kinds of Feedback widgets: [NPS](https://support.count.ly/hc/en-us/articles/4652903481753-Feedback-Surveys-NPS-and-Ratings-#h_01HAY62C2QB9K7CRDJ90DSDM0D) (Countly 26.01 and earlier) [NPS](https://support.countly.com/hc/en-us/articles/30537166942620) (Countly 27.0 and later), [Surveys](https://support.count.ly/hc/en-us/articles/4652903481753-Feedback-Surveys-NPS-and-Ratings-#h_01HAY62C2Q965ZDAK31TJ6QDRY) (Countly 26.01 and earlier) [Surveys](https://support.countly.com/hc/en-us/articles/30537166942620) (Countly 27.0 and later) and [Rating](https://support.count.ly/hc/en-us/articles/4652903481753-Feedback-Surveys-NPS-and-Ratings-#h_01HAY62C2R4S05V7WJC5DEVM0N) (Countly 26.01 and earlier) [Rating](https://support.countly.com/hc/en-us/articles/30535855337756) (Countly 27.0 and later). All widgets are shown as webviews, and the same methods are used to present them.
+It is possible to display 3 kinds of Feedback widgets: [NPS](https://support.countly.com/hc/en-us/articles/4652903481753-Feedback-Surveys-NPS-and-Ratings-#h_01HAY62C2QB9K7CRDJ90DSDM0D) (Countly 26.01 and earlier) [NPS](https://support.countly.com/hc/en-us/articles/30537166942620) (Countly 27.0 and later), [Surveys](https://support.countly.com/hc/en-us/articles/4652903481753-Feedback-Surveys-NPS-and-Ratings-#h_01HAY62C2Q965ZDAK31TJ6QDRY) (Countly 26.01 and earlier) [Surveys](https://support.countly.com/hc/en-us/articles/30537166942620) (Countly 27.0 and later) and [Rating](https://support.countly.com/hc/en-us/articles/4652903481753-Feedback-Surveys-NPS-and-Ratings-#h_01HAY62C2R4S05V7WJC5DEVM0N) (Countly 26.01 and earlier) [Rating](https://support.countly.com/hc/en-us/articles/30535855337756) (Countly 27.0 and later). All widgets are shown as webviews, and the same methods are used to present them.
 
 For more detailed information about Feedback Widgets, you can refer to [here](https://support.countly.com/hc/en-us/articles/4652903481753-Feedback-Overview) (Countly 26.01 and earlier) [here](https://support.countly.com/hc/en-us/articles/30537166942620) (Countly 27.0 and later).
 
@@ -1031,7 +1031,7 @@ if (!response.error) {
 }
 ```
 
-Then after these two steps you would need to create a widgetResult Object and pass it to the function below with the other information you have gathered so far. You can check [this](https://support.count.ly/hc/en-us/articles/9290669873305-A-deeper-look-at-SDK-concepts#h_01HABT18WT0D08H8DR2BAD77T2) in-depth guide to learn how to form this object:
+Then after these two steps you would need to create a widgetResult Object and pass it to the function below with the other information you have gathered so far. You can check [this](https://support.countly.com/hc/en-us/articles/9290669873305-A-deeper-look-at-SDK-concepts#h_01HABT18WT0D08H8DR2BAD77T2) in-depth guide to learn how to form this object:
 
 ```javascript
 Countly.feedback.reportFeedbackWidgetManually(widgetInfo, widgetData, widgetResult);
@@ -1042,7 +1042,7 @@ Countly.feedback.reportFeedbackWidgetManually(widgetInfo, widgetData, widgetResu
 > [!NOTE]
 > User Profiles is a [Countly Enterprise](https://countly.com/enterprise) plugin and built-in [Flex](https://countly.com/flex).
 
-You can provide Countly any details about your users. This will allow you to distinguish the user on the "User Profiles" tab beyond the device ID of the user. For more information, please check the [User Profiles documentation](https://support.count.ly/hc/en-us/articles/4403281285913-User-Profiles).
+You can provide Countly any details about your users. This will allow you to distinguish the user on the "User Profiles" tab beyond the device ID of the user. For more information, please check the [User Profiles documentation](https://support.countly.com/hc/en-us/articles/4403281285913-User-Profiles).
 
 While the device ID serves as the unique identifier for a user—much like DNA—the User Profile functions as the 'attire' that provides a more personalized, human-readable distinction between users. The backend relies solely on the device ID for identification purposes. However, User Properties allow you to customize and differentiate users in a more meaningful way. Importantly, modifying the User Properties does not affect the underlying user data or their historical information.
 
@@ -1121,7 +1121,7 @@ Countly.userData.pullValue("type", "morning");//remove value from array
 
 ## Application Performance Monitoring
 
-The Performance Monitoring feature allows you to analyze your application's performance on various aspects. For more details, please review the [Performance Monitoring documentation](https://support.count.ly/hc/en-us/articles/4734457847705-Performance).
+The Performance Monitoring feature allows you to analyze your application's performance on various aspects. For more details, please review the [Performance Monitoring documentation](https://support.countly.com/hc/en-us/articles/4734457847705-Performance).
 
 The SDK provides manual and automatic mechanisms for Application Performance Monitoring (APM). All of the automatic mechanisms are disabled by default and to start using them you would first need to enable them and give the required consent if it was required:
 
@@ -1230,7 +1230,7 @@ countlyConfig.apm.enableForegroundBackgroundTracking();
 
 ## User Consent
 
-Being compliant with GDPR and other data privacy regulations, Countly provides ways to toggle different Countly tracking features on or off depending on a user's given consent. For more details, please review the [Compliance Hub plugin](https://support.count.ly/hc/en-us/articles/4404570865433-Utilities#h_01HBC3FWCBVBZDYS0NSSGQN5F0) documentation.
+Being compliant with GDPR and other data privacy regulations, Countly provides ways to toggle different Countly tracking features on or off depending on a user's given consent. For more details, please review the [Compliance Hub plugin](https://support.countly.com/hc/en-us/articles/4404570865433-Utilities#h_01HBC3FWCBVBZDYS0NSSGQN5F0) documentation.
 
 Currently, available features with consent control are as follows:
 
@@ -1375,7 +1375,7 @@ You can take a look at our example application in [this GitHub repo](https://git
 
 ### SDK Internal Limits
 
-Countly SDKs have internal limits to prevent users from unintentionally sending large amounts of data to the server. If these limits are exceeded, the data will be truncated to keep it within the limit. You can check the exact parameters these limits affect from [here](https://support.count.ly/hc/en-us/articles/9290669873305-A-deeper-look-at-SDK-concepts#sdk_internal_limits).
+Countly SDKs have internal limits to prevent users from unintentionally sending large amounts of data to the server. If these limits are exceeded, the data will be truncated to keep it within the limit. You can check the exact parameters these limits affect from [here](https://support.countly.com/hc/en-us/articles/9290669873305-A-deeper-look-at-SDK-concepts#sdk_internal_limits).
 
 The SDK Internal Limit functions can be accessed via an interface called `sdkInternalLimits`, which is available through the `CountlyConfig` object, as demonstrated in the examples.
 
@@ -1567,7 +1567,7 @@ var customMetric = {"key": "value"};
 Countly.setCustomMetrics(customMetric);
 ```
 
-For more information on the specific metric keys used by Countly, check [here](https://support.count.ly/hc/en-us/articles/9290669873305#h_01HABT18WWYQ2QYPZY3GHZBA9B).
+For more information on the specific metric keys used by Countly, check [here](https://support.countly.com/hc/en-us/articles/9290669873305#h_01HABT18WWYQ2QYPZY3GHZBA9B).
 
 Example to override 'Carrier' and 'App Version'
 

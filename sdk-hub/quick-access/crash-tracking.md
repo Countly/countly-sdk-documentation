@@ -3,7 +3,7 @@ title: "Crash Tracking"
 id: 21694463321756
 url: https://support.countly.com/hc/en-us/articles/21694463321756-Crash-Tracking
 section: "Quick Access"
-edited_at: 2026-11-30T08:57:09Z
+edited_at: 2026-11-30T13:08:41Z
 ---
 
 # Crash Tracking
@@ -144,7 +144,7 @@ std::map<std::string, std::string> segmentation = {
   {"custom key", "custom value"},
 };
 
-std::map<std::string, std::any="std::any"> crashMetrics;
+std::map<std::string, std::any> crashMetrics;
 
 /*mandatory values*/
 crashMetrics["_os"] = "Android"; # your OS info

@@ -3,7 +3,7 @@ title: "Windows"
 id: 360037754691
 url: https://support.countly.com/hc/en-us/articles/360037754691-Windows
 section: "SDK Specs"
-edited_at: 2026-11-24T14:46:19Z
+edited_at: 2026-11-30T13:15:34Z
 ---
 
 # Windows
@@ -66,12 +66,12 @@ cc.appVersion = "1.2.3";
 Countly.Instance.Init(cc);
 ```
 
-In the `CountlyConfig` object, you provide appKey and your Countly server URL. Please check [here](https://support.count.ly/hc/en-us/articles/900000908046-Getting-started-with-SDKs#h_01HABSX9KX44C9SF48WRPQNCP3) for more information on how to acquire your application key (APP_KEY) and server URL.
+In the `CountlyConfig` object, you provide appKey and your Countly server URL. Please check [here](https://support.countly.com/hc/en-us/articles/900000908046-Getting-started-with-SDKs#h_01HABSX9KX44C9SF48WRPQNCP3) for more information on how to acquire your application key (APP_KEY) and server URL.
 
 **Note:** The SDK targets multiple profiles. Therefore for some of them, there are feature differences. Either with additional function calls or with additional fields in the CountlyConfig object.
 
 > [!NOTE]
-> If you are in doubt about the correctness of your Countly SDK integration you can learn about the verification methods from [here](https://support.count.ly/hc/en-us/articles/900000908046-Getting-started-with-SDKs#h_01HABSX9KXE6YKVETHDWPP8J3K).
+> If you are in doubt about the correctness of your Countly SDK integration you can learn about the verification methods from [here](https://support.countly.com/hc/en-us/articles/21273428876700).
 
 ### SDK Data Storage
 
@@ -149,7 +149,7 @@ The provided log levels are: `VERBOSE`, `DEBUG`, `INFO`, `WARNING`, and `ERROR`.
 
 ## Crash Reporting
 
-The Countly SDK for Windows can collect [Crash Reports](https://support.count.ly/hc/en-us/articles/4404213566105-Crashes-Errors), which you may examine and resolve later on the server.
+The Countly SDK for Windows can collect [Crash Reports](https://support.countly.com/hc/en-us/articles/4404213566105-Crashes-Errors), which you may examine and resolve later on the server.
 
 ### Automatic Crash Handling
 
@@ -639,7 +639,7 @@ Countly.Instance.SetConsent(consent);
 
 ## Remote Config
 
-Remote Config allows you to modify how your app functions or looks by requesting key-value pairs from your Countly server. The returned values may be modified based on the user profile. For more details please see the [Remote Config documentation](https://support.count.ly/hc/en-us/articles/9895605514649-Remote-Config).
+Remote Config allows you to modify how your app functions or looks by requesting key-value pairs from your Countly server. The returned values may be modified based on the user profile. For more details please see the [Remote Config documentation](https://support.countly.com/hc/en-us/articles/9895605514009).
 
 The feature is accessible through the `Countly.Instance.RemoteConfig()` interface. It uses `RemoteConfig` consent: if consent is required and not given, the returned interface performs no actions.
 
@@ -713,7 +713,7 @@ await Countly.Instance.RemoteConfig().ExitABTestsForKeys();
 
 ## Feedback Widgets
 
-The SDK can retrieve and display the feedback widgets you create in Countly: [Surveys, Net Promoter Score® (NPS), and Ratings](https://support.count.ly/hc/en-us/articles/4652903481753-Feedback-Surveys-NPS-and-Ratings-) (Countly 26.01 and earlier) [Surveys, Net Promoter Score® (NPS), and Ratings](https://support.countly.com/hc/en-us/articles/30537166942620) (Countly 27.0 and later).
+The SDK can retrieve and display the feedback widgets you create in Countly: [Surveys, Net Promoter Score® (NPS), and Ratings](https://support.countly.com/hc/en-us/articles/4652903481753-Feedback-Surveys-NPS-and-Ratings-) (Countly 26.01 and earlier) [Surveys, Net Promoter Score® (NPS), and Ratings](https://support.countly.com/hc/en-us/articles/30537166942620) (Countly 27.0 and later).
 
 This feature uses `Feedback` consent. Recording the result of a rating widget additionally uses `StarRating` consent. If consent is required and not given, the returned interface performs no actions.
 
@@ -1048,7 +1048,7 @@ cc.SetMetricOverride(metricOverride);
 Countly.Instance.Init(cc);
 ```
 
-For more information on the specific metric keys used by Countly, check [here](https://support.count.ly/hc/en-us/articles/9290669873305#h_01HABT18WWYQ2QYPZY3GHZBA9B).
+For more information on the specific metric keys used by Countly, check [here](https://support.countly.com/hc/en-us/articles/9290669873305#h_01HABT18WWYQ2QYPZY3GHZBA9B).
 
 ### Backend Mode
 
@@ -1508,7 +1508,7 @@ You can check a sample implementation from our Windows SDK [GitHub](https://gith
 
 ### What Information Is Collected by the SDK?
 
-The following description mentions data that is collected by SDK to perform their functions and implement the required features. Before any of it is sent to the server, it is stored locally. For further information please have a look [here](https://support.count.ly/hc/en-us/articles/9290669873305-A-deeper-look-at-SDK-concepts#h_01HJ5MD0WB97PA9Z04NG2G0AKC).
+The following description mentions data that is collected by SDK to perform their functions and implement the required features. Before any of it is sent to the server, it is stored locally. For further information please have a look [here](https://support.countly.com/hc/en-us/articles/9290669873305-A-deeper-look-at-SDK-concepts#h_01HJ5MD0WB97PA9Z04NG2G0AKC).
 
 ### Is the Windows SDK Compatible With .NET MAUI?
 

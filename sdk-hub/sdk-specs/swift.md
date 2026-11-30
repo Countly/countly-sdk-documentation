@@ -3,7 +3,7 @@ title: "Swift"
 id: 31734326636572
 url: https://support.countly.com/hc/en-us/articles/31734326636572-Swift
 section: "SDK Specs"
-edited_at: 2026-11-12T07:18:53Z
+edited_at: 2026-11-30T13:08:52Z
 ---
 
 # Swift
@@ -18,7 +18,7 @@ Applications written in Objective-C use the same SDK. See [Using the SDK from Ob
 > If your application already uses the Countly iOS SDK, the Swift SDK picks up the device ID, the cached remote config, and the queued requests it left behind. See [Moving from the iOS SDK](#moving-from-the-ios-sdk), or [compare the two SDKs](https://support.countly.com/hc/en-us/articles/900000908046#h_01M7794GFXTTVXW06201Y2YPS1).
 
 > [!NOTE]
-> If you are in doubt about the correctness of your Countly SDK integration, you can learn about the verification methods from [here](https://support.countly.com/hc/en-us/articles/900000908046#h_01HABSX9KXE6YKVETHDWPP8J3K).
+> If you are in doubt about the correctness of your Countly SDK integration, you can learn about the verification methods from [here](https://support.countly.com/hc/en-us/articles/21273428876700).
 
 ## Adding the SDK to the Project
 

@@ -1,0 +1,34 @@
+---
+title: "iOS, watchOS, tvOS & macOS > Other Features and Notes > Backoff Mechanism"
+id: 360037753511
+url: https://support.countly.com/hc/en-us/articles/360037753511-iOS-watchOS-tvOS-macOS
+section: "SDK Specs"
+edited_at: 2026-11-30T13:15:28Z
+page: ../../ios-watchos-tvos-macos.md
+---
+
+### Backoff Mechanism
+
+The SDK includes a backoff mechanism that temporarily pauses sending requests when the server is slow or unresponsive. This helps reduce server load and avoid unnecessary retries. It’s enabled by default but can be disabled if needed.
+
+**Objective-C**
+
+```objectivec
+CountlyConfig* config = CountlyConfig.new;
+config.appKey = @"YOUR_APP_KEY";
+config.host = @"https://YOUR_COUNTLY_SERVER";
+config.disableBackoffMechanism = YES;
+[Countly.sharedInstance startWithConfig:config];
+```
+
+**Swift**
+
+```swift
+let config: CountlyConfig = CountlyConfig()
+config.appKey = "YOUR_APP_KEY"
+config.host = "https://YOUR_COUNTLY_SERVER"
+config.disableBackoffMechanism = true
+Countly.sharedInstance().start(with: config)
+```
+
+For a detailed explanation of how the backoff mechanism works and when it triggers, see the [full documentation here](https://support.countly.com/hc/en-us/articles/9290669873305#h_05JJ9EJ330VBFVZRZEWZYSZT30).

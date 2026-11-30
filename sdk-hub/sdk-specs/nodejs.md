@@ -3,7 +3,7 @@ title: "NodeJS"
 id: 360037442892
 url: https://support.countly.com/hc/en-us/articles/360037442892-NodeJS
 section: "SDK Specs"
-edited_at: 2026-11-03T19:15:53Z
+edited_at: 2026-11-30T13:08:58Z
 ---
 
 # NodeJS
@@ -487,13 +487,13 @@ The list of possible parameters you can pass is:
 
 ```javascript
 Countly.user_details({
-  "name": "Arturs Sosins",
-  "username": "ar2rsawseen",
+  "name": "John Doe",
+  "username": "johndoe",
   "email": "test@test.com",
   "organization": "Countly",
   "phone": "+37112345678",
   //Web URL pointing to user picture
-  "picture": "https://pbs.twimg.com/profile_images/1442562237/012_n_400x400.jpg", 
+  "picture": "https://example.com/avatar.jpg", 
   "gender": "M",
   "byear": 1987, //birth year
   "custom":{

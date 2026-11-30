@@ -3,7 +3,7 @@ title: "Event Tracking"
 id: 21670133373212
 url: https://support.countly.com/hc/en-us/articles/21670133373212-Event-Tracking
 section: "Quick Access"
-edited_at: 2026-11-11T09:27:42Z
+edited_at: 2026-11-30T13:34:23Z
 ---
 
 # Event Tracking
@@ -170,7 +170,7 @@ await Countly.Instance.Events.RecordEventAsync(key: "item purchase", segmentatio
 HashMap<String, Object> segmentation = new HashMap<String, Object>();
 segmentation.put("item_name", "rolex");
 
-Countly.instance().events().recordEvent("item purchase", segmentation, 1, 0, 0);
+Countly.instance().events().recordEvent("item purchase", segmentation, 1, 0.0, 0.0);
 ```
 
 **For C++:**

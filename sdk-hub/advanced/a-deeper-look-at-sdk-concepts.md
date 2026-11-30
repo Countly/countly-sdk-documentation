@@ -3,7 +3,7 @@ title: "A Deeper Look at SDK Concepts"
 id: 9290669873305
 url: https://support.countly.com/hc/en-us/articles/9290669873305-A-Deeper-Look-at-SDK-Concepts
 section: "Advanced"
-edited_at: 2026-11-11T08:46:01Z
+edited_at: 2026-11-30T13:15:48Z
 ---
 
 # A Deeper Look at SDK Concepts
@@ -138,7 +138,7 @@ In our Web SDK, you would not receive a parsed result. Instead, you would receiv
 
 ### Reporting a Feedback Widget Manually
 
-This guide will go into the reporting of feedback widgets ([nps](https://support.countly.com/hc/en-us/articles/900003407386-NPS-Net-Promoter-Score-), [surveys](https://support.countly.com/hc/en-us/articles/900004337763-Surveys), and [ratings](https://support.countly.com/hc/en-us/articles/360037641291-Ratings)) manually. It will give more context into how the widget data should be interpreted and how the response should be structured when reporting back to the SDK. Also, it must be noted that not all SDKs contain the functionality to do manual feedback widget reporting.
+This guide will go into the reporting of feedback widgets ([nps](https://support.countly.com/hc/en-us/articles/30243413088921), [surveys](https://support.countly.com/hc/en-us/articles/30243310651289) (Countly 26.01 and earlier) [surveys](https://support.countly.com/hc/en-us/articles/30537166942620) (Countly 27.0 and later), and [ratings](https://support.countly.com/hc/en-us/articles/30243440966041) (Countly 26.01 and earlier) [ratings](https://support.countly.com/hc/en-us/articles/30535855337756) (Countly 27.0 and later)) manually. It will give more context into how the widget data should be interpreted and how the response should be structured when reporting back to the SDK. Also, it must be noted that not all SDKs contain the functionality to do manual feedback widget reporting.
 
 The SDK should provide 3 calls to perform this process:
 

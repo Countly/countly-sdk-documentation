@@ -3,7 +3,7 @@ title: "Integrating Journeys"
 id: 18995770340380
 url: https://support.countly.com/hc/en-us/articles/18995770340380-Integrating-Journeys
 section: "Integrating Features"
-edited_at: 2026-11-30T08:57:13Z
+edited_at: 2026-11-30T13:08:37Z
 ---
 
 # Integrating Journeys
@@ -28,7 +28,7 @@ To show in-app messages or surveys you need to:
    **Create a survey**: Feedback > Surveys > New Survey. For detailed instructions, refer to the [Surveys documentation](https://support.countly.com/hc/en-us/articles/30243310651289).
 
    PS: You can skip this step and create content/survey while creating a Journey.
-2. **Set up a Journey**: After creating the content block or the survey widget, configure a Journey to define when and how the engagement block will be presented to your users. For more information on creating a journey, refer to the [Journeys documentation](https://support.countly.com/hc/en-us/articles/17072475592988).
+2. **Set up a Journey**: After creating the content block or the survey widget, configure a Journey to define when and how the engagement block will be presented to your users. For more information on creating a journey, refer to the [Journeys documentation](https://support.countly.com/hc/en-us/articles/27463894709660) (Countly 26.01 and earlier) [Journeys documentation](https://support.countly.com/hc/en-us/articles/30646983153948) (Countly 27.0 and later).
 
 ## Integrating Journeys in SDKs
 

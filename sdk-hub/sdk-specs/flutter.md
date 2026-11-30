@@ -3,7 +3,7 @@ title: "Flutter"
 id: 360037944212
 url: https://support.countly.com/hc/en-us/articles/360037944212-Flutter
 section: "SDK Specs"
-edited_at: 2026-11-19T09:57:04Z
+edited_at: 2026-11-30T13:15:43Z
 ---
 
 # Flutter
@@ -60,7 +60,7 @@ A "CountlyConfig" object is used to configure the SDK during initialization. As 
 Click [here](#sdk-config-parameters-explained) for more information about the "CountlyConfig" object functionalities.
 
 > [!NOTE]
-> If you are in doubt about the correctness of your Countly SDK integration you can learn about the verification methods from [here](https://support.countly.com/hc/en-us/articles/900000908046#h_01HABSX9KXE6YKVETHDWPP8J3K).
+> If you are in doubt about the correctness of your Countly SDK integration you can learn about the verification methods from [here](https://support.countly.com/hc/en-us/articles/21273428876700).
 
 ### SDK Data Storage
 
@@ -81,7 +81,7 @@ CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
 config.setLoggingEnabled(true);
 ```
 
-For more information on where to find the SDK logs you can check the documentation [here](https://support.countly.com/hc/en-us/articles/900000908046#h_01HABSX9KXC5S8Q1NQWDZ33HXC).
+For more information on where to find the SDK logs you can check the documentation [here](https://support.countly.com/hc/en-us/articles/21273428876700#h_01HABSX9KXC5S8Q1NQWDZ33HXC).
 
 ## Crash Reporting
 
@@ -713,7 +713,7 @@ When the SDK is initialized for the first time with no device ID, it will genera
 
 ## Push Notifications
 
-Countly gives you the ability to send Push Notifications to your users using your app with the Flutter SDK integration. For more information on how to best use this feature you can check [this](https://support.countly.com/hc/en-us/articles/4405405459225) article.
+Countly gives you the ability to send Push Notifications to your users using your app with the Flutter SDK integration. For more information on how to best use this feature you can check [this](https://support.countly.com/hc/en-us/articles/26328315198620) article.
 
 To make this feature work you will need to make some configurations both in your app and at your Countly server. Both platforms (Android and iOS) would need different steps to integrate Push Notification feature into your application, as explained below.
 
@@ -1353,7 +1353,7 @@ Map<String, Object> userProperties= {
   "email": "info@nicola.tesla",
   "organization": "Trust Electric Ltd",
   "phone": "+90 822 140 2546",
-  "picture": "http://images2.fanpop.com/images/photos/3300000/Nikola-Tesla-nikola-tesla-3365940-600-738.jpg",
+  "picture": "https://example.com/avatar.jpg",
   "picturePath": "",
   "gender": "M", // "F"
   "byear": "1919",
@@ -1598,7 +1598,7 @@ Here is the list of functionalities "CountlyConfig" provides:
 - [**Custom Crash Segment**](#automatic-crash-report-segmentation) **-**Set custom crash segmentation which will be added to all recorded crashes.
 - [**User consent**](#user-consent) - Set if consent should be required and give consents.
 - [**Forcing HTTP POST**](#forcing-http-post) **-** When set to **true**, all requests made to the Countly server will be done using HTTP POST. Otherwise, the SDK sends all requests using the HTTP GET method. In some cases, if the data to be sent exceeds the 1800-character limit, the SDK uses the POST method. The default value is **false**.
-- [**Star Rating Text**](#h_01H930GAQ74F34S2RYAVJFPG53) **-** Set shown title, message and dismiss buttim text for the star rating dialogs. **(no Web platform support)**
+- [**Star Rating Text**](#star-rating-dialog) **-** Set shown title, message and dismiss buttim text for the star rating dialogs. **(no Web platform support)**
 - [**Application Performance Monitoring**](#application-performance-monitoring) **-** Enable APM features, which includes the recording of app start time. **(no Web platform support)**
 - [**Set User Location**](#set-user-location) **-** Set user location manually instead of using Countly server to use GeoIP database to deduce a user's location.
 - [**Max Queue Size Limit**](#setting-maximum-request-queue-size) **-** Set maximum size for the request queue.
@@ -1714,7 +1714,7 @@ await Countly.initWithConfig(config);
 > **Platform Info**
 > This feature is not supported in the Web platform.
 
-[Countly Attribution Analytics](https://support.count.ly/hc/en-us/articles/360037639271-Attribution-Analytics) allows you to measure your marketing campaign performance by attributing installs from specific campaigns. This feature is available for the Enterprise Edition.
+Countly Attribution Analytics allows you to measure your marketing campaign performance by attributing installs from specific campaigns. This feature is available for the Enterprise Edition.
 
 There are 2 forms of attribution: direct Attribution and indirect Attribution.
 

@@ -255,11 +255,12 @@ Countly.feedback.presentNPS("nameTagOrID", () =&gt; {
 });
 Countly.feedback.presentSurvey("nameTagOrID");
 Countly.feedback.presentRating("nameTagOrID");</pre></div><div class="automated-tab-item-generated-6"><p>Not supported.</p></div><div class="automated-tab-item-generated-7">
-<p>The Java SDK does not provide a built-in presentation mechanism. Instead, it returns a generated URL, which you can display using a WebView implementation.</p>
-<pre class="language-java">Countly.instance().feedback().constructFeedbackWidgetUrl(chosenWidget, (constructedUrl, error) - {
-  // handle error and the constructed url
-});
-</pre>
+<p>In a JavaFX application with the <code>ly.count.sdk:java-ui</code> artifact, the SDK can fetch the widget list, pick a widget, and show it in one call. The first parameter is the window the widget belongs to:</p>
+<pre class="language-java">CountlyWebView.presentNPS(stage, "nameTagOrID");
+CountlyWebView.presentSurvey(stage, "nameTagOrID");
+CountlyWebView.presentRating(stage, "nameTagOrID");</pre>
+<p>To show a widget in a web view of your own instead, construct its URL:</p>
+<pre class="language-java">String widgetUrl = Countly.instance().feedback().constructFeedbackWidgetUrl(chosenWidget);</pre>
 </div><div class="automated-tab-item-generated-8">
 <pre class="language-bash">curl --request POST \
   --url 'https://YOUR_SERVER/o/sdk' \

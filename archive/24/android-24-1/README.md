@@ -1,0 +1,39 @@
+---
+title: "Android (24.1)"
+id: 30761919688729
+url: https://support.countly.com/hc/en-us/articles/30761919688729-Android-24-1
+section: "SDK Archive"
+edited_at: 2026-11-03T19:15:40Z
+page: ../android-24-1.md
+---
+
+# Android (24.1)
+
+This documentation is for the Countly Android SDK version 24.1.X. The SDK source code repository can be found [here](https://github.com/Countly/countly-sdk-android).
+
+> [!NOTE]
+> Click [here,](https://support.count.ly/hc/en-us/articles/360037236571-Downloading-and-Installing-SDKs#h_01H9QCP8G73H5RWXFK9P9W6F7Q)to access the documentation for older SDK versions.
+
+The Countly Android SDK requires a minimum Android version of 4.2.x (API Level 17).
+
+To examine example integrations please have a look [here](../android-24-1.md#example-integrations).
+
+The full page is [android-24-1.md](../android-24-1.md) (122 KB). Its 17 parts:
+
+1. [Adding the SDK to the Project](adding-the-sdk-to-the-project.md) (1 KB)
+2. [SDK Integration](sdk-integration.md) (3 KB): Minimal Setup, SDK Logging, Adding callbacks, Required App Permissions
+3. [Crash Reporting](crash-reporting.md) (8 KB): Automatic Crash Handling, Automatic Crash Report Segmentation, Handled Exceptions, Crash Breadcrumbs, Crash Filtering, Recording all threads, Native C++ Crash Reporting, Symbolication
+4. [Events](events.md) (5 KB): Recording Events, Timed Events, Past Events
+5. [Sessions](sessions.md) (1 KB): Automatic Sessions, Manual Sessions
+6. [View Tracking](view-tracking.md) (7 KB): Automatic Views, Manual View Recording, Global View Segmentation
+7. [Device ID Management](device-id-management.md) (5 KB): Changing Device ID, Temporary Device ID, Retrieving Current Device ID
+8. [Push Notifications](push-notifications.md) (22 KB): Integration, Customizing Push Messages, Deep Links, Handling Push Callbacks, Setting up Credentials
+9. [User Location](user-location.md) (2 KB): Setting Location, Disabling Location
+10. [Remote Config](remote-config.md) (10 KB): Downloading Values, Accessing Values, Clearing Stored Values, Global Download Callbacks, A/B Testing
+11. [User Feedback](user-feedback.md) (12 KB): Ratings, Feedback Widget
+12. [User Profiles](user-profiles.md) (5 KB): Modifying Data, Orientation Tracking
+13. [Application Performance Monitoring](application-performance-monitoring.md) (4 KB): Custom Traces, Network Traces, Automatic Device Traces, App Time in Background / Foreground
+14. [User Consent](user-consent.md) (4 KB): Setup During Init, Changing Consent, Feature Groups
+15. [Security and Privacy](security-and-privacy.md) (5 KB): Parameter Tamper Protection, SSL Certificate Pinning, Using Proguard
+16. [Other Features and Notes](other-features-and-notes.md) (26 KB): SDK Config Parameters Explained, Example Integrations, Setting Event Queue Threshold, Setting Maximum Request Queue Size, Checking If the SDK Has Been Initialized, Attribution, Forcing HTTP POST, Custom HTTP Header Values, and 11 more
+17. [FAQ](faq.md) (4 KB): What Information is Collected by the SDK, How can I build the Android SDK?, Which Operating Systems are Supported?, Is it Possible to Use Android SDK with Another Crash SDK?, How Can I Tell Which Countly Android SDK Version I am Using?

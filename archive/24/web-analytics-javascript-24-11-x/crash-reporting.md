@@ -1,0 +1,109 @@
+---
+title: "Web analytics (JavaScript) (24.11.X) > Crash Reporting"
+id: 18319247815196
+url: https://support.countly.com/hc/en-us/articles/18319247815196-Web-analytics-JavaScript-24-11-X
+section: "SDK Archive"
+edited_at: 2026-11-03T19:15:34Z
+page: ../web-analytics-javascript-24-11-x.md
+---
+
+## Crash Reporting
+
+To matically capture and report **unhandled** JavaScript errors on your website (You can add more information to error reports by providing an object with key/value pairs):
+
+**Asynchronous**
+
+```javascript
+Countly.q.push(['track_errors', {
+  "your_extra_info_key": your_info
+}])
+```
+
+**Synchronous**
+
+```javascript
+Countly.track_errors({
+  "your_extra_info_key": your_info
+})
+```
+
+You can also report **handled** exceptions to the server. Optionally you can provide extra information (an object) with the report (or use the ones provided with the **track_errors** method as default ones).
+
+**Asynchronous**
+
+```javascript
+try{
+  //do something here
+}
+catch(ex){
+  //report error to Countly
+  Countly.q.push(['log_error', ex, extra_info]);
+}
+```
+
+**Synchronous**
+
+```javascript
+try{
+  //do something here
+}
+catch(ex){
+  //report error to Countly
+  Countly.log_error(ex, extra_info);
+}
+```
+
+You can leave breadcrumbs throughout the code on different user actions. These breadcrumbs will then be combined in a single log and reported to the server as well.
+
+**Asynchronous**
+
+```javascript
+Countly.q.push(['add_log', "user clicked button a"]);
+```
+
+**Synchronous**
+
+```javascript
+Countly.add_log("user clicked button a");
+```
+
+### Symbolication
+
+> [!WARNING]
+> Crash symbolication is available for [Enterprise Edition](https://count.ly/enterprise-edition) users.
+
+If the js files you serve are minified, transpiled or otherwise processed from your source files, you can use symbolication. With symbolication, your stacktraces will correctly point to the lines on the source files, which will help your developers debug crashes and errors. Here's an example:
+
+**Obfuscated**
+
+```
+Error: Error at depth 3
+  at cause_error (http://127.0.0.1:5501/examples/symbolication/dist/main.js:5657:13)
+  at multiply (http://127.0.0.1:5501/examples/symbolication/dist/main.js:5651:3)
+  at saveRecords (http://127.0.0.1:5501/examples/symbolication/dist/main.js:5648:3)
+  at initializeCoreFunctions (http://127.0.0.1:5501/examples/symbolication/dist/main.js:5645:3)
+  at save (http://127.0.0.1:5501/examples/symbolication/dist/main.js:5642:3)
+  at removeHashes (http://127.0.0.1:5501/examples/symbolication/dist/main.js:5639:3)
+  at calculateParams (http://127.0.0.1:5501/examples/symbolication/dist/main.js:5636:3)
+  at addRecords (http://127.0.0.1:5501/examples/symbolication/dist/main.js:5633:3)
+  at HTMLButtonElement.unhandled_error (http://127.0.0.1:5501/examples/symbolication/dist/main.js:5675:5)
+```
+
+**De-obfuscated**
+
+```
+Error: Error at depth 3
+  at src/index.js:66:12
+  at cause_error (src/index.js:59:2)
+  at multiply (src/index.js:56:2)
+  at saveRecords (src/index.js:53:2)
+  at initializeCoreFunctions (src/index.js:50:2)
+  at save (src/index.js:47:2)
+  at removeHashes (src/index.js:44:2)
+  at calculateParams (src/index.js:41:2)
+  at addRecords (src/index.js:87:6)
+```
+
+When using any build tool you will need to choose an option that generates the source map as a separate file and not inline with the final js file ([devtool](https://webpack.js.org/configuration/devtool/) option for webpack for example). If you set it up correctly your builds will produce a source map file ending in `.map`, which is the source map file you will upload to your Countly server.
+
+To start Symbolicating your errors you just need to upload your source map file to your Countly instance via the side menu Crashes > Manage Symbols. In this view, the source map files you have uploaded are listed. To upload one, you click the "Add Debug Symbol File", fill the symbol type and app version fields accordingly and upload your `.map` file. With your source map file uploaded, you can Symbolicate the crash reports for that app version on Countly. For more information, see [Crash Symbolication](https://support.count.ly/hc/en-us/articles/360037261472-Crash-symbolication) documentation.

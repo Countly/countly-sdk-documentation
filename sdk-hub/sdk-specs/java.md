@@ -3,12 +3,12 @@ title: "Java"
 id: 360037813891
 url: https://support.countly.com/hc/en-us/articles/360037813891-Java
 section: "SDK Specs"
-edited_at: 2026-11-03T19:15:52Z
+edited_at: 2026-11-30T13:35:26Z
 ---
 
 # Java
 
-This documentation is for the Countly Java SDK version 26.8.X. The SDK source code repository can be found [here.](https://github.com/Countly/countly-sdk-java)
+This documentation is for the Countly Java SDK version 26.12.X. The SDK source code repository can be found [here.](https://github.com/Countly/countly-sdk-java)
 
 The Countly Java SDK minimum supported target version is Java 8.
 
@@ -16,21 +16,57 @@ To examine the example integrations please have a look [here.](#example-integrat
 
 ## Adding the SDK to the Project
 
-SDK is hosted on MavenCentral, more info can be found [here](https://search.maven.org/artifact/ly.count.sdk/java) and [here](https://search.maven.org/artifact/ly.count.sdk/core). To add it, you first have to add the MavenCentral repository. For Gradle you would do it something like this:
+The SDK is published to the Countly Maven repository at `https://maven.countly.com`. For Gradle, add the repository once, next to `mavenCentral()`, in the `dependencyResolutionManagement` block of your `settings.gradle` file (or in the `allprojects` block of the root `build.gradle` file in older projects). For Maven, add it to the `repositories` block of your `pom.xml` file:
+
+**settings.gradle**
 
 ```java
-buildscript {
+dependencyResolutionManagement {
   repositories {
     mavenCentral()
+    maven {
+      url = 'https://maven.countly.com'
+      content { includeGroupByRegex 'ly\\.count\\..*' }
+    }
   }
 }
 ```
 
-The dependency can be added as:
+**settings.gradle.kts**
+
+```java
+dependencyResolutionManagement {
+  repositories {
+    mavenCentral()
+    maven {
+      url = uri("https://maven.countly.com")
+      content { includeGroupByRegex("ly\\.count\\..*") }
+    }
+  }
+}
+```
+
+**pom.xml**
+
+```xml
+<repositories>
+  <repository>
+    <id>countly</id>
+    <url>https://maven.countly.com</url>
+    <releases><enabled>true</enabled></releases>
+    <snapshots><enabled>false</enabled></snapshots>
+  </repository>
+</repositories>
+```
+
+> [!NOTE]
+> Versions up to 26.8.0 remain available on Maven Central, and newer versions are published only to the Countly Maven repository. The files are signed with the same key as before (`FC8DB0DE234A273BA45E562FB8C83A079A5BBD0C`). Keep `mavenCentral()` in your Gradle repositories: the JSON library the SDK uses, JavaFX, and SDK versions up to 26.8.0 come from there. With the `content` filter, Gradle looks up only Countly packages in the Countly Maven repository.
+
+Then add the dependency (**use the latest SDK version currently available, not specifically the one shown in the sample below**):
 
 ```java
 dependencies {
-  implementation "ly.count.sdk:java:26.8.0"
+  implementation "ly.count.sdk:java:26.12.0"
 }
 ```
 
@@ -40,18 +76,20 @@ Or as:
 <dependency>
   <groupId>ly.count.sdk</groupId>
   <artifactId>java</artifactId>
-  <version>26.8.0</version>
-  <type>pom</type>
+  <version>26.12.0</version>
 </dependency>
 ```
 
 ### Adding the JavaFX UI
 
-The `ly.count.sdk:java` artifact contains the whole SDK and does not draw anything. If your application is a JavaFX desktop application and you want the SDK to show [Feedback Widgets](#feedback-widgets) and [Content](#content-zone) on screen, also add the separately published `ly.count.sdk:java-ui` artifact. It pulls the core artifact in as a dependency.
+The `ly.count.sdk:java` artifact contains the whole SDK and does not draw anything. If your application is a JavaFX desktop application and you want the SDK to show [Feedback Widgets](#feedback-widgets) and [Content](#content-zone) on screen, also add the separately published `ly.count.sdk:java-ui` artifact, from the same Countly Maven repository. It pulls the core artifact in as a dependency.
+
+The UI artifact has its own version numbers and is released only when it changes, so its version does not follow the version of the core SDK. Use the latest version of each artifact. Each UI version needs a minimum core SDK version (version 26.12.0 of the UI artifact needs core SDK 26.8.0 or newer), so when you also declare `ly.count.sdk:java`, declare that version or a newer one:
 
 ```java
 dependencies {
-  implementation "ly.count.sdk:java-ui:26.8.0"
+  implementation "ly.count.sdk:java:26.12.0"
+  implementation "ly.count.sdk:java-ui:26.12.0"
 }
 ```
 
@@ -60,8 +98,13 @@ Or as:
 ```xml
 <dependency>
   <groupId>ly.count.sdk</groupId>
+  <artifactId>java</artifactId>
+  <version>26.12.0</version>
+</dependency>
+<dependency>
+  <groupId>ly.count.sdk</groupId>
   <artifactId>java-ui</artifactId>
-  <version>26.8.0</version>
+  <version>26.12.0</version>
 </dependency>
 ```
 
@@ -87,14 +130,14 @@ Config config = new Config("http://YOUR.SERVER.COM", "YOUR_APP_KEY", targetFolde
 Countly.instance().init(config);
 ```
 
-This code will initiate the SDK in test mode with logging enabled. Here you would also need to provide your application key and server URL. Please check [here](https://support.count.ly/hc/en-us/articles/900000908046-Getting-started-with-SDKs#h_01HABSX9KX44C9SF48WRPQNCP3) for more information on how to acquire your application key (APP_KEY) and server URL.
+This code will initiate the SDK in test mode with logging enabled. Here you would also need to provide your application key and server URL. Please check [here](https://support.countly.com/hc/en-us/articles/900000908046-Getting-started-with-SDKs#h_01HABSX9KX44C9SF48WRPQNCP3) for more information on how to acquire your application key (APP_KEY) and server URL.
 
 > [!NOTE]
-> If you are in doubt about the correctness of your Countly SDK integration you can learn about the verification methods from [here](https://support.count.ly/hc/en-us/articles/900000908046-Getting-started-with-SDKs#h_01HABSX9KXE6YKVETHDWPP8J3K).
+> If you are in doubt about the correctness of your Countly SDK integration you can learn about the verification methods from [here](https://support.countly.com/hc/en-us/articles/21273428876700).
 
 ### SDK Data Storage
 
-Countly SDK stores serialized versions of the following classes: `InternalConfig`, `SessionImpl`, `EventQueue`, `RequestImpl`, `CrashImpl`, `UserImpl` `TimedEvents`. All those are stored in device memory, in binary form, in separate files with filenames prefixed with `[CLY]_`.
+Countly SDK stores serialized versions of the following classes: `InternalConfig`, `SessionImpl`, `EventQueue`, `Request`, `CrashImpl`, `UserImpl` `TimedEvents`. All those are stored in device memory, in binary form, in separate files with filenames prefixed with `[CLY]_`.
 
 ### SDK Notes
 
@@ -200,7 +243,7 @@ Map<String, Object> segmentation = new HashMap<String, Object>();
 segmentation.put("Time Spent", 60);
 segmentation.put("Retry Attempts", 60);
 
-Countly.instance().events().recordEvent("purchase", segmentation, 2, 19.98, 35);
+Countly.instance().events().recordEvent("purchase", segmentation, 2, 19.98, 35.0);
 ```
 
 The example above results in a new event being recorded in the current session. The event won't be sent to the server right away. Instead, Countly SDK will wait until one of the following happens:
@@ -541,7 +584,7 @@ This action will erase the cached location data from the device and the server.
 
 ## Remote Config
 
-Remote config allows you to modify the app by requesting key-value pairs from the Countly server. The returned values can be changed based on the users. For more details, please see the Remote Config [documentation](https://support.count.ly/hc/en-us/articles/9895605514009-Remote-Config). It is accessible through `Countly.instance().remoteConfig()` interface. Remote config values are stored when downloaded unless they are deleted. Also, if values downloaded with full update, stored values are overwritten by newly downloaded values.;
+Remote config allows you to modify the app by requesting key-value pairs from the Countly server. The returned values can be changed based on the users. For more details, please see the Remote Config [documentation](https://support.countly.com/hc/en-us/articles/9895605514009-Remote-Config). It is accessible through `Countly.instance().remoteConfig()` interface. Remote config values are stored when downloaded unless they are deleted. Also, if values downloaded with full update, stored values are overwritten by newly downloaded values.;
 
 ### Downloading values
 
@@ -570,7 +613,7 @@ There are three ways to trigger remote config value download manually:
 
 Each of these calls also has an optional RCDownloadCallback callback parameter which would be called when the download has finished.
 
-`dowloadAllKeys` is the same as the automatic update - it replaces all stored values with the ones from the server (all locally stored values are deleted and replaced with new ones).
+`downloadAllKeys` is the same as the automatic update - it replaces all stored values with the ones from the server (all locally stored values are deleted and replaced with new ones).
 
 Or downloading values of only specific keys might be needed. To do so, calling `downloadSpecificKeys` to download new values for the specific keys would update only those keys which are provided with a String array.
 
@@ -606,7 +649,7 @@ Countly.instance().remoteConfig().downloadOmittingKeys(String[] keysToOmit, (req
 });
 ```
 
-When making requests with an "keysToInclude" or "keysToOmit" array, if those arrays are empty or null, they will function the same as a `dowloadAllKeys` request and will update all the values. This means it will also erase all keys not returned by the server.
+When making requests with an "keysToInclude" or "keysToOmit" array, if those arrays are empty or null, they will function the same as a `downloadAllKeys` request and will update all the values. This means it will also erase all keys not returned by the server.
 
 ### Accessing Values
 
@@ -743,7 +786,7 @@ The Rating Feedback Widget, allows users to rate using the 1 to 5 rating system 
 > [!NOTE]
 > Feedback Widgets is a [Countly Enterprise](https://countly.com/enterprise) plugin.
 
-It is possible to display 3 kinds of feedback widgets: [NPS](https://support.count.ly/hc/en-us/articles/4652903481753-Feedback-Surveys-NPS-and-Ratings-#h_01HAY62C2QB9K7CRDJ90DSDM0D) (Countly 26.01 and earlier) [NPS](https://support.countly.com/hc/en-us/articles/30537166942620) (Countly 27.0 and later), [Survey](https://support.count.ly/hc/en-us/articles/4652903481753-Feedback-Surveys-NPS-and-Ratings-#h_01HAY62C2Q965ZDAK31TJ6QDRY) (Countly 26.01 and earlier) [Survey](https://support.countly.com/hc/en-us/articles/30537166942620) (Countly 27.0 and later) and [Rating](https://support.count.ly/hc/en-us/articles/4652903481753-Feedback-Surveys-NPS-and-Ratings-#h_01HAY62C2R4S05V7WJC5DEVM0N) (Countly 26.01 and earlier) [Rating](https://support.countly.com/hc/en-us/articles/30535855337756) (Countly 27.0 and later). All widgets have their generated URL to be shown in a webview and should be approached using the same methods.
+It is possible to display 3 kinds of feedback widgets: [NPS](https://support.countly.com/hc/en-us/articles/4652903481753-Feedback-Surveys-NPS-and-Ratings-#h_01HAY62C2QB9K7CRDJ90DSDM0D) (Countly 26.01 and earlier) [NPS](https://support.countly.com/hc/en-us/articles/30537166942620) (Countly 27.0 and later), [Survey](https://support.countly.com/hc/en-us/articles/4652903481753-Feedback-Surveys-NPS-and-Ratings-#h_01HAY62C2Q965ZDAK31TJ6QDRY) (Countly 26.01 and earlier) [Survey](https://support.countly.com/hc/en-us/articles/30537166942620) (Countly 27.0 and later) and [Rating](https://support.countly.com/hc/en-us/articles/4652903481753-Feedback-Surveys-NPS-and-Ratings-#h_01HAY62C2R4S05V7WJC5DEVM0N) (Countly 26.01 and earlier) [Rating](https://support.countly.com/hc/en-us/articles/30535855337756) (Countly 27.0 and later). All widgets have their generated URL to be shown in a webview and should be approached using the same methods.
 
 For more detailed information about Feedback Widgets, you can refer to [here](https://support.countly.com/hc/en-us/articles/4652903481753-Feedback-Overview) (Countly 26.01 and earlier) [here](https://support.countly.com/hc/en-us/articles/30537166942620) (Countly 27.0 and later).
 
@@ -815,7 +858,7 @@ Your web view then has to react to the page's own signals: a navigation to `http
 
 #### Manual Reporting
 
-There might be some cases where you might want to use the native UI or a custom UI you have created. At those times you would want to request all the information related to that widget and then report the result manually. You can see more information about manual reporting from [here](https://support.count.ly/hc/en-us/articles/9290669873305-A-deeper-look-at-SDK-concepts#h_01HABT18WT0D08H8DR2BAD77T2).
+There might be some cases where you might want to use the native UI or a custom UI you have created. At those times you would want to request all the information related to that widget and then report the result manually. You can see more information about manual reporting from [here](https://support.countly.com/hc/en-us/articles/9290669873305-A-deeper-look-at-SDK-concepts#h_01HABT18WT0D08H8DR2BAD77T2).
 
 > [!NOTE]
 > For a sample integration, have a look at our [sample code](https://github.com/Countly/countly-sdk-java/blob/master/app-java/src/main/java/ly/count/java/demo/Example.java) at our github repo.
@@ -833,7 +876,7 @@ Countly.instance().feedback().getFeedbackWidgetData(chosenWidget, (retrievedWidg
 Here the retrievedWidgetData would yield to a JSON Object with all of the information you would need to present the widget by yourself.
 
 > [!NOTE]
-> For how this retrievedWidgetData would look like and in depth information on this topic please check our detailed article [here](https://support.count.ly/hc/en-us/articles/9290669873305-A-deeper-look-at-SDK-concepts#h_01HABT18WT0D08H8DR2BAD77T2).
+> For how this retrievedWidgetData would look like and in depth information on this topic please check our detailed article [here](https://support.countly.com/hc/en-us/articles/9290669873305-A-deeper-look-at-SDK-concepts#h_01HABT18WT0D08H8DR2BAD77T2).
 
 ##### Reporting Widget Result Manually
 
@@ -910,6 +953,30 @@ While building content you can show one specific content block by its ID, bypass
 ```java
 Countly.instance().content().previewContent("CONTENT_ID");
 ```
+
+### Content Triggers
+
+From version 26.12.0, the SDK shows the content of a journey or a campaign right after the action that starts it. The server sends the list of these actions, the content triggers, with the [SDK behavior settings](#sdk-behavior-settings). When your application records one of them while the content zone is entered, the SDK sends its queued requests and asks for the content at once, instead of waiting for the next content check.
+
+A content trigger can be:
+
+- an event, by its key,
+- a view, when it starts or when it ends,
+- the start of a session,
+- a change of user properties,
+- a handled exception.
+
+For the same content trigger, the SDK asks for content at most once in 10 seconds. When a journey starts on any view, any user property change, or any error, this limit is 60 seconds. If none of the queued requests can be sent for 2.5 seconds, for example while the backoff mechanism holds them back, the SDK does not ask for the content, and the next regular content check gets it. If the server has no content yet, the SDK asks again after 1 second, up to 3 requests in total.
+
+Content triggers arrive with the SDK behavior settings, so they need the settings updates to be on. When the server sends no content triggers, or when you turn them off, only the event keys and view names in the Journey Trigger Events and Journey Trigger Views settings of SDK Manager make the SDK ask for content in this way.
+
+To turn content triggers off:
+
+```java
+config.content.disableAutoContentTriggers();
+```
+
+This call is experimental, and it can change in a future release.
 
 ### Content Callbacks
 
@@ -1051,7 +1118,7 @@ Here is the list of property modificators:
 //set a custom property
 Countly.instance().userProfile().setProperty("money", 1000);
 //increment money by 50
-Countly.instance().userProfile().increment("money", 50);
+Countly.instance().userProfile().incrementBy("money", 50);
 //multiply money with 2
 Countly.instance().userProfile().multiply("money", 2);
 //save maximum value
@@ -1070,6 +1137,42 @@ Countly.instance().userProfile().setOnce("bank","TestBank");
 Countly.instance().userProfile().save();
 ```
 
+## User Consent
+
+If your application has to ask its users for consent before it records their data, make the SDK require consent during initialization. While consent is required, a feature runs only after its consent is given, and a consent counts only for the features you enabled with `enableFeatures`:
+
+```java
+Config config = new Config("http://YOUR.SERVER.COM", "YOUR_APP_KEY", targetFolder)
+  .enableFeatures(Config.Feature.Events, Config.Feature.Sessions, Config.Feature.Views)
+  .setRequiresConsent(true);
+
+Countly.instance().init(config);
+```
+
+To give consent for one or more features after initialization:
+
+```java
+Countly.onConsent(Config.Feature.Events, Config.Feature.Sessions);
+```
+
+To remove the consent of one or more features:
+
+```java
+Countly.onConsentRemoval(Config.Feature.Views);
+```
+
+Removing a consent stops only the features you name. The other features keep running with their queued data.
+
+### Checking Whether a Feature Runs
+
+From version 26.12.0, the feature interfaces of `Countly.instance()` (`events()`, `views()`, `crashes()`, `location()`, `userProfile()`, `remoteConfig()`, `feedback()`, `content()`, and `deviceId()`) never return `null`. Before initialization, while the consent of a feature is not given, or when a feature is not enabled, they return an interface that ignores calls until the feature runs, and passes an error to the callbacks of the calls it ignores. An interface you keep sends its calls to the feature once it runs.
+
+To check whether a feature runs:
+
+```java
+boolean eventsRun = Countly.isTracking(Config.Feature.Events);
+```
+
 ## Security and Privacy
 
 ### Parameter Tamper Protection
@@ -1086,7 +1189,7 @@ Pinning is done during init through the Config object.
 
 The provided public key or certificate should be in PEM-encoded format.
 
-For more information on how to acquire the public key or the certificate, have a look [here](https://support.count.ly/hc/en-us/articles/9290669873305-A-deeper-look-at-SDK-concepts#h_01HDNHXZ2Y30VG0D1TKCYPHJXT).
+For more information on how to acquire the public key or the certificate, have a look [here](https://support.countly.com/hc/en-us/articles/9290669873305-A-deeper-look-at-SDK-concepts#h_01HDNHXZ2Y30VG0D1TKCYPHJXT).
 
 Here is an example of public key pinning for an example server.
 
@@ -1112,7 +1215,7 @@ Countly.instance().init(config);
 
 In case you get a `CertificateException`, which means the certificate or public key for the reached server did not match any of the provided ones. Usually, it means that the certificate you provided is wrong.
 
-In case you still have issues, have a look [here](https://support.count.ly/hc/en-us/articles/9290669873305-A-deeper-look-at-SDK-concepts#h_01HDNJK8PAE5GEQWRFDS4KD6S6).
+In case you still have issues, have a look [here](https://support.countly.com/hc/en-us/articles/9290669873305-A-deeper-look-at-SDK-concepts#h_01HDNJK8PAE5GEQWRFDS4KD6S6).
 
 ## Other Features and Notes
 
@@ -1120,7 +1223,7 @@ In case you still have issues, have a look [here](https://support.count.ly/hc/en
 
 These are the methods that lets you set values in your Countly config object:
 
-- **setUpdateSessionTimerDelay(int delay)** - Sets the interval for the automatic session update calls. The delay can not be smaller than 1 sec.
+- **setUpdateSessionTimerDelay(int delay)** - Sets the interval, in seconds, for the automatic session update calls. Default is 60. 0 turns the time based updates off, and negative values are ignored.
 - **setEventQueueSizeToSend()** - Sets the threshold for event grouping.
 - **setSdkPlatform(String platform)** - Sets the SDK platform if it is used in multiple platforms. Default value is OS name.
 - **setRequiresConsent(boolean requiresConsent)** - Enable GDPR compliance by disallowing SDK to record any data until corresponding consent calls are made. Default is false.
@@ -1146,6 +1249,13 @@ These are the methods that lets you set values in your Countly config object:
 - **content.setZoneTimerInterval(int seconds)** - How often the SDK checks for content while it is in a content zone. Default is 30 seconds, values below 15 are ignored.
 - **content.setGlobalContentCallback(ContentCallback callback)** - Register a callback that is called when a content block is completed or closed.
 - **content.setContentUrlHandler(ContentUrlHandler handler)** - Take over opening the links that content blocks and feedback widgets ask to open.
+- **content.disableAutoContentTriggers()** - Turn off the [content triggers](#content-triggers).
+- **setMaxKeyLength(int maxKeyLength)** - Limit the length of the keys the SDK records. There is no limit by default.
+- **setSdkBehaviorSettings(String sdkBehaviorSettings)** - Provide [SDK behavior settings](#sdk-behavior-settings) to apply at initialization.
+- **disableSdkBehaviorSettingsUpdates()** - Stop the SDK from requesting SDK behavior settings from the server.
+- **enableRequestCompression()** - Send request bodies gzip-compressed once the server says that it accepts them.
+- **disableBackoffMechanism()** - Turn off the backoff mechanism.
+- **disableHealthCheck()** - Turn off the health check request.
 
 ### Example Integrations
 
@@ -1169,11 +1279,13 @@ config.setEventQueueSizeToSend(6);
 
 #### Setting Maximum Request Queue Size
 
-The request queue is flushed when the session timer delay exceeds. If network or server are not reachable, If the number of requests in the queue reaches the setRequestQueueMaxSize limit, the oldest requests in the queue will be dropped, and the newest requests will take their place. by default request queue size is 1000. You can change this by:
+In backend mode, the SDK keeps up to 1000 requests in memory by default, and drops the oldest request when this limit is exceeded. You can change this limit by:
 
 ```java
 config.setRequestQueueMaxSize(56);
 ```
+
+Outside backend mode, the stored request queue has no size limit unless the [SDK behavior settings](#sdk-behavior-settings) set one. When they do, the SDK drops the oldest requests over that size.
 
 ### Forcing HTTP POST
 
@@ -1214,7 +1326,148 @@ Config config = new Config(COUNTLY_SERVER_URL, COUNTLY_APP_KEY, targetFolder)
 Countly.instance().init(config);
 ```
 
-For more information on the specific metric keys used by Countly, check [here](https://support.count.ly/hc/en-us/articles/9290669873305#h_01HABT18WWYQ2QYPZY3GHZBA9B).
+For more information on the specific metric keys used by Countly, check [here](https://support.countly.com/hc/en-us/articles/9290669873305#h_01HABT18WWYQ2QYPZY3GHZBA9B).
+
+### SDK Internal Limits
+
+The SDK can limit the length of the keys you record, so that your application does not send unintentionally large data to the server. Longer keys are truncated. You can check the exact data each limit affects [here](https://support.countly.com/hc/en-us/articles/9290669873305#sdk_internal_limits).
+
+#### Key Length
+
+Limits the length of event keys, view names, segmentation keys, custom user property keys, and the keys of custom user property modifiers. There is no limit by default, and the value must be at least 1:
+
+```java
+config.setMaxKeyLength(128);
+```
+
+The key length limit of the SDK behavior settings overrides this value. The other internal limits, for value size, segmentation value count, stack trace lines per thread, and stack trace line length, apply only when the SDK behavior settings set them. The breadcrumb count can also be set with `setMaxBreadcrumbCount`. Backend mode does not apply these limits.
+
+### Request Compression
+
+From version 26.12.0, the SDK can send request bodies gzip-compressed, so that your application uploads less data. Compression is off by default. To turn it on:
+
+```java
+config.enableRequestCompression();
+```
+
+The SDK compresses requests only after the SDK behavior settings answer of your server says that the server accepts compressed requests. Older servers keep getting plain requests, so you can turn compression on before you upgrade your server. Because the permission comes with the SDK behavior settings, compression needs the settings updates to be on, and it does not apply in backend mode.
+
+The SDK compresses only the bodies of HTTP POST requests from 1 KB to 1 MB, and only when the compressed body is smaller. It sends a request with HTTP POST when the request, together with the server URL, is about 1,024 characters or longer, or every request when you force HTTP POST. Requests that upload a profile picture are never compressed.
+
+If the server, or a proxy in front of it, does not accept a compressed request, the SDK sends plain requests until the next SDK behavior settings answer allows compression again, or until the next initialization.
+
+### Interacting with the Internal Request Queue
+
+When recording events or user activities, requests are not always sent to the server immediately. They may be batched together for efficiency or delayed due to lack of network connectivity.
+
+You can force the SDK to try to send the requests immediately. The SDK then packs the queued events into a request and starts sending the request queue, without waiting for the next timer tick. During a backoff pause, or while the SDK behavior settings turn networking off, sending waits as usual:
+
+```java
+Countly.instance().attemptToSendStoredRequests();
+```
+
+To delete all stored requests and recorded events that are not in a request yet, use the call below. Started timed events, running views, and pending user profile changes are kept, and a request that is being sent is not stopped:
+
+```java
+Countly.instance().flushQueues();
+```
+
+In some situations, the app key might change while the request queue still contains requests from the previous application. If that application has been deleted or the server URL has changed, these outdated requests will fail and block the queue from processing further.
+
+If you have migrated your application or server, overwrite all queued requests with the current app key. This preserves your data by sending the existing requests to the correct application. If you want to start with a clean state, or do not want the data of the old application to be imported, remove all requests that do not match the current app key:
+
+```java
+// Overwrite the app key in all queued requests with the current app key
+Countly.instance().replaceAllAppKeysInQueueWithCurrentAppKey();
+
+// Remove all queued requests that do not match the current app key
+Countly.instance().removeDifferentAppKeysFromQueue();
+```
+
+`flushQueues`, `replaceAllAppKeysInQueueWithCurrentAppKey`, and `removeDifferentAppKeysFromQueue` are ignored in backend mode.
+
+### Changing the Server URL and App Key
+
+After initialization, you can move the SDK to another server, or make it report to another app:
+
+```java
+Countly.instance().changeServerUrl("https://your.new.server.ly");
+Countly.instance().changeAppKey("NEW_APP_KEY");
+```
+
+After a server URL change, every request goes to the new server, the queued ones included. A request that is already on its way finishes at the old server. The app key, the salt, and the custom headers stay the same, so the new server must know the app key. An invalid URL is ignored, and so is an "http" URL while certificate or public key pinning is configured.
+
+Before an app key change, the SDK closes what belongs to the old app: it stops the running views, and it queues the recorded events, the pending user profile changes, and the end of the running session under the old app key. Then, if a session was running, it begins a new one under the new app key. An empty app key, the key in use, and any call in backend mode are ignored.
+
+Requests that are still in the queue keep the old app key, including the ones that the change queued to close the old app. `replaceAllAppKeysInQueueWithCurrentAppKey()` moves all of them to the new app, and `removeDifferentAppKeysFromQueue()` drops all of them, as shown above. Call either one only when the old app does not need that data.
+
+After either change, the SDK fetches the SDK behavior settings from the new destination and, with automatic remote config triggers, downloads remote config again. An app key change clears the stored remote config values first, or marks them as cached when you use `enableRemoteConfigValueCaching()`. Both changes are kept in memory only: the next initialization uses the server URL and app key in the config.
+
+### Backoff Mechanism
+
+The SDK includes a backoff mechanism that temporarily pauses sending requests when the server is slow, which gives a busy server room to recover. It is enabled by default. When the server takes 10 seconds or longer to answer a request, the request is not older than 24 hours, and at most half of the request queue size is still queued, the SDK pauses sending for 60 seconds. The SDK behavior settings can change these values and turn the mechanism on or off. It does not apply in backend mode.
+
+To disable it:
+
+```java
+config.disableBackoffMechanism();
+```
+
+For a detailed explanation of how the backoff mechanism works and when it triggers, see the [full documentation here](https://support.countly.com/hc/en-us/articles/9290669873305#h_05JJ9EJ330VBFVZRZEWZYSZT30).
+
+### SDK Behavior Settings
+
+From version 26.12.0, SDK behavior settings are enabled by default. The SDK fetches them from the server at initialization and every 4 hours by default, so changes made in SDK Manager on your server affect the SDK behavior directly. They are not used in backend mode.
+
+The settings can control:
+
+- switches for tracking, networking, sessions, views, custom events, crash reporting, automatic crash reporting, location, and console logging,
+- the event queue size, the request queue size, the session update interval, and the settings refresh interval,
+- the consent requirement, applied on the next initialization,
+- the SDK internal limits for key length, value size, segmentation value count, stack trace lines per thread, stack trace line length, and breadcrumb count,
+- listing filters (blacklist and whitelist) for events, segmentation keys, event specific segmentation keys, and user properties, plus a user property cache limit,
+- entering the content zone at initialization, refreshing it, and its fetch interval, plus Journey Trigger Events and Journey Trigger Views,
+- the backoff mechanism,
+- dropping requests older than a given age.
+
+The settings may not be applied during the first run of your application, before the first answer of the server arrives. If this matters for your case, you can provide the settings during initialization, in the same JSON format that the server sends:
+
+```java
+config.setSdkBehaviorSettings("SDK_BEHAVIOR_SETTINGS_JSON");
+```
+
+The provided settings are used only while the SDK has no stored settings, and the first answer of the server replaces them. A consent requirement given this way can be lifted by that answer, so use `setRequiresConsent(true)` for a requirement that must hold.
+
+If you want to disable the settings updates from the server, you can prevent the SDK from making these requests. Provided or previously stored settings still apply at initialization:
+
+```java
+config.disableSdkBehaviorSettingsUpdates();
+```
+
+Content triggers, request compression, log gathering, and the connection test also depend on the SDK behavior settings answer, so they do not work while the updates are disabled.
+
+When a setting is removed in SDK Manager, the SDK goes back to the value that you set with its `Config` call, or to its default. A value given with `setSdkBehaviorSettings` is not used for this.
+
+#### Log Gathering
+
+The Countly Server can ask the SDK to send its own log lines, for example while you investigate an issue on a device. When it asks, the SDK uploads its log lines, even when logging is disabled in the config. While consent is required, each line waits for the consent of the feature it belongs to, or for both the `Config.Feature.Events` and the `Config.Feature.UserProfiles` consents when it belongs to no single feature.
+
+> [!NOTE]
+> Gathered lines can contain whole requests and server replies, including the device ID and recorded data. Until the SDK knows whether the server asks for them, it holds its log lines in memory. Consider this in your privacy disclosures.
+
+#### Connection Test
+
+The Countly Server can also ask the SDK to run a connection test. The SDK then checks that it can reach every endpoint it uses and reports the results to the server. The report needs no consent and, like every request, carries the device ID. The test does not run while the SDK behavior settings turn networking off.
+
+Both features are started only by the SDK behavior settings, so neither runs when you disable the settings updates, or in backend mode.
+
+### Health Check
+
+Once per initialization, the SDK sends a health check request to the Countly Server, which shows it in SDK Manager. It reports how many warnings and errors the SDK logged, the last request the server refused, how often the SDK paused for a slow server, how often its session, event, view, and crash methods were called, and which known problems occurred. It carries no data that your application recorded. With the `Config.Feature.Sessions` consent, it also sends the application version. While consent is required, the calls of a feature are counted only with that feature's consent. The health check is not sent in backend mode. To disable it:
+
+```java
+config.disableHealthCheck();
+```
 
 ### Backend Mode
 
@@ -1259,11 +1512,11 @@ There are a couple of values that can be set when recording an event.
 Example:
 
 ```java
-Map<String, String> segment = new HashMap<String, String>();
+Map<String, Object> segment = new HashMap<String, Object>();
 segment.put("Time Spent", "60");
 segment.put("Retry Attempts", "60");
 
-Countly.instance().backendM().recordEvent("device-id", "Event Key", 1, 10.5, 5, segment, 1646640780130L);
+Countly.instance().backendM().recordEvent("device-id", "Event Key", 1, 10.5, 5.0, segment, 1646640780130L);
 ```
 
 **Note:** Device ID and 'key' both are mandatory. The event will not be recorded if any of these two parameters is null or empty.;
@@ -1282,7 +1535,7 @@ There are a couple of values that can be set when recording an event.
 Example:
 
 ```java
-Map<String, String> segmentation = new HashMap<String, String>();
+Map<String, Object> segmentation = new HashMap<String, Object>();
 segmentation.put("visit", "1");
 segmentation.put("segment", "Windows");
 segmentation.put("start", "1");
@@ -1300,11 +1553,11 @@ To report exceptions provide the following detail:
 - **message -** This is the main property which would be the identifier/name for that event. It should not be null or empty.
 - **stacktrace -** A string that describes the contents of the call stack. It is mandatory, and should not be null or empty.
 - **segmentation -** A map where you can provide custom data for your view to track additional information. It is not a mandatory field, so you may set it to **null** or leave it **empty**. It is a map of key/value pairs and the accepted data types are "String", "Integer", "Double", and "Boolean". All other types will be ignored.
-- **crashDetail -** It is not a mandatory field, so you may set it to **null** or leave it **empty**. It is a map of key/value pairs. To know more about crash parameters, [click here](https://support.count.ly/hc/en-us/articles/360037753291-SDK-development-guide#01H821RTQ20M61EKN76EY6RJ84).
+- **crashDetail -** It is not a mandatory field, so you may set it to **null** or leave it **empty**. It is a map of key/value pairs. To know more about crash parameters, [click here](https://support.countly.com/hc/en-us/articles/360037753291-SDK-development-guide#01H821RTQ20M61EKN76EY6RJ84).
 - **timestamp -** It is time in milliseconds. It is not mandatory, and you may set it to null.
 
 ```java
-Map<String, String> segmentation = new HashMap<String, String>();
+Map<String, Object> segmentation = new HashMap<String, Object>();
 segmentation.put("login page", "authenticate request");
 
 Map<String, String> crashDetails = new HashMap<String, String>();
@@ -1320,7 +1573,7 @@ You may also pass an instance of an exception instead of the message and the sta
 For example:
 
 ```java
-Map<String, String> segmentation = new HashMap<String, String>();
+Map<String, Object> segmentation = new HashMap<String, Object>();
 segmentation.put("login page", "authenticate request");
 
 Map<String, String> crashDetails = new HashMap<String, String>();
@@ -1363,7 +1616,7 @@ location.put("location", "31.5204,74.3587");
 Countly.instance().backendM().sessionBegin("device-id", metrics, location, 1646640780130L);
 ```
 
-**Note:** In above example '_os', '_os_version' and '_app_version' are predefined metrics keys. To know more about metrics, click [here.](https://support.count.ly/hc/en-us/articles/360037753291-SDK-development-guide#01H821RTQ2TZF21BH3ZSR8XHNW)
+**Note:** In above example '_os', '_os_version' and '_app_version' are predefined metrics keys. To know more about metrics, click [here.](https://support.countly.com/hc/en-us/articles/360037753291-SDK-development-guide#01H821RTQ2TZF21BH3ZSR8XHNW)
 
 To update or end a session please provide the following details:
 
@@ -1412,7 +1665,7 @@ userDetail.put("hair", "black");
 userDetail.put("height", 5.9);
 userDetail.put("marks", "{$inc: 1}");
 
-Countly.instance().backendM().recordUserProperties("device-id", userDetail, 0);
+Countly.instance().backendM().recordUserProperties("device-id", userDetail, 0L);
 ```
 
 You may also perform certain manipulations to your custom property values, such as incrementing the current value on a server by a certain amount or storing an array of values under the same property.
@@ -1421,10 +1674,10 @@ For example:
 
 ```java
 Map<String, Object> operation = new HashMap<>();
-userDetail.put("fav-colors", "{$push: black}");
-userDetail.put("marks", "{$inc: 1}");
+operation.put("fav-colors", "{$push: black}");
+operation.put("marks", "{$inc: 1}");
 
-Countly.instance().backendM().recordUserProperties("device-id", userDetail, 0);
+Countly.instance().backendM().recordUserProperties("device-id", operation, 0L);
 ```
 
 The keys for predefined modification operations are as follows:
@@ -1505,4 +1758,4 @@ The Countly Java SDK stores data in a directory/file structure. All SDK-related 
 
 ### What Information Is Collected by the SDK?
 
-The data that SDKs gather to carry out their tasks and implement the necessary functionalities is mentioned in [here](https://support.count.ly/hc/en-us/articles/9290669873305-A-deeper-look-at-SDK-concepts#h_01HJ5MD0WB97PA9Z04NG2G0AKC). It is saved locally before any of it is transferred to the server.
+The data that SDKs gather to carry out their tasks and implement the necessary functionalities is mentioned in [here](https://support.countly.com/hc/en-us/articles/9290669873305-A-deeper-look-at-SDK-concepts#h_01HJ5MD0WB97PA9Z04NG2G0AKC). It is saved locally before any of it is transferred to the server.

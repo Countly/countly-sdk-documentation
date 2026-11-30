@@ -3,7 +3,7 @@ title: "GTM Template"
 id: 26404933988121
 url: https://support.countly.com/hc/en-us/articles/26404933988121-GTM-Template
 section: "SDK Specs"
-edited_at: 2026-11-03T19:15:55Z
+edited_at: 2026-11-30T13:08:49Z
 ---
 
 # GTM Template
@@ -54,7 +54,7 @@ The first thing you should be doing with the SDK template is to initialize the S
 
 ![](https://support.countly.com/hc/article_attachments/26424047548569)
 
-Here the Server URL and the App Key are mandatory values. Please check [here](https://support.count.ly/hc/en-us/articles/900000908046-Getting-started-with-SDKs#acquiring-your-application-key-and-server-url) for more information on how to acquire your application key (APP_KEY) and server URL.
+Here the Server URL and the App Key are mandatory values. Please check [here](https://support.countly.com/hc/en-us/articles/900000908046#h_01HABSX9KX44C9SF48WRPQNCP3) for more information on how to acquire your application key (APP_KEY) and server URL.
 
 ### Enabling Features
 
@@ -102,9 +102,9 @@ For more detailed information about Feedback Widgets, you can refer to [here](ht
 
 To show a widget, select the `Display Feedback Widget` action from the drop down menu. From the **Select Widget** drop down you can choose the type of widget to display:
 
-- [**Survey**](https://support.count.ly/hc/en-us/articles/30243310651289-Surveys): Displays a Survey widget.
-- [**NPS**](https://support.count.ly/hc/en-us/articles/30243413088921-Net-Promoter-Score-NPS) (Countly 26.01 and earlier) [**NPS**](https://support.countly.com/hc/en-us/articles/30537166942620) (Countly 27.0 and later): Displays a Net Promoter Score (NPS) widget.
-- [**Rating**](https://support.count.ly/hc/en-us/articles/30243440966041-Ratings): Displays a Rating widget.
+- [**Survey**](https://support.countly.com/hc/en-us/articles/30243310651289-Surveys): Displays a Survey widget.
+- [**NPS**](https://support.countly.com/hc/en-us/articles/30243413088921-Net-Promoter-Score-NPS) (Countly 26.01 and earlier) [**NPS**](https://support.countly.com/hc/en-us/articles/30537166942620) (Countly 27.0 and later): Displays a Net Promoter Score (NPS) widget.
+- [**Rating**](https://support.countly.com/hc/en-us/articles/30243440966041-Ratings): Displays a Rating widget.
 
 You may optionally fill in the **Optional Widget Name, Tag or ID** field to display a specific widget. If it is left empty, the first available widget of the selected type that matches your targeting rules will be shown.
 
@@ -113,7 +113,7 @@ You may optionally fill in the **Optional Widget Name, Tag or ID** field to disp
 The Content Zone feature enhances user engagement by delivering various types of content blocks, such as in-app messaging, ads, or user engagement prompts by utilizing Journeys. These content blocks are dynamically served from the content builder on the server, ensuring that users receive relevant and up-to-date information.
 
 > [!NOTE]
-> Journeys and their content must be created on your Countly server before they can be displayed. For more detailed information, refer to the [Integrating Journeys](https://support.count.ly/hc/en-us/articles/18995770340380-Integrating-Journeys) and [Journeys & Content Builder](https://support.count.ly/hc/en-us/articles/17072477091484-Journeys-Content-Builder-Overview) documentation.
+> Journeys and their content must be created on your Countly server before they can be displayed. For more detailed information, refer to the [Integrating Journeys](https://support.countly.com/hc/en-us/articles/18995770340380-Integrating-Journeys) and [Journeys & Content Builder](https://support.countly.com/hc/en-us/articles/24680249071900) (Countly 26.01 and earlier) [Journeys & Content Builder](https://support.countly.com/hc/en-us/articles/30646983153948) (Countly 27.0 and later) documentation.
 
 The template interacts with Content in two ways:
 

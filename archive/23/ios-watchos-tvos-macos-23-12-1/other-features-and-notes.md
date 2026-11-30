@@ -1,0 +1,670 @@
+---
+title: "iOS, watchOS, tvOS & macOS (23.12.1) > Other Features and Notes"
+id: 28072779184921
+url: https://support.countly.com/hc/en-us/articles/28072779184921-iOS-watchOS-tvOS-macOS-23-12-1
+section: "SDK Archive"
+edited_at: 2024-01-26T13:03:28Z
+page: ../ios-watchos-tvos-macos-23-12-1.md
+---
+
+## Other Features and Notes
+
+### Changing Host and App Key
+
+#### App Key
+
+##### Changing App Key
+
+You can configure the current app key after you started the SDK using `setNewAppKey:`method:
+
+**Objective-C**
+
+```objectivec
+[Countly.sharedInstance setNewAppKey:@"NewAppKey"];
+```
+
+**Swift**
+
+```swift
+Countly.sharedInstance().setNewAppKey("NewAppKey")
+```
+
+The new app key will be used for all the new requests after setting it. Requests already queued previously, will keep using the old app key. Before switching to new app key, this method suspends the SDK and resumes it immediately after the new key is set. The new app key needs to be a non-zero length string, otherwise the method call is ignored. `recordPushNotificationToken` and `updateRemoteConfigWithCompletionHandler:` methods may need to be manually called again after the app key change.
+
+##### Replacing App Keys in Queue
+
+You can replace different app keys in the request queue with the current app key using `replaceAllAppKeysInQueueWithCurrentAppKey`method:
+
+**Objective-C**
+
+```objectivec
+[Countly.sharedInstance replaceAllAppKeysInQueueWithCurrentAppKey];
+```
+
+**Swift**
+
+```swift
+Countly.sharedInstance().replaceAllAppKeysInQueueWithCurrentAppKey()
+```
+
+In request queue, if there are any request whose app key is different than the current app key, these requests' app key will be replaced with the current app key.
+
+##### Removing App Keys from Queue
+
+You can remove requests whose app key is different than the current app key in the request queue using `removeDifferentAppKeysFromQueue`method:
+
+**Objective-C**
+
+```objectivec
+[Countly.sharedInstance removeDifferentAppKeysFromQueue];
+```
+
+**Swift**
+
+```swift
+Countly.sharedInstance().removeDifferentAppKeysFromQueue()
+```
+
+#### Host
+
+##### Changing Host
+
+You can configure the host even after you started the SDK using `setNewHost:`method:
+
+**Objective-C**
+
+```objectivec
+[Countly.sharedInstance setNewHost:@"https://example.com"];
+```
+
+**Swift**
+
+```swift
+Countly.sharedInstance().setNewHost("https://example.com")
+```
+
+Requests that are already queued before changing the host will also be using the new host. The new host needs to be a non-zero length string, otherwise it is ignored. `recordPushNotificationToken` and `updateRemoteConfigWithCompletionHandler:` methods may need to be manually called again after the host change.
+
+You can further specify your optional settings on the `CountlyConfig`:
+
+### Event Send Threshold
+
+You can specify the `eventSendThreshold` on the `CountlyConfig` object before starting Countly. It is used to send **events** requests to the server when the number of recorded events reaches the threshold without waiting for the next update session request. If the `eventSendThreshold` is not explicitly set, the default setting will be at **10** for iOS, tvOS & macOS, and **3** for watchOS.
+
+**Objective-C**
+
+```objectivec
+config.eventSendThreshold = 5;
+```
+
+**Swift**
+
+```swift
+config.eventSendThreshold = 5
+```
+
+### Setting Maximum Request Queue Size
+
+You can specify the `storedRequestsLimit` on the `CountlyConfig` object before starting Countly. It is used to limit the number of requests in the request queue when there is a Countly Server connection problem. If your Countly Server is down, queued requests can reach excessive numbers, causing delivery problems to the server and requests stored on the device. To prevent this from happening, the Countly iOS SDK will only store requests up to the `storedRequestsLimit`. If the number of stored requests reaches the `storedRequestsLimit`, the Countly iOS SDK will start to drop the oldest requests, storing the newest ones in their place. If the `storedRequestsLimit` is not explicitly set, the default setting will be at **1,000**.
+
+**Objective-C**
+
+```objectivec
+config.storedRequestsLimit = 5000;
+```
+
+**Swift**
+
+```swift
+config.storedRequestsLimit = 5000
+```
+
+### Maximum Key Length
+
+You can specify the `maxKeyLength` on the `CountlyConfig` object before starting Countly.
+
+It is used to limit the length of keys for event names, view names, APM network trace names, APM custom trace names, APM custom trace metric keys, segmentation keys, custom metric keys and custom user property keys.
+
+Keys longer than this limit will be truncated. If not set, it will be 128 chars by default.
+
+**Objective-C**
+
+```objectivec
+config.maxKeyLength = 24;
+```
+
+**Swift**
+
+```swift
+config.maxKeyLength = 24
+```
+
+### Maximum Value Length
+
+You can specify the `maxValueLength` on the `CountlyConfig` object before starting Countly.
+
+It is used to limit the length of values for segmentation values, APM custom trace metric values, custom crash logs, custom metric values and custom user property values.
+
+Values longer than this limit will be truncated. If not set, it will be 256 chars by default.
+
+**Objective-C**
+
+```objectivec
+config.maxValueLength = 24;
+```
+
+**Swift**
+
+```swift
+config.maxValueLength = 24
+```
+
+### Maximum Segmentation Values
+
+You can specify the `maxSegmentationValues` on the `CountlyConfig` object before starting Countly.
+
+It is used to limit the number of key-value pairs in segmentations. If there are more key-value pairs than this limit, some of them will be removed. As obviously there is no order among the keys of an NSDictionary, it is not defined which ones will be removed. If not set, it will be 30 by default.
+
+**Objective-C**
+
+```objectivec
+config.maxSegmentationValues = 10;
+```
+
+**Swift**
+
+```swift
+config.maxSegmentationValues = 10
+```
+
+### Always using the POST method
+
+You can set the `alwaysUsePOST` flag on the`CountlyConfig` object before starting Countly. This flag is used for sending all requests using the HTTP POST method, regardless of their data size. If set, all requests will be sent using the HTTP POST method. Otherwise, only the requests with a file upload or data size of more than 2,048 bytes will be sent using the HTTP POST method.
+
+**Objective-C**
+
+```objectivec
+config.alwaysUsePOST = YES;
+```
+
+**Swift**
+
+```swift
+config.alwaysUsePOST = true
+```
+
+### Custom URLSessionConfiguration
+
+For additional networking settings, you can optionally set a custom `URLSessionConfiguration` on the `CountlyConfig` object, to be used with all requests sent to Countly Server.
+
+If `URLSessionConfiguration` is not set, `NSURLSessionConfiguration`'s `defaultSessionConfiguration` will be used by default.
+
+**Objective-C**
+
+```objectivec
+config.URLSessionConfiguration = NSURLSessionConfiguration.ephemeralSessionConfiguration;
+```
+
+**Swift**
+
+```
+config.URLSessionConfiguration = URLSessionConfiguration.ephemeral
+```
+
+In addition to the initial configuration, you can also change URLSessionConfiguration later using:
+
+**Objective-C**
+
+```objectivec
+[Countly.sharedInstance setNewURLSessionConfiguration:newURLSessionConfiguration];
+```
+
+**Swift**
+
+```
+Countly.sharedInstance().setNewURLSessionConfiguration(newURLSessionConfiguration)
+```
+
+### Custom Metrics
+
+For overriding default metrics or adding extra ones that are sent with `begin_session` requests, you can use `customMetrics`dictionary on the `CountlyConfig` object.
+
+Custom metrics should be an `NSDictionary`, with keys and values are both `NSString` 's only.
+
+**Objective-C**
+
+```objectivec
+config.customMetrics = @{@"key": @"value"};
+```
+
+**Swift**
+
+```swift
+config.customMetrics = ["key": "value"];
+```
+
+For overriding default metrics, keys should be one of the `CLYMetricKey` 's:
+
+```
+CLYMetricKeyDevice
+CLYMetricKeyOS
+CLYMetricKeyOSVersion
+CLYMetricKeyAppVersion
+CLYMetricKeyCarrier
+CLYMetricKeyResolution
+CLYMetricKeyDensity
+CLYMetricKeyLocale
+CLYMetricKeyHasWatch
+CLYMetricKeyInstalledWatchApp
+```
+
+**Objective-C**
+
+```objectivec
+config.customMetrics = @{CLYMetricKeyAppVersion: @"1.2.3"};
+```
+
+**Swift**
+
+```swift
+config.customMetrics = [CLYMetricKeyAppVersion: "1.2.3"];
+```
+
+### Attribution
+
+#### Direct Attribution
+
+You can record direct attribution with campaign type and data.
+Currently supported campaign types are `countly` and `_special_test`.
+Campaign data has to be JSON string in `{"cid":"CAMPAIGN_ID", "cuid":"CAMPAIGN_USER_ID"}` format.
+Calls to this method will be ignored if consent for `CLYConsentAttribution` is not given, while `requiresConsent` flag is set on initial configuration.
+
+**Objective-C**
+
+```objectivec
+NSString* campaignData = @"{\"keyA\":\"valueA\",\"keyB\":\"valueB\"}";
+[Countly.sharedInstance recordDirectAttributionWithCampaignType:@"countly" andCampaignData:campaignData];
+```
+
+**Swift**
+
+```swift
+let campaignData = "{\"keyA\":\"valueA\",\"keyB\":\"valueB\"}"
+Countly.sharedInstance().recordDirectAttribution(withCampaignType: "countly", andCampaignData: campaignData)
+```
+
+#### Indirect Attribution
+
+You can record indirect attribution with given key-value pairs.
+Keys could be a predefined `CLYAttributionKeyIDFA` or `CLYAttributionKeyADID` or any non-zero length valid string.
+Calls to this method will be ignored if consent for `CLYConsentAttribution` is not given, while `requiresConsent` flag is set on initial configuration.
+
+**Objective-C**
+
+```objectivec
+[Countly.sharedInstance recordIndirectAttribution:@{CLYAttributionKeyADID: @"value", @"key1": @"value1", @"key2": @"value2"}];
+```
+
+**Swift**
+
+```swift
+Countly.sharedInstance().recordIndirectAttribution([CLYAttributionKey.ADID.rawValue: "value", "key1": "value1", "key2": "value2"])
+```
+
+For obtaining IDFA please see: [https://developer.apple.com/documentation/adsupport/asidentifiermanager/1614151-advertisingidentifier?language=objc](https://developer.apple.com/documentation/adsupport/asidentifiermanager/1614151-advertisingidentifier?language=objc)
+
+And for App Tracking Transparency permission required on iOS 14.5+ please see: [https://developer.apple.com/documentation/apptrackingtransparency?language=objc](https://developer.apple.com/documentation/apptrackingtransparency?language=objc)
+
+### Direct Request
+
+The `addDirectRequest` method allows you to send custom key/value pairs directly to your Countly server. This method accepts a dictionary with string key/value pairs as its parameter. In order to use this method effectively, you will need to convert any data that you wish to send (such as dictionaries or arrays) into a URL encoded string before passing it to the method.
+
+Here is a detailed example usage of `addDirectRequest`:
+
+```objectivec
+- (void) sendDirectRequest {
+  NSMutableDictionary *requestMap = [[NSMutableDictionary alloc] init];
+  requestMap[@"city"] = @"Istanbul";
+  requestMap[@"country_code"] = @"TR";
+  requestMap[@"ip_address"] = @"41.0082,28.9784";
+
+  NSMutableDictionary *event = [[NSMutableDictionary alloc] init];
+  event[@"key"] = @"test";
+  event[@"count"] = @"201";
+  event[@"sum"] =  @"2010";
+  event[@"dur"] = @"2010";
+
+  NSMutableDictionary *ffJson = [[NSMutableDictionary alloc] init];
+  ffJson[@"type"] = @"FF";
+  ffJson[@"start_time"] = [NSNumber numberWithInt:123456789];
+  ffJson[@"end_time"] = [NSNumber numberWithInt:123456789];
+
+  NSMutableDictionary *skipJson = [[NSMutableDictionary alloc] init];
+  skipJson[@"type"] = @"skip";
+  skipJson[@"start_time"] = [NSNumber numberWithInt:123456789];
+  skipJson[@"end_time"] = [NSNumber numberWithInt:123456789];
+
+  NSMutableDictionary *resumeJson = [[NSMutableDictionary alloc] init];
+  resumeJson[@"type"] = @"resume_play";
+  resumeJson[@"start_time"] = [NSNumber numberWithInt:123456789];
+  resumeJson[@"end_time"] = [NSNumber numberWithInt:123456789];
+
+  NSMutableArray *trickPlay = [[NSMutableArray alloc] init];
+  [trickPlay addObject:ffJson];
+  [trickPlay addObject:skipJson];
+  [trickPlay addObject:resumeJson];
+
+  NSMutableDictionary *segmentation = [[NSMutableDictionary alloc] init];
+  segmentation[@"trickplay"] =  trickPlay;
+  event[@"segmentation"] = segmentation;
+
+  NSMutableArray *events = [[NSMutableArray alloc] init];
+  [events addObject:event];
+
+  NSString *eventsString = [self toString:events];
+
+  requestMap[@"events"]  = eventsString.cly_URLEscaped;
+  [Countly.sharedInstance addDirectRequest:requestMap];   
+}
+
+- (NSString *) toString: (id) dictionaryOrArrayToOutput  {
+  NSError *error;
+  NSData *jsonData = [NSJSONSerialization dataWithJSONObject:dictionaryOrArrayToOutput
+                                                     options:0
+                                                       error:&error];
+  NSString *jsonString = @"";
+  if (! jsonData) {
+    NSLog(@"Got an error: %@", error);
+
+  } else {
+    jsonString = [[NSString alloc] initWithData:jsonData encoding:NSUTF8StringEncoding];
+  }
+  return jsonString;
+}
+```
+
+### watchOS Integration
+
+Just like iPhones and iPads, collecting and analyzing usage statistics and analytics data from an Apple Watch is the key for offering a better experience. Fortunately, the Countly iOS SDK has watchOS support. Here you can find out how to use the Countly iOS SDK in your watchOS apps:
+
+**1.** First, open a new or your existing Xcode project and add a new target by clicking the + icon at the bottom of the Projects and Targets List. (You can skip to the step 4 if your project already has a Watch App, or you can visit [https://apple.co/1PnD1uT](https://apple.co/1PnD1uT) for more information)
+
+**2.** Select the target template WatchKit App under the watchOS > Application section. Do not choose the WatchKit App for watchOS 1. In order to keep things simple, do not include the Notification scene, Glance scene, or Complication.
+
+**3.** If Xcode asks whether you would like to activate the WatchKit App scheme, click Activate.
+
+**4.** Now it is time to add the Countly iOS SDK to your project. After cloning the Countly iOS SDK anywhere you would like, Drag&Drop `.h` and `.m` files in `countly-sdk-ios` folder into your Xcode project, and in the following dialog, please ensure the iPhone app target and **WatchKit Extension** target (not WatchKit App) have been selected as well as the **Copy items if needed** checkbox.
+
+![](https://count.ly/images/guide/SvLcZmJTQPKXYWtkXdLn_hcHj93L.png)
+
+**5.** Import `Countly.h` into `ExtensionDelegate.m`
+
+**Objective-C**
+
+```objectivec
+#import "Countly.h"
+```
+
+**Swift**
+
+```swift
+// No need to import files for Swift projects
+```
+
+**6.** Add the Countly starting code into the `applicationDidFinishLaunching` method of`ExtensionDelegate.m`
+
+**Objective-C**
+
+```objectivec
+CountlyConfig* config = CountlyConfig.new;
+config.appKey = @"YOUR_APP_KEY";
+config.host = @"https://YOUR_COUNTLY_SERVER";
+[Countly.sharedInstance startWithConfig:config];
+```
+
+**Swift**
+
+```swift
+let config: CountlyConfig = CountlyConfig()
+config.appKey = "YOUR_APP_KEY"
+config.host = "https://YOUR_COUNTLY_SERVER"
+Countly.sharedInstance().start(with: config)
+```
+
+**7.** Add suspend code into the `applicationWillResignActive` method of `ExtensionDelegate.m`
+
+**Objective-C**
+
+```objectivec
+[Countly.sharedInstance suspend];
+```
+
+**Swift**
+
+```swift
+Countly.sharedInstance().suspend()
+```
+
+**8.** Add resume code into the `applicationDidBecomeActive` method of `ExtensionDelegate.m`
+
+**Objective-C**
+
+```objectivec
+[Countly.sharedInstance resume];
+```
+
+**Swift**
+
+```swift
+Countly.sharedInstance().resume()
+```
+
+**9.** After adding these three lines of code into the related extension delegate methods, try building the project. Everything should be OK now. If you run the watchOS app, you can see the session on your Countly dashboard.
+
+Now you are ready to track your watchOS app with Countly.
+
+By the way, the session concept on watchOS is slightly different than the one on the iOS, as watchOS apps are intended for brief user interaction. So, there are two values you might need to adjust depending on your watch apps’ use cases.
+
+- The first value is `updateSessionPeriod`. Its default value is **20** seconds for watchOS and **60** seconds for iOS. This value determines how often session updating requests will be sent to the server while the app is in use.
+- The second value is `eventSendThreshold`, which is **3** for watchOS and **10** for iOS by default. The Countly iOS SDK waits for the number of recorded unique events to reach this threshold to deliver them to the server until the next session updating kicks in. Considering the fact that Apple Watch is designed to be used for short sessions, these values generally seem appropriate. However, you can change them depending on your watchOS app’s scenario.
+
+**Objective-C**
+
+```objectivec
+config.updateSessionPeriod = 15;
+config.eventSendThreshold = 1;
+```
+
+**Swift**
+
+```swift
+config.updateSessionPeriod = 15
+config.eventSendThreshold = 1
+```
+
+### Automatic Reference Counting (ARC)
+
+The Countly iOS SDK uses Automatic Reference Counting (ARC). If you are integrating the Countly iOS SDK into a non-ARC project, you should add the`-fobjc-arc` compiler flag to all Countly iOS SDK implementation (`*.m`) files found under `Target` > `Build Phases` > `Compile Sources`.
+
+### App Transport Security (ATS)
+
+With **App Transport Security** introduced in iOS 9, connections to non-HTTPS servers which does not meet some requirements will fail with the following error: `Error: Error Domain=NSURLErrorDomain Code=-1022 "The resource could not be loaded because the App Transport Security policy requires the use of a secure connection."`. You can see details of the requirements [here](https://developer.apple.com/library/prerelease/ios/releasenotes/General/WhatsNewIniOS/Articles/iOS9.html#//apple_ref/doc/uid/TP40016198-SW14). If your Countly Server instance does not meet these requirements, you can need to add the `NSAppTransportSecurity` key into your targets' `Info.plist` files, with `NSAllowsArbitraryLoads` or `NSExceptionDomains` as the value, to communicate with your Countly Server.
+
+### Swift Projects
+
+For using Countly on Swift based projects, please ensure your Bridging Header File is configured properly for each target. Then import the `Countly.h` file into the Bridging Header file, after which you can seamlessly use the Countly methods in your Swift projects.
+
+For Notification Service Extension targets, import `CountlyNotificationService.h` into the Bridging Header file.
+
+You can view more details on how to create a Bridging Header file [here](https://developer.apple.com/library/content/documentation/Swift/Conceptual/BuildingCocoaApps/MixandMatch.html#//apple_ref/doc/uid/TP40014216-CH10-ID126).
+
+### Updating the Countly iOS SDK
+
+Before upgrading to a new version of the Countly iOS SDK, do not forget to remove the existing files from your project first. Then, while adding the new Countly iOS SDK files again, please ensure you have chosen the targets correctly and select the "Copy items if needed" checkbox.
+
+### CocoaPods
+
+> [!WARNING]
+> **CocoaPods Support**
+>
+> While the Countly iOS SDK supports integration via CocoaPods, we can not be able to help you with issues stemming from the CocoaPods itself, especially for some advanced use-cases.
+
+You can integrate the Countly iOS SDK using CocoaPods. For more information, please see the [Countly CocoaPods page](https://cocoapods.org/pods/Countly). Please ensure you have the latest version of CocoaPods and your local spec repo is updated. For Notification Service Extension targets, please ensure your Podfile uses something similar to the following sub specs:
+
+```ruby
+target 'MyMainApp' do
+  platform :ios,'10.0'
+  pod 'Countly'
+end
+
+target 'CountlyNSE' do
+  platform :ios,'10.0'
+  pod 'Countly/NotificationService'
+end
+```
+
+For Swift projects with Notification Service Extension, please see: [https://github.com/Countly/countly-sample-ios/issues/13#issuecomment-408652426](https://github.com/Countly/countly-sample-ios/issues/13#issuecomment-408652426)
+
+For Crash Reporting automatic dSYM uploading, please manually add the [dSYM uploader script](https://github.com/Countly/countly-sdk-ios/blob/master/countly_dsym_uploader.sh) to your project.
+
+### Carthage
+
+You can integrate the Countly iOS SDK using Carthage, just add the following to your project's Cartfile:
+
+```text
+github "Countly/countly-sdk-ios"
+```
+
+### Swift Package Manager (SPM)
+
+You can integrate the Countly iOS SDK with Swift Package Manager (SPM) using https://github.com/Countly/countly-sdk-ios.git repository URL. Open your XCode and go to File > Add Packages and enter the URL into the search bar. From here you can add the package by targeting the master branch.
+
+### Server Configuration
+
+> [!WARNING]
+> This is an experimental feature!
+
+You can make your SDK fetch some configurations you have set in your Countly server by setting `enableServerConfiguration` to true during init:
+
+**Objective-C**
+
+```objectivec
+config.enableServerConfiguration = YES;
+```
+
+**Swift**
+
+```swift
+config.enableServerConfiguration = true
+```
+
+### A/B Testing Variant Information
+
+You can access all the A/B test variants for your Countly application within your mobile app. This information can be useful while testing your app with different variants. There are four calls you can use for fetching, accessing, and enrolling for your variants.
+
+#### Fetching Test Variants
+
+You can fetch a map of all A/B testing parameters (keys) and variants associated with it:
+
+**Objective-C**
+
+```objectivec
+[Countly.sharedInstance.remoteConfig testingDownloadVariantInformation:^(CLYRequestResult _Nonnull response, NSError *_Nonnull error) {
+   // do sth
+}];
+```
+
+**Swift**
+
+```swift
+Countly.sharedInstance().remoteConfig.testingDownloadVariantInformation({ response, error in
+   // do something
+})
+```
+
+You must provide a callback to be called when the fetching process ends. Depending on the situation, this would return a RequestResponse Enum (Success, NetworkIssue, or Error) as the first parameter and a String error as the second parameter if there was an error ("null" otherwise).
+
+#### Accessing Fetched Test Variants
+
+When test variants are fetched, they are stored in memory. As it is not stored persistently if the memory is erased (like in the case of an app restart), you must fetch the variants again. So a common flow is to use the fetched values right after fetching them. To access all fetched values, you can use:
+
+**Objective-C**
+
+```objectivec
+NSDictionary*allVariants = [Countly.sharedInstance.remoteConfig testingGetAllVariants];
+```
+
+**Swift**
+
+```swift
+let allVariants = Countly.sharedInstance().remoteConfig.testingGetAllVariants()
+```
+
+This would return a dictionary where a test's parameter is associated with all variants under that parameter. The parameter would be the key, and its value would be a String Array of variants. For example:
+
+```java
+{
+  "key_1" : ["variant_1", "variant_2"],
+  "key_2" : ["variant_3"]
+}
+```
+
+Or instead you can get the variants of a specific key:
+
+**Objective-C**
+
+```objectivec
+NSArray* variants = [Countly.sharedInstance.remoteConfig testingGetVariantsForKey:key];
+```
+
+**Swift**
+
+```swift
+let variants = Countly.sharedInstance().remoteConfig.testingGetVariants(for: key) as NSArray
+```
+
+This would only return a String array of variants for that specific key. If no variants were present for a key, it would return an empty array. A typical result would look like this:
+
+```java
+["variant_1", "variant_2"]
+```
+
+#### Enrolling For a Variant
+
+After fetching A/B testing parameters and variants from your server, you next would like to enroll the user to a specific variant. To do this, you can use the following method:
+
+**Objective-C**
+
+```objectivec
+[Countly.sharedInstance.remoteConfig testingEnrollIntoVariant:key variantName:variantName completionHandler:^(CLYRequestResult _Nonnull response, NSError *_Nonnull error) {
+   // do sth
+}];
+```
+
+**Swift**
+
+```swift
+Countly.sharedInstance().remoteConfig.testingEnroll(intoVariant: key, variantName: variantName) { response, error in
+   // do sth
+}
+```
+
+Here the 'valueKey' would be the parameter of your A/B test, and 'variantName' is the variant you have fetched and selected to enroll for. The callback function is mandatory and works the same way as explained above in the Fetching Test Variants section.
+
+### Drop Old Requests
+
+If you are concerned about your app being used sparsely over a long time frame, old requests inside the request queue might not be important. If, for any reason, you don't want to get data older than a certain timeframe, you can configure the SDK to drop old requests:
+
+**Objective-C**
+
+```objectivec
+config.setRequestDropAgeHours(10);
+```
+
+**Swift**
+
+```swift
+config.setRequestDropAgeHours(10)
+```
+
+By using the `setRequestDropAgeHours` method while configuring the SDK initialization options, you can set a timeframe (in hours) after which the requests would be removed from the request queue. For example, by setting this option to 10, the SDK would ensure that no request older than 10 hours would be sent to the server.

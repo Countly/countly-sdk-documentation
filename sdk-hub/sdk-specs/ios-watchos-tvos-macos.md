@@ -3,7 +3,7 @@ title: "iOS, watchOS, tvOS & macOS"
 id: 360037753511
 url: https://support.countly.com/hc/en-us/articles/360037753511-iOS-watchOS-tvOS-macOS
 section: "SDK Specs"
-edited_at: 2026-11-30T08:57:21Z
+edited_at: 2026-11-30T13:15:28Z
 ---
 
 # iOS, watchOS, tvOS & macOS
@@ -80,7 +80,7 @@ Set your app key and host on the `CountlyConfig` object. Please check [here](htt
 You can run your project and see the first session data immediately displayed on your Countly Server dashboard.
 
 > [!NOTE]
-> If you are in doubt about the correctness of your Countly SDK integration, you can learn about the verification methods from [here](https://support.countly.com/hc/en-us/articles/900000908046#h_01HABSX9KXE6YKVETHDWPP8J3K).
+> If you are in doubt about the correctness of your Countly SDK integration, you can learn about the verification methods from [here](https://support.countly.com/hc/en-us/articles/21273428876700).
 
 ### Additional Features
 
@@ -178,7 +178,7 @@ config.enableDebug = true
 
 Internal logging works only for Development environment where `DEBUG` flag is set in target's Build settings. But if you still can not see the SDK logs you have to make sure your XCode is configured correctly by going to Product > Scheme > Edit Scheme in your XCode and selecting Run from the menu at the left-hand side. There you should click on Arguments tab and make sure "OS_ACTIVITY_MODE" argument is set to "disable".
 
-For more information on where to find the SDK logs you can check the documentation [here](https://support.countly.com/hc/en-us/articles/900000908046#h_01HABSX9KXC5S8Q1NQWDZ33HXC).
+For more information on where to find the SDK logs you can check the documentation [here](https://support.countly.com/hc/en-us/articles/21273428876700#h_01HABSX9KXC5S8Q1NQWDZ33HXC).
 
 #### Logger Delegate
 
@@ -747,7 +747,7 @@ If there are any errors while uploading the dSYM file, you can see these error m
 
 #### Manual dSYM Uploading
 
-In case of an error with Automatic dSYM Uploading, or if you would like to upload your dSYM files manually, you can use our guide for Manual dSYM Uploading [here](https://support.countly.com/hc/en-us/articles/360037261472#h_01HBP9RH2Q5M0YMR2YS4QVVRK8). You will also need to use Manual dSYM Uploading if Bitcode is enabled while uploading your app to App Store Connect.
+In case of an error with Automatic dSYM Uploading, or if you would like to upload your dSYM files manually, you can use our guide for Manual dSYM Uploading [here](https://support.countly.com/hc/en-us/articles/21316747100953) (Countly 26.01 and earlier) [here](https://support.countly.com/hc/en-us/articles/30337636385180) (Countly 27.0 and later). You will also need to use Manual dSYM Uploading if Bitcode is enabled while uploading your app to App Store Connect.
 
 #### Bitcode Enabled Apps
 
@@ -759,7 +759,7 @@ Using Xcode: 1. Open `Organizer` in Xcode. 2. Go to the `Archives` tab. 3. Selec
 
 For more information regarding downloading dSYM files from Apple, please see Apple's documentation [here](https://help.apple.com/xcode/mac/current/#/devef5928039).
 
-After you receive your dSYM file from Apple, you can use our Manual dSYM Uploading [guide](https://support.countly.com/hc/en-us/articles/360037261472#h_01HBP9RH2Q5M0YMR2YS4QVVRK8).
+After you receive your dSYM file from Apple, you can use our Manual dSYM Uploading [guide](https://support.countly.com/hc/en-us/articles/21316747100953) (Countly 26.01 and earlier) [guide](https://support.countly.com/hc/en-us/articles/30337636385180) (Countly 27.0 and later).
 
 #### How to Use Symbolication
 
@@ -783,7 +783,7 @@ After symbolication:
 -[MHViewController textFieldShouldReturn:] (in YourAppName) (MHViewController.m:210)
 ```
 
-For more information about how to use the Symbolication feature on the Countly Server, please see our Symbolication documentation [here](https://support.countly.com/hc/en-us/articles/360037261472).
+For more information about how to use the Symbolication feature on the Countly Server, please see our Symbolication documentation [here](https://support.countly.com/hc/en-us/articles/21316747100953) (Countly 26.01 and earlier) [here](https://support.countly.com/hc/en-us/articles/30337636385180) (Countly 27.0 and later).
 
 ## Events
 
@@ -1415,7 +1415,7 @@ config.automaticViewTrackingExclusionList = @[NSStringFromClass(MyViewController
 
 **Swift**
 
-```objectivec
+```swift
 config.automaticViewTrackingExclusionList = [NSStringFromClass(MyViewController.class), "MyViewControllerName"];
 ```
 
@@ -1840,7 +1840,7 @@ After you start Countly once with the `resetStoredDeviceID` flag while developin
 
 ## Push Notifications
 
-Countly gives you the ability to send Push Notifications to your users using your app with the iOS SDK integration. For more information on how to best use this feature you can check [this](https://support.countly.com/hc/en-us/articles/4405405459225) article.
+Countly gives you the ability to send Push Notifications to your users using your app with the iOS SDK integration. For more information on how to best use this feature you can check [this](https://support.countly.com/hc/en-us/articles/26328315198620) article.
 
 To make this feature work you will need to make some configurations both in your app and at your Countly server.
 
@@ -2136,7 +2136,7 @@ The processing of the notification payload depends on the iOS version, the appli
 
 If there is a media attachment or custom action buttons, the Notification Service Extension handles everything automatically. Users can view these notifications via their device’s 3D Touch or by swiping up on older devices.
 
-When the app is not in the foreground, it waits for the user's interaction (e.g. tapping the actual notification or one of the custom action buttons). After the user's interaction, it automatically records a specific event indicating that that user has opened the push notification. If the user tapped one of the custom action buttons, it also records another specific event with button index segmentation and redirects them to the specified URL for that action.
+When the app is not in the foreground, it waits for the user's interaction (e.g. tapping the actual notification or one of the custom action buttons). After the user's interaction, it automatically records a specific event indicating that the user has opened the push notification. If the user tapped one of the custom action buttons, it also records another specific event with button index segmentation and redirects them to the specified URL for that action.
 
 When the app is in foreground, it uses `UNNotificationPresentationOptionAlert` mode on iOS10+ to present a default notification banner and it uses the system `UIAlertController` on older iOS versions and directly records push-opened events.
 
@@ -2467,7 +2467,7 @@ Once disabled, you can re-enable GeoLocation info by calling the `recordLocation
 
 ## Remote Config
 
-Remote config allows you to modify how your app functions or looks by requesting key-value pairs from your Countly server. The returned values may be modified based on the user properties. For more details, please see the [Remote Config documentation](https://support.countly.com/hc/en-us/articles/360037270492).
+Remote config allows you to modify how your app functions or looks by requesting key-value pairs from your Countly server. The returned values may be modified based on the user properties. For more details, please see the [Remote Config documentation](https://support.countly.com/hc/en-us/articles/9895605514009).
 
 Once downloaded, Remote config values will be saved persistently and available on your device between app restarts unless they are erased.
 
@@ -3234,7 +3234,7 @@ config.enableOrientationTracking = true
 
 ## Application Performance Monitoring
 
-Performance Monitoring feature allows you to analyze your application's performance on various aspects. For more details please see [Performance Monitoring documentation](https://support.countly.com/hc/en-us/articles/900000819806).
+Performance Monitoring feature allows you to analyze your application's performance on various aspects. For more details please see [Performance Monitoring documentation](https://support.countly.com/hc/en-us/articles/4734457847705).
 
 Here is how you can utilize Performance Monitoring feature in your iOS apps:
 
@@ -3329,7 +3329,7 @@ When a network request is completed, a network trace can be recorded manually to
 
 **Swift**
 
-```bash
+```swift
 Countly.sharedInstance().recordNetworkTrace("/test/api", requestPayloadSize:3445, responsePayloadSize:1290, responseStatusCode:200, startTime:1593418666954, endTime:1593418667384)
 ```
 
@@ -3345,7 +3345,7 @@ You can also measure any operation you want and record it using custom traces. F
 
 **Swift**
 
-```bash
+```swift
 Countly.sharedInstance().startCustomTrace("unzipping_saved_files")
 ```
 
@@ -3359,8 +3359,8 @@ Then you can end it using the `endCustomTrace:metrics:`method, optionally passin
 
 **Swift**
 
-```bash
-Countly.sharedInstance().startCustomTrace("unzipping_saved_files", metrics:["total_file_size": 1655700])
+```swift
+Countly.sharedInstance().endCustomTrace("unzipping_saved_files", metrics:["total_file_size": 1655700])
 ```
 
 The duration of the custom trace will be automatically calculated on ending. Trace names should be non-zero length valid strings. Trying to start a custom trace with the already started name will have no effect. Trying to end a custom trace with already ended (or not yet started) name will have no effect.
@@ -3375,7 +3375,7 @@ You can also cancel any custom trace you started, using `cancelCustomTrace:`meth
 
 **Swift**
 
-```bash
+```swift
 Countly.sharedInstance().cancelCustomTrace("unzipping_saved_files")
 ```
 
@@ -3446,7 +3446,7 @@ config.consents = @[CLYConsentSessions, CLYConsentEvents];
 
 **Swift**
 
-```objectivec
+```swift
 config.consents = [CLYConsentSessions, CLYConsentEvents];
 ```
 
@@ -3857,8 +3857,8 @@ config.URLSessionConfiguration = NSURLSessionConfiguration.ephemeralSessionConfi
 
 **Swift**
 
-```bash
-config.URLSessionConfiguration = URLSessionConfiguration.ephemeral
+```swift
+config.urlSessionConfiguration = URLSessionConfiguration.ephemeral
 ```
 
 In addition to the initial configuration, you can also change URLSessionConfiguration later using:
@@ -3871,7 +3871,7 @@ In addition to the initial configuration, you can also change URLSessionConfigur
 
 **Swift**
 
-```bash
+```swift
 Countly.sharedInstance().setNewURLSessionConfiguration(newURLSessionConfiguration)
 ```
 

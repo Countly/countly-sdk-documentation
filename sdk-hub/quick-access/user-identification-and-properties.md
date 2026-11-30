@@ -3,7 +3,7 @@ title: "User Identification and Properties"
 id: 21655170200220
 url: https://support.countly.com/hc/en-us/articles/21655170200220-User-Identification-and-Properties
 section: "Quick Access"
-edited_at: 2026-11-11T09:32:47Z
+edited_at: 2026-11-30T13:34:26Z
 ---
 
 # User Identification and Properties
@@ -491,9 +491,9 @@ Countly.instance().userProfile().setProperty(PredefinedUserPropertyKeys.EMAIL, "
 Countly.instance().userProfile().setProperty(PredefinedUserPropertyKeys.USERNAME, "johnS");
 Countly.instance().userProfile().setProperty(PredefinedUserPropertyKeys.ORGANIZATION, "Company A");
 Countly.instance().userProfile().setProperty(PredefinedUserPropertyKeys.PHONE, "+999000555");
-Countly.instance().userProfile().setProperty(PredefinedUserPropertyKeys.PICTURE, "https://imagehost/avatar.jpg");
+Countly.instance().userProfile().setProperty(PredefinedUserPropertyKeys.PICTURE_PATH, "https://imagehost/avatar.jpg");
 Countly.instance().userProfile().setProperty(PredefinedUserPropertyKeys.GENDER, "M");
-Countly.instance().userProfile().setProperty(PredefinedUserPropertyKeys.BIRTHYEAR, 1960);
+Countly.instance().userProfile().setProperty(PredefinedUserPropertyKeys.BIRTH_YEAR, 1960);
 Countly.instance().userProfile().setProperty("custom key", "custom val");
 Countly.instance().userProfile().save();
 ```

@@ -3,7 +3,7 @@ title: "Interacting with Users"
 id: 21687198067484
 url: https://support.countly.com/hc/en-us/articles/21687198067484-Interacting-with-Users
 section: "Quick Access"
-edited_at: 2026-11-11T09:31:05Z
+edited_at: 2026-11-30T13:34:21Z
 ---
 
 # Interacting with Users
@@ -310,12 +310,18 @@ Not supported.
 
 **For Java:**
 
-The Java SDK does not provide a built-in presentation mechanism. Instead, it returns a generated URL, which you can display using a WebView implementation.
+In a JavaFX application with the `ly.count.sdk:java-ui` artifact, the SDK can fetch the widget list, pick a widget, and show it in one call. The first parameter is the window the widget belongs to:
 
 ```java
-Countly.instance().feedback().constructFeedbackWidgetUrl(chosenWidget, (constructedUrl, error) - {
-  // handle error and the constructed url
-});
+CountlyWebView.presentNPS(stage, "nameTagOrID");
+CountlyWebView.presentSurvey(stage, "nameTagOrID");
+CountlyWebView.presentRating(stage, "nameTagOrID");
+```
+
+To show a widget in a web view of your own instead, construct its URL:
+
+```java
+String widgetUrl = Countly.instance().feedback().constructFeedbackWidgetUrl(chosenWidget);
 ```
 
 **For API Call:**
