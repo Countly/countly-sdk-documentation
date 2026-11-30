@@ -6,45 +6,116 @@ section: "SDK Specs"
 edited_at: 2026-11-03T19:15:55Z
 ---
 
-<p>This documentation shows how you can use the Countly GTM SDK in Google Tag Manager platform.</p><p>You can reach the source code of the SDK from its Git repo <a href="https://github.com/Countly/countly-sdk-gtm" target="_blank" rel="noopener noreferrer">here</a>.</p><h1 class="anchor-heading" id="h_01HABTQ436ACJV96Q5P2MMNGWZ">Adding the SDK to the Project</h1><p>You can reach the Countly SDK template in your Google Tag Manager container through:</p><pre>Workspace &gt; Tags &gt; New &gt; Tag Configuration &gt; Community Template Gallery &gt; Countly Analytics
-</pre><p>Another method to get the SDK template is to add it manually after downloading it from the Git repo <a href="https://github.com/Countly/countly-sdk-gtm" target="_blank" rel="noopener noreferrer">here</a>. You can either download it as a zip file and extract its content:</p><pre>Code &gt; Download ZIP </pre><p>or you can clone the repo and reach files directly:</p><pre>git clone https://github.com/Countly/countly-sdk-gtm.git</pre><p>After you should import the <code>template.tpl</code> file you have downloaded to your container through:</p><pre>Workspace &gt; Templates &gt; New &gt; Import
-</pre><p>Now it should be available at:</p><pre>Workspace &gt; Tags &gt; New &gt; Tag Configuration &gt; Countly Analytics
-</pre><h1 class="anchor-heading" id="h_01HABTQ436KQ0HD0G5NXFBZQR7">SDK Integration</h1><p>The template exposes its functionality through the <strong>Action Selection</strong> drop down. Four actions are available: <code>Initialize the SDK</code>, <code>Record Event</code>, <code>Display Feedback Widget</code> and <code>Refresh Content Zone</code>. Each action reveals its own set of fields once selected.</p><h2 id="h_01HHNRWS0NC1ETRH4WG2YDD878">Minimal Setup</h2><p>The first thing you should be doing with the SDK template is to initialize the SDK as soon as possible on your web page by selecting a proper trigger. <code>Initialization</code> trigger is a good candidate for this. For SDK initialization the template offers the action <code>Initialize the SDK</code> in the drop down menu:</p><p><img src="https://support.countly.com/hc/article_attachments/26424047548569" width="500" height="500"></p><p>Here the Server URL and the App Key are mandatory values. Please check <a href="https://support.count.ly/hc/en-us/articles/900000908046-Getting-started-with-SDKs#acquiring-your-application-key-and-server-url">here</a> for more information on how to acquire your application key (APP_KEY) and server URL.</p><h2 id="h_01HHNRWK1D3WCXZW2H3WQKGX42">Enabling Features</h2><p>After setting up you App Key and Server URL you will see checkboxes below. These are optional features of the SDK that you can enable during initialization:</p><ul>
-<li data-list-item-id="eaa3f7854b1c119f44d3cc2f10734d069">
-<strong>Enable SDK Logs:</strong> Enables the SDK to print logs in browser console for debugging </li>
-<li data-list-item-id="e891d543b4e83401f952bcff0d7a64741">
-<strong>Track Sessions</strong>: Enables automatic session tracking</li>
-<li data-list-item-id="e9ed6327cee7603122d9f9803f37d7974">
-<strong>Track Page Views</strong>: Enables automatic view tracking</li>
-<li data-list-item-id="e860304a84d501fbcab174bb2208b2bbb">
-<strong>Track Clicks</strong>: Enables automatic tracking of user click actions</li>
-<li data-list-item-id="e8bc956459d3d3f56caf4bd435ca4766e">
-<strong>Track Scrolls</strong>: Enables automatic tracking of user scroll actions</li>
-<li data-list-item-id="e3b99858e865eaa4a37dd0a93cd65c987">
-<strong>Track Errors</strong>: Enables the tracking of JavaScript errors happening on your website</li>
-<li data-list-item-id="ecf6b65d244884cd98ffd11f251d851f2">
-<strong>Track Links</strong>: Enables automatic tracking of link clicks on your website</li>
-<li data-list-item-id="e51d4183cbe7158dfa53379eb32d570ca">
-<strong>Enabled Journeys</strong>: Enables Countly Content (Journeys) by entering the content zone after initialization, so that eligible content can be delivered to your users</li>
-</ul><h2 id="h_gtm_server_configuration">Server Configuration</h2><p>Starting with version 25.4.0, the SDK has the <strong>Server Configuration</strong> feature enabled, and it is turned on by default. Changes you make under <code>SDK Manager &gt; SDK Configuration</code> on your Countly server can directly affect the behavior of the SDK, so keep in mind that server-side configuration may override the options you set here.</p><h1 id="h_01HHNS9CX3XMFQ7BQNDNZZV6DM">Events</h1><p>Another action the SDK template provides is the ability to record events. Events are a way to track any custom actions or other data you would like to track from your website. You may also set segments to be able to view a breakdown of the action by providing the segment values.</p><p>To record an event you would need to use the <code>Record Event</code> action in the template's drop down menu:</p><p><img src="https://support.countly.com/hc/article_attachments/26424401992729" width="600" height="600"></p><p>Here the <strong>Event Key</strong> is a mandatory value. It represents the name of the event that you will see in your Countly server. The remaining fields are optional:</p><ul>
-<li data-list-item-id="e514691587ad6e69ea31696c1ac501d88">
-<strong>Event Sum</strong>: A numeric value that is summed across all occurrences of the event (for example, a purchase amount).</li>
-<li data-list-item-id="e5a154616af76ee92555aeda2ac4621ff">
-<strong>Event Duration</strong>: A non-negative numeric value representing how long the event took, in seconds.</li>
-<li data-list-item-id="eb78c2453f83468366d785a2b9a77df19">
-<strong>Event Count</strong>: A positive whole number for how many times the event occurred.</li>
-<li data-list-item-id="e970183097c6844a2e96c80d479271917">
-<strong>Segmentation</strong>: Optional key/value pairs sent with the event so you can view a breakdown of the action by the provided segment values.</li>
-</ul><h1 class="anchor-heading" id="h_gtm_feedback_widgets">Feedback Widgets</h1><div class="callout callout--info"><p>Feedback Widgets is a <a href="https://countly.com/enterprise" target="_blank" rel="noopener noreferrer">Countly Enterprise</a> plugin.</p></div><p>It is possible to display 3 kinds of feedback widgets: <a class="cv-until-26.01" href="https://support.countly.com/hc/en-us/articles/4652903481753#h_01HAY62C2QB9K7CRDJ90DSDM0D" target="_blank" rel="noopener noreferrer">NPS</a> <a class="cv-since-27.0" href="https://support.countly.com/hc/en-us/articles/30537166942620" target="_blank" rel="noopener noreferrer">NPS</a>, <a class="cv-until-26.01" href="https://support.countly.com/hc/en-us/articles/4652903481753#h_01HAY62C2Q965ZDAK31TJ6QDRY" target="_blank" rel="noopener noreferrer">Survey,</a> <a class="cv-since-27.0" href="https://support.countly.com/hc/en-us/articles/30537166942620" target="_blank" rel="noopener noreferrer">Survey,</a> and <a class="cv-until-26.01" href="https://support.countly.com/hc/en-us/articles/4652903481753#h_01HAY62C2R4S05V7WJC5DEVM0N" target="_blank" rel="noopener noreferrer">Rating</a> <a class="cv-since-27.0" href="https://support.countly.com/hc/en-us/articles/30535855337756" target="_blank" rel="noopener noreferrer">Rating</a>.</p><p>For more detailed information about Feedback Widgets, you can refer to <a class="cv-until-26.01" href="https://support.countly.com/hc/en-us/articles/4652903481753" target="_blank" rel="noopener noreferrer">here</a> <a class="cv-since-27.0" href="https://support.countly.com/hc/en-us/articles/30537166942620" target="_blank" rel="noopener noreferrer">here</a>.</p><div class="callout callout--warning"><p>Before any feedback widget can be shown, you need to create them in your Countly dashboard.</p></div><p>To show a widget, select the <code>Display Feedback Widget</code> action from the drop down menu. From the <strong>Select Widget</strong> drop down you can choose the type of widget to display:</p><ul>
-<li data-list-item-id="e0e4c8b19884d44478e34bf34658d398f">
-<a href="https://support.count.ly/hc/en-us/articles/30243310651289-Surveys" target="_blank" rel="noopener noreferrer"><strong>Survey</strong></a>: Displays a Survey widget.</li>
-<li data-list-item-id="ed25ebf5871f36ad69345438f10fcd1d9">
-<a class="cv-until-26.01" href="https://support.count.ly/hc/en-us/articles/30243413088921-Net-Promoter-Score-NPS" target="_blank" rel="noopener noreferrer"><strong>NPS</strong></a> <a class="cv-since-27.0" href="https://support.countly.com/hc/en-us/articles/30537166942620" target="_blank" rel="noopener noreferrer"><strong>NPS</strong></a>: Displays a Net Promoter Score (NPS) widget.</li>
-<li data-list-item-id="e98b844da53050679102259fd1c23f6c9">
-<a href="https://support.count.ly/hc/en-us/articles/30243440966041-Ratings" target="_blank" rel="noopener noreferrer"><strong>Rating</strong></a>: Displays a Rating widget.</li>
-</ul><p>You may optionally fill in the <strong>Optional Widget Name, Tag or ID</strong> field to display a specific widget. If it is left empty, the first available widget of the selected type that matches your targeting rules will be shown.</p><h1 class="anchor-heading" id="h_gtm_content_journeys">Content &amp; Journeys</h1><p>The Content Zone feature enhances user engagement by delivering various types of content blocks, such as in-app messaging, ads, or user engagement prompts by utilizing Journeys. These content blocks are dynamically served from the content builder on the server, ensuring that users receive relevant and up-to-date information.</p><div class="callout callout--info"><p>Journeys and their content must be created on your Countly server before they can be displayed. For more detailed information, refer to the <a href="https://support.count.ly/hc/en-us/articles/18995770340380-Integrating-Journeys" target="_blank" rel="noopener noreferrer">Integrating Journeys</a> and <a href="https://support.count.ly/hc/en-us/articles/17072477091484-Journeys-Content-Builder-Overview" target="_blank" rel="noopener noreferrer">Journeys &amp; Content Builder</a> documentation.</p></div><p>The template interacts with Content in two ways:</p><ul>
-<li data-list-item-id="eae6382c2317314658e5efe1e6608477d">
-<strong>Enabling on initialization</strong>: Tick the <strong>Enabled Journeys</strong> checkbox in the <code>Initialize the SDK</code> action. This makes the SDK enter the content zone after initialization: it retrieves and displays any available content for the user, then regularly checks whether new content has become available and fetches and shows it when it has.</li>
-<li data-list-item-id="ee3f88f7710b845678760e374bf0156ce">
-<strong>Refreshing content</strong>: Use the <code>Refresh Content Zone</code> action to manually refresh the content zone and check for new content immediately. This is useful when you want to trigger a Journey and display its content right after a specific user action, rather than waiting for the next automatic check. This action does not require any additional fields.</li>
-</ul><p> </p>
+# GTM Template
+
+This documentation shows how you can use the Countly GTM SDK in Google Tag Manager platform.
+
+You can reach the source code of the SDK from its Git repo [here](https://github.com/Countly/countly-sdk-gtm).
+
+## Adding the SDK to the Project
+
+You can reach the Countly SDK template in your Google Tag Manager container through:
+
+```
+Workspace > Tags > New > Tag Configuration > Community Template Gallery > Countly Analytics
+```
+
+Another method to get the SDK template is to add it manually after downloading it from the Git repo [here](https://github.com/Countly/countly-sdk-gtm). You can either download it as a zip file and extract its content:
+
+```
+Code > Download ZIP
+```
+
+or you can clone the repo and reach files directly:
+
+```
+git clone https://github.com/Countly/countly-sdk-gtm.git
+```
+
+After you should import the `template.tpl` file you have downloaded to your container through:
+
+```
+Workspace > Templates > New > Import
+```
+
+Now it should be available at:
+
+```
+Workspace > Tags > New > Tag Configuration > Countly Analytics
+```
+
+## SDK Integration
+
+The template exposes its functionality through the **Action Selection** drop down. Four actions are available: `Initialize the SDK`, `Record Event`, `Display Feedback Widget` and `Refresh Content Zone`. Each action reveals its own set of fields once selected.
+
+### Minimal Setup
+
+The first thing you should be doing with the SDK template is to initialize the SDK as soon as possible on your web page by selecting a proper trigger. `Initialization` trigger is a good candidate for this. For SDK initialization the template offers the action `Initialize the SDK` in the drop down menu:
+
+![](https://support.countly.com/hc/article_attachments/26424047548569)
+
+Here the Server URL and the App Key are mandatory values. Please check [here](https://support.count.ly/hc/en-us/articles/900000908046-Getting-started-with-SDKs#acquiring-your-application-key-and-server-url) for more information on how to acquire your application key (APP_KEY) and server URL.
+
+### Enabling Features
+
+After setting up you App Key and Server URL you will see checkboxes below. These are optional features of the SDK that you can enable during initialization:
+
+- **Enable SDK Logs:** Enables the SDK to print logs in browser console for debugging
+- **Track Sessions**: Enables automatic session tracking
+- **Track Page Views**: Enables automatic view tracking
+- **Track Clicks**: Enables automatic tracking of user click actions
+- **Track Scrolls**: Enables automatic tracking of user scroll actions
+- **Track Errors**: Enables the tracking of JavaScript errors happening on your website
+- **Track Links**: Enables automatic tracking of link clicks on your website
+- **Enabled Journeys**: Enables Countly Content (Journeys) by entering the content zone after initialization, so that eligible content can be delivered to your users
+
+### Server Configuration
+
+Starting with version 25.4.0, the SDK has the **Server Configuration** feature enabled, and it is turned on by default. Changes you make under `SDK Manager > SDK Configuration` on your Countly server can directly affect the behavior of the SDK, so keep in mind that server-side configuration may override the options you set here.
+
+## Events
+
+Another action the SDK template provides is the ability to record events. Events are a way to track any custom actions or other data you would like to track from your website. You may also set segments to be able to view a breakdown of the action by providing the segment values.
+
+To record an event you would need to use the `Record Event` action in the template's drop down menu:
+
+![](https://support.countly.com/hc/article_attachments/26424401992729)
+
+Here the **Event Key** is a mandatory value. It represents the name of the event that you will see in your Countly server. The remaining fields are optional:
+
+- **Event Sum**: A numeric value that is summed across all occurrences of the event (for example, a purchase amount).
+- **Event Duration**: A non-negative numeric value representing how long the event took, in seconds.
+- **Event Count**: A positive whole number for how many times the event occurred.
+- **Segmentation**: Optional key/value pairs sent with the event so you can view a breakdown of the action by the provided segment values.
+
+## Feedback Widgets
+
+> [!NOTE]
+> Feedback Widgets is a [Countly Enterprise](https://countly.com/enterprise) plugin.
+
+It is possible to display 3 kinds of feedback widgets: [NPS](https://support.countly.com/hc/en-us/articles/4652903481753#h_01HAY62C2QB9K7CRDJ90DSDM0D) (Countly 26.01 and earlier) [NPS](https://support.countly.com/hc/en-us/articles/30537166942620) (Countly 27.0 and later), [Survey,](https://support.countly.com/hc/en-us/articles/4652903481753#h_01HAY62C2Q965ZDAK31TJ6QDRY) (Countly 26.01 and earlier) [Survey,](https://support.countly.com/hc/en-us/articles/30537166942620) (Countly 27.0 and later) and [Rating](https://support.countly.com/hc/en-us/articles/4652903481753#h_01HAY62C2R4S05V7WJC5DEVM0N) (Countly 26.01 and earlier) [Rating](https://support.countly.com/hc/en-us/articles/30535855337756) (Countly 27.0 and later).
+
+For more detailed information about Feedback Widgets, you can refer to [here](https://support.countly.com/hc/en-us/articles/4652903481753) (Countly 26.01 and earlier) [here](https://support.countly.com/hc/en-us/articles/30537166942620) (Countly 27.0 and later).
+
+> [!WARNING]
+> Before any feedback widget can be shown, you need to create them in your Countly dashboard.
+
+To show a widget, select the `Display Feedback Widget` action from the drop down menu. From the **Select Widget** drop down you can choose the type of widget to display:
+
+- [**Survey**](https://support.count.ly/hc/en-us/articles/30243310651289-Surveys): Displays a Survey widget.
+- [**NPS**](https://support.count.ly/hc/en-us/articles/30243413088921-Net-Promoter-Score-NPS) (Countly 26.01 and earlier) [**NPS**](https://support.countly.com/hc/en-us/articles/30537166942620) (Countly 27.0 and later): Displays a Net Promoter Score (NPS) widget.
+- [**Rating**](https://support.count.ly/hc/en-us/articles/30243440966041-Ratings): Displays a Rating widget.
+
+You may optionally fill in the **Optional Widget Name, Tag or ID** field to display a specific widget. If it is left empty, the first available widget of the selected type that matches your targeting rules will be shown.
+
+## Content & Journeys
+
+The Content Zone feature enhances user engagement by delivering various types of content blocks, such as in-app messaging, ads, or user engagement prompts by utilizing Journeys. These content blocks are dynamically served from the content builder on the server, ensuring that users receive relevant and up-to-date information.
+
+> [!NOTE]
+> Journeys and their content must be created on your Countly server before they can be displayed. For more detailed information, refer to the [Integrating Journeys](https://support.count.ly/hc/en-us/articles/18995770340380-Integrating-Journeys) and [Journeys & Content Builder](https://support.count.ly/hc/en-us/articles/17072477091484-Journeys-Content-Builder-Overview) documentation.
+
+The template interacts with Content in two ways:
+
+- **Enabling on initialization**: Tick the **Enabled Journeys** checkbox in the `Initialize the SDK` action. This makes the SDK enter the content zone after initialization: it retrieves and displays any available content for the user, then regularly checks whether new content has become available and fetches and shows it when it has.
+- **Refreshing content**: Use the `Refresh Content Zone` action to manually refresh the content zone and check for new content immediately. This is useful when you want to trigger a Journey and display its content right after a specific user action, rather than waiting for the next automatic check. This action does not require any additional fields.
