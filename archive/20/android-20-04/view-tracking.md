@@ -3,7 +3,7 @@ title: "Android (20.04) > View tracking"
 id: 900004313263
 url: https://support.countly.com/hc/en-us/articles/900004313263-Android-20-04
 section: "SDK Archive"
-edited_at: 2026-05-19T13:29:35Z
+edited_at: 2026-12-01T10:10:32Z
 page: ../android-20-04.md
 ---
 

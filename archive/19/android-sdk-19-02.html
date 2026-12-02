@@ -1,17 +1,14 @@
 <p>This document will guide you through the process of Countly SDK installation.</p><div class="callout callout--info">
 <h3 class="callout__title" id="h_01HBJHEJQ5BKMXGT2Y8VBHN6GP">Minimum Android version</h3>
 <p>Countly Android SDK needs a minimum of Android 2.3+ (API Level 9).</p>
-</div><h1 id="h_01HBJHEJQ54Y49S199JZ2MWMXH">Adding Countly SDK</h1><p>You can use both Android Studio and Eclipse to add Countly SDK to your project.</p><p><strong>Adding via Android Studio</strong></p><p>To download the SDK package you can use the default JCenter repository. If it's not included in your project, include it like this:</p><pre class="wysiwyg-code-block"><code class="language-auto text">buildscript {
+</div><h1 id="h_01HBJHEJQ54Y49S199JZ2MWMXH">Adding Countly SDK</h1><p>You can use both Android Studio and Eclipse to add Countly SDK to your project.</p><p><strong>Adding via Android Studio</strong></p><p>The SDK is published to Maven Central. If it is not in your project's repositories, add it as follows:</p><pre class="wysiwyg-code-block"><code class="language-auto text">buildscript {
     repositories {
-        jcenter()
+        mavenCentral()
     }
-}</code></pre><p>You can also add the Bintray Maven repository:</p><pre class="wysiwyg-code-block"><code class="language-auto text">buildscript {
-    repositories {
-        maven {
-            url  "http://dl.bintray.com/countly/maven"
-        }
-    }
-}</code></pre><p>Now, add Countly SDK dependency (<strong>use latest SDK version from gradle, not the one below</strong>).</p><pre class="wysiwyg-code-block"><code class="language-auto text">dependencies {
+}</code></pre><div class="callout callout--warning">
+<h3 class="callout__title">This version is not on Maven Central</h3>
+<p>Bintray and JCenter, where this SDK version was published, have shut down, and Maven Central has versions from 20.11.8 on. To use this version, build it from its <a href="https://github.com/Countly/countly-sdk-android/tree/19.02.3">source on GitHub</a>. For a new project, use the <a href="https://central.sonatype.com/artifact/ly.count.android/sdk">latest SDK</a>.</p>
+</div><p>Now, add Countly SDK dependency (<strong>use latest SDK version from gradle, not the one below</strong>).</p><pre class="wysiwyg-code-block"><code class="language-auto text">dependencies {
 		compile 'ly.count.android:sdk:19.02.3'
 }</code></pre><p><strong>Adding SDK via Eclipse</strong></p><p>Eclipse users can download JARs - <code>sdk.jar</code> or <code>sdk.jar &amp; sdk-messaging.jar</code> depending on whether you need Countly Push support or not <a href="https://github.com/Countly/countly-sdk-android/releases">from Github Releases</a> page.</p><p>Another option for Eclipse users is to use sources instead of jars. To do that, just create 2 or 3 packages and put sources from <a href="http://github.com/Countly/countly-sdk-android">Github repository</a> into corresponding packages.</p><div class="callout callout--info">
 <h3 class="callout__title" id="h_01HBJHEJQ555V2MFQZ303EDR6J">Generate personalized SDK code snippets</h3>
@@ -317,7 +314,7 @@ Countly.sharedInstance().setConsentFeatureGroup(groupName, true);
 // remove consent from "sessions" feature
 Countly.sharedInstance().setConsentFeatureGroup(groupName, false);</code></pre><h1 id="h_01HBJHEJQ6WX739ATKRGG0J5GF">Setting up push notifications</h1><div class="callout callout--danger">
 <h3 class="callout__title" id="h_01HBJHEJQ67ABCCMTXBQ8XMQFM">Read this important notice before integrating push notifications</h3>
-<p>In order to use push notifications for Android, you'll need to include a different version of SDK into your project. We have 3 library projects in Maven, Jcenter and Github: <code>sdk</code>, <code>sdk-messaging</code> &amp; <code>sdk-messaging-fcm</code> for no push integration needed, GCM integration &amp; FCM integration respectively. If you want messaging support, include second one (it also adds a dependency on "play-services-gcm") or third one (you'll need to add Firebase to your dependencies yourself).</p>
+<p>In order to use push notifications for Android, you'll need to include a different version of SDK into your project. We have 3 library projects on GitHub: <code>sdk</code>, <code>sdk-messaging</code> &amp; <code>sdk-messaging-fcm</code> for no push integration needed, GCM integration &amp; FCM integration respectively. If you want messaging support, include second one (it also adds a dependency on "play-services-gcm") or third one (you'll need to add Firebase to your dependencies yourself).</p>
 </div><p>Countly SDK versions prior to 18.04 supported only GCM notifications, while version 18.04 implements both: GCM (<code>sdk-messaging</code> dependency) and FCM integration (<code>sdk-messaging-fcm</code> dependency). We recommend switching to FCM as soon as possible. Migration is seamless since old GCM users will continue to receive your notifications even after you update SDK &amp; server key.</p><p>To upgrade SDK from GCM to FCM, you'll need to follow these steps:</p><ul>
 <li data-list-item-id="ef23fa35eb64762826c7c760a3a61d4ab">Migrate your GCM project to Firebase if not done yet.</li>
 <li data-list-item-id="eb2ed7cfa95a96cdb83b20a11d4f3b186">Remove old GCM server key from Countly dashboard (Applications -&gt; Management) and add FCM server key.</li>
@@ -526,13 +523,10 @@ Countly.sharedInstance().addAppCrawlerName("App crawler");
 Countly.sharedInstance().isDeviceAppCrawler();f</code></pre><h2 id="h_01HBJHEJQ76VAPJ3J95N11TEA4">Setting Custom HTTP header values</h2><p>In case you want to add custom header key/value pairs to each request sent to the countly server, you can make the following call:</p><pre class="wysiwyg-code-block"><code class="language-auto text">HashMap&lt;String, String&gt; customHeaderValues = new HashMap&lt;&gt;();
 customHeaderValues.put("foo", "bar");
 
-Countly.sharedInstance().addCustomNetworkRequestHeaders(customHeaderValues);</code></pre><p>The provided values will override any previously stored value pairs. In case you want to erase previously stored pairs, provide <code>null</code>.</p><h1 id="h_01HBJHEJQ7R6QXPV0M47BVVTCM">Native C++ Crash Reporting</h1><p>Countly uses <a href="https://github.com/google/breakpad">Google's Breakpad open source library</a> to be able to report crashes that occured in C++ components of your application if you have any. Breakpad provides: a) a tool for creating symbol files from your object files (<code>dump_syms</code>) b) ability to detect crashes and record crashes via compact minidump files (crash handler) c) a tool for generating human readable stack traces by using symbol files and and crash minidump files.</p><div class="img-container"><img src="https://count.ly/images/guide/7cbb985-breakpad.png"></div><p>Countly provides <a href="https://github.com/Countly/countly-sdk-android/tree/master/sdk-native"><code>sdk_native</code></a> Android library to add crash handler to your native code and create crash minidump files. SDK will check for those minidump files and send them automatically to your Countly server on application start. You can download <code>sdk_native</code> from default JCenter repository or Bintray Maven repository and include it in your project similar to how you included our SDK (please change <code>LATEST_VERSION</code> below by checking our maven <a href="https://bintray.com/countly/maven/sdk-native">page</a>, currently it is 19.02.3):</p><pre class="wysiwyg-code-block"><code class="language-auto text">// build gradle file 
+Countly.sharedInstance().addCustomNetworkRequestHeaders(customHeaderValues);</code></pre><p>The provided values will override any previously stored value pairs. In case you want to erase previously stored pairs, provide <code>null</code>.</p><h1 id="h_01HBJHEJQ7R6QXPV0M47BVVTCM">Native C++ Crash Reporting</h1><p>Countly uses <a href="https://github.com/google/breakpad">Google's Breakpad open source library</a> to be able to report crashes that occured in C++ components of your application if you have any. Breakpad provides: a) a tool for creating symbol files from your object files (<code>dump_syms</code>) b) ability to detect crashes and record crashes via compact minidump files (crash handler) c) a tool for generating human readable stack traces by using symbol files and and crash minidump files.</p><div class="img-container"><img src="https://count.ly/images/guide/7cbb985-breakpad.png"></div><p>Countly provides <a href="https://github.com/Countly/countly-sdk-android/tree/master/sdk-native"><code>sdk_native</code></a> Android library to add crash handler to your native code and create crash minidump files. SDK will check for those minidump files and send them automatically to your Countly server on application start. You can download <code>sdk_native</code> from Maven Central and include it in your project similar to how you included our SDK (please change <code>LATEST_VERSION</code> below by checking our maven <a href="https://central.sonatype.com/artifact/ly.count.android/sdk-native">page</a>, currently it is 19.02.3):</p><pre class="wysiwyg-code-block"><code class="language-auto text">// build gradle file 
 
 repositories {
-    maven {
-        url 'https://dl.bintray.com/countly/maven'
-    }
-    jcenter()
+    mavenCentral()
 }
 
 dependencies {
@@ -543,12 +537,9 @@ CountlyNative.initNative(getApplicationContext());</code></pre><p><code>getAppli
 
 buildscript {
     repositories {
-        maven {
-            url 'https://dl.bintray.com/countly/maven'
-        }
-        jcenter()
+        mavenCentral()
     }
-    // for LATEST_VERSION check https://bintray.com/countly/maven/sdk-plugin
+    // for LATEST_VERSION check https://central.sonatype.com/artifact/ly.count.android/sdk-plugin
     dependencies {
         classpath group: 'ly.count.android', 'name': 'sdk-plugin', 'version': 'LATEST_VERSION'
     }

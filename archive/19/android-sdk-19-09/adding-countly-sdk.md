@@ -3,7 +3,7 @@ title: "Android SDK (19.09) > Adding Countly SDK"
 id: 360038978452
 url: https://support.countly.com/hc/en-us/articles/360038978452-Android-SDK-19-09
 section: "SDK Archive"
-edited_at: 2026-05-19T13:44:54Z
+edited_at: 2026-12-01T10:10:34Z
 page: ../android-sdk-19-09.md
 ---
 
@@ -13,27 +13,20 @@ You can use both Android Studio and Eclipse to add Countly SDK to your project.
 
 **Adding via Android Studio**
 
-To download the SDK package you can use the default JCenter repository. If it's not included in your project, include it like this:
+The SDK is published to Maven Central. If it is not in your project's repositories, add it as follows:
 
 ```java
 buildscript {
     repositories {
-        jcenter()
+        mavenCentral()
     }
 }
 ```
 
-You can also add the Bintray Maven repository:
-
-```java
-buildscript {
-    repositories {
-        maven {
-            url  "http://dl.bintray.com/countly/maven"
-        }
-    }
-}
-```
+> [!WARNING]
+> **This version is not on Maven Central**
+>
+> Bintray and JCenter, where this SDK version was published, have shut down, and Maven Central has versions from 20.11.8 on. To use this version, build it from its [source on GitHub](https://github.com/Countly/countly-sdk-android/tree/19.09.3). For a new project, use the [latest SDK](https://central.sonatype.com/artifact/ly.count.android/sdk).
 
 Now, add Countly SDK dependency (**use latest SDK version currently available from gradle, not specifically the one shown in the below sample**).
 
@@ -45,7 +38,7 @@ dependencies {
 
 **Adding SDK via Eclipse**
 
-Eclipse users can download JARs - `sdk.jar` [from Bintray Release](https://bintray.com/beta/#/countly/maven/sdk?tab=overview) files.
+Eclipse users can build `sdk.jar` from the [source of this version on GitHub](https://github.com/Countly/countly-sdk-android/tree/19.09.3).
 
 Another option for Eclipse users is to use sources instead of jars. To do that, just create 2 packages and put sources from [Github repository](http://github.com/Countly/countly-sdk-android) into corresponding packages.
 

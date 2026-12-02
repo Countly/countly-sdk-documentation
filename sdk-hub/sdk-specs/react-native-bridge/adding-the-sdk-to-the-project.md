@@ -3,7 +3,7 @@ title: "React Native (Bridge) > Adding the SDK to the Project"
 id: 360037813231
 url: https://support.countly.com/hc/en-us/articles/360037813231-React-Native-Bridge
 section: "SDK Specs"
-edited_at: 2026-11-30T13:15:36Z
+edited_at: 2026-12-02T05:24:20Z
 page: ../react-native-bridge.md
 ---
 
@@ -25,4 +25,30 @@ npm install --save countly-sdk-react-native-bridge@latest
 cd ios
 pod install
 cd ..
+```
+
+The pod needs iOS 15.0 or newer. If the `platform :ios` line of your `ios/Podfile` sets a lower version, for example in apps created with React Native 0.75 or older, set it to 15.0 before you run `pod install`:
+
+```ruby
+platform :ios, '15.0'
+```
+
+### Android Repository
+
+On Android, this SDK uses the Countly Android SDK, which is published in the Countly Maven repository at `https://maven.countly.com`. The SDK adds this repository to the Android projects of your app. If your app declares its repositories in `settings.gradle`, add the repository there yourself, next to `google()` and `mavenCentral()`:
+
+```java
+maven {
+  url = 'https://maven.countly.com'
+  content { includeGroupByRegex 'ly\\.count\\..*' }
+}
+```
+
+In `settings.gradle.kts`, use this form:
+
+```java
+maven {
+  url = uri("https://maven.countly.com")
+  content { includeGroupByRegex("ly\\.count\\..*") }
+}
 ```

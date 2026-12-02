@@ -3,7 +3,7 @@ title: "React Native (Bridge) > Crash Reporting"
 id: 360037813231
 url: https://support.countly.com/hc/en-us/articles/360037813231-React-Native-Bridge
 section: "SDK Specs"
-edited_at: 2026-11-30T13:15:36Z
+edited_at: 2026-12-02T05:24:20Z
 page: ../react-native-bridge.md
 ---
 
@@ -27,11 +27,25 @@ countlyConfig.enableCrashReporting(); // Enable crash reports
 await Countly.initWithConfig(countlyConfig); // Initialize the countly SDK with config.
 ```
 
+The SDK records uncaught JavaScript errors. When such an error ends a release build of your app, the SDK records it once, as a fatal crash with its JavaScript stack. The crash title names the function and the bundle file that the error came from. After it records an error, the SDK calls the global JavaScript error handler that your app set before init.
+
+In iOS, crashes are also passed on to the crash reporting tools that your app started before the SDK. A SIGPIPE signal that your app neither ignores nor handles itself ends the app after the crash is reported, as it would without the SDK. If your app has to survive a broken pipe, ignore or handle SIGPIPE before `initWithConfig`.
+
 ### Automatic Crash Report Segmentation
 
 You may add a key/value segment to crash reports. For example, you could set which specific library or framework version you used in your app. You may then figure out if there is any correlation between the specific library or another segment and the crash reports.
 
-Use the following function for this purpose:
+Set the segmentation during initialization. The SDK adds it to every recorded crash, handled and unhandled:
+
+```javascript
+const countlyConfig = new CountlyConfig("https://your.server.ly", "YOUR_APP_KEY");
+countlyConfig.setCustomCrashSegmentation({"Key": "Value"});
+await Countly.initWithConfig(countlyConfig);
+```
+
+Values can be texts, numbers or booleans. Other values are skipped with a warning.
+
+You can also use `Countly.setCustomCrashSegments`. Call it before `initWithConfig`: the native SDKs read crash segments only at init, so the SDK refuses calls after init.
 
 ```javascript
 var segment = {"Key": "Value"};
@@ -48,7 +62,7 @@ You may also log these handled exceptions to monitor how and when they are happe
 Countly.logException(stack, nonfatal, customSegments);
 ```
 
-The method `logException`takes a string for the stack trace, a boolean flag indicating if the crash is considered fatal or not, and a segments dictionary to add additional data to your crash report.
+The method `logException` takes the exception, a `nonfatal` flag, and a segments dictionary to add additional data to your crash report. The exception can be a string, such as a stack trace, or an `Error` object, whose stack (or name and message) is reported. With `nonfatal` set to `false`, the exception is recorded as a fatal crash; any other value records it as non-fatal. Segment values that are `null` or `undefined` are skipped.
 
 Below are some examples that how to log handled/nonfatal and unhandled/fatal exceptions manually.
 
@@ -76,6 +90,16 @@ Countly.logException("STACK_TRACE_STRING", false);
 Countly.logException("STACK_TRACE_STRING", false, {"_facebook_version": "0.0.1"});
 ```
 
+**5. Manually report a caught Error object**
+
+```javascript
+try {
+  JSON.parse("{invalid json");
+} catch (error) {
+  Countly.logException(error, true, {"screen": "settings"});
+}
+```
+
 ### Crash Breadcrumbs
 
 Throughout your app, you can leave crash breadcrumbs which would describe previous steps that were taken in your app before the crash. After a crash happens, they will be sent together with the crash report.
@@ -83,7 +107,7 @@ Throughout your app, you can leave crash breadcrumbs which would describe previo
 Following the command adds crash breadcrumb:
 
 ```javascript
-Countly.addCrashLog(String record)
+Countly.addCrashLog("User tapped the checkout button");
 ```
 
 ### Native C++ Crash Reporting
@@ -100,11 +124,11 @@ dependencies {
 }
 ```
 
-Versions of `sdk-native` up to 26.1.6 are on [Maven Central](https://central.sonatype.com/artifact/ly.count.android/sdk-native/versions). Newer versions are published only to the Countly Maven repository, so add that repository to your Android project first, as the [Android SDK documentation](https://support.countly.com/hc/en-us/articles/360037754031#h_01HAVQDM5SZRDX323EDDTNNMEF) shows.
+Versions of `sdk-native` up to 26.1.6 are on [Maven Central](https://central.sonatype.com/artifact/ly.count.android/sdk-native/versions). Newer versions are published only to the Countly Maven repository. This SDK adds that repository to your Android build, except when your app declares its repositories in `settings.gradle` (see Android Repository above).
 
 Then call `CountlyNative.initNative(getApplicationContext())` method as early as possible in your react native android project to be able to catch setup time crashes, it should be preferably in the "onCreate" callback of the Application class.
 
-You may find `MainApplication.java` at this path:
+You may find `MainApplication.java` (`MainApplication.kt` in apps created with React Native 0.73 or newer) at this path:
 
 `YOUR_REACT_NATIVE_PROJECT_PATH/android/app/src/main/java/com/PROJECT_NAME`
 
@@ -115,6 +139,8 @@ import ly.count.android.sdknative.CountlyNative;
 // call this function in "onCreate" callback of Application class
 CountlyNative.initNative(getApplicationContext());
 ```
+
+In Kotlin, call `CountlyNative.initNative(applicationContext)`.
 
 `getApplicationContext()` is needed to determine a storage place for minidump files.
 
@@ -129,7 +155,7 @@ $ adb logcat -s Countly:V countly_breakpad_cpp:V
 
 D/countly_breakpad_cpp(123): breakpad initialize succeeded. dump files will be saved at /Countly/CrashDumps
 
-# when a crash occurs (you may trigger one by Countly.testCrash())
+# when a crash occurs (you may trigger one by CountlyNative.crash())
 
 D/countly_breakpad_cpp(123): DumpCallback started
 D/countly_breakpad_cpp(123): DumpCallback ==> succeeded path=/Countly/CrashDumps/30f6d9b8-b3b2-1553-2efe0ba2-36588990.dmp

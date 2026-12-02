@@ -239,7 +239,7 @@ await Countly.remoteConfig.clearValues();</pre></div><div class="automated-tab-i
         <p class="card-text">Adaptive Variables</p>
       </div>
     </a>
-  </div><div class="automated-tab-item-generated-0 automated-tab-item-generated-4 automated-tab-item-generated-7 automated-tab-item-generated-8 automated-tab-item-generated-10"><p>SDK will automatically enroll eligible users to A/B tests by default.</p></div><div class="automated-tab-item-generated-1 automated-tab-item-generated-2 automated-tab-item-generated-3 automated-tab-item-generated-5 automated-tab-item-generated-6 automated-tab-item-generated-9"><p>To turn on automatic test participation upon Remote Config downloads:</p></div><div class="automated-tab-item-generated-1"><pre class="language-java">config.enrollABOnRCDownload();</pre></div><div class="automated-tab-item-generated-2"><div class="tabs">
+  </div><div class="automated-tab-item-generated-0 automated-tab-item-generated-4 automated-tab-item-generated-8 automated-tab-item-generated-10"><p>SDK will automatically enroll eligible users to A/B tests by default.</p></div><div class="automated-tab-item-generated-1 automated-tab-item-generated-2 automated-tab-item-generated-3 automated-tab-item-generated-5 automated-tab-item-generated-6 automated-tab-item-generated-7 automated-tab-item-generated-9"><p>To turn on automatic test participation upon Remote Config downloads:</p></div><div class="automated-tab-item-generated-1"><pre class="language-java">config.enrollABOnRCDownload();</pre></div><div class="automated-tab-item-generated-2"><div class="tabs">
 <div class="tabs-menu">
 <span class="tabs-link is-active">Objective-C</span><span class="tabs-link">Swift</span>
 </div>
@@ -249,7 +249,8 @@ await Countly.remoteConfig.clearValues();</pre></div><div class="automated-tab-i
 config.remoteConfig.enrollABonDownload();
 
 // or enroll explicitly post-init
-await Countly.sharedInstance().remoteConfig.enrollIntoABTestsForKeys(['key1', 'key2']);</pre></div><div class="automated-tab-item-generated-9"><pre class="language-java">config.enrollABOnRCDownload();</pre></div><div class="automated-tab-item-generated-11">
+await Countly.sharedInstance().remoteConfig.enrollIntoABTestsForKeys(['key1', 'key2']);</pre></div><div class="automated-tab-item-generated-7"><pre class="language-javascript">// from version 26.8.0; earlier versions enroll by default
+countlyConfig.enrollABOnRCDownload();</pre></div><div class="automated-tab-item-generated-9"><pre class="language-java">config.enrollABOnRCDownload();</pre></div><div class="automated-tab-item-generated-11">
 <p>To automatically enroll users in A/B Tests when fetching Remote Config values, add the following line to your fetch request:</p>
 <pre class="language-bash">  --data 'oi=1' \ </pre>
 <p>The expected response format is the same as that of a standard fetch request.</p>
@@ -344,4 +345,14 @@ await Countly.sharedInstance().remoteConfig.enrollIntoABTestsForKeys(['key1', 'k
         </div>
       </a>
     </div>
-  </div>
+  </div><style>
+    /* Cards: keep the theme's look and the whole-card click target if the editor moves the link inside the card */
+    .card-grid > .card { flex: 1 1 calc(50% - 16px); max-width: calc(50% - 16px); box-sizing: border-box; position: relative; }
+    .card-grid.three-cols > .card { flex: 1 1 calc(33.333% - 16px); max-width: calc(33.333% - 16px); }
+    .card-icon a, .card-icon a:hover, .card-icon a:focus { color: inherit; text-decoration: none; }
+    .card-text a, .card-text a:hover, .card-text a:focus { color: var(--color-text-primary, #333); text-decoration: none; }
+    .card-text a::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; }
+    @media (max-width: 768px) {
+      .card-grid > .card { flex: 1 1 100%; max-width: 100%; }
+    }
+  </style>

@@ -3,7 +3,7 @@ title: "Web analytics (JavaScript) (25.4.X) > Other Features and Notes > Running
 id: 25401720887068
 url: https://support.countly.com/hc/en-us/articles/25401720887068-Web-analytics-JavaScript-25-4-X
 section: "Legacy SDK Docs"
-edited_at: 2026-11-03T19:15:28Z
+edited_at: 2026-12-01T10:14:29Z
 page: ../../web-analytics-javascript-25-4-x.md
 ---
 

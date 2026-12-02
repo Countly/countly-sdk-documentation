@@ -506,7 +506,7 @@ var anyAllowed = Countly.check_any_consent();</code></pre><h1 id="h_01M5A60DBXXH
   url: "https://your_server_url/",
   request_timeout: 60
 });</code></pre><h2 id="h_01HAXVDTRK5DCMFC9FKEDKD529">Attribution</h2><p>When using Countly attribution analytics, you can also report conversion to Countly server, for e.g., when visitor purchased something or registered.</p><p>Note: that conversion for each user may be reported only once, all other conversions will be ignored for this same user</p><pre class="wysiwyg-code-block"><code class="language-javascript">//or provide campaign id yourself
-Countly.report_conversion("MyCampaignID");</code></pre><h2 id="h_01HAXVDTRKE32GSAT0EJ4MF7G1">Make Direct Request</h2><p>If you are switching between users a lot, or changing some other data, which is hard to handle over multiple processes, etc. You can simply make a raw request with all possible SDK parameters described in <a href="https://api.count.ly/reference/i" target="_blank" rel="noopener noreferrer">API reference</a></p><pre class="wysiwyg-code-block"><code class="language-javascript">Countly.request({
+Countly.report_conversion("MyCampaignID");</code></pre><h2 id="h_01HAXVDTRKE32GSAT0EJ4MF7G1">Make Direct Request</h2><p>If you are switching between users a lot, or changing some other data, which is hard to handle over multiple processes, etc. You can simply make a raw request with all possible SDK parameters described in <a href="https://api.count.ly/api/core/bulk/ingestion" target="_blank" rel="noopener noreferrer">API reference</a></p><pre class="wysiwyg-code-block"><code class="language-javascript">Countly.request({
   app_key:"somekey", 
   device_id:"someid", 
   events:"[{'key':'val','count':1}]", 

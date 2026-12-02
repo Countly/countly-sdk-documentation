@@ -3,7 +3,7 @@ title: "Android SDK (19.02)"
 id: 360038842151
 url: https://support.countly.com/hc/en-us/articles/360038842151-Android-SDK-19-02
 section: "SDK Archive"
-edited_at: 2026-05-19T13:49:09Z
+edited_at: 2026-12-01T10:10:33Z
 ---
 
 # Android SDK (19.02)
@@ -21,27 +21,20 @@ You can use both Android Studio and Eclipse to add Countly SDK to your project.
 
 **Adding via Android Studio**
 
-To download the SDK package you can use the default JCenter repository. If it's not included in your project, include it like this:
+The SDK is published to Maven Central. If it is not in your project's repositories, add it as follows:
 
 ```text
 buildscript {
     repositories {
-        jcenter()
+        mavenCentral()
     }
 }
 ```
 
-You can also add the Bintray Maven repository:
-
-```text
-buildscript {
-    repositories {
-        maven {
-            url  "http://dl.bintray.com/countly/maven"
-        }
-    }
-}
-```
+> [!WARNING]
+> **This version is not on Maven Central**
+>
+> Bintray and JCenter, where this SDK version was published, have shut down, and Maven Central has versions from 20.11.8 on. To use this version, build it from its [source on GitHub](https://github.com/Countly/countly-sdk-android/tree/19.02.3). For a new project, use the [latest SDK](https://central.sonatype.com/artifact/ly.count.android/sdk).
 
 Now, add Countly SDK dependency (**use latest SDK version from gradle, not the one below**).
 
@@ -717,7 +710,7 @@ Countly.sharedInstance().setConsentFeatureGroup(groupName, false);
 > [!CAUTION]
 > **Read this important notice before integrating push notifications**
 >
-> In order to use push notifications for Android, you'll need to include a different version of SDK into your project. We have 3 library projects in Maven, Jcenter and Github: `sdk`, `sdk-messaging` & `sdk-messaging-fcm` for no push integration needed, GCM integration & FCM integration respectively. If you want messaging support, include second one (it also adds a dependency on "play-services-gcm") or third one (you'll need to add Firebase to your dependencies yourself).
+> In order to use push notifications for Android, you'll need to include a different version of SDK into your project. We have 3 library projects on GitHub: `sdk`, `sdk-messaging` & `sdk-messaging-fcm` for no push integration needed, GCM integration & FCM integration respectively. If you want messaging support, include second one (it also adds a dependency on "play-services-gcm") or third one (you'll need to add Firebase to your dependencies yourself).
 
 Countly SDK versions prior to 18.04 supported only GCM notifications, while version 18.04 implements both: GCM (`sdk-messaging` dependency) and FCM integration (`sdk-messaging-fcm` dependency). We recommend switching to FCM as soon as possible. Migration is seamless since old GCM users will continue to receive your notifications even after you update SDK & server key.
 
@@ -1224,16 +1217,13 @@ Countly uses [Google's Breakpad open source library](https://github.com/google/b
 
 ![](https://count.ly/images/guide/7cbb985-breakpad.png)
 
-Countly provides [`sdk_native`](https://github.com/Countly/countly-sdk-android/tree/master/sdk-native) Android library to add crash handler to your native code and create crash minidump files. SDK will check for those minidump files and send them automatically to your Countly server on application start. You can download `sdk_native` from default JCenter repository or Bintray Maven repository and include it in your project similar to how you included our SDK (please change `LATEST_VERSION` below by checking our maven [page](https://bintray.com/countly/maven/sdk-native), currently it is 19.02.3):
+Countly provides [`sdk_native`](https://github.com/Countly/countly-sdk-android/tree/master/sdk-native) Android library to add crash handler to your native code and create crash minidump files. SDK will check for those minidump files and send them automatically to your Countly server on application start. You can download `sdk_native` from Maven Central and include it in your project similar to how you included our SDK (please change `LATEST_VERSION` below by checking our maven [page](https://central.sonatype.com/artifact/ly.count.android/sdk-native), currently it is 19.02.3):
 
 ```text
 // build gradle file 
 
 repositories {
-    maven {
-        url 'https://dl.bintray.com/countly/maven'
-    }
-    jcenter()
+    mavenCentral()
 }
 
 dependencies {
@@ -1260,12 +1250,9 @@ apply plugin: ly.count.android.plugins.UploadSymbolsPlugin
 
 buildscript {
     repositories {
-        maven {
-            url 'https://dl.bintray.com/countly/maven'
-        }
-        jcenter()
+        mavenCentral()
     }
-    // for LATEST_VERSION check https://bintray.com/countly/maven/sdk-plugin
+    // for LATEST_VERSION check https://central.sonatype.com/artifact/ly.count.android/sdk-plugin
     dependencies {
         classpath group: 'ly.count.android', 'name': 'sdk-plugin', 'version': 'LATEST_VERSION'
     }

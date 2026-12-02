@@ -132,12 +132,13 @@ git checkout 26.8.1</code></pre></div>
 <div class="tab is-hidden"><pre class="wysiwyg-code-block"><code class="language-bash">yarn add countly-sdk-nodejs</code></pre></div>
 </div>
 </div><div class="automated-tab-item-generated-5">
-<p>For your Flutter applications running on Android, iOS and web you can use Countly Flutter SDK. It uses Web, Android and iOS Countly SDKs underneath so same minimum platform limitations apply.</p>
+<p>For your Flutter applications running on Android, iOS and web you can use Countly Flutter SDK. It uses Web, Android and iOS Countly SDKs underneath so same minimum platform limitations apply. It also requires Flutter 3.16 or newer and Dart 3.2 or newer.</p>
 <p>Add this to your project's <code>pubspec.yaml</code> file:</p>
 <pre class="wysiwyg-code-block"><code class="language-yaml">dependencies:
-  countly_flutter: ^26.1.0</code></pre>
+  countly_flutter: ^26.8.0</code></pre>
 <p>Next to download the SDK:</p>
 <pre class="wysiwyg-code-block"><code class="language-bash">flutter pub get</code></pre>
+<p>On Android, the SDK adds the Countly Maven repository (<code>https://maven.countly.com</code>), where the Countly Android SDK is published, to your build. If your app declares its repositories in <code>settings.gradle</code>, add the repository there yourself, as described in the <a href="https://support.countly.com/hc/en-us/articles/360037944212#h_01H930GAQ59MD94NK0NP68GNGT" target="_blank" rel="noopener noreferrer">Flutter SDK documentation</a>.</p>
 </div><div class="automated-tab-item-generated-6">
 <p>For pure Dart applications (CLI, server-side and other non-Flutter runtimes), use Countly Dart Core SDK.</p>
 <p>Add this to your project's <code>pubspec.yaml</code> file:</p>
@@ -146,10 +147,12 @@ git checkout 26.8.1</code></pre></div>
 <p>Next to download the SDK:</p>
 <pre class="wysiwyg-code-block"><code class="language-bash">dart pub get</code></pre>
 </div><div class="automated-tab-item-generated-7">
-<p>For your React Native applications running on Android and iOS you can use Countly React Native SDK. It uses Android and iOS Countly SDKs underneath so same minimum platform limitations apply. While it can possibly work with older versions, the currently supported react-native versions are 0.60.0</p>
+<p>For your React Native applications running on Android and iOS you can use Countly React Native SDK. It uses Android and iOS Countly SDKs underneath so same minimum platform limitations apply. It supports React Native 0.65 and newer, and its pod needs iOS 15.0 or newer.</p>
 <p>Add it to your project with npm:</p>
 <pre class="wysiwyg-code-block"><code class="language-bash">npm install --save countly-sdk-react-native-bridge@latest
 </code></pre>
+<p>For iOS, then run <code>pod install</code> in the <code>ios</code> folder of your project.</p>
+<p>On Android, the SDK adds the Countly Maven repository (<code>https://maven.countly.com</code>), where the Countly Android SDK is published, to your build. If your app declares its repositories in <code>settings.gradle</code>, add the repository there yourself, as described in the <a href="https://support.countly.com/hc/en-us/articles/360037813231#h_01HAVQNJQQY6AYCGY7TW5TR2GC" target="_blank" rel="noopener noreferrer">React Native SDK documentation</a>.</p>
 </div><div class="automated-tab-item-generated-8 hos-content">
 <p><span style="font-weight: 400;">To track your HarmonyOS NEXT applications you can use the Countly HarmonyOS SDK. The SDK requires a minimum HarmonyOS NEXT version of 5.0 (API Level 12), is written in ArkTS strict mode, and supports the Stage Model only.</span></p>
 <p><span style="font-weight: 400;">The SDK is distributed as a prebuilt </span><code><span style="font-weight: 400;">.har</span></code><span style="font-weight: 400;"> attached to each </span><a href="https://github.com/Countly/countly-sdk-hos/releases" target="_blank" rel="noopener noreferrer">GitHub Release</a><span style="font-weight: 400;">. Drop the file into your application module (for example </span><code><span style="font-weight: 400;">entry/libs/</span></code><span style="font-weight: 400;">) and reference it from your module-level </span><code><span style="font-weight: 400;">oh-package.json5</span></code><span style="font-weight: 400;">:</span></p>
@@ -179,6 +182,9 @@ git checkout 26.8.1</code></pre></div>
 </li>
 <li data-list-item-id="eca8ded94ed89e1927b308c91d9ce4679">Accept any license prompts.</li>
 </ol>
+<p>Or install it from the Package Manager Console:</p>
+<pre class="wysiwyg-code-block"><code class="language-bash">Install-Package Countly -Version 26.12.0</code></pre>
+<p>To display feedback widgets and content in desktop applications, also add the optional <code>Countly.UI.WebView2</code> package. For details, see the <a href="https://support.countly.com/hc/en-us/articles/360037754691#h_01KZZGGJWS52871J82XN17EX84" target="_blank" rel="noopener noreferrer">Windows SDK documentation</a>.</p>
 </div><div class="automated-tab-item-generated-10">
 <p>For your Unity projects you can use Countly Unity SDK. SDK requires the .NET profile to be at least ".NET 4.x" (".NET Framework " or ".NET Standard 2.1" are acceptable targets.)</p>
 <p>It is validated against the following platforms: Android, iOS, Windows, UWP, Linux, and Mac OSX. The SDK is also validated against the following LTS versions: 2020.X, 2021.X, 2022.X, and 2023.X.</p>

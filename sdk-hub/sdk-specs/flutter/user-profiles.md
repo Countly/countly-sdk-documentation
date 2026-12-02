@@ -3,7 +3,7 @@ title: "Flutter > User Profiles"
 id: 360037944212
 url: https://support.countly.com/hc/en-us/articles/360037944212-Flutter
 section: "SDK Specs"
-edited_at: 2026-11-30T13:15:43Z
+edited_at: 2026-12-02T01:37:51Z
 page: ../flutter.md
 ---
 
@@ -18,10 +18,6 @@ You would call `Countly.instance.userProfile.` to see the available functionalit
 If a property is set as an empty string, it will be deleted from the user on the server side.
 
 ### Setting User profile values during init
-
-> [!NOTE]
-> **Platform Info**
-> This feature is not supported in the Web platform.
 
 If possible set user properties during initialization. This way they would be sent shortly after the SDK initialization.
 
@@ -66,6 +62,8 @@ Map<String, Object> userProperties= {
 Countly.instance.userProfile.setUserProperties(userProperties);
 ```
 
+`setProperty` sets a predefined property, such as "email", when you give its key, and a custom property for any other key. Before the SDK sends user properties, it sends the events that were recorded until then.
+
 SDK caches set properties, bundles them and sends to the server when necessary with minimum amount of network requests. However if you want to manually decide when to create a request you must save it by calling `Countly.instance.userProfile.save()`. This would then create a request and send it to the server.
 
 If you changed your mind and want to clear the currently prepared values, call `Countly.instance.userProfile.clear()`before calling "save".
@@ -91,9 +89,17 @@ Countly.instance.userProfile.saveMin("saveMin", 50);
 Countly.instance.userProfile.setOnce("setOnce", 200);
 
 //insert value to array of unique values
-Countly.instance.userProfile.pushUnique("type", "morning");;
+Countly.instance.userProfile.pushUnique("type", "morning");
 //insert value to array which can have duplicates
 Countly.instance.userProfile.push("type", "morning");
 //remove value from array
 Countly.instance.userProfile.pull("type", "morning");
+```
+
+### Orientation Tracking
+
+In Android and iOS, the SDK records the orientation of the device and its changes by default. To stop this, use:
+
+```java
+config.setTrackOrientationChanges(false);
 ```

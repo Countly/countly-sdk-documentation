@@ -3,7 +3,7 @@ title: "Flutter > Application Performance Monitoring"
 id: 360037944212
 url: https://support.countly.com/hc/en-us/articles/360037944212-Flutter
 section: "SDK Specs"
-edited_at: 2026-11-30T13:15:43Z
+edited_at: 2026-12-02T01:37:51Z
 page: ../flutter.md
 ---
 
@@ -11,7 +11,7 @@ page: ../flutter.md
 
 > [!NOTE]
 > **Platform Info**
-> This feature is not supported in the Web platform.
+> The Web platform supports only custom traces and network traces.
 
 The SDK provides manual and automatic mechanisms for Application Performance Monitoring (APM). All of the automatic mechanisms are disabled by default and to start using them you would first need to enable them and give the required consent if it was required:
 

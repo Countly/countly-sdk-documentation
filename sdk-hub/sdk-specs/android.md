@@ -3,7 +3,7 @@ title: "Android"
 id: 360037754031
 url: https://support.countly.com/hc/en-us/articles/360037754031-Android
 section: "SDK Specs"
-edited_at: 2026-11-30T13:15:31Z
+edited_at: 2026-12-02T01:37:46Z
 ---
 
 # Android
@@ -754,7 +754,7 @@ You can also enter the content zone without code, with the Content Zone setting 
 
 ### Fine Tuning Content
 
-Content checks happens in every 30 seconds by default. It could be configurable while initializing the SDK (min. 15 seconds.)
+Content checks happen every 30 seconds by default. This can be configured while initializing the SDK. Values of 15 seconds or less are ignored.
 
 ```java
 countlyConfig.content.setZoneTimerInterval(60); //in seconds
@@ -2874,7 +2874,7 @@ These are the methods that lets you set values in your Countly config object:
 
 ### Setting Event Queue Threshold
 
-Events get grouped together and are sent either every minute or after the unsent event count reaches a threshold. By default it is 10. If you would like to change this, call:
+Events get grouped together and are sent either every minute or after the unsent event count reaches a threshold. By default it is 100. If you would like to change this, call:
 
 ```java
 config.setEventQueueSizeToSend(6);

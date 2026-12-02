@@ -3,7 +3,7 @@ title: "iOS, watchOS, tvOS & macOS > Other Features and Notes > CocoaPods"
 id: 360037753511
 url: https://support.countly.com/hc/en-us/articles/360037753511-iOS-watchOS-tvOS-macOS
 section: "SDK Specs"
-edited_at: 2026-11-30T13:15:28Z
+edited_at: 2026-12-02T01:37:49Z
 page: ../../ios-watchos-tvos-macos.md
 ---
 

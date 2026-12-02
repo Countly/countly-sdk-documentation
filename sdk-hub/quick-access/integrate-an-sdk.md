@@ -3,7 +3,7 @@ title: "Integrate an SDK"
 id: 21624628336028
 url: https://support.countly.com/hc/en-us/articles/21624628336028-Integrate-an-SDK
 section: "Quick Access"
-edited_at: 2026-11-30T13:35:28Z
+edited_at: 2026-12-02T01:06:05Z
 ---
 
 # Integrate an SDK
@@ -179,13 +179,13 @@ yarn add countly-sdk-nodejs
 
 **For Flutter:**
 
-For your Flutter applications running on Android, iOS and web you can use Countly Flutter SDK. It uses Web, Android and iOS Countly SDKs underneath so same minimum platform limitations apply.
+For your Flutter applications running on Android, iOS and web you can use Countly Flutter SDK. It uses Web, Android and iOS Countly SDKs underneath so same minimum platform limitations apply. It also requires Flutter 3.16 or newer and Dart 3.2 or newer.
 
 Add this to your project's `pubspec.yaml` file:
 
 ```yaml
 dependencies:
-  countly_flutter: ^26.1.0
+  countly_flutter: ^26.8.0
 ```
 
 Next to download the SDK:
@@ -193,6 +193,8 @@ Next to download the SDK:
 ```bash
 flutter pub get
 ```
+
+On Android, the SDK adds the Countly Maven repository (`https://maven.countly.com`), where the Countly Android SDK is published, to your build. If your app declares its repositories in `settings.gradle`, add the repository there yourself, as described in the [Flutter SDK documentation](https://support.countly.com/hc/en-us/articles/360037944212#h_01H930GAQ59MD94NK0NP68GNGT).
 
 **For Dart:**
 
@@ -213,13 +215,17 @@ dart pub get
 
 **For React Native:**
 
-For your React Native applications running on Android and iOS you can use Countly React Native SDK. It uses Android and iOS Countly SDKs underneath so same minimum platform limitations apply. While it can possibly work with older versions, the currently supported react-native versions are 0.60.0
+For your React Native applications running on Android and iOS you can use Countly React Native SDK. It uses Android and iOS Countly SDKs underneath so same minimum platform limitations apply. It supports React Native 0.65 and newer, and its pod needs iOS 15.0 or newer.
 
 Add it to your project with npm:
 
 ```bash
 npm install --save countly-sdk-react-native-bridge@latest
 ```
+
+For iOS, then run `pod install` in the `ios` folder of your project.
+
+On Android, the SDK adds the Countly Maven repository (`https://maven.countly.com`), where the Countly Android SDK is published, to your build. If your app declares its repositories in `settings.gradle`, add the repository there yourself, as described in the [React Native SDK documentation](https://support.countly.com/hc/en-us/articles/360037813231#h_01HAVQNJQQY6AYCGY7TW5TR2GC).
 
 **For HarmonyOS:**
 
@@ -263,6 +269,14 @@ To install the package, you can use either the NuGet Package Manager or the Pack
 1. In Solution Explorer, right-click **References** and choose **Manage NuGet Packages**.![image-NuGet-packages.png](https://support.countly.com/hc/article_attachments/21654551307420)
 2. Choose "nuget.org" as the **Package source**, select the **Browse** tab, search for **Countly**, select that package in the list, and select **Install**:![mceclip0.png](https://support.countly.com/hc/article_attachments/21654551308060)
 3. Accept any license prompts.
+
+Or install it from the Package Manager Console:
+
+```bash
+Install-Package Countly -Version 26.12.0
+```
+
+To display feedback widgets and content in desktop applications, also add the optional `Countly.UI.WebView2` package. For details, see the [Windows SDK documentation](https://support.countly.com/hc/en-us/articles/360037754691#h_01KZZGGJWS52871J82XN17EX84).
 
 **For Unity:**
 

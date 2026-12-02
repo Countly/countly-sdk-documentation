@@ -3,7 +3,7 @@ title: "React Native (Bridge) > User Profiles"
 id: 360037813231
 url: https://support.countly.com/hc/en-us/articles/360037813231-React-Native-Bridge
 section: "SDK Specs"
-edited_at: 2026-11-30T13:15:36Z
+edited_at: 2026-12-02T05:24:20Z
 page: ../react-native-bridge.md
 ---
 
@@ -20,6 +20,22 @@ While the device ID serves as the unique identifier for a userâ€”much like DNAâ€
 
 > [!WARNING]
 > If a property is set as an empty string, it will be deleted on the server side.
+
+#### During Initialization
+
+If possible, set user properties during initialization. The SDK then saves them and sends them right after init:
+
+```javascript
+const countlyConfig = new CountlyConfig("https://your.server.ly", "YOUR_APP_KEY");
+countlyConfig.setUserProperties({
+  "username": "USER_NAME",
+  "email": "USER_EMAIL",
+  "customProperty": "custom value",
+});
+await Countly.initWithConfig(countlyConfig);
+```
+
+The keys name, username, email, organization, phone, picture, picturePath, gender and byear set the predefined properties, and every other key sets a custom property. Values can be texts, numbers, booleans, or lists of those. Other values are skipped with a warning.
 
 #### Custom Values
 
@@ -83,8 +99,9 @@ Countly.userData.incrementBy("keyName", 10); //increment value in key by provide
 Countly.userData.multiply("keyName", 20); //multiply value in key by provided value
 Countly.userData.saveMax("keyName", 100); //save max value between current and provided
 Countly.userData.saveMin("keyName", 50); //save min value between current and provided
-Countly.userData.setOnce("setOnce", 200);//insert value to array of unique values
 Countly.userData.pushUniqueValue("type", "morning");//insert value to array of unique values
 Countly.userData.pushValue("type", "morning");//insert value to array which can have duplicates
 Countly.userData.pullValue("type", "morning");//remove value from array
 ```
+
+`setProperty` sets a predefined property, such as "email", when you give its key, and a custom property for any other key. `incrementBy`, `multiply`, `saveMax` and `saveMin` take whole numbers from -2147483648 to 2147483647. They refuse decimals and larger numbers with an error message.

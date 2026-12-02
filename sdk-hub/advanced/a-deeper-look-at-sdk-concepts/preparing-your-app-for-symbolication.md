@@ -3,7 +3,7 @@ title: "A Deeper Look at SDK Concepts > Preparing Your App for Symbolication"
 id: 9290669873305
 url: https://support.countly.com/hc/en-us/articles/9290669873305-A-Deeper-Look-at-SDK-Concepts
 section: "Advanced"
-edited_at: 2026-11-30T13:15:48Z
+edited_at: 2026-12-01T16:19:35Z
 page: ../a-deeper-look-at-sdk-concepts.md
 ---
 

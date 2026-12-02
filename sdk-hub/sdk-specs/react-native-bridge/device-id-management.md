@@ -3,7 +3,7 @@ title: "React Native (Bridge) > Device ID Management"
 id: 360037813231
 url: https://support.countly.com/hc/en-us/articles/360037813231-React-Native-Bridge
 section: "SDK Specs"
-edited_at: 2026-11-30T13:15:36Z
+edited_at: 2026-12-02T05:24:20Z
 page: ../react-native-bridge.md
 ---
 
@@ -60,9 +60,11 @@ To enable this when initializing the SDK, use the method below.
 // create Countly config object
 const countlyConfig = new CountlyConfig("https://your.server.ly", "YOUR_APP_KEY");
 //...
-countlyConfig.setDeviceID(Countly.TemporaryDeviceIDString); // Set temporary device ID
+countlyConfig.enableTemporaryDeviceIDMode(); // Start in temporary device ID mode
 await Countly.initWithConfig(countlyConfig); // Initialize the countly SDK with config.
 ```
+
+A device ID set with `setDeviceID` takes precedence, and the SDK then does not start in this mode. Setting `Countly.TemporaryDeviceIDString` as the device ID of the config also starts this mode.
 
 To enable a temporary device ID **after** initialization, use the method below.
 
@@ -72,10 +74,26 @@ Countly.deviceId.setID(Countly.TemporaryDeviceIDString);
 
 As long as the device ID value is `Countly.TemporaryDeviceIDString`, the SDK will be in temporary device ID mode and all requests will be on hold, but they will be persistently stored.
 
-When in temporary device ID mode, method calls for presenting feedback widgets and updating remote config will be ignored.
+When in temporary device ID mode, method calls for presenting feedback widgets will be ignored, and remote config updates complete with an error.
 
 Later, when the real device ID is set using `Countly.deviceId.setID("REAL_DEVICE_ID")` or `Countly.deviceId.changeID("REAL_DEVICE_ID", true)`, all requests which have been kept on hold until that point will start with the real device ID.
 
+### Clearing the Stored Device ID
+
+The SDK stores the device ID on the first run and keeps using it on every later start, so a device ID given in the config on a later start is ignored. During development, you can make the SDK clear the stored device ID when it starts, so that it uses the device ID given with `setDeviceID`:
+
+```javascript
+const countlyConfig = new CountlyConfig("https://your.server.ly", "YOUR_APP_KEY");
+countlyConfig.setDeviceID("new_device_id");
+countlyConfig.enableClearStoredDeviceID();
+await Countly.initWithConfig(countlyConfig);
+```
+
+Without a device ID in the config, Android generates a new device ID on every start, and iOS keeps its generated device ID.
+
+> [!WARNING]
+> The cleared device ID cannot be recovered, and every start with a new device ID counts as a new user. Use this option only during development and testing.
+
 ### Device ID Generation
 
-When the SDK is initialized the first time and no custom device ID is provided, a random UUID will be generated on both iOS and Android.
+When the SDK is initialized the first time and no custom device ID is provided, a random UUID will be generated on both iOS and Android. An empty device ID in the config is treated the same way.

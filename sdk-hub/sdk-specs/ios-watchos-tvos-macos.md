@@ -3,7 +3,7 @@ title: "iOS, watchOS, tvOS & macOS"
 id: 360037753511
 url: https://support.countly.com/hc/en-us/articles/360037753511-iOS-watchOS-tvOS-macOS
 section: "SDK Specs"
-edited_at: 2026-11-30T13:15:28Z
+edited_at: 2026-12-02T01:37:49Z
 ---
 
 # iOS, watchOS, tvOS & macOS
@@ -1094,7 +1094,7 @@ You can also enter the content zone without code, with the Content Zone setting 
 
 ### Fine Tuning Content
 
-Content checks happens in every 30 seconds by default. It could be configurable while initializing the SDK (min. 15 seconds.)
+Content checks happen every 30 seconds by default. This can be configured while initializing the SDK. Values of 15 seconds or less are ignored.
 
 **Objective-C**
 
@@ -4910,7 +4910,7 @@ When a user logs in on your app and you have a uniquely identifiable string for 
 
 ### Why are events not displayed on Countly Server dashboard?
 
-Events are queued but not sent to server until next `updateSessionPeriod` (60 seconds by default) or `eventSendThreshold` (10 by default) is reached. So, a little delay may be expecting in displaying events on Countly Server dashboard, while still seeing session data immediately.
+Events are queued but not sent to server until next `updateSessionPeriod` (60 seconds by default) or `eventSendThreshold` (100 by default) is reached. So, a little delay may be expecting in displaying events on Countly Server dashboard, while still seeing session data immediately.
 
 In addition to this, Countly iOS SDK sends previously stored requests, if any, followed by a `begin_session` request, when it starts. If your app records any events meanwhile, these events will be queued and sent to server when all previously queued requests are successfully completed.
 

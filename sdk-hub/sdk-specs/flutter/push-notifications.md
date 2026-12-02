@@ -3,7 +3,7 @@ title: "Flutter > Push Notifications"
 id: 360037944212
 url: https://support.countly.com/hc/en-us/articles/360037944212-Flutter
 section: "SDK Specs"
-edited_at: 2026-11-30T13:15:43Z
+edited_at: 2026-12-02T01:37:51Z
 page: ../flutter.md
 ---
 
@@ -11,7 +11,7 @@ page: ../flutter.md
 
 Countly gives you the ability to send Push Notifications to your users using your app with the Flutter SDK integration. For more information on how to best use this feature you can check [this](https://support.countly.com/hc/en-us/articles/26328315198620) article.
 
-To make this feature work you will need to make some configurations both in your app and at your Countly server. Both platforms (Android and iOS) would need different steps to integrate Push Notification feature into your application, as explained below.
+To make this feature work you will need to make some configurations both in your app and at your Countly server. Each platform (Android, iOS and Web) needs different steps to integrate the Push Notification feature into your application, as explained below.
 
 ### Integration
 
@@ -69,10 +69,10 @@ Then you would need to upload these credentials to your Countly server. You can 
 
 Finally, under the Capabilities section of Xcode, enable **Push Notifications** and the **Remote notifications Background Mode** for your target.
 
-For Swift projects you might need to make sure Bridging Header File is configured properly for each target as explained [here](https://support.countly.com/hc/en-us/articles/360037753511#h_01HAVHW0RT9DP8543XYWP278JC). For this purpose you can find `CountlyNotificationService.h/m` file under:
+For Swift projects you might need to make sure Bridging Header File is configured properly for each target as explained [here](https://support.countly.com/hc/en-us/articles/360037753511#h_01HAVHW0RT9DP8543XYWP278JC). For this purpose you can find the `CountlyNotificationService.h/m` files in your Flutter project under:
 
 ```bash
-Pods/Development Pods/Countly/{PROJECT_NAME}/ios/.symlinks/plugins/countly_flutter/ios/Classes/CountlyiOS/CountlyNotificationService.h/m
+ios/.symlinks/plugins/countly_flutter/ios/countly_flutter/Sources/countly_flutter/countly-sdk-ios/CountlyNotificationService.h/m
 ```
 
 Some tips to find the files from deep hierarchy:
@@ -84,9 +84,38 @@ You can drag and drop the file from Pod to Compile Sources.
 
 ![Flutter_iOS_Notifications.png](https://support.countly.com/hc/article_attachments/20143718370329)
 
+#### Web Setup
+
+> [!NOTE]
+> Web push needs a Countly server with web push support (Countly 26.10 or later, set up in the new dashboard), and your web app must be served over HTTPS (or from `localhost` while testing).
+
+Web push works through a service worker, a script that the browser runs in the background to receive notifications and handle clicks on them.
+
+Step 1: Generate a VAPID key pair for your application in the push settings of your Countly dashboard, as described [here](https://support.countly.com/hc/en-us/articles/360037441932#h_01M4ZQ05CEJ26NTK6TC80Q8MXH), and copy the public key.
+
+Step 2: Copy [countly_sw.js](https://github.com/Countly/countly-sdk-flutter-bridge/blob/master/example/web/countly_sw.js) from the example app of this SDK into the `web` folder of your app. It loads the Countly service worker of the Web SDK version that this SDK uses, so update the file when you upgrade the SDK.
+
+Step 3: Give the public key to the SDK during initialization. If consent is required, also give the `push` consent.
+
+```java
+CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
+config.push.setVapidPublicKey("YOUR_VAPID_PUBLIC_KEY");
+```
+
+Step 4: Call `Countly.askForNotificationPermission()` from a user action, for example in the handler of a button tap. Browsers show the permission prompt only in response to a user action. The SDK subscribes the visitors who already allowed notifications again on their later visits.
+
+You can change the web push setup with these options of `config.push`:
+
+- `setServiceWorkerPath(String path)` - where the service worker is served from, relative to the site root (default `/countly_sw.js`).
+- `setServiceWorkerScope(String scope)` - the scope that the service worker is registered under (default `/countly-push/`, so that it does not replace the `flutter_service_worker.js` of your app).
+- `disableAutomaticRegistration()` - subscribe only when `askForNotificationPermission` is called, also for the visitors who already allowed notifications.
+- `setSubscribeTimeout(int timeout)` - how long the SDK waits for the browser to create a push subscription, in milliseconds (default 30000).
+
+If you serve the Web SDK script yourself with `setWebSDKUrl`, change the address in `countly_sw.js` to your copy of `countly_sw.js` of the same Web SDK version. For the browsers that support web push and their limits, see [Browser Support and Limitations](https://support.countly.com/hc/en-us/articles/360037441932#h_01M4ZQ05CG92TYHH9DAFP0DRR9).
+
 ### Enabling Push
 
-First, when setting up push for the Flutter SDK, you would first select the push token mode. This would allow you to choose either test or production modes, push token mode should be set before init.
+First, when setting up push for Android and iOS, you would select the push token mode. This would allow you to choose either test or production modes, push token mode should be set before init.
 
 ```java
 // Set messaging mode for push notifications
@@ -100,11 +129,33 @@ When you are finally ready to initialise Countly push, you would call this:
 Countly.askForNotificationPermission();
 ```
 
-Also it is important to note that push notification is enabled for iOS by default, so to disable you need to call `disablePushNotifications` method:
+In Android 13 and newer, this call also asks the user for the notification permission. The SDK declares the `POST_NOTIFICATIONS` permission for you. On the web, call it from a user action, as described in Web Setup.
+
+Push notifications are enabled for iOS by default. To disable them, call the `disablePushNotifications` method. In iOS, call it before init. On the web, call it after init: it removes the push subscription of the browser, and the SDK remembers this across page loads, so only another `askForNotificationPermission` call subscribes again.
 
 ```java
-// Disable push notifications feature for iOS, by default it is enabled.
+// Disable push notifications (iOS: before init, Web: after init)
 Countly.disablePushNotifications();
+```
+
+In iOS, the SDK sends the push token only for the users who allowed notifications. To send it for all users, for example to send silent notifications, use the config option below. The users who did not allow notifications cannot see alerts, sounds or badges, but the server counts them as reachable, which changes your push statistics:
+
+```java
+config.sendPushTokenAlways();
+```
+
+In iOS, the SDK shows the Countly push notifications that arrive while the app is in the foreground. To stop this, use:
+
+```java
+config.doNotShowAlertForNotifications();
+```
+
+In Android, the SDK shows notifications with the small icon that you set in the `com.google.firebase.messaging.default_notification_icon` meta-data of your `AndroidManifest.xml`. It also shows the large icon of a push message. A message with the same collapse key as a shown notification replaces that notification. A large icon given only by a resource name is invisible to resource shrinking, so keep it with a `tools:keep` entry for release builds, for example in `android/app/src/main/res/raw/keep.xml`:
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/notify_icon" />
 ```
 
 ### Removing Push and Its Dependencies
@@ -113,7 +164,7 @@ Countly Flutter SDK comes with push notification capabilities embedded. For the 
 
 ### Handling Push Callbacks
 
-To register a Push Notification callback after initializing the SDK, use the method below.
+To register a Push Notification callback after initializing the SDK, use the method below. It gets each notification once, as a JSON string. In iOS, it also gets the notifications that the user clicks. On the web, it gets the notification events of the browser.
 
 ```java
 Countly.onNotification((String notification) {
@@ -121,39 +172,52 @@ Countly.onNotification((String notification) {
 });
 ```
 
-In order to listen to notification receive and click events, Place below code in `AppDelegate.swift`
-
-Add header files
+To react when the user clicks a notification, in the same way on every platform, use `onNotificationOpened`. It gets the clicked notification as the same JSON string, and the index of the clicked action: 0 for the notification itself, 1 and up for its buttons. A click made before you set the callback, for example the click that opened the app, is delivered once you set it.
 
 ```java
+Countly.onNotificationOpened((String notification, int actionIndex) {
+  print('Action $actionIndex of $notification');
+});
+```
+
+In Android, the callback gets the clicks that open the app. The clicks made while the app runs need a `singleTop` launcher Activity, which Flutter creates by default.
+
+In iOS, place the code below in `AppDelegate.swift` to listen to notification receive and click events.
+
+Import the plugin:
+
+```swift
 import countly_flutter
 ```
 
-Add these methods:
+Start observing notifications in `application(_:didFinishLaunchingWithOptions:)`, before it returns:
 
-```java
-// Required for the notification event. You must call the completion handler after handling the remote notification.
-func application(application: UIApplication,  didReceiveRemoteNotification userInfo: [NSObject : AnyObject],  fetchCompletionHandler completionHandler: (UIBackgroundFetchResult) -> Void) {
-  CountlyFlutterPlugin.onNotification(userInfo);
-  completionHandler(.newData);
-}
+```swift
+// For push notification received and action callbacks
+CountlyFlutterPlugin.startObservingNotifications()
+```
 
-@available(iOS 10.0, \*)
-override func userNotificationCenter(_center: UNUserNotificationCenter, willPresent notification: UNNotification, withCompletionHandler completionHandler: @escaping (_ options: UNNotificationPresentationOptions) -> Void) {
+Add these methods, so that the plugin also gets the notifications when your app delegate handles them:
 
-  //Called when a notification is delivered to a foreground app.
-
+```swift
+override func userNotificationCenter(
+  _ center: UNUserNotificationCenter,
+  willPresent notification: UNNotification,
+  withCompletionHandler completionHandler: @escaping (_ options: UNNotificationPresentationOptions) -> Void
+) {
+  // Called when a notification is delivered to a foreground app.
   let userInfo: NSDictionary = notification.request.content.userInfo as NSDictionary
-  CountlyFlutterPlugin.onNotification(userInfo as? [AnyHashable : Any])
+  CountlyFlutterPlugin.onNotification(userInfo as? [AnyHashable: Any])
 }
 
-@available(iOS 10.0, \*)
-override func userNotificationCenter(\_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping () -> Void) {
-
-  // Called to let your app know which action was selected by the user for a given notification.
-  let userInfo: NSDictionary = response.notification.request.content.userInfo as NSDictionary
-  // print("\(userInfo)")
-  CountlyFlutterPlugin.onNotification(userInfo as? [AnyHashable : Any])
+override func userNotificationCenter(
+  _ center: UNUserNotificationCenter,
+  didReceive response: UNNotificationResponse,
+  withCompletionHandler completionHandler: @escaping () -> Void
+) {
+  // Called when the user clicks a notification or one of its buttons.
+  CountlyFlutterPlugin.onNotificationResponse(response)
+  completionHandler()
 }
 ```
 
@@ -179,27 +243,27 @@ Here is the example of how data will receive in push callbacks:![Screenshot_2022
 
 Data Received for iOS platform:
 
-```java
+```json
 {
-  Key = value;
-  aps = {
-    alert = {
-      body = Message;
-      subtitle = subtitle;
-      title = title;
-    };
-    badge = 1;
-    "mutable-content" = 1;
-    sound = custom;
-  };
-  c = {
-    a = "https://count.ly/images/logos/countly-logo-mark.png";
-    e = {
-      cc = TR;
-      dt = mobile;
-    };
-    i = 62b5b945cabedb0870e9f217;
-    l = "https://www.google.com/";
-  };
+  "Key": "value",
+  "aps": {
+    "alert": {
+      "body": "Message",
+      "subtitle": "subtitle",
+      "title": "title"
+    },
+    "badge": 1,
+    "mutable-content": 1,
+    "sound": "custom"
+  },
+  "c": {
+    "a": "https://count.ly/images/logos/countly-logo-mark.png",
+    "e": {
+      "cc": "TR",
+      "dt": "mobile"
+    },
+    "i": "62b5b945cabedb0870e9f217",
+    "l": "https://www.google.com/"
+  }
 }
 ```

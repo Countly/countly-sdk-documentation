@@ -3,7 +3,7 @@ title: "Flutter > Events"
 id: 360037944212
 url: https://support.countly.com/hc/en-us/articles/360037944212-Flutter
 section: "SDK Specs"
-edited_at: 2026-11-30T13:15:43Z
+edited_at: 2026-12-02T01:37:51Z
 page: ../flutter.md
 ---
 
@@ -20,6 +20,8 @@ Countly.instance.events
 ```
 
 When providing segmentation for events, the following primitive data types are supported: "String," "int," "double," and "bool." Additionally, Lists composed of these primitive types are also supported. Please note that no other data types will be recorded.
+
+Record events after you call `initWithConfig`. The SDK ignores the events recorded before that call, and it logs an error for them. The events recorded while an init that you did not await still runs are kept.
 
 ### Recording Events
 
@@ -139,7 +141,7 @@ You may cancel the started timed event in case it is not relevant anymore:
 
 ```java
 //start some event
-Countly.instace.events.startEvent(eventName);
+Countly.instance.events.startEvent(eventName);
 
 //wait some time
 

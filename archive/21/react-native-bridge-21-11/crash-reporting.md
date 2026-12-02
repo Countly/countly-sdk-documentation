@@ -3,7 +3,7 @@ title: "React Native (Bridge) (21.11) > Crash reporting"
 id: 6116239554841
 url: https://support.countly.com/hc/en-us/articles/6116239554841-React-Native-Bridge-21-11
 section: "SDK Archive"
-edited_at: 2026-05-19T15:59:40Z
+edited_at: 2026-12-01T10:10:37Z
 page: ../react-native-bridge-21-11.md
 ---
 
@@ -90,7 +90,7 @@ If you have C++ libraries in your React Native Android app, the React Native Bri
 
 As this feature is optional, you will need to do some changes in your react native android project files in order to make it available.
 
-Go to `YOUR_REACT_NATIVE_PROJECT_PATH/android/app/build.gradle`and add the package dependency (please change the `LATEST_VERSION` below by checking our Maven [page](https://bintray.com/countly/maven/sdk-native), currently 20.11.6):
+Go to `YOUR_REACT_NATIVE_PROJECT_PATH/android/app/build.gradle`and add the package dependency (please change the `LATEST_VERSION` below by checking our Maven [page](https://central.sonatype.com/artifact/ly.count.android/sdk-native), currently 20.11.6):
 
 ```bash
 dependencies {

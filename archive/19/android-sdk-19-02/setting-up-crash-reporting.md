@@ -3,7 +3,7 @@ title: "Android SDK (19.02) > Setting up crash reporting"
 id: 360038842151
 url: https://support.countly.com/hc/en-us/articles/360038842151-Android-SDK-19-02
 section: "SDK Archive"
-edited_at: 2026-05-19T13:49:09Z
+edited_at: 2026-12-01T10:10:33Z
 page: ../android-sdk-19-02.md
 ---
 

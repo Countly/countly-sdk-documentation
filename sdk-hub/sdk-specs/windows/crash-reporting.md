@@ -3,7 +3,7 @@ title: "Windows > Crash Reporting"
 id: 360037754691
 url: https://support.countly.com/hc/en-us/articles/360037754691-Windows
 section: "SDK Specs"
-edited_at: 2026-11-30T13:15:34Z
+edited_at: 2026-12-01T10:09:44Z
 page: ../windows.md
 ---
 
@@ -44,10 +44,10 @@ Parameters it takes are:
 
 If `unhandled` is set to `true` the crash report will be saved and sent at the next app start.
 
-If you have handled an exception and it turns out to be fatal to your app, you may use the following shorthand method:
+If you have handled an exception and it turns out to be fatal to your app, record it with `unhandled` set to `true`:
 
 ```csharp
-Countly.RecordUnhandledException(ex.Message, ex.StackTrace);
+Countly.RecordException(ex.Message, ex.StackTrace, null, true);
 ```
 
 ### Crash Breadcrumbs

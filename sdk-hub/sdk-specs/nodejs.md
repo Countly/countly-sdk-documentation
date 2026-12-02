@@ -3,7 +3,7 @@ title: "NodeJS"
 id: 360037442892
 url: https://support.countly.com/hc/en-us/articles/360037442892-NodeJS
 section: "SDK Specs"
-edited_at: 2026-11-30T13:08:58Z
+edited_at: 2026-12-01T10:14:28Z
 ---
 
 # NodeJS
@@ -872,7 +872,7 @@ Countly.report_conversion("MyCampaignID");
 
 ### Make Direct Request
 
-If you are switching between users a lot, or changing some other data, which is hard to handle over multiple processes, etc. You can simply make a raw request with all possible SDK parameters described in [API reference](https://api.count.ly/reference/i)
+If you are switching between users a lot, or changing some other data, which is hard to handle over multiple processes, etc. You can simply make a raw request with all possible SDK parameters described in [API reference](https://api.count.ly/api/core/bulk/ingestion)
 
 ```javascript
 Countly.request({

@@ -3,7 +3,7 @@ title: "Remote Config and A/B Testing"
 id: 21729667311388
 url: https://support.countly.com/hc/en-us/articles/21729667311388-Remote-Config-and-A-B-Testing
 section: "Quick Access"
-edited_at: 2026-11-11T09:31:49Z
+edited_at: 2026-12-02T01:06:07Z
 ---
 
 # Remote Config and A/B Testing
@@ -322,11 +322,11 @@ To understand how you can leverage A/B Testing in your dashboard, check the guid
 - [A/B Testing](https://support.countly.com/hc/en-us/articles/4416496362393)
 - [Adaptive Variables](https://support.countly.com/hc/en-us/articles/30510236105756)
 
-**For Web, Node, React Native, Unity, C++:**
+**For Web, Node, Unity, C++:**
 
 SDK will automatically enroll eligible users to A/B tests by default.
 
-**For Android, iOS, Swift, Flutter, HarmonyOS, Java:**
+**For Android, iOS, Swift, Flutter, HarmonyOS, React Native, Java:**
 
 To turn on automatic test participation upon Remote Config downloads:
 
@@ -370,6 +370,13 @@ config.remoteConfig.enrollABonDownload();
 
 // or enroll explicitly post-init
 await Countly.sharedInstance().remoteConfig.enrollIntoABTestsForKeys(['key1', 'key2']);
+```
+
+**For React Native:**
+
+```javascript
+// from version 26.8.0; earlier versions enroll by default
+countlyConfig.enrollABOnRCDownload();
 ```
 
 **For Java:**

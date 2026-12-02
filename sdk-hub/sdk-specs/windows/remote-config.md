@@ -3,7 +3,7 @@ title: "Windows > Remote Config"
 id: 360037754691
 url: https://support.countly.com/hc/en-us/articles/360037754691-Windows
 section: "SDK Specs"
-edited_at: 2026-11-30T13:15:34Z
+edited_at: 2026-12-01T10:09:44Z
 page: ../windows.md
 ---
 
@@ -46,7 +46,7 @@ Countly.Instance.Init(cc);
 
 ### Accessing Values
 
-Downloaded values are held in memory, and they are replaced when a new download completes. Every entry is returned as an `RCData` object, which contains the value itself and a flag showing whether the value was calculated for the current user:
+Downloaded values are held in memory. A download of all keys replaces the stored values, while a download with keys to include or omit replaces only the values the server returns, and the other stored values stay. Every entry is returned as an `RCData` object, which contains the value itself and a flag showing whether the value was calculated for the current user:
 
 ```csharp
 //access a single value

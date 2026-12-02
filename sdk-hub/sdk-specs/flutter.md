@@ -3,14 +3,16 @@ title: "Flutter"
 id: 360037944212
 url: https://support.countly.com/hc/en-us/articles/360037944212-Flutter
 section: "SDK Specs"
-edited_at: 2026-11-30T13:15:43Z
+edited_at: 2026-12-02T01:37:51Z
 ---
 
 # Flutter
 
-This documentation is for the Countly Flutter SDK version 26.1.X. The SDK source code repository can be found [here.](https://github.com/Countly/countly-sdk-flutter-bridge)
+This documentation is for the Countly Flutter SDK version 26.8.X. The SDK source code repository can be found [here.](https://github.com/Countly/countly-sdk-flutter-bridge)
 
-For iOS builds, this SDK requires a minimum Deployment Target iOS 10.0 (watchOS 4.0, tvOS 10.0, macOS 10.14), and it requires Xcode 13.0+.
+This SDK requires Flutter 3.16 or newer and Dart 3.2 or newer.
+
+For iOS builds, this SDK requires a minimum Deployment Target of iOS 15.0. If your app builds its plugins with Swift Package Manager, it also requires Xcode 15.0 or newer, because the package manifest of the plugin declares `swift-tools-version:5.9`.
 
 For Android builds, this SDK requires a minimum Android version of 5.0 (API Level 21).
 
@@ -28,13 +30,37 @@ Add this to your project's `pubspec.yaml` file:
 
 ```yaml
 dependencies:
-  countly_flutter: ^26.1.0
+  countly_flutter: ^26.8.0
 ```
 
 After you can install packages from the command line with Flutter:
 
 ```bash
 flutter pub get
+```
+
+### Android Repository
+
+On Android, this SDK uses the Countly Android SDK, which is published in the Countly Maven repository at `https://maven.countly.com`. The SDK adds this repository to your Android build. Add it yourself, next to `google()` and `mavenCentral()`, when:
+
+- your app declares its repositories in `settings.gradle`,
+- your app uses the Flutter module as AAR files (`flutter build aar`),
+- your build downloads its dependencies through a mirror of Maven Central (add the repository to the mirror).
+
+```java
+maven {
+  url = 'https://maven.countly.com'
+  content { includeGroupByRegex 'ly\\.count\\..*' }
+}
+```
+
+In `settings.gradle.kts`, use this form:
+
+```java
+maven {
+  url = uri("https://maven.countly.com")
+  content { includeGroupByRegex("ly\\.count\\..*") }
+}
 ```
 
 ## SDK Integration
@@ -68,7 +94,20 @@ SDK data storage locations are platform-specific:
 
 - For **iOS**, the SDK data is stored in the Application Support Directory in a file named "Countly.dat"
 - For **Android**, the SDK data is stored in SharedPreferences. A SharedPreferences object points to a file containing key-value pairs and provides simple reading and writing methods.
-- For **Web**, the SDK data is stored in Local Storage. It can be modified to use memory only or cookies.
+- For **Web**, the SDK data is stored in the Local Storage of the browser. The events and requests that the page has not sent yet are kept in the Session Storage of the tab while the page can send them.
+
+### Web Builds
+
+On the web, the SDK loads the Countly Web SDK script when you call `initWithConfig`. By default, it loads the Web SDK version that this SDK release uses from the jsDelivr CDN (`https://cdn.jsdelivr.net/npm/countly-sdk-web@26.8.0/lib/countly.min.js`). If the script does not load within 10 seconds, init fails and the Countly calls do nothing on that page. A later `initWithConfig` call can try again.
+
+To serve the script yourself, for example because content blockers block the CDN address, give its full address during initialization. Serve the `countly.min.js` file of the same Web SDK version:
+
+```java
+CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
+config.setWebSDKUrl("https://yourdomain.com/countly.min.js");
+```
+
+The SDK supports WebAssembly builds (`flutter build web --wasm`). It reports the app version from the `version.json` file of your web build.
 
 ## SDK Logging
 
@@ -82,6 +121,27 @@ config.setLoggingEnabled(true);
 ```
 
 For more information on where to find the SDK logs you can check the documentation [here](https://support.countly.com/hc/en-us/articles/21273428876700#h_01HABSX9KXC5S8Q1NQWDZ33HXC).
+
+In Android, to keep the console logs of the SDK off in release builds, even when logging is enabled, use:
+
+```java
+config.disableSDKLoggingInProduction();
+```
+
+This affects only the console output. A log listener keeps receiving the messages.
+
+### Log Listener
+
+To receive the log messages of the SDK in your app, for example to forward them to your own logging, set a log listener during initialization. The listener gets every log message and its level, also when logging is disabled. On the web, it gets only the messages of the Flutter layer, not the messages of the Web SDK.
+
+```java
+CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
+config.setLogListener((String message, LogLevel level) {
+  // forward the message to your own logging
+});
+```
+
+The SDK calls the listener inside its own calls. Return quickly from the listener, and do not call the SDK from it.
 
 ## Crash Reporting
 
@@ -98,7 +158,15 @@ CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
 config.enableCrashReporting()
 ```
 
-By doing that it will automatically catch all errors that are thrown from within the Flutter framework.
+By doing that it will automatically catch all errors that are thrown from within the Flutter framework. The SDK records the errors that reach `FlutterError.onError` and `PlatformDispatcher.instance.onError`. The handlers that your app set before init keep working: the SDK calls them after it records the error. If your app sets one of these handlers after init, your handler replaces the handler of the SDK. Then report the errors from your handler with `Countly.recordDartError(error, stackTrace)`.
+
+In iOS, the SDK also passes crashes on to the crash handlers that were installed before it, and crash tools installed after it keep working. With crash reporting enabled, a SIGPIPE signal that your app neither ignores nor handles ends the app after the SDK reports it. If your app must survive a broken pipe, ignore or handle SIGPIPE before init.
+
+In Android, you can add the stack traces of all Java threads to the recorded crashes, the errors reported from Dart included:
+
+```java
+config.enableRecordAllThreadsWithCrash();
+```
 
 ### Automatic Crash Report Segmentation
 
@@ -124,13 +192,13 @@ Countly.logException(String exception, bool nonfatal, [Map<String, Object> segme
 The issue is recorded with a provided Exception object. If no stacktrace is set,`StackTrace.current` will be used.
 
 ```java
-Countly.logExceptionEx(Exception exception, bool nonfatal, {StackTrace stacktrace, Map<String, Object> segmentation})
+Countly.logExceptionEx(Exception exception, bool nonfatal, {StackTrace? stacktrace, Map<String, Object>? segmentation})
 ```
 
 The exception/error is recorded through a string message. If no stack trace is provided, `StackTrace.current` will be used.
 
 ```java
-Countly.logExceptionManual(String message, bool nonfatal, {StackTrace stacktrace, Map<String, Object> segmentation})
+Countly.logExceptionManual(String message, bool nonfatal, {StackTrace? stacktrace, Map<String, Object>? segmentation})
 ```
 
 Below are some examples that how to log handled/nonfatal and unhandled/fatal exceptions manually.
@@ -173,10 +241,10 @@ Countly.logExceptionManual("MESSAGE_STRING", nonfatal, segmentation: {"_facebook
 ```java
 bool nonfatal = true; // Set it false in case of fatal exception
 // With Exception object
-Countly.logExceptionEx(EXCEPTION_OBJECT, nonfatal, STACK_TRACE_OBJECT, {"_facebook_version": "0.0.1"});
+Countly.logExceptionEx(EXCEPTION_OBJECT, nonfatal, stacktrace: STACK_TRACE_OBJECT, segmentation: {"_facebook_version": "0.0.1"});
 
 // With String message
-Countly.logExceptionManual("MESSAGE_STRING", nonfatal, STACK_TRACE_OBJECT, {"_facebook_version": "0.0.1"});
+Countly.logExceptionManual("MESSAGE_STRING", nonfatal, stacktrace: STACK_TRACE_OBJECT, segmentation: {"_facebook_version": "0.0.1"});
 ```
 
 ### Crash Breadcrumbs
@@ -202,6 +270,8 @@ Countly.instance.events
 ```
 
 When providing segmentation for events, the following primitive data types are supported: "String," "int," "double," and "bool." Additionally, Lists composed of these primitive types are also supported. Please note that no other data types will be recorded.
+
+Record events after you call `initWithConfig`. The SDK ignores the events recorded before that call, and it logs an error for them. The events recorded while an init that you did not await still runs are kept.
 
 ### Recording Events
 
@@ -321,7 +391,7 @@ You may cancel the started timed event in case it is not relevant anymore:
 
 ```java
 //start some event
-Countly.instace.events.startEvent(eventName);
+Countly.instance.events.startEvent(eventName);
 
 //wait some time
 
@@ -336,7 +406,7 @@ Countly.instance.events.cancelEvent(eventName);
 Automatic sessions tracks user activity with respect to the app visibility. Basically it handles making certain requests to the server to inform it about the user session. Automatic sessions are enabled by default and SDK handles the necessary calls (by sending start session, update session and end session requests) to track a session automatically. This is how it works:
 
 - **Start/Begin session Request:** It is sent to the server when the app comes back to the foreground from the background, and it includes basic metrics.
-- **Update Session Request:** It automatically sends a periodical (60 sec by default) update session request while the app is in the foreground.
+- **Update Session Request:** It automatically sends a periodical (60 sec by default) update session request while the app is in the foreground. You can change this interval, in seconds, with `setUpdateSessionTimerDelay` on the config object. Values below 1 second are ignored.
 - **End Session Request:** It is sent at the end of a session when the app goes to the background or terminates.
 
 ### Manual Sessions
@@ -351,6 +421,7 @@ It can be enabled during init with:
 
 ```java
 CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
+config.enableManualSessionHandling();
 ```
 
 Afterwards it is up to the implementer to make calls to:
@@ -366,6 +437,18 @@ Countly.instance.sessions.beginSession();
 Countly.instance.sessions.updateSession();
 Countly.instance.sessions.endSession();
 ```
+
+#### Hybrid Mode
+
+You can give the control of the update session calls to the SDK. Then you call only `beginSession` and `endSession`, and the SDK updates the running session by itself:
+
+```java
+CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
+config.enableManualSessionHandling();
+config.enableManualSessionControlHybridMode();
+```
+
+The Web platform always uses this mode when manual session handling is enabled.
 
 ## Content Zone
 
@@ -384,9 +467,13 @@ Countly.instance.content.enterContentZone()
 
 This call will retrieve and display any available content for the user. It will also regularly check if a new content is available, and if it is, will fetch and show it to the user.
 
+You can also enter the content zone without code, with the Content Zone setting in SDK Manager (Enable Content Zone in Countly versions before 27.0). In Android and iOS, the SDK applies this setting only when it starts, and on the very first start, when the first SDK behavior settings arrive. A change of the setting while the app runs takes effect at the next start, so the setting never exits a content zone that your app entered.
+
+If consent is required, the content zone needs the `content` consent. On the web, when the device ID changes without merge, the SDK exits the content zone and closes the content of the previous user. Call `enterContentZone` again to show content to the new user.
+
 ### Fine Tuning Content
 
-Content checks happens in every 30 seconds by default. It could be configurable while initializing the SDK (min. 15 seconds.)
+Content checks happen every 30 seconds by default. This can be configured while initializing the SDK. In Android and iOS, values of 15 seconds or less are ignored. On the web, values below 15 seconds are raised to 15 seconds.
 
 ```java
 countlyConfig.content.setZoneTimerInterval(60) //in seconds
@@ -404,6 +491,8 @@ When you want to exit from content zone and stop SDK from checking for available
 Countly.instance.content.exitContentZone()
 ```
 
+It also closes the content that is on the screen.
+
 To get informed when a user closes a content you can register a global content callback during SDK initialization:
 
 > [!NOTE]
@@ -420,6 +509,29 @@ typedef ContentCallback = void Function(ContentStatus contentStatus, Map<String,
 
 The `contentStatus` will indicate either `ContentStatus.completed` or `ContentStatus.closed`.
 
+### Content Triggers
+
+From version 26.8.0, with Countly 27.0.1 or later, the SDK shows the content of a journey or a campaign right after the action that starts it, in Android and iOS. The server sends the list of these actions, the content triggers, with the SDK behavior settings. When your app records one of them while the content zone is entered, the SDK sends its queued data and asks for the content at once, instead of waiting for the next content check.
+
+A content trigger can be:
+
+- an event, by its key,
+- a view, when it starts or when it ends,
+- the start of a session,
+- a change of user properties,
+- a handled exception,
+- a change of consent.
+
+For the same content trigger, the SDK asks for content at most once in 10 seconds. When a journey starts on any view, any user property change or any error, this limit is 60 seconds. If none of the queued requests can be sent for 2.5 seconds, for example while the backoff mechanism holds them back, the SDK does not ask for the content, and the next regular content check gets it. If the server has no content yet, the SDK asks again after 1 second, up to 3 requests in total.
+
+Content triggers arrive with the SDK behavior settings, so they need the settings updates to be on. With an older server, or when you turn content triggers off, only the event keys and view names in the Journey Trigger Events and Journey Trigger Views settings of SDK Manager make the SDK ask for content in this way. Countly 27.0.1 marks these two settings as deprecated.
+
+To turn content triggers off:
+
+```java
+config.content.disableAutoContentTriggers();
+```
+
 ### Display Options
 
 SDK offers two distinct ways for you to display your content. Immersive mode is on by default and avoids cutouts but if you find it too aggressive you can switch to safe area mode during SDK initialization to also avoid navigation bar and status bar:
@@ -430,11 +542,62 @@ config.content.setWebviewDisplayOption(WebViewDisplayOption.safeArea);
 config.content.setWebviewDisplayOption(WebViewDisplayOption.immersive);
 ```
 
+In iOS, you can also change how content is displayed. These options are experimental, and they can change in a future release:
+
+```java
+// turn off pinch and double tap zoom in the content web view
+config.content.disableZoom();
+// keep the content in its portrait layout whatever the device orientation is
+config.content.disableRotation();
+// reload content whose page does not appear while it loads, instead of closing it
+config.content.enableContentReloadOnStall();
+// how long content may take to appear before it is reloaded, in milliseconds (default 1000)
+config.content.setContentReloadOnStallTimeout(2000);
+```
+
+> [!WARNING]
+> `disableRotation` is meant for apps that lock their own orientation. In an app that rotates, the content keeps its portrait placement, which can put it outside the visible area of a landscape window.
+
+In Android, you can turn off every feature that the SDK shows in a web view: content, feedback widgets and rating widgets:
+
+```java
+config.disableWebView();
+```
+
+When the SDK requests content, feedback widgets and rating widgets, it sends the theme that your app uses, light or dark, so that they are shown in a matching theme. This happens automatically in Android, iOS and Web.
+
+### Global Content Segmentation
+
+You can add a segmentation to every event that content records, and to the events of NPS, survey and rating widgets, in Android, iOS and Web:
+
+```java
+Countly.instance.content.setGlobalContentSegmentation({"app_section": "store", "plan": "pro"});
+
+// to clear it
+Countly.instance.content.setGlobalContentSegmentation({});
+```
+
+Each call replaces the previous segmentation, and an empty map clears it. The segmentation is kept while the app runs, and it is not restored after a restart. In iOS, `presentRatingWidgetWithID` does not send it.
+
+> [!NOTE]
+> This is an experimental feature, and it can change in a future release.
+
+### Previewing Content
+
+To show one specific content, for example while you test it, preview it by its ID, in Android and iOS. This fetches the content once and does not start periodic content updates:
+
+```java
+Countly.instance.content.previewContent("CONTENT_ID");
+```
+
+> [!NOTE]
+> This is an experimental feature, and it can change in a future release.
+
 ## View Tracking
 
 > [!NOTE]
 > **Platform Info**
-> The Web platform supports only startAutoStoppedView call.
+> The Web platform supports only the startAutoStoppedView and startView calls. On the web, both record the view as a page view, and the next view ends it.
 
 The SDK provides access to all view-related functionality through the interface returned by:
 
@@ -689,12 +852,27 @@ When in temporary device ID mode, method calls for presenting feedback widgets a
 
 Later, when a new device ID is set using `Countly.instance.deviceId.setID(DEVICE_ID);` method, all requests that have been kept on hold will be sent with the new device ID.
 
+### Clearing the Stored Device ID
+
+The SDK stores the device ID on the first run and keeps using it on every later start, so a device ID given in the config on a later start is ignored. During development, you can make the SDK clear the stored device ID when it starts, in Android and iOS, so that it uses the device ID given with `setDeviceId`:
+
+```java
+CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
+config.setDeviceId("new_device_id");
+config.enableClearStoredDeviceId();
+```
+
+Without a device ID in the config, Android generates a new device ID on every start, and iOS keeps its generated device ID.
+
+> [!WARNING]
+> The cleared device ID cannot be recovered. Use this option only during development and testing.
+
 ### Retrieving Current Device ID
 
 You may want to see what the current device ID is. For that, you can use the following call:
 
 ```java
-String? currentDeviceId = Countly.instance.deviceId.getID();
+String? currentDeviceId = await Countly.instance.deviceId.getID();
 ```
 
 You can use `getIDType` method which returns a `DeviceIDType` to get the current device ID type. The ID type is an enum with the possible values of:
@@ -715,7 +893,7 @@ When the SDK is initialized for the first time with no device ID, it will genera
 
 Countly gives you the ability to send Push Notifications to your users using your app with the Flutter SDK integration. For more information on how to best use this feature you can check [this](https://support.countly.com/hc/en-us/articles/26328315198620) article.
 
-To make this feature work you will need to make some configurations both in your app and at your Countly server. Both platforms (Android and iOS) would need different steps to integrate Push Notification feature into your application, as explained below.
+To make this feature work you will need to make some configurations both in your app and at your Countly server. Each platform (Android, iOS and Web) needs different steps to integrate the Push Notification feature into your application, as explained below.
 
 ### Integration
 
@@ -773,10 +951,10 @@ Then you would need to upload these credentials to your Countly server. You can 
 
 Finally, under the Capabilities section of Xcode, enable **Push Notifications** and the **Remote notifications Background Mode** for your target.
 
-For Swift projects you might need to make sure Bridging Header File is configured properly for each target as explained [here](https://support.countly.com/hc/en-us/articles/360037753511#h_01HAVHW0RT9DP8543XYWP278JC). For this purpose you can find `CountlyNotificationService.h/m` file under:
+For Swift projects you might need to make sure Bridging Header File is configured properly for each target as explained [here](https://support.countly.com/hc/en-us/articles/360037753511#h_01HAVHW0RT9DP8543XYWP278JC). For this purpose you can find the `CountlyNotificationService.h/m` files in your Flutter project under:
 
 ```bash
-Pods/Development Pods/Countly/{PROJECT_NAME}/ios/.symlinks/plugins/countly_flutter/ios/Classes/CountlyiOS/CountlyNotificationService.h/m
+ios/.symlinks/plugins/countly_flutter/ios/countly_flutter/Sources/countly_flutter/countly-sdk-ios/CountlyNotificationService.h/m
 ```
 
 Some tips to find the files from deep hierarchy:
@@ -788,9 +966,38 @@ You can drag and drop the file from Pod to Compile Sources.
 
 ![Flutter_iOS_Notifications.png](https://support.countly.com/hc/article_attachments/20143718370329)
 
+#### Web Setup
+
+> [!NOTE]
+> Web push needs a Countly server with web push support (Countly 26.10 or later, set up in the new dashboard), and your web app must be served over HTTPS (or from `localhost` while testing).
+
+Web push works through a service worker, a script that the browser runs in the background to receive notifications and handle clicks on them.
+
+Step 1: Generate a VAPID key pair for your application in the push settings of your Countly dashboard, as described [here](https://support.countly.com/hc/en-us/articles/360037441932#h_01M4ZQ05CEJ26NTK6TC80Q8MXH), and copy the public key.
+
+Step 2: Copy [countly_sw.js](https://github.com/Countly/countly-sdk-flutter-bridge/blob/master/example/web/countly_sw.js) from the example app of this SDK into the `web` folder of your app. It loads the Countly service worker of the Web SDK version that this SDK uses, so update the file when you upgrade the SDK.
+
+Step 3: Give the public key to the SDK during initialization. If consent is required, also give the `push` consent.
+
+```java
+CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
+config.push.setVapidPublicKey("YOUR_VAPID_PUBLIC_KEY");
+```
+
+Step 4: Call `Countly.askForNotificationPermission()` from a user action, for example in the handler of a button tap. Browsers show the permission prompt only in response to a user action. The SDK subscribes the visitors who already allowed notifications again on their later visits.
+
+You can change the web push setup with these options of `config.push`:
+
+- `setServiceWorkerPath(String path)` - where the service worker is served from, relative to the site root (default `/countly_sw.js`).
+- `setServiceWorkerScope(String scope)` - the scope that the service worker is registered under (default `/countly-push/`, so that it does not replace the `flutter_service_worker.js` of your app).
+- `disableAutomaticRegistration()` - subscribe only when `askForNotificationPermission` is called, also for the visitors who already allowed notifications.
+- `setSubscribeTimeout(int timeout)` - how long the SDK waits for the browser to create a push subscription, in milliseconds (default 30000).
+
+If you serve the Web SDK script yourself with `setWebSDKUrl`, change the address in `countly_sw.js` to your copy of `countly_sw.js` of the same Web SDK version. For the browsers that support web push and their limits, see [Browser Support and Limitations](https://support.countly.com/hc/en-us/articles/360037441932#h_01M4ZQ05CG92TYHH9DAFP0DRR9).
+
 ### Enabling Push
 
-First, when setting up push for the Flutter SDK, you would first select the push token mode. This would allow you to choose either test or production modes, push token mode should be set before init.
+First, when setting up push for Android and iOS, you would select the push token mode. This would allow you to choose either test or production modes, push token mode should be set before init.
 
 ```java
 // Set messaging mode for push notifications
@@ -804,11 +1011,33 @@ When you are finally ready to initialise Countly push, you would call this:
 Countly.askForNotificationPermission();
 ```
 
-Also it is important to note that push notification is enabled for iOS by default, so to disable you need to call `disablePushNotifications` method:
+In Android 13 and newer, this call also asks the user for the notification permission. The SDK declares the `POST_NOTIFICATIONS` permission for you. On the web, call it from a user action, as described in Web Setup.
+
+Push notifications are enabled for iOS by default. To disable them, call the `disablePushNotifications` method. In iOS, call it before init. On the web, call it after init: it removes the push subscription of the browser, and the SDK remembers this across page loads, so only another `askForNotificationPermission` call subscribes again.
 
 ```java
-// Disable push notifications feature for iOS, by default it is enabled.
+// Disable push notifications (iOS: before init, Web: after init)
 Countly.disablePushNotifications();
+```
+
+In iOS, the SDK sends the push token only for the users who allowed notifications. To send it for all users, for example to send silent notifications, use the config option below. The users who did not allow notifications cannot see alerts, sounds or badges, but the server counts them as reachable, which changes your push statistics:
+
+```java
+config.sendPushTokenAlways();
+```
+
+In iOS, the SDK shows the Countly push notifications that arrive while the app is in the foreground. To stop this, use:
+
+```java
+config.doNotShowAlertForNotifications();
+```
+
+In Android, the SDK shows notifications with the small icon that you set in the `com.google.firebase.messaging.default_notification_icon` meta-data of your `AndroidManifest.xml`. It also shows the large icon of a push message. A message with the same collapse key as a shown notification replaces that notification. A large icon given only by a resource name is invisible to resource shrinking, so keep it with a `tools:keep` entry for release builds, for example in `android/app/src/main/res/raw/keep.xml`:
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/notify_icon" />
 ```
 
 ### Removing Push and Its Dependencies
@@ -817,7 +1046,7 @@ Countly Flutter SDK comes with push notification capabilities embedded. For the 
 
 ### Handling Push Callbacks
 
-To register a Push Notification callback after initializing the SDK, use the method below.
+To register a Push Notification callback after initializing the SDK, use the method below. It gets each notification once, as a JSON string. In iOS, it also gets the notifications that the user clicks. On the web, it gets the notification events of the browser.
 
 ```java
 Countly.onNotification((String notification) {
@@ -825,39 +1054,52 @@ Countly.onNotification((String notification) {
 });
 ```
 
-In order to listen to notification receive and click events, Place below code in `AppDelegate.swift`
-
-Add header files
+To react when the user clicks a notification, in the same way on every platform, use `onNotificationOpened`. It gets the clicked notification as the same JSON string, and the index of the clicked action: 0 for the notification itself, 1 and up for its buttons. A click made before you set the callback, for example the click that opened the app, is delivered once you set it.
 
 ```java
+Countly.onNotificationOpened((String notification, int actionIndex) {
+  print('Action $actionIndex of $notification');
+});
+```
+
+In Android, the callback gets the clicks that open the app. The clicks made while the app runs need a `singleTop` launcher Activity, which Flutter creates by default.
+
+In iOS, place the code below in `AppDelegate.swift` to listen to notification receive and click events.
+
+Import the plugin:
+
+```swift
 import countly_flutter
 ```
 
-Add these methods:
+Start observing notifications in `application(_:didFinishLaunchingWithOptions:)`, before it returns:
 
-```java
-// Required for the notification event. You must call the completion handler after handling the remote notification.
-func application(application: UIApplication,  didReceiveRemoteNotification userInfo: [NSObject : AnyObject],  fetchCompletionHandler completionHandler: (UIBackgroundFetchResult) -> Void) {
-  CountlyFlutterPlugin.onNotification(userInfo);
-  completionHandler(.newData);
-}
+```swift
+// For push notification received and action callbacks
+CountlyFlutterPlugin.startObservingNotifications()
+```
 
-@available(iOS 10.0, \*)
-override func userNotificationCenter(_center: UNUserNotificationCenter, willPresent notification: UNNotification, withCompletionHandler completionHandler: @escaping (_ options: UNNotificationPresentationOptions) -> Void) {
+Add these methods, so that the plugin also gets the notifications when your app delegate handles them:
 
-  //Called when a notification is delivered to a foreground app.
-
+```swift
+override func userNotificationCenter(
+  _ center: UNUserNotificationCenter,
+  willPresent notification: UNNotification,
+  withCompletionHandler completionHandler: @escaping (_ options: UNNotificationPresentationOptions) -> Void
+) {
+  // Called when a notification is delivered to a foreground app.
   let userInfo: NSDictionary = notification.request.content.userInfo as NSDictionary
-  CountlyFlutterPlugin.onNotification(userInfo as? [AnyHashable : Any])
+  CountlyFlutterPlugin.onNotification(userInfo as? [AnyHashable: Any])
 }
 
-@available(iOS 10.0, \*)
-override func userNotificationCenter(\_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping () -> Void) {
-
-  // Called to let your app know which action was selected by the user for a given notification.
-  let userInfo: NSDictionary = response.notification.request.content.userInfo as NSDictionary
-  // print("\(userInfo)")
-  CountlyFlutterPlugin.onNotification(userInfo as? [AnyHashable : Any])
+override func userNotificationCenter(
+  _ center: UNUserNotificationCenter,
+  didReceive response: UNNotificationResponse,
+  withCompletionHandler completionHandler: @escaping () -> Void
+) {
+  // Called when the user clicks a notification or one of its buttons.
+  CountlyFlutterPlugin.onNotificationResponse(response)
+  completionHandler()
 }
 ```
 
@@ -883,28 +1125,28 @@ Here is the example of how data will receive in push callbacks:![Screenshot_2022
 
 Data Received for iOS platform:
 
-```java
+```json
 {
-  Key = value;
-  aps = {
-    alert = {
-      body = Message;
-      subtitle = subtitle;
-      title = title;
-    };
-    badge = 1;
-    "mutable-content" = 1;
-    sound = custom;
-  };
-  c = {
-    a = "https://count.ly/images/logos/countly-logo-mark.png";
-    e = {
-      cc = TR;
-      dt = mobile;
-    };
-    i = 62b5b945cabedb0870e9f217;
-    l = "https://www.google.com/";
-  };
+  "Key": "value",
+  "aps": {
+    "alert": {
+      "body": "Message",
+      "subtitle": "subtitle",
+      "title": "title"
+    },
+    "badge": 1,
+    "mutable-content": 1,
+    "sound": "custom"
+  },
+  "c": {
+    "a": "https://count.ly/images/logos/countly-logo-mark.png",
+    "e": {
+      "cc": "TR",
+      "dt": "mobile"
+    },
+    "i": "62b5b945cabedb0870e9f217",
+    "l": "https://www.google.com/"
+  }
 }
 ```
 
@@ -912,7 +1154,7 @@ Data Received for iOS platform:
 
 > [!NOTE]
 > **Platform Info**
-> The Web platform supports only setting location through configuration.
+> The Web platform does not send GPS coordinates. It sends only the country code, city and IP address.
 
 Countly allows you to send geolocation-based push notifications to your users. By default, the Countly Server uses the GeoIP database to deduce a user's location.
 
@@ -924,15 +1166,15 @@ When setting user location information, you would be setting these values:
 
 - `countryCode` a string in ISO 3166-1 alpha-2 format country code
 - `city` a string specifying city name
-- `location` a string comma-separated latitude and longitude
-- `IP` a string specifying an IP address in IPv4 or IPv6 formats
+- `gpsCoordinates` a string comma-separated latitude and longitude
+- `ipAddress` a string specifying an IP address in IPv4 or IPv6 formats
 
 All values are optional, but at least one should be set.
 
 ```java
 // Example for setLocation
 CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
-config.setLocation(country_code: 'TR', city: 'Istanbul', gpsCoordinates: '41.0082,28.9784', ipAddress: '10.2.33.12')
+config.setLocation(countryCode: 'TR', city: 'Istanbul', gpsCoordinates: '41.0082,28.9784', ipAddress: '10.2.33.12');
 ```
 
 Geolocation recording methods may also be called at any time after the Countly SDK has started. To do so, use the `setUserLocation` method as shown below.
@@ -1012,7 +1254,7 @@ Or you might want to update all the values except a few defined keys. To do so, 
 
 ```java
 Countly.instance.remoteConfig.downloadAllKeys((rResult, error, fullValueUpdate, downloadedValues) {
-  if (rResult == RequestResult.Success) {
+  if (rResult == RequestResult.success) {
     // do sth
   } else {
     // do sth
@@ -1024,7 +1266,7 @@ Countly.instance.remoteConfig.downloadAllKeys((rResult, error, fullValueUpdate, 
 
 ```java
 Countly.instance.remoteConfig.downloadSpecificKeys(List<String> keysToInclude, (rResult, error, fullValueUpdate, downloadedValues) {
-  if (rResult == RequestResult.Success) {
+  if (rResult == RequestResult.success) {
     // do sth
   } else {
     // do sth
@@ -1036,7 +1278,7 @@ Countly.instance.remoteConfig.downloadSpecificKeys(List<String> keysToInclude, (
 
 ```java
 Countly.instance.remoteConfig.downloadOmittingKeys(List<String> keysToExclude, (rResult, error, fullValueUpdate, downloadedValues) {
-  if (rResult == RequestResult.Success) {
+  if (rResult == RequestResult.success) {
     // do sth
   } else {
     // do sth
@@ -1051,34 +1293,34 @@ When making requests with an "inclusion" or "exclusion" array, if those arrays a
 To get a stored value, call `getValue` with the specified key. This returns an Future\<RCData> object that contains the value of the key and the metadata about that value's owner. If value in RCData was `null` then no value was found or the value was `null`.
 
 ```java
-Object? value_1 = await Countly.instance.remoteConfig.getValue("key_1").value;
-Object? value_2 = await Countly.instance.remoteConfig.getValue("key_2").value;
-Object? value_3 = await Countly.instance.remoteConfig.getValue("key_3").value;
-Object? value_4 = await Countly.instance.remoteConfig.getValue("key_4").value;
+RCData data1 = await Countly.instance.remoteConfig.getValue("key_1");
+RCData data2 = await Countly.instance.remoteConfig.getValue("key_2");
+RCData data3 = await Countly.instance.remoteConfig.getValue("key_3");
+RCData data4 = await Countly.instance.remoteConfig.getValue("key_4");
 
-int intValue = value1 as int;
-double doubleValue = value2 as double;
-JSONArray jArray = value3 as JSONArray;
-JSONObject jObj = value4 as JSONObject;
+int intValue = data1.value as int;
+double doubleValue = data2.value as double;
+List<dynamic> listValue = data3.value as List<dynamic>;
+Map<dynamic, dynamic> mapValue = data4.value as Map<dynamic, dynamic>;
 ```
 
-If you want to get all values together you can use `getAllValues` which returns a Future\<Map\<String, RCData>>. The SDK does not know the returned value type, so, it will return the `Object`. The developer then needs to cast it to the appropriate type. The returned values may also be `JSONArray`, `JSONObject`, or just a simple value, such as `int`.
+If you want to get all values together you can use `getAllValues` which returns a Future\<Map\<String, RCData>>. The SDK does not know the returned value type, so, it will return the `Object`. The developer then needs to cast it to the appropriate type. A JSON array is returned as a `List`, a JSON object as a `Map`, and other values as simple values, such as `int`.
 
 ```java
 Map<String, RCData> allValues = await Countly.instance.remoteConfig.getAllValues();
 
-int intValue = allValues["key_1"] as int;
-double doubleValue = allValues["key_2"] as double;
-JSONArray jArray = allValues["key_3"] as JSONArray;
-JSONObject jObj = allValues["key_4"] as JSONObject;
+int intValue = allValues["key_1"]?.value as int;
+double doubleValue = allValues["key_2"]?.value as double;
+List<dynamic> listValue = allValues["key_3"]?.value as List<dynamic>;
+Map<dynamic, dynamic> mapValue = allValues["key_4"]?.value as Map<dynamic, dynamic>;
 ```
 
 RCData object has two keys: value (Object) and isCurrentUsersData (Boolean). Value holds the data sent from the server for the key that the RCData object belongs to. The isCurrentUsersData is only false when there was a device ID change, but somehow (or intentionally) a remote config value was not updated.
 
 ```java
-Class RCData {
-  Object value;
-  Boolean isCurrentUsersData;
+class RCData {
+  Object? value;
+  bool isCurrentUsersData;
 }
 ```
 
@@ -1109,7 +1351,7 @@ CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY)
 
 RCDownloadCallback is called when the remote config download request is finished, and it would have the following parameters:
 
-- `rResult`: RequestResult Enum (either Error, Success or NetworkIssue)
+- `rResult`: RequestResult enum (either `error`, `success` or `networkIssue`)
 - `error`: String (error message. "null" if there is no error)
 - `fullValueUpdate`: boolean ("true" - all values updated, "false" - a subset of values updated)
 - `downloadedValues`: Map\<String, RCData> (the whole downloaded remote config values)
@@ -1243,12 +1485,14 @@ Countly.instance.feedback.presentNPS("MyNetPromoterScore", FeedbackCallback(
     print('NPS closed');
   },
   onFinished: (String error) {
-    print('NPS finished with error: $error');
+    if (error.isNotEmpty) {
+      print('NPS could not be shown: $error');
+    }
   },
 ));
 ```
 
-The "devCallback" parameter has two callbacks: - "onClosed" which will be called when the feedback widget is closed - "onFinished" which will be called on some internal errors and it will direct the error via "error" parameter.
+The "feedbackCallback" parameter has two callbacks: "onClosed", which is called when the feedback widget is closed, and "onFinished", which is called with an error message when the widget cannot be shown. In iOS, and for some widgets in Android, "onFinished" is also called with an empty string when the widget is shown, so treat only a non-empty string as an error.
 
 For more in-depth information on retrieving feedback widgets, understanding object structures, or presenting them yourself, please refer to the following [resource](https://support.countly.com/hc/en-us/articles/9290669873305#h_01HABT18WTFWFNKVPJJ6G6DEM4).
 
@@ -1258,7 +1502,14 @@ There might be some use-cases where you might to use the native UI or a custom U
 
 For a sample integration, have a look at our sample app in the repo.
 
-First you would need to retrieve the available widget list with the previously mentioned `getAvailableFeedbackWidgets` call. After that you would have a list of possible `CountlyPresentableFeedback` objects. You would pick the one widget you would want to display.
+First you would need to retrieve the available widget list with the `getAvailableFeedbackWidgets` call. After that you would have a list of possible `CountlyPresentableFeedback` objects. You would pick the one widget you would want to display.
+
+```java
+FeedbackWidgetsResponse response = await Countly.getAvailableFeedbackWidgets();
+if (response.error == null && response.presentableFeedback.isNotEmpty) {
+  CountlyPresentableFeedback chosenWidget = response.presentableFeedback.first;
+}
+```
 
 Having the `CountlyPresentableFeedback` object of the widget you would want to display, you could use the '`getFeedbackWidgetData`' method to retrieve the widget information with an optional 'onFinished' callback. In case you want to use with callback then you can call '`getFeedbackWidgetData`' in this way:
 
@@ -1301,7 +1552,7 @@ For more information regarding how to structure the reported result, you would l
 
 ### Consent
 
-If consents are enabled, to use Feedback Widgets, you have to provide the 'feedback' consent and to use Star Rating Dialog you have to provide the 'starRating' consent for these features to work.
+If consents are enabled, to use Feedback Widgets, you have to provide the 'feedback' consent and to use Star Rating Dialog you have to provide the 'starRating' consent for these features to work. In iOS, giving or removing the 'starRating' consent also gives or removes the 'feedback' consent.
 
 ## User Profiles
 
@@ -1314,10 +1565,6 @@ You would call `Countly.instance.userProfile.` to see the available functionalit
 If a property is set as an empty string, it will be deleted from the user on the server side.
 
 ### Setting User profile values during init
-
-> [!NOTE]
-> **Platform Info**
-> This feature is not supported in the Web platform.
 
 If possible set user properties during initialization. This way they would be sent shortly after the SDK initialization.
 
@@ -1362,6 +1609,8 @@ Map<String, Object> userProperties= {
 Countly.instance.userProfile.setUserProperties(userProperties);
 ```
 
+`setProperty` sets a predefined property, such as "email", when you give its key, and a custom property for any other key. Before the SDK sends user properties, it sends the events that were recorded until then.
+
 SDK caches set properties, bundles them and sends to the server when necessary with minimum amount of network requests. However if you want to manually decide when to create a request you must save it by calling `Countly.instance.userProfile.save()`. This would then create a request and send it to the server.
 
 If you changed your mind and want to clear the currently prepared values, call `Countly.instance.userProfile.clear()`before calling "save".
@@ -1387,18 +1636,26 @@ Countly.instance.userProfile.saveMin("saveMin", 50);
 Countly.instance.userProfile.setOnce("setOnce", 200);
 
 //insert value to array of unique values
-Countly.instance.userProfile.pushUnique("type", "morning");;
+Countly.instance.userProfile.pushUnique("type", "morning");
 //insert value to array which can have duplicates
 Countly.instance.userProfile.push("type", "morning");
 //remove value from array
 Countly.instance.userProfile.pull("type", "morning");
 ```
 
+### Orientation Tracking
+
+In Android and iOS, the SDK records the orientation of the device and its changes by default. To stop this, use:
+
+```java
+config.setTrackOrientationChanges(false);
+```
+
 ## Application Performance Monitoring
 
 > [!NOTE]
 > **Platform Info**
-> This feature is not supported in the Web platform.
+> The Web platform supports only custom traces and network traces.
 
 The SDK provides manual and automatic mechanisms for Application Performance Monitoring (APM). All of the automatic mechanisms are disabled by default and to start using them you would first need to enable them and give the required consent if it was required:
 
@@ -1517,6 +1774,8 @@ Currently, available features with consent control are as follows:
 - apm - allow application performance monitoring
 - remoteConfig - allows downloading remote config values from your server
 - content - allow to enter content zone to receive contents from the server.
+- feedback - allow showing feedback widgets (NPS, survey and rating widgets).
+- metrics - allow sending device metrics, such as the device model and the operating system version.
 
 ### Setup During Init
 
@@ -1533,8 +1792,10 @@ To give consent during initialization, you have to call `setConsentEnabled`on th
 
 ```java
 CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
-config.setConsentEnabled([CountlyConsent.location, CountlyConsent.sessions, CountlyConsent.attribution, CountlyConsent.push, CountlyConsent.events, CountlyConsent.views, CountlyConsent.crashes, CountlyConsent.users, CountlyConsent.push, CountlyConsent.starRating, CountlyConsent.apm, CountlyConsent.feedback, CountlyConsent.remoteConfig, CountlyConsent.content])
-config.giveAllConsents()
+config.setConsentEnabled([CountlyConsent.location, CountlyConsent.sessions, CountlyConsent.attribution, CountlyConsent.push, CountlyConsent.events, CountlyConsent.views, CountlyConsent.crashes, CountlyConsent.users, CountlyConsent.starRating, CountlyConsent.apm, CountlyConsent.feedback, CountlyConsent.remoteConfig, CountlyConsent.content, CountlyConsent.metrics]);
+
+// or give all consents
+config.giveAllConsents();
 ```
 
 The Countly SDK does not persistently store the status of given consents except push notifications. You are expected to handle receiving consent from end-users using proper UIs depending on your app's context. You are also expected to store them either locally or remotely. Following this step, you will need to call the `giveConsent` method on each app launch depending on the permissions you managed to get from the end-users.
@@ -1579,6 +1840,19 @@ config.setParameterTamperingProtectionSalt("salt");
 
 Make sure not to use salt on the Countly server and not on the SDK side, otherwise, Countly won't accept any incoming requests.
 
+### Allowed Link Schemes
+
+In Android, the links in content, feedback widgets and push notifications cannot open the `data`, `zip`, `intent`, `file`, `content`, `javascript` and `jar` schemes. To allow only some schemes, list them without `://`. Content and feedback widgets, and push notifications, have their own lists:
+
+```java
+// links in content and feedback widgets
+config.content.setAllowedIntentSchemes(["https", "myapp"]);
+// links in push notifications
+config.push.setAllowedIntentSchemes(["https", "myapp"]);
+```
+
+The SDK ignores the schemes that are always blocked and the entries that are not URI schemes. A list without a usable scheme is ignored.
+
 ### Using Proguard
 
 The Android side of the SDK does not require specific proguard exclusions and can be fully obfuscated.
@@ -1594,7 +1868,7 @@ Here is the list of functionalities "CountlyConfig" provides:
 - [**Enable Crash Reporting**](#automatic-crash-handling) **-** To enable uncaught crash reporting.
 - [**Salt**](#parameter-tampering-protection) **-** Set the optional salt to be used for calculating the checksum of requested data which will be sent with each request.
 - [**Event queue threshold**](#setting-an-event-queue-threshold) **-** Set the threshold for event grouping. Event count that is bellow the threshold will be sent on update ticks.
-- **setUpdateSessionTimerDelay(int delay)** - Sets the interval for the automatic session update calls.
+- **setUpdateSessionTimerDelay(int delay)** - Sets the interval, in seconds, for the automatic session update calls. Values below 1 are ignored.
 - [**Custom Crash Segment**](#automatic-crash-report-segmentation) **-**Set custom crash segmentation which will be added to all recorded crashes.
 - [**User consent**](#user-consent) - Set if consent should be required and give consents.
 - [**Forcing HTTP POST**](#forcing-http-post) **-** When set to **true**, all requests made to the Countly server will be done using HTTP POST. Otherwise, the SDK sends all requests using the HTTP GET method. In some cases, if the data to be sent exceeds the 1800-character limit, the SDK uses the POST method. The default value is **false**.
@@ -1602,12 +1876,29 @@ Here is the list of functionalities "CountlyConfig" provides:
 - [**Application Performance Monitoring**](#application-performance-monitoring) **-** Enable APM features, which includes the recording of app start time. **(no Web platform support)**
 - [**Set User Location**](#set-user-location) **-** Set user location manually instead of using Countly server to use GeoIP database to deduce a user's location.
 - [**Max Queue Size Limit**](#setting-maximum-request-queue-size) **-** Set maximum size for the request queue.
-- [**Manual Sessions**](#manual-sessions) **-** To enable manual session handling **(no Web platform support)**
+- [**Manual Sessions**](#manual-sessions) **-** To enable manual session handling **(only hybrid mode on the Web platform)**
 - [**Automatic Remote Config**](#automatic-remote-config-triggers) **-** If enabled, will automatically download newest remote config values.
-- [**Direct Attribution**](#direct-attribution) **-** Report direct user attribution **(no Web platform support)**
+- [**Direct Attribution**](#direct-attribution) **-** Report direct user attribution
 - [**Indirect Attribution**](#indirect-attribution) **-** Report indirect user attribution **(no Web platform support)**
 - **disableStoringDefaultPushConsent()** - Disable storing the default push consent on initialization on Android.
 - **disableViewRestartForManualRecording()** - To disable auto close/restart behavior of manual views on app background/foreground actions.
+- **enableManualSessionControlHybridMode()** - Let the SDK update the running session while manual session handling is enabled. See Hybrid Mode. **(Android and iOS)**
+- **setLogListener(LogListener logListener)** - Receive every log message of the SDK and its level. See Log Listener.
+- **disableSDKLoggingInProduction()** - Keep the console logs of the SDK off in release builds. **(Android)**
+- **enableRecordAllThreadsWithCrash()** - Add the stack traces of all Java threads to the recorded crashes. **(Android)**
+- **enableClearStoredDeviceId()** - Clear the stored device ID when the SDK starts. For development only. See Clearing the Stored Device ID. **(Android and iOS)**
+- **setTrackOrientationChanges(bool shouldTrack)** - Set if the SDK records the device orientation and its changes. It does by default. **(Android and iOS)**
+- **setMetricOverride(Map\<String, String> metrics)** - Override the metrics sent when a session begins, or add custom ones. See Custom Metrics. **(Android and iOS)**
+- **enableRequestCompression()** - Send gzip-compressed requests to servers that accept them. See Request Compression. **(Android and iOS)**
+- **disableHealthCheck()** - Stop the health check request that the SDK sends once per initialization. See Health Check. **(Android and iOS)**
+- **disableWebView()** - Turn off content, feedback widgets and rating widgets, which the SDK shows in a web view. **(Android)**
+- **setAppCrawlerNames(List\<String> names)** - Add device names to the app crawlers whose data the SDK ignores. See Ignoring App Crawlers. **(Android)**
+- **sendPushTokenAlways()** - Send the push token also for the users who did not allow notifications. **(iOS)**
+- **doNotShowAlertForNotifications()** - Do not show the Countly push notifications that arrive while the app is in the foreground. **(iOS)**
+- **setWebSDKUrl(String url)** - Load the Web SDK script from your own address. See Web Builds. **(Web)**
+- **content.disableAutoContentTriggers()** - Turn off content triggers. See Content Triggers. **(Android and iOS)**
+- **content.setAllowedIntentSchemes(List\<String> schemes)** and **push.setAllowedIntentSchemes(List\<String> schemes)** - Limit the link schemes that content, feedback widgets and push notifications open. See Allowed Link Schemes. **(Android)**
+- **sdkInternalLimits.setMaxValueSizePicture(int size)** - Limit the length of the profile picture URL. See Picture Value Size. **(Android and iOS)**
 
 ### Example Integrations
 
@@ -1668,6 +1959,16 @@ config.sdkInternalLimits.setMaxValueSize(int MAX_VALUE_SIZE);
 await Countly.initWithConfig(config);
 ```
 
+#### Picture Value Size
+
+Limits the size of the user profile picture URL or path, which the value size limit does not cover (default: 4096 chars), in Android and iOS:
+
+```java
+CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
+config.sdkInternalLimits.setMaxValueSizePicture(int MAX_PICTURE_VALUE_SIZE);
+await Countly.initWithConfig(config);
+```
+
 #### Segmentation Values
 
 Limits the amount of user set segmentation key-value pairs (default: 100 entries):
@@ -1712,17 +2013,13 @@ await Countly.initWithConfig(config);
 
 > [!NOTE]
 > **Platform Info**
-> This feature is not supported in the Web platform.
+> Indirect attribution is not supported in the Web platform.
 
 Countly Attribution Analytics allows you to measure your marketing campaign performance by attributing installs from specific campaigns. This feature is available for the Enterprise Edition.
 
 There are 2 forms of attribution: direct Attribution and indirect Attribution.
 
 #### Direct Attribution
-
-> [!NOTE]
-> **Platform Info**
-> Direct attribution is only available for the Android platform.
 
 You can pass "Campaign type" and "Campaign data". The "type" determines for what purpose the attribution data is provided. Depending on the type, the expected data will differ, but usually that will be a string representation of a JSON object.
 
@@ -1741,10 +2038,10 @@ String campaignData = 'JSON_STRING';
 Countly.recordDirectAttribution('CAMPAIN_TYPE', campaignData);
 ```
 
-Currently this feature is limited and accepts data only in a specific format and for a single type. That type is "countly". It will be used to record install attribution. The data also needs to be formatted in a specific way. Either with the campaign id or with the campaign id and campaign user id.
+Currently this feature is limited and accepts data only in a specific format and for a single type. That type is "countly". It will be used to record install attribution. The data also needs to be a JSON object in a specific format. Either with the campaign id or with the campaign id and campaign user id.
 
 ```java
-String campaignData = '{cid:"[PROVIDED_CAMPAIGN_ID]", cuid:"[PROVIDED_CAMPAIGN_USER_ID]"}';
+String campaignData = '{"cid":"[PROVIDED_CAMPAIGN_ID]", "cuid":"[PROVIDED_CAMPAIGN_USER_ID]"}';
 Countly.recordDirectAttribution('countly', campaignData);
 ```
 
@@ -1785,12 +2082,24 @@ In case you would be accessing IDFA for ios, for iOS 14+ due to the changes made
 
 ### Forcing HTTP POST
 
-If the data sent to the server is short enough, the SDK will use HTTP GET requests. In case you want an override so that HTTP POST is used in all cases, call the `setHttpPostForced` function after you called `init`. You can use the same function later in the app's life cycle to disable the override. This function has to be called every time the app starts.
+If the data sent to the server is short enough, the SDK will use HTTP GET requests. In case you want an override so that HTTP POST is used in all cases, call `setHttpPostForced(true)` on the config object before init.
 
 ```java
 CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
 config.setHttpPostForced(true); // default is false
 ```
+
+### Request Compression
+
+From version 26.8.0, the SDK can send request bodies gzip-compressed in Android and iOS, so that devices upload less data. Compression is off by default. To turn it on:
+
+```java
+config.enableRequestCompression();
+```
+
+The SDK compresses requests only after the SDK behavior settings answer of your server says that the server accepts compressed requests. Countly 27.0.1 and later do. Older servers keep getting plain requests, so you can turn compression on before you upgrade your server. Because the permission comes with the SDK behavior settings, compression needs the settings updates to be on.
+
+The SDK compresses only the bodies of HTTP POST requests from 1 KB to 1 MB, and only when the compressed body is smaller. Requests that upload a profile picture are never compressed. If the server, or a proxy in front of it, does not accept a compressed request, the SDK sends plain requests until the next SDK behavior settings answer allows compression again.
 
 ### Setting Custom Network Request Headers
 
@@ -1799,6 +2108,12 @@ If you need to include custom network request headers in the requests sent by th
 ```java
 CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
 config.setCustomNetworkRequestHeaders({'customHeaderKey': 'customHeaderValue'});
+```
+
+To add headers after init, use:
+
+```java
+Countly.instance.addCustomNetworkRequestHeaders({'customHeaderKey': 'customHeaderValue'});
 ```
 
 This allows you to specify any headers your application requires for enhanced functionality or security.
@@ -1824,6 +2139,33 @@ Countly.removeDifferentAppKeysFromQueue();
 ```
 
 In the request queue, if there are any requests whose app key is different than the current app key, these requests will be removed from the request queue.
+
+To make the SDK try to send the stored requests now, use:
+
+```java
+Countly.instance.attemptToSendStoredRequests();
+```
+
+To delete the stored requests, and the recorded events that are not in a request yet, without sending them, use the call below in Android and iOS. The started timed events are kept.
+
+```java
+Countly.instance.flushQueues();
+```
+
+### Changing the Server URL and App Key
+
+After initialization, in Android and iOS, you can make the SDK send its requests to another server, or report to another app:
+
+```java
+Countly.instance.changeServerUrl("https://your.new.server.ly");
+Countly.instance.changeAppKey("NEW_APP_KEY");
+```
+
+After a server URL change, the requests already in the queue also go to the new server, and the app key stays the same, so the new server must know the app key. An empty URL is ignored, and in Android also a URL that is not an absolute http or https URL.
+
+Before an app key change, the SDK queues the recorded events with the old app key. The running session ends for the old app and begins again for the new one (in iOS, only with automatic session tracking). The requests already in the queue keep the app key they were created with: `replaceAllAppKeysInQueueWithCurrentAppKey` moves them to the new app, and `removeDifferentAppKeysFromQueue` drops them, as shown above. An empty app key is ignored.
+
+Both changes are kept in memory only: the next initialization uses the server URL and app key in the config.
 
 ### Backoff Mechanism
 
@@ -1853,12 +2195,14 @@ By using the `setRequestDropAgeHours` method while configuring the SDK initializ
 
 ### Setting an event queue threshold
 
-Events get grouped together and are sent either every minute or after the unsent event count reaches a threshold. By default it is 10. If you would like to change this, call:
+In Android and iOS, events get grouped together and are sent either every minute or after the unsent event count reaches a threshold. By default it is 100. If you would like to change this, call:
 
 ```java
 CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
 config.setEventQueueSizeToSend(6);
 ```
+
+On the web, the SDK sends the recorded events with its heartbeat, every half second, and this value sets how many events one request can carry (default 100).
 
 ### Checking if the SDK has been initialized
 
@@ -1872,7 +2216,7 @@ Countly.isInitialized();
 
 Server Configuration is enabled by default. Changes made on SDK Manager SDK Configuration on your server will affect SDK behavior directly.
 
-p In all cases, the configuration may not be applied during the app’s first run. If this is a security sensitive case for the situations, you can provide the server config to the SDK during initialization.
+In all cases, the configuration may not be applied during the app’s first run. If this is a security sensitive case for the situations, you can provide the server config to the SDK during initialization.
 
 ```java
 config.setSDKBehaviorSettings("json server config")
@@ -1880,9 +2224,51 @@ config.setSDKBehaviorSettings("json server config")
 
 If you want to disable automatic config updates from the server, you can prevent the SDK from making server configuration fetch requests. This is useful if you're trying to reduce network traffic or control request counts.
 
-```objectivec
-config.disableSDKBehaviorSettingsUpdates()
+```java
+config.disableSDKBehaviorSettingsUpdates();
 ```
+
+Content triggers and request compression also depend on the SDK behavior settings answer, so they do not work while the updates are disabled. In Android and iOS, when a setting is removed in SDK Manager, the SDK goes back to the value that you set with its `CountlyConfig` call, or to its default.
+
+#### Log Gathering
+
+The Countly Server can ask the SDK to send its own log lines, for example while you investigate an issue on a device. When it asks, the SDK uploads its log lines, even when logging is disabled in the config. This works in Android, iOS and Web.
+
+> [!NOTE]
+> Gathered lines can contain whole requests and server replies, including the device ID and recorded data. Until the SDK knows whether the server asks for them, it holds its log lines in memory. Consider this in your privacy disclosures. The iOS privacy manifest of the SDK declares the diagnostic data that log gathering collects.
+
+#### Connection Test
+
+The Countly Server can also ask the SDK to run a connection test. The SDK then checks that it can reach every endpoint it uses and reports the results to the server.
+
+Both features are started only by the SDK behavior settings, so neither runs when you disable the server configuration updates.
+
+### Health Check
+
+Once per initialization, the SDK sends a health check request to the Countly Server. It reports the error and warning counts of the SDK, its log codes, the status code and error of the last failed request, the backoff counts, and which SDK features the app uses. To disable the health check in Android and iOS:
+
+```java
+config.disableHealthCheck();
+```
+
+### Ignoring App Crawlers
+
+In Android, the SDK sends no data from app crawlers, which are not real users. It detects them by their device names, and the built-in list has the "Calypso AppCrawler" name. To add more device names to the list:
+
+```java
+config.setAppCrawlerNames(["App Crawler"]);
+```
+
+### Custom Metrics
+
+When a session begins, the SDK sends device metrics. In Android and iOS, you can override the sent metrics, for example the application version for a specific variant, or add your own custom metrics. If you add custom metrics, you need your own server-side plugin that reads them. Without such a plugin, the server ignores them.
+
+```java
+CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
+config.setMetricOverride({"SomeKey": "123", "_app_version": "custom_version-123"});
+```
+
+An overridden `_app_version` applies to every request in Android, and only to the session metrics in iOS. For the metric keys that Countly uses, see [here](https://support.countly.com/hc/en-us/articles/9290669873305#h_01HABT18WWYQ2QYPZY3GHZBA9B).
 
 ### Experimental Config
 
@@ -1893,7 +2279,7 @@ config.disableSDKBehaviorSettingsUpdates()
 The ConfigExperimental interface provides experimental configuration options for enabling advanced features like view name recording and visibility tracking. These features are currently in a testing phase and might change in future versions.
 
 ```java
-CountlyConfig config = CountlyConfig(COUNTLY_APP_KEY, COUNTLY_SERVER_URL);
+CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
 config.experimental.enablePreviousNameRecording().enableVisibilityTracking();
 ```
 
@@ -1932,14 +2318,14 @@ Countly.instance.remoteConfig.testingDownloadVariantInformation((rResult, error)
 })
 ```
 
-You can provide a callback (which is optional) to be called when the fetching process ends. Depending on the situation, this would return a RequestResponse Enum (Success, NetworkIssue, or Error) as the first parameter and a String error as the second parameter if there was an error ("null" otherwise).
+You can provide a callback (which is optional) to be called when the fetching process ends. Depending on the situation, this would return a RequestResult enum (`success`, `networkIssue`, or `error`) as the first parameter and a String error as the second parameter if there was an error ("null" otherwise).
 
 ##### Accessing
 
 When test variants are fetched, they are saved to the memory. If the memory is erased, you must fetch the variants again. So a common flow is to use the fetched values right after fetching them. To access all fetched values, you can use:
 
 ```java
-Countly.sharedInstance().remoteConfig().testingGetAllVariants()
+await Countly.instance.remoteConfig.testingGetAllVariants()
 ```
 
 This would return a Future\<Map\<String, List\<String>>> where a test's parameter is associated with all variants under that parameter. The parameter would be the key, and its value would be a String List of variants. For example:
@@ -1954,7 +2340,7 @@ This would return a Future\<Map\<String, List\<String>>> where a test's paramete
 Or instead you can get the variants of a specific key:
 
 ```java
-Countly.sharedInstance().remoteConfig().testingGetVariantsForKey(String valueKey)
+await Countly.instance.remoteConfig.testingGetVariantsForKey(String valueKey)
 ```
 
 This would only return a Future\<List\<String>> of variants for that specific key. If no variants were present for a key, it would return an empty list. A typical result would look like this:
@@ -1989,14 +2375,14 @@ Countly.instance.remoteConfig.testingDownloadExperimentInformation((rResult, err
 })
 ```
 
-You can provide a callback (which is optional) to be called when the fetching process ends. Depending on the situation, this would return a RequestResponse Enum (Success, NetworkIssue, or Error) as the first parameter and a String error as the second parameter if there was an error ("null" otherwise).
+You can provide a callback (which is optional) to be called when the fetching process ends. Depending on the situation, this would return a RequestResult enum (`success`, `networkIssue`, or `error`) as the first parameter and a String error as the second parameter if there was an error ("null" otherwise).
 
 ##### Accessing
 
 After fetching the experiment information the SDK saves it in the RAM, so if the memory is erased, you must fetch the information again. You can access this information through this call:
 
 ```java
-Countly.sharedInstance().remoteConfig().testingGetAllExperimentInfo()
+await Countly.instance.remoteConfig.testingGetAllExperimentInfo()
 ```
 
 This would return a Future\<Map\<String, ExperimentInformation>> where the keys are experiment IDs as String and the values are the ExperimentInformation Class which contains information about the experiment with that ID. This Class' structure is like this:

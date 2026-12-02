@@ -3,7 +3,7 @@ title: "React Native (Bridge) > Security and Privacy"
 id: 360037813231
 url: https://support.countly.com/hc/en-us/articles/360037813231-React-Native-Bridge
 section: "SDK Specs"
-edited_at: 2026-11-30T13:15:36Z
+edited_at: 2026-12-02T05:24:20Z
 page: ../react-native-bridge.md
 ---
 
@@ -26,13 +26,13 @@ Make sure not to use salt on the Countly server and not on the SDK side, otherwi
 
 **Terminal**
 
-```javascript
+```bash
 openssl s_client -connect try.count.ly:443 -showcerts
 ```
 
 Run the above command and copy the content inside the begin certificate and the end certificate.
 
-Example files: [Android](https://github.com/Countly/countly-sdk-react-native-bridge/blob/dev-nicolson/example/android.count.ly.cer) and [iOS](https://github.com/Countly/countly-sdk-react-native-bridge/blob/dev-nicolson/example/ios.count.ly.cer). Note that Android needs the certificate string, while iOS needs the entire .cer file.
+Example files: [Android](https://github.com/Countly/countly-sdk-react-native-bridge/blob/master/example/PushNotificationAssets/android.count.ly.cer) and [iOS](https://github.com/Countly/countly-sdk-react-native-bridge/blob/master/example/PushNotificationAssets/ios.count.ly.cer). Note that Android needs the certificate string, while iOS needs the entire .cer file.
 
 **Android**
 
@@ -63,6 +63,10 @@ Countly.pinnedCertificates("count.ly.cer");
 ```
 
 Note that `count.ly.cer` is the name of the file. Replace this file with the one you have.
+
+### Blocked Link Schemes
+
+In Android, the links in content, feedback widgets and push notifications cannot open the `data`, `zip`, `intent`, `file`, `content`, `javascript` and `jar` schemes, and the web views of the SDK do not load resources from them.
 
 ### Using Proguard
 

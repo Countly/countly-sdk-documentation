@@ -3,7 +3,7 @@ title: "Integrating Push Notifications > SDK Side Setup"
 id: 26328315198620
 url: https://support.countly.com/hc/en-us/articles/26328315198620-Integrating-Push-Notifications
 section: "Integrating Features"
-edited_at: 2026-11-12T08:19:02Z
+edited_at: 2026-12-02T01:06:10Z
 page: ../integrating-push-notifications.md
 ---
 
@@ -376,10 +376,12 @@ The Flutter SDK ships a built-in `FirebaseMessagingService` but does not include
 
 **Setup**
 
-1. Add the HMS Push Kit dependency to your `android/app/build.gradle`:
+1. Add the HMS Push Kit dependency to your `android/app/build.gradle`. Your service uses classes of the Countly Android SDK, so also add the Countly Android SDK, with the version that your Flutter SDK version uses. The Flutter SDK CHANGELOG lists it as the underlying Android SDK version:
 
    ```xml
    implementation 'com.huawei.hms:push:LATEST_VERSION'
+   // the underlying Android SDK version of your Flutter SDK version, 26.8.1 for Flutter SDK 26.8.0
+   implementation 'ly.count.android:sdk:26.8.1'
    ```
 2. Create a new Java file at `android/app/src/main/java/YOUR_PACKAGE/HuaweiMessagingService.java`:
 
@@ -444,10 +446,12 @@ The React Native SDK ships a built-in `FirebaseMessagingService` but does not in
 
 **Setup**
 
-1. Add the HMS Push Kit dependency to your `android/app/build.gradle`:
+1. Add the HMS Push Kit dependency to your `android/app/build.gradle`. Your service uses classes of the Countly Android SDK, so also add the Countly Android SDK, with the version that your React Native SDK version uses. The React Native SDK CHANGELOG lists it as the underlying Android SDK version:
 
    ```xml
    implementation 'com.huawei.hms:push:LATEST_VERSION'
+   // the underlying Android SDK version of your React Native SDK version, 26.8.1 for React Native SDK 26.8.0
+   implementation 'ly.count.android:sdk:26.8.1'
    ```
 2. Create a new Java file at `android/app/src/main/java/YOUR_PACKAGE/HuaweiMessagingService.java`:
 
@@ -509,6 +513,9 @@ The React Native SDK ships a built-in `FirebaseMessagingService` but does not in
 
 > [!NOTE]
 > The native Android SDK detects HMS via reflection. If FCM is not available on the device, it will automatically try HMS. You can keep both the built-in `CountlyMessagingService` (FCM) and your custom `HuaweiMessagingService` (HMS) registered simultaneously to support both device types.
+
+> [!NOTE]
+> For a Flutter web app, use the Countly Flutter SDK 26.8.0 or later instead of the steps below. See Web Setup under [Push Notifications Integration](https://support.countly.com/hc/en-us/articles/360037944212#h_01H930GAQ6AQ5REWTYT4CB27CQ) in the Flutter SDK documentation.
 
 Web push needs Countly Web SDK 26.8.0 or later and a site served over HTTPS (`localhost` also works for testing). It works in browsers that support the Push API: Chrome, Edge, Firefox, Opera, Samsung Internet and Safari 16.1 or later on macOS 13 or later. On iPhone and iPad (iOS/iPadOS 16.4 or later), it works only for sites added to the Home Screen. See [Browser Support and Limitations](https://support.countly.com/hc/en-us/articles/360037441932#h_01M4ZQ05CG92TYHH9DAFP0DRR9).
 

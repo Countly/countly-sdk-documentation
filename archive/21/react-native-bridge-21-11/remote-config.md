@@ -3,7 +3,7 @@ title: "React Native (Bridge) (21.11) > Remote Config"
 id: 6116239554841
 url: https://support.countly.com/hc/en-us/articles/6116239554841-React-Native-Bridge-21-11
 section: "SDK Archive"
-edited_at: 2026-05-19T15:59:40Z
+edited_at: 2026-12-01T10:10:37Z
 page: ../react-native-bridge-21-11.md
 ---
 

@@ -3,7 +3,7 @@ title: "Android > Content Zone"
 id: 360037754031
 url: https://support.countly.com/hc/en-us/articles/360037754031-Android
 section: "SDK Specs"
-edited_at: 2026-11-30T13:15:31Z
+edited_at: 2026-12-02T01:37:46Z
 page: ../android.md
 ---
 
@@ -31,7 +31,7 @@ You can also enter the content zone without code, with the Content Zone setting 
 
 ### Fine Tuning Content
 
-Content checks happens in every 30 seconds by default. It could be configurable while initializing the SDK (min. 15 seconds.)
+Content checks happen every 30 seconds by default. This can be configured while initializing the SDK. Values of 15 seconds or less are ignored.
 
 ```java
 countlyConfig.content.setZoneTimerInterval(60); //in seconds

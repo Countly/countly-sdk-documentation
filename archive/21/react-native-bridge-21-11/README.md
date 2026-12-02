@@ -3,7 +3,7 @@ title: "React Native (Bridge) (21.11)"
 id: 6116239554841
 url: https://support.countly.com/hc/en-us/articles/6116239554841-React-Native-Bridge-21-11
 section: "SDK Archive"
-edited_at: 2026-05-19T15:59:40Z
+edited_at: 2026-12-01T10:10:37Z
 page: ../react-native-bridge-21-11.md
 ---
 
@@ -23,7 +23,7 @@ This is the Countly SDK for React Native applications. It features bridging, mea
 
 You can take a look at our sample application in the [Github repo](https://github.com/Countly/countly-sdk-react-native-bridge/tree/master/example). It should show how most of the functionalities can be used.
 
-The full page is [react-native-bridge-21-11.md](../react-native-bridge-21-11.md) (48 KB). Its 15 parts:
+The full page is [react-native-bridge-21-11.md](../react-native-bridge-21-11.md) (47 KB). Its 15 parts:
 
 1. [Adding the SDK to the project](adding-the-sdk-to-the-project.md) (2 KB)
 2. [SDK Integration](sdk-integration.md) (2 KB): Minimal setup, Enable logging, Device ID, SDK data storage
