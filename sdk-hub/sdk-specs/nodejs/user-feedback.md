@@ -3,7 +3,7 @@ title: "NodeJS > User Feedback"
 id: 360037442892
 url: https://support.countly.com/hc/en-us/articles/360037442892-NodeJS
 section: "SDK Specs"
-edited_at: 2026-11-30T13:08:58Z
+edited_at: 2026-12-01T10:14:28Z
 page: ../nodejs.md
 ---
 

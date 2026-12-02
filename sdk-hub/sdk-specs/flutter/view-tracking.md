@@ -3,7 +3,7 @@ title: "Flutter > View Tracking"
 id: 360037944212
 url: https://support.countly.com/hc/en-us/articles/360037944212-Flutter
 section: "SDK Specs"
-edited_at: 2026-11-30T13:15:43Z
+edited_at: 2026-12-02T01:37:51Z
 page: ../flutter.md
 ---
 
@@ -11,7 +11,7 @@ page: ../flutter.md
 
 > [!NOTE]
 > **Platform Info**
-> The Web platform supports only startAutoStoppedView call.
+> The Web platform supports only the startAutoStoppedView and startView calls. On the web, both record the view as a page view, and the next view ends it.
 
 The SDK provides access to all view-related functionality through the interface returned by:
 

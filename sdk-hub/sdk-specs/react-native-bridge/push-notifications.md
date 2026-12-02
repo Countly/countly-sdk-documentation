@@ -3,7 +3,7 @@ title: "React Native (Bridge) > Push Notifications"
 id: 360037813231
 url: https://support.countly.com/hc/en-us/articles/360037813231-React-Native-Bridge
 section: "SDK Specs"
-edited_at: 2026-11-30T13:15:36Z
+edited_at: 2026-12-02T05:24:20Z
 page: ../react-native-bridge.md
 ---
 
@@ -37,11 +37,21 @@ countlyConfig.setPushNotificationChannelInformation("Channel Name", "Channel Des
 await Countly.initWithConfig(countlyConfig);
 ```
 
-When you are ready to initialize Countly Push, call `Countly.askForNotificationPermission()` after `initWithConfig`, using the method below. This method will ask for permission, and send push token to Countly server.
+When you are ready to initialize Countly Push, call `Countly.askForNotificationPermission()` after `initWithConfig`, using the method below. This method will ask for permission, and send push token to Countly server. In Android 13 and newer, it shows the system notification permission prompt; the SDK declares the `POST_NOTIFICATIONS` permission for you.
 
 ```javascript
 Countly.askForNotificationPermission();
 ```
+
+`setPushTokenType` also accepts the names `"DEVELOPMENT"`, `"PRODUCTION"` and `"ADHOC"`.
+
+If your app gets the push token itself, for example from another push library, give the token to the SDK after init:
+
+```javascript
+Countly.sendPushToken({ token: "PUSH_TOKEN" });
+```
+
+In Android, the SDK then registers the token without an `askForNotificationPermission` call. In iOS, it sends the token with the token type set by `setPushTokenType`, also when Countly push notifications are disabled.
 
 #### Push Notification Customization
 
@@ -78,6 +88,16 @@ Your custom sound path will be like this after adding it in res/raw folder:
 
 For more information about custom push notification sounds in Android check [this section](https://support.countly.com/hc/en-us/articles/360037754031-Android#h_01HAVQDM5TZ37DMR7CVMDRHDX6) of Android article.
 
+##### Large Icons and Collapse Keys
+
+In Android, the SDK shows the large icon of a push message, and a message with the same collapse key as a shown notification replaces that notification. A large icon given only by a resource name is invisible to resource shrinking, so keep it with a `tools:keep` entry for release builds, for example in `android/app/src/main/res/raw/keep.xml`:
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/notify_icon" />
+```
+
 ### Android Setup
 
 Step 1: For FCM credentials setup please follow the instruction from this [URL](https://support.countly.com/hc/en-us/articles/360037754031-Android#h_01HAVQDM5TN4XSRHM5NPVQ8THG)
@@ -106,6 +126,8 @@ Step 7: Add the following line in file `android/app/build.gradle`
 // Add this at the bottom of the file
 apply plugin: 'com.google.gms.google-services'
 ```
+
+The SDK uses Firebase Cloud Messaging from the Firebase BoM 32.8.1 (`firebase-messaging` 23.4.1). If your app uses an older Firebase BoM, its Firebase libraries get the versions of BoM 32.8.1.
 
 **Note:** You need to take additional steps to handle multiple messaging services. If you are using other plugins for push notifications, please follow the instructions from this URL:
 [Handling multiple FCM services](https://support.countly.com/hc/en-us/articles/4412005896217)
@@ -159,23 +181,56 @@ You can drag and drop both .h and .m files from Pod to Compile Sources.
 
 ### Removing Push and Its Dependencies
 
-Countly React Native SDK comes with embedded push notification capabilities. For the flavor without these features (like Firebase libraries), please check [here](https://www.npmjs.com/package/countly-sdk-react-native-bridge-np).
+Countly React Native SDK comes with embedded push notification capabilities. For the flavor without these features (like Firebase libraries), please check [here](https://www.npmjs.com/package/countly-sdk-react-native-bridge-np). In that package, push notification calls and push config options are ignored with a warning log.
 
 ### Handling Push Callbacks
 
-Use the method below to register a Push Notification callback after initializing the SDK.
+Use the method below to register a Push Notification callback after initializing the SDK. In Android, it is called when a push arrives. In iOS, it is called when a push arrives while the app is open, and when the user taps a push. Registering again replaces the previous listener.
 
-```java
+```javascript
 Countly.registerForNotification(function(theNotification){
   console.log(JSON.stringify(theNotification));
 });
 ```
 
-To listen to notifications received and the click events, add the code below in `AppDelegate.m`
+To react when the user taps a notification, in the same way on Android and iOS, for example to open a deep link, use `registerForNotificationOpened`. It gets the tapped notification and the index of the tapped action: 0 for the notification itself, 1 and up for its buttons. A tap that opened the app before you registered the listener is delivered once you register it. Registering again replaces the previous listener.
+
+```javascript
+Countly.registerForNotificationOpened((notification, actionIndex) => {
+  console.log("Action " + actionIndex + " of " + JSON.stringify(notification));
+});
+```
+
+Both calls return a subscription. Call its `remove()` method to stop the listener.
+
+In Android, when the system has stopped your app in the background, a tap reaches the app before React Native is ready. To keep and deliver such a tap too, call `setIntent(intent)` in the `onNewIntent` method of your `MainActivity`. In `MainActivity.kt`:
+
+```java
+import android.content.Intent
+
+override fun onNewIntent(intent: Intent) {
+  super.onNewIntent(intent)
+  setIntent(intent)
+}
+```
+
+In `MainActivity.java`:
+
+```java
+import android.content.Intent;
+
+@Override
+public void onNewIntent(Intent intent) {
+  super.onNewIntent(intent);
+  setIntent(intent);
+}
+```
+
+To listen to notifications received and the click events in iOS, add the code below in your Objective-C app delegate, `AppDelegate.m` or `AppDelegate.mm`.
 
 Add header files
 
-```javascript
+```objectivec
 #import "CountlyReactNative.h"
 #import <UserNotifications/UserNotifications.h>
 ```
@@ -183,9 +238,9 @@ Add header files
 Add this call `[CountlyReactNative startObservingNotifications];` in `didFinishLaunchingWithOptions:` method to handle push notification receive and action callbacks when SDK is not initialized.
 
 ```objectivec
-// For push notification received and action callbacks.
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary*)launchOptions
 {
+  // For push notification received and action callbacks. Add this line before the method's existing return statement.
   [CountlyReactNative startObservingNotifications];
 }
 ```
@@ -200,20 +255,57 @@ Before `@end` add these methods
   completionHandler(0);
 }
 
-// When app is killed.
-
+// Countly passes notification taps here. Passing them on to the bridge delivers them to the JS listeners; a tap is still counted once.
 - (void)userNotificationCenter:(UNUserNotificationCenter *)center didReceiveNotificationResponse:(UNNotificationResponse*)response withCompletionHandler:(void (^)(void))completionHandler{
   [CountlyReactNative onNotificationResponse: response];
   completionHandler();
 }
 
-// When app is running.
-
+// Countly passes notifications that arrive while the app is open here. Passing them on to the bridge delivers them to the JS listener.
 - (void)userNotificationCenter:(UNUserNotificationCenter *)center willPresentNotification:(UNNotification*)notification withCompletionHandler:(void (^)(UNNotificationPresentationOptions options))completionHandler{
   [CountlyReactNative onNotification: notification.request.content.userInfo];
   completionHandler(0);
 }
 ```
+
+If your app delegate is written in Swift (`AppDelegate.swift`, the default from React Native 0.77), make the bridge visible to Swift with a bridging header. Create a header file, for example `YourApp-Bridging-Header.h`, with the line below, and set its path in the **Objective-C Bridging Header** build setting of your app target:
+
+```objectivec
+#import "CountlyReactNative.h"
+```
+
+In `application(_:didFinishLaunchingWithOptions:)`, call this before the method returns:
+
+```swift
+CountlyReactNative.startObservingNotifications()
+```
+
+Add this method to the `AppDelegate` class. In apps created with React Native 0.77 or 0.78, where `AppDelegate` extends `RCTAppDelegate`, write `override func` instead of `func`:
+
+```swift
+func application(_ application: UIApplication, didReceiveRemoteNotification userInfo: [AnyHashable: Any], fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void) {
+  CountlyReactNative.onNotification(userInfo)
+  completionHandler(.noData)
+}
+```
+
+Add `import UserNotifications` at the top of the file, and this extension after the class. The SDK passes the notifications that arrive while the app is open, and the taps, to these methods, so they must be there:
+
+```swift
+extension AppDelegate: UNUserNotificationCenterDelegate {
+  func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping () -> Void) {
+    CountlyReactNative.onNotificationResponse(response)
+    completionHandler()
+  }
+
+  func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification, withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
+    CountlyReactNative.onNotification(notification.request.content.userInfo)
+    completionHandler([])
+  }
+}
+```
+
+With both the Objective-C and the Swift code, turn on **Remote notifications** under **Background Modes** in the **Signing & Capabilities** tab of your app target, so that iOS calls the `didReceiveRemoteNotification` method.
 
 #### Data Structure Received in Push Callbacks
 

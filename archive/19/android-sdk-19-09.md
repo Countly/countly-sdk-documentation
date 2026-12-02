@@ -3,7 +3,7 @@ title: "Android SDK (19.09)"
 id: 360038978452
 url: https://support.countly.com/hc/en-us/articles/360038978452-Android-SDK-19-09
 section: "SDK Archive"
-edited_at: 2026-05-19T13:44:54Z
+edited_at: 2026-12-01T10:10:34Z
 ---
 
 # Android SDK (19.09)
@@ -26,27 +26,20 @@ You can use both Android Studio and Eclipse to add Countly SDK to your project.
 
 **Adding via Android Studio**
 
-To download the SDK package you can use the default JCenter repository. If it's not included in your project, include it like this:
+The SDK is published to Maven Central. If it is not in your project's repositories, add it as follows:
 
 ```java
 buildscript {
     repositories {
-        jcenter()
+        mavenCentral()
     }
 }
 ```
 
-You can also add the Bintray Maven repository:
-
-```java
-buildscript {
-    repositories {
-        maven {
-            url  "http://dl.bintray.com/countly/maven"
-        }
-    }
-}
-```
+> [!WARNING]
+> **This version is not on Maven Central**
+>
+> Bintray and JCenter, where this SDK version was published, have shut down, and Maven Central has versions from 20.11.8 on. To use this version, build it from its [source on GitHub](https://github.com/Countly/countly-sdk-android/tree/19.09.3). For a new project, use the [latest SDK](https://central.sonatype.com/artifact/ly.count.android/sdk).
 
 Now, add Countly SDK dependency (**use latest SDK version currently available from gradle, not specifically the one shown in the below sample**).
 
@@ -58,7 +51,7 @@ dependencies {
 
 **Adding SDK via Eclipse**
 
-Eclipse users can download JARs - `sdk.jar` [from Bintray Release](https://bintray.com/beta/#/countly/maven/sdk?tab=overview) files.
+Eclipse users can build `sdk.jar` from the [source of this version on GitHub](https://github.com/Countly/countly-sdk-android/tree/19.09.3).
 
 Another option for Eclipse users is to use sources instead of jars. To do that, just create 2 packages and put sources from [Github repository](http://github.com/Countly/countly-sdk-android) into corresponding packages.
 
@@ -1178,16 +1171,13 @@ Countly uses [Google's Breakpad open source library](https://github.com/google/b
 
 ![](https://count.ly/images/guide/7cbb985-breakpad.png)
 
-Countly provides [`sdk_native`](https://github.com/Countly/countly-sdk-android/tree/master/sdk-native) Android library to add crash handler to your native code and create crash minidump files. SDK will check for those minidump files and send them automatically to your Countly server on application start. You can download `sdk_native` from default JCenter repository or Bintray Maven repository and include it in your project similar to how you included our SDK (please change `LATEST_VERSION` below by checking our maven [page](https://bintray.com/countly/maven/sdk-native), currently it is 19.02.3):
+Countly provides [`sdk_native`](https://github.com/Countly/countly-sdk-android/tree/master/sdk-native) Android library to add crash handler to your native code and create crash minidump files. SDK will check for those minidump files and send them automatically to your Countly server on application start. You can download `sdk_native` from Maven Central and include it in your project similar to how you included our SDK (please change `LATEST_VERSION` below by checking our maven [page](https://central.sonatype.com/artifact/ly.count.android/sdk-native), currently it is 19.02.3):
 
 ```java
 // build gradle file 
 
 repositories {
-    maven {
-        url 'https://dl.bintray.com/countly/maven'
-    }
-    jcenter()
+    mavenCentral()
 }
 
 dependencies {
@@ -1214,12 +1204,9 @@ apply plugin: ly.count.android.plugins.UploadSymbolsPlugin
 
 buildscript {
     repositories {
-        maven {
-            url 'https://dl.bintray.com/countly/maven'
-        }
-        jcenter()
+        mavenCentral()
     }
-    // for LATEST_VERSION check https://bintray.com/countly/maven/sdk-plugin
+    // for LATEST_VERSION check https://central.sonatype.com/artifact/ly.count.android/sdk-plugin
     dependencies {
         classpath group: 'ly.count.android', 'name': 'sdk-plugin', 'version': 'LATEST_VERSION'
     }

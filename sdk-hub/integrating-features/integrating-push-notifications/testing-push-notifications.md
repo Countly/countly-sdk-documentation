@@ -3,7 +3,7 @@ title: "Integrating Push Notifications > Testing Push Notifications"
 id: 26328315198620
 url: https://support.countly.com/hc/en-us/articles/26328315198620-Integrating-Push-Notifications
 section: "Integrating Features"
-edited_at: 2026-11-12T08:19:02Z
+edited_at: 2026-12-02T01:06:10Z
 page: ../integrating-push-notifications.md
 ---
 

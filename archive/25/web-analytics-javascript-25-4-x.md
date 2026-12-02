@@ -3,7 +3,7 @@ title: "Web analytics (JavaScript) (25.4.X)"
 id: 25401720887068
 url: https://support.countly.com/hc/en-us/articles/25401720887068-Web-analytics-JavaScript-25-4-X
 section: "Legacy SDK Docs"
-edited_at: 2026-11-03T19:15:28Z
+edited_at: 2026-12-01T10:14:29Z
 ---
 
 # Web analytics (JavaScript) (25.4.X)
@@ -2108,7 +2108,7 @@ NSString \*js = [NSString stringWithFormat: @"InitializeCountly('%@');", Countly
 
 ### Tracking Users with Javascript Disabled
 
-In some cases, a user might have JavaScript disabled, meaning normal ways of tracking those users will prove ineffective. In such a case, you may use the transparent 1px x 1px image hosted on your Countly server as reporting the URL and report all the same [parameters as all the SDKs have been described here](https://api.count.ly/reference#i).
+In some cases, a user might have JavaScript disabled, meaning normal ways of tracking those users will prove ineffective. In such a case, you may use the transparent 1px x 1px image hosted on your Countly server as reporting the URL and report all the same [parameters as all the SDKs have been described here](https://api.count.ly/api/core/bulk/ingestion).
 
 Assuming your Countly is hosted at domain.com and the app_key is "12345", the default setup should look like this:
 

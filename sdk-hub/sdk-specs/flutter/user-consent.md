@@ -3,7 +3,7 @@ title: "Flutter > User Consent"
 id: 360037944212
 url: https://support.countly.com/hc/en-us/articles/360037944212-Flutter
 section: "SDK Specs"
-edited_at: 2026-11-30T13:15:43Z
+edited_at: 2026-12-02T01:37:51Z
 page: ../flutter.md
 ---
 
@@ -26,6 +26,8 @@ Currently, available features with consent control are as follows:
 - apm - allow application performance monitoring
 - remoteConfig - allows downloading remote config values from your server
 - content - allow to enter content zone to receive contents from the server.
+- feedback - allow showing feedback widgets (NPS, survey and rating widgets).
+- metrics - allow sending device metrics, such as the device model and the operating system version.
 
 ### Setup During Init
 
@@ -42,8 +44,10 @@ To give consent during initialization, you have to call `setConsentEnabled`on th
 
 ```java
 CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
-config.setConsentEnabled([CountlyConsent.location, CountlyConsent.sessions, CountlyConsent.attribution, CountlyConsent.push, CountlyConsent.events, CountlyConsent.views, CountlyConsent.crashes, CountlyConsent.users, CountlyConsent.push, CountlyConsent.starRating, CountlyConsent.apm, CountlyConsent.feedback, CountlyConsent.remoteConfig, CountlyConsent.content])
-config.giveAllConsents()
+config.setConsentEnabled([CountlyConsent.location, CountlyConsent.sessions, CountlyConsent.attribution, CountlyConsent.push, CountlyConsent.events, CountlyConsent.views, CountlyConsent.crashes, CountlyConsent.users, CountlyConsent.starRating, CountlyConsent.apm, CountlyConsent.feedback, CountlyConsent.remoteConfig, CountlyConsent.content, CountlyConsent.metrics]);
+
+// or give all consents
+config.giveAllConsents();
 ```
 
 The Countly SDK does not persistently store the status of given consents except push notifications. You are expected to handle receiving consent from end-users using proper UIs depending on your app's context. You are also expected to store them either locally or remotely. Following this step, you will need to call the `giveConsent` method on each app launch depending on the permissions you managed to get from the end-users.

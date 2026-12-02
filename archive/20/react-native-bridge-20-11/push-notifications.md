@@ -3,7 +3,7 @@ title: "React Native (Bridge) (20.11) > Push Notifications"
 id: 6505713479577
 url: https://support.countly.com/hc/en-us/articles/6505713479577-React-Native-Bridge-20-11
 section: "SDK Archive"
-edited_at: 2023-09-28T19:44:15Z
+edited_at: 2026-12-01T10:10:36Z
 page: ../react-native-bridge-20-11.md
 ---
 

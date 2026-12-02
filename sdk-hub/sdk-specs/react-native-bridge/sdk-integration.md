@@ -3,7 +3,7 @@ title: "React Native (Bridge) > SDK Integration"
 id: 360037813231
 url: https://support.countly.com/hc/en-us/articles/360037813231-React-Native-Bridge
 section: "SDK Specs"
-edited_at: 2026-11-30T13:15:36Z
+edited_at: 2026-12-02T05:24:20Z
 page: ../react-native-bridge.md
 ---
 

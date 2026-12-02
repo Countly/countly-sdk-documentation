@@ -3,7 +3,7 @@ title: "Windows > Other Features and Notes"
 id: 360037754691
 url: https://support.countly.com/hc/en-us/articles/360037754691-Windows
 section: "SDK Specs"
-edited_at: 2026-11-30T13:15:34Z
+edited_at: 2026-12-01T10:09:44Z
 page: ../windows.md
 ---
 
@@ -45,9 +45,68 @@ cc.SetParamaterTamperingProtectionSalt("YOUR_SALT");
 > [!WARNING]
 > The same salt must be configured on your Countly server. If the salts do not match, all requests from this SDK instance will be rejected by the server.
 
+### Request Compression
+
+From version 26.12.0, the SDK can send request bodies gzip-compressed, so that your application uploads less data. Compression is off by default. To turn it on:
+
+```csharp
+cc.EnableRequestCompression();
+```
+
+The SDK compresses requests only after the SDK behavior settings answer of your server says that the server accepts compressed requests. Older servers keep getting plain requests, so you can turn compression on before you upgrade your server. Because the permission comes with the SDK behavior settings, compression needs the settings updates to be on.
+
+The SDK compresses only request bodies from 1 KB to 1 MB, and only when the compressed body is smaller. Requests that upload a user picture are never compressed. If the server, or a proxy in front of it, does not accept a compressed request, the SDK sends plain requests until the next SDK behavior settings answer allows compression again.
+
+### Interacting with the Internal Request Queue
+
+When recording events or user activities, requests are not always sent to the server immediately. They may be batched together for efficiency or delayed due to lack of network connectivity.
+
+From version 26.12.0, you can force the SDK to start sending the stored requests, events, and crash reports right away, without waiting for the next session update. Nothing is sent while the SDK behavior settings turn networking off:
+
+```csharp
+await Countly.Instance.AttemptToSendStoredRequests();
+```
+
+To delete the requests, events, and crash reports that are not sent yet, use the call below. Timed events, the running view, and the pending user details stay, and a request that is being sent is not stopped:
+
+```csharp
+Countly.Instance.FlushQueues();
+```
+
+In some situations, the app key might change while the request queue still contains requests from the previous application. If that application has been deleted or the server URL has changed, these outdated requests will fail and block the queue from processing further.
+
+If you have migrated your application or server, overwrite all queued requests with the current app key. This preserves your data by sending the existing requests to the correct application. If you want to start with a clean state, or do not want the data of the old application to be imported, remove all requests that do not match the current app key:
+
+```csharp
+//set the current app key in every queued request
+Countly.Instance.ReplaceAllAppKeysInQueueWithCurrentAppKey();
+
+//remove the queued requests whose app key is not the current one
+Countly.Instance.RemoveDifferentAppKeysFromQueue();
+```
+
+`FlushQueues`, `ReplaceAllAppKeysInQueueWithCurrentAppKey`, and `RemoveDifferentAppKeysFromQueue` are ignored in backend mode.
+
+### Changing the Server URL and App Key
+
+From version 26.12.0, you can move the SDK to another server, or make it report to another app, after initialization:
+
+```csharp
+await Countly.Instance.ChangeServerUrl("https://your.new.server.ly");
+await Countly.Instance.ChangeAppKey("NEW_APP_KEY");
+```
+
+After a server URL change, the queued and later requests, direct requests, and the feedback widget URLs go to the new server. The app key, the salt, and the custom request headers stay the same, so the new server must know the app key. The URL must be an absolute "http" or "https" URL; an invalid URL is ignored.
+
+Before an app key change, the SDK closes what belongs to the old app: it ends the running view, queues the recorded events, crash reports, and pending user details, and ends the running session, all with the old app key. Then it removes the remote config values of the old app, and begins a session for the new app if one was running. An empty key or the key in use is ignored, and so is any call in backend mode.
+
+Requests that are still in the queue keep the old app key. `ReplaceAllAppKeysInQueueWithCurrentAppKey()` moves all of them to the new app, and `RemoveDifferentAppKeysFromQueue()` drops all of them, as shown above. Call either one only when the old app does not need that data.
+
+After either change, the SDK sends the consent state again while consent is required, fetches the SDK behavior settings, and, with automatic remote config triggers, downloads remote config values. Both changes are kept in memory only: the next initialization uses the server URL and app key in the config.
+
 ### SDK Health Checks
 
-Once per initialization, right after the SDK behavior settings are fetched, the SDK sends a small health check request to the server. It reports the internal warning and error log counts and the status of the last failed request, which helps diagnosing integration problems. If you do not want this request to be sent, you can disable it:
+Once per initialization, right after the SDK behavior settings are fetched, the SDK sends a small health check request to the server. It reports the internal warning and error log counts, the status of the last failed request, how often the session, event, view, and crash methods were called, and which known problems occurred, which helps diagnosing integration problems. While consent is required, the calls and problems of a feature are counted only while that feature has consent. The health check is not sent in backend mode. If you do not want this request to be sent, you can disable it:
 
 ```csharp
 cc.DisableHealthCheck();
@@ -289,7 +348,7 @@ var metrics = new Dictionary<string, string>(){
 Countly.Instance.BackendMode().RecordException(DEVICE_ID, "Exception", unhandled: true, metrics: metrics, appKey: APP_KEY);
 
 // crash reporting with all params provided and custom segmentation
-var customSegmentation = new Dictionary<string, string>(){
+var customSegmentation = new Dictionary<string, object>(){
   {"level", 65},
   {"build_version", "45fA2022"},
   {"critical_point", -5.4E-79},
@@ -528,13 +587,13 @@ userProperties["invalid"] = new List<string>(); // this will be eliminated
 userProperties["action"] = "{$push: \"black\"}";
 userProperties["nullable"] = null; // this will be eliminated
 userProperties["marks"] = "{$inc: 1}";
-userProperties["point"] = "{$mul: 1.89}"
-userProperties["gpa"] = "{$min: 1.89}"
-userProperties["gpa"] = "{$max: 1.89}"
-userProperties["name"] = "{$setOnce: \"Name\"}"
-userProperties["permissions"] = "{$pull: [\"Create\", \"Update\"]}"
-userProperties["langs"] = "{$push: [\"Python\", \"Ruby\", \"Ruby\"]}" // this will create two 'Ruby' entry
-userProperties["langs"] = "{$addToSet: [\"Python\", \"Python\"]}" // this will create only one 'Python' entry
+userProperties["point"] = "{$mul: 1.89}";
+userProperties["gpa"] = "{$min: 1.89}";
+userProperties["gpa"] = "{$max: 1.89}";
+userProperties["name"] = "{$setOnce: \"Name\"}";
+userProperties["permissions"] = "{$pull: [\"Create\", \"Update\"]}";
+userProperties["langs"] = "{$push: [\"Python\", \"Ruby\", \"Ruby\"]}"; // this will create two 'Ruby' entry
+userProperties["langs"] = "{$addToSet: [\"Python\", \"Python\"]}"; // this will create only one 'Python' entry
 
 Countly.Instance.BackendMode().RecordUserProperties(DEVICE_ID, userProperties, APP_KEY, 1703752478530);
 ```

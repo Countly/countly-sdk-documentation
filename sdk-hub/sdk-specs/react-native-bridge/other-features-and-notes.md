@@ -3,7 +3,7 @@ title: "React Native (Bridge) > Other Features and Notes"
 id: 360037813231
 url: https://support.countly.com/hc/en-us/articles/360037813231-React-Native-Bridge
 section: "SDK Specs"
-edited_at: 2026-11-30T13:15:36Z
+edited_at: 2026-12-02T05:24:20Z
 page: ../react-native-bridge.md
 ---
 
@@ -17,7 +17,7 @@ You may provide your own custom device ID when initializing the SDK using the me
 // create Countly config object
 const countlyConfig = new CountlyConfig("https://your.server.ly", "YOUR_APP_KEY");
 // ...
-countlyConfig.setDeviceId(DEVICE_ID); // Set device ID
+countlyConfig.setDeviceID(DEVICE_ID); // Set device ID
 await Countly.initWithConfig(countlyConfig); // Initialize the countly SDK with config.
 ```
 
@@ -36,8 +36,8 @@ The SDK Internal Limit functions can be accessed via an interface called `sdkInt
 Limits the maximum size of all user set keys (default: 128 chars):
 
 ```javascript
-CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
-config.sdkInternalLimits.setMaxKeyLength(int MAX_KEY_LENGTH);
+const config = new CountlyConfig(SERVER_URL, APP_KEY);
+config.sdkInternalLimits.setMaxKeyLength(64);
 await Countly.initWithConfig(config);
 ```
 
@@ -46,8 +46,18 @@ await Countly.initWithConfig(config);
 Limits the size of all user-set string segmentation (or their equivalent) values (default: 256 chars):
 
 ```javascript
-CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
-config.sdkInternalLimits.setMaxValueSize(int MAX_VALUE_SIZE);
+const config = new CountlyConfig(SERVER_URL, APP_KEY);
+config.sdkInternalLimits.setMaxValueSize(512);
+await Countly.initWithConfig(config);
+```
+
+#### Picture Value Size
+
+Limits the size of the user profile picture URL or path, which the value size limit does not cover (default: 4096 chars):
+
+```javascript
+const config = new CountlyConfig(SERVER_URL, APP_KEY);
+config.sdkInternalLimits.setMaxValueSizePicture(8192);
 await Countly.initWithConfig(config);
 ```
 
@@ -56,8 +66,8 @@ await Countly.initWithConfig(config);
 Limits the amount of user-set segmentation key-value pairs (default: 100 entries):
 
 ```javascript
-CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
-config.sdkInternalLimits.setMaxSegmentationValues(int MAX_SEGMENTATION_COUNT);
+const config = new CountlyConfig(SERVER_URL, APP_KEY);
+config.sdkInternalLimits.setMaxSegmentationValues(50);
 await Countly.initWithConfig(config);
 ```
 
@@ -66,8 +76,8 @@ await Countly.initWithConfig(config);
 Limits the amount of user-set breadcrumbs that can be recorded (default: 100 entries; exceeding this deletes the oldest one):
 
 ```javascript
-CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
-config.sdkInternalLimits.setMaxBreadcrumbCount(int MAX_BREADCRUMB_COUNT);
+const config = new CountlyConfig(SERVER_URL, APP_KEY);
+config.sdkInternalLimits.setMaxBreadcrumbCount(50);
 await Countly.initWithConfig(config);
 ```
 
@@ -76,8 +86,8 @@ await Countly.initWithConfig(config);
 Limits the stack trace lines that would be recorded per thread (default: 30 lines):
 
 ```javascript
-CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
-config.sdkInternalLimits.setMaxStackTraceLinesPerThread(int MAX_STACK_THREAD);
+const config = new CountlyConfig(SERVER_URL, APP_KEY);
+config.sdkInternalLimits.setMaxStackTraceLinesPerThread(20);
 await Countly.initWithConfig(config);
 ```
 
@@ -86,8 +96,8 @@ await Countly.initWithConfig(config);
 Limits the characters that are allowed per stack trace line (default: 200 chars):
 
 ```javascript
-CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
-config.sdkInternalLimits.setMaxStackTraceLineLength(int MAX_STACK_LENGTH);
+const config = new CountlyConfig(SERVER_URL, APP_KEY);
+config.sdkInternalLimits.setMaxStackTraceLineLength(300);
 await Countly.initWithConfig(config);
 ```
 
@@ -97,23 +107,33 @@ For iOS: SDK data is stored in Application Support Directory in a file named "Co
 
 #### Setting Event Queue Threshold
 
-Events get grouped together and are sent either every minute or after the unsent event count reaches a threshold. By default it is 10. If you would like to change this, call:
+Events get grouped together and are sent either with the next session update (every 60 seconds by default) or when the number of recorded events reaches a threshold. By default it is 100. To change it, use this config option:
 
 ```javascript
-Countly.setEventSendThreshold(6);
+countlyConfig.setEventQueueSizeToSend(6);
+```
+
+A value that is not a whole number from 1 to 2147483647 is ignored with a warning. `Countly.setEventSendThreshold(6)`, called before `initWithConfig`, does the same.
+
+#### Request Queue Size
+
+While the server cannot be reached, the SDK stores up to 1000 requests by default. When the queue is full, the oldest requests are dropped. To change the limit:
+
+```javascript
+countlyConfig.setMaxRequestQueueSize(5000);
+```
+
+#### Dropping Old Requests
+
+To drop stored requests that are older than a number of hours instead of sending them, use the config option below. The default, 0, keeps requests of any age:
+
+```javascript
+countlyConfig.setRequestDropAgeHours(10);
 ```
 
 #### Forcing HTTP POST
 
-If the data sent to the server is short enough, the SDK will use HTTP GET requests. In the event you would like an override so that HTTP POST may be used in all cases, call the `setHttpPostForced` function **before** you have called `initWithConfig`:
-
-```javascript
-// enabling the POST
-Countly.setHttpPostForced(true);
-  
-// disabling the POST
-Countly.setHttpPostForced(false);
-```
+From version 26.8.0, the SDK sends every request as an HTTP POST request. `Countly.setHttpPostForced` is deprecated and has no effect.
 
 #### Interacting with the Internal Request Queue
 
@@ -137,6 +157,18 @@ Countly.removeDifferentAppKeysFromQueue();
 
 In the request queue, if there are any requests whose app key is different than the current app key, these requests will be removed from the request queue.
 
+To pack the recorded events into a request and start sending the stored requests now, without waiting for the next timer tick, use the call below. The backoff mechanism and the temporary device ID mode still hold the requests back.
+
+```javascript
+Countly.attemptToSendStoredRequests();
+```
+
+To delete the stored requests, and the recorded events that are not in a request yet, without sending them, use the call below. Started timed events, running views and pending user property changes are kept, and a request already on its way is not stopped.
+
+```javascript
+Countly.flushQueues();
+```
+
 ### Checking If the SDK Has Been Initialized
 
 In the event you would like to check if initWithConfig has been called, use the function below.
@@ -159,7 +191,7 @@ You can use `recordDirectAttribution` to set attribution values during initializ
 
 ```javascript
 const campaignData = 'JSON_STRING';
-const config = CountlyConfig(SERVER_URL, APP_KEY);
+const config = new CountlyConfig(SERVER_URL, APP_KEY);
 config.recordDirectAttribution('CAMPAIGN_TYPE', campaignData);
 ```
 
@@ -170,28 +202,34 @@ const campaignData = 'JSON_STRING';
 Countly.recordDirectAttribution('CAMPAIGN_TYPE', campaignData);
 ```
 
-Currently this feature is limited and accepts data only in a specific format and for a single type. That type is "countly". It will be used to record install attribution. The data also needs to be formatted in a specific way. Either with the campaign id or with the campaign id and campaign user id.
+Currently this feature is limited and accepts data only in a specific format and for a single type. That type is "countly". It will be used to record install attribution. The data also needs to be a JSON object in a specific format. Either with the campaign id or with the campaign id and campaign user id.
 
 ```javascript
-const campaignData = '{cid:"[PROVIDED_CAMPAIGN_ID]", cuid:"[PROVIDED_CAMPAIGN_USER_ID]"}';
+const campaignData = '{"cid":"[PROVIDED_CAMPAIGN_ID]", "cuid":"[PROVIDED_CAMPAIGN_USER_ID]"}';
 Countly.recordDirectAttribution('countly', campaignData);
+```
+
+From version 26.8.0, you can also give the campaign data as an object, here and in the config. The SDK sends it as JSON text:
+
+```javascript
+Countly.recordDirectAttribution("countly", { cid: "[PROVIDED_CAMPAIGN_ID]", cuid: "[PROVIDED_CAMPAIGN_USER_ID]" });
 ```
 
 #### Indirect Attribution
 
-This feature would be used to report things like advertising ID's. For each platform those would be different values. For the most popular keys we have a class with predefined values to use, it is called "AttributionKey".
+This feature would be used to report things like advertising ID's. For each platform those would be different values. Use the key `idfa` for the advertising identifier of iOS (IDFA), and `adid` for the advertising ID of Android. Values are sent as text, and `null` values are skipped.
 
-You can use `recordDirectAttribution` to set attribution values during initialization.
+You can use `recordIndirectAttribution` to set attribution values during initialization.
 
 ```javascript
 const attributionValues = {};
 if(Platform.OS.match('ios')){
-  attributionValues[AttributionKey.IDFA] = 'IDFA';
+  attributionValues['idfa'] = 'IDFA';
 } else {
-  attributionValues[AttributionKey.AdvertisingID] = 'AdvertisingID';
+  attributionValues['adid'] = 'ADVERTISING_ID';
 }
 
-const config = CountlyConfig(SERVER_URL, APP_KEY);
+const config = new CountlyConfig(SERVER_URL, APP_KEY);
 config.recordIndirectAttribution(attributionValues);
 ```
 
@@ -200,9 +238,9 @@ You can also use `recordIndirectAttribution` function to manually report attribu
 ```javascript
 const attributionValues = {};
 if(Platform.OS.match('ios')){
-  attributionValues[AttributionKey.IDFA] = 'IDFA';
+  attributionValues['idfa'] = 'IDFA';
 } else {
-  attributionValues[AttributionKey.AdvertisingID] = 'AdvertisingID';
+  attributionValues['adid'] = 'ADVERTISING_ID';
 }
 
 Countly.recordIndirectAttribution(attributionValues);
@@ -211,6 +249,14 @@ Countly.recordIndirectAttribution(attributionValues);
 In case you would be accessing IDFA for ios, for iOS 14+ due to the changes made by Apple, regarding Application Tracking, you need to ask the user for permission to track the Application.
 
 ### Custom Metrics
+
+To override the device metrics that the SDK sends when a session begins, or to add custom ones, use this config option:
+
+```javascript
+countlyConfig.setMetricOverride({"_carrier": "custom carrier", "_app_version": "2.1"});
+```
+
+Values must be non-empty texts. Other values are skipped with a warning. An overridden `_app_version` applies to every request in Android, and only to the session metrics in iOS. If you add custom metrics, you need your own server-side plugin that reads them. Without such a plugin, the server ignores them.
 
 For overriding default metrics or adding extra ones that are sent with begin_session requests, you can use pass 'customMetric' Object to the function `Countly.setCustomMetrics(customMetric)`, 'customMetric' should be an Object with keys and values that are both Strings only. Note that the custom metrics should be set before initialization.
 
@@ -291,6 +337,8 @@ function() {
 })
 ```
 
+The SDK does not use the second parameter. In Android, widgets without a widget version show a close button with the text "Close".
+
 ### Server Configuration
 
 Server Configuration is enabled by default. Changes made on SDK Manager SDK Configuration on your server will affect SDK behavior directly.
@@ -306,6 +354,21 @@ If you want to disable automatic config updates from the server, you can prevent
 ```javascript
 countlyConfig.disableSDKBehaviorSettingsUpdates();
 ```
+
+The settings in SDK Manager also control automatic session tracking, automatic view tracking, automatic crash reporting and the Journey Trigger Views. When a setting is removed in SDK Manager, the SDK goes back to the value that you set with its `CountlyConfig` call, or to its default. Content triggers and request compression also depend on the SDK behavior settings answer, so they do not work while the updates are disabled.
+
+#### Log Gathering
+
+The Countly Server can ask the SDK to send its own log lines, for example while you investigate an issue on a device. When it asks, the SDK uploads its log lines, even when logging is disabled in the config.
+
+> [!NOTE]
+> Gathered lines can contain whole requests and server replies, including the device ID and recorded data. Until the SDK knows whether the server asks for them, it holds its log lines in memory. Consider this in your privacy disclosures. The iOS privacy manifest of the SDK declares the diagnostic data that log gathering collects.
+
+#### Connection Test
+
+The Countly Server can also ask the SDK to run a connection test. The SDK then checks that it can reach every endpoint it uses and reports the results to the server.
+
+Both features are started only by the SDK behavior settings, so neither runs when you disable the server configuration updates.
 
 ### Backoff Mechanism
 
@@ -350,6 +413,49 @@ On Android, the SDK gradually cleans old request data by default. If you need to
 
 ```javascript
 countlyConfig.disableGradualRequestCleaner();
+```
+
+### Request Compression
+
+From version 26.8.0, the SDK can send request bodies gzip-compressed, so that devices upload less data. Compression is off by default. To turn it on:
+
+```javascript
+countlyConfig.enableRequestCompression();
+```
+
+The SDK compresses requests only after the SDK behavior settings answer of your server says that the server accepts compressed requests. Countly 27.0.1 and later do. Older servers keep getting plain requests, so you can turn compression on before you upgrade your server. Because the permission comes with the SDK behavior settings, compression needs the settings updates to be on.
+
+The SDK compresses only request bodies from 1 KB to 1 MB, and only when the compressed body is smaller. Requests that upload a profile picture are never compressed. If the server, or a proxy in front of it, does not accept a compressed request, the SDK sends plain requests until the next SDK behavior settings answer allows compression again.
+
+### Changing the Server URL and App Key
+
+After initialization, you can make the SDK send its requests to another server, or report to another app:
+
+```javascript
+Countly.changeServerUrl("https://your.new.server.ly");
+Countly.changeAppKey("NEW_APP_KEY");
+```
+
+After a server URL change, the requests already in the queue, the immediate requests and the web views opened after the call also use the new server. The app key stays the same, so the new server must know the app key. In Android, an invalid URL, or an "http" URL while certificate pinning is set, is ignored with an error log. After a change, the Android SDK sends the push token and the consent state to the new server and fetches the SDK behavior settings and the remote config values from it. In iOS, the URL is used as given, so pass a valid one, and call `sendPushToken` and `remoteConfig.update` again when the new server needs them.
+
+Before an app key change, the running views stop, the recorded events are packed into a request and the running session ends, all with the old app key. After it, a session begins for the new app if one was running. The requests already in the queue keep the app key they were created with: `replaceAllAppKeysInQueueWithCurrentAppKey` moves them to the new app, and `removeDifferentAppKeysFromQueue` drops them. In Android, the "YOUR_APP_KEY" placeholder and the current key are ignored. In iOS, only an automatic session ends and begins again, running custom traces are cancelled, and `sendPushToken` and `remoteConfig.update` have to be called again when the new app needs them.
+
+Both changes are kept in memory only: the next initialization uses the server URL and app key in the config.
+
+### Health Check
+
+Once per initialization, the SDK sends a health check request to the Countly Server. It reports the error and warning counts of the SDK, its log codes, the status code and error of the last failed request, the backoff counts, and which SDK features the app uses. If consent is required, it needs the `metrics` consent. To disable the health check:
+
+```javascript
+countlyConfig.disableHealthCheck();
+```
+
+### Orientation Tracking
+
+The SDK records the orientation of the device and its changes by default. To stop this, use:
+
+```javascript
+countlyConfig.setTrackOrientationChanges(false);
 ```
 
 ### Recording Metrics

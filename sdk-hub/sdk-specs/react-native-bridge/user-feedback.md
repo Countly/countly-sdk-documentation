@@ -3,7 +3,7 @@ title: "React Native (Bridge) > User Feedback"
 id: 360037813231
 url: https://support.countly.com/hc/en-us/articles/360037813231-React-Native-Bridge
 section: "SDK Specs"
-edited_at: 2026-11-30T13:15:36Z
+edited_at: 2026-12-02T05:24:20Z
 page: ../react-native-bridge.md
 ---
 
@@ -23,7 +23,7 @@ This star rating has nothing to do with Google Play Store ratings and reviews. I
 Countly.showStarRating();
 ```
 
-The star-rating dialog's title, message, and dismiss button text may be customized through the `setStarRatingDialogTexts` method.
+The star-rating dialog's title, message, and dismiss button text may be customized through the `setStarRatingDialogTexts` method. The title and the dismiss button text are used in Android only; iOS shows the message with its own title and close button.
 
 ```javascript
 const countlyConfig = new CountlyConfig("https://your.server.ly", "YOUR_APP_KEY");
@@ -88,7 +88,7 @@ Countly.feedback.getAvailableFeedbackWidgets(function(retrivedWidgets, error){
 });
 
 //OR async
-Object response = await Countly.feedback.getAvailableFeedbackWidgets();
+const response = await Countly.feedback.getAvailableFeedbackWidgets();
 if (!response.error) {
   // pick a widget from response.data array
   const widgetInfo = response.data[0];
@@ -99,7 +99,7 @@ To download the widget data use:
 
 ```javascript
 // with callback
-Countly.feedback.getFeedbackWidgetData(widget,function(retrivedWidgetData, error){
+Countly.feedback.getFeedbackWidgetData(widgetInfo, function(retrivedWidgetData, error){
   if (error != null) {
     console.log("Error : " + error);
   }
@@ -109,7 +109,7 @@ Countly.feedback.getFeedbackWidgetData(widget,function(retrivedWidgetData, error
 });
 
 //OR async
-Object response = await Countly.feedback.getFeedbackWidgetData(widget);
+const response = await Countly.feedback.getFeedbackWidgetData(widgetInfo);
 if (!response.error) {
 // check the response.data Object to learn what is needed to be reported
   const widgetData = response.data;

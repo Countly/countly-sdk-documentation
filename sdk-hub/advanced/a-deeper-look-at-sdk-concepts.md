@@ -3,7 +3,7 @@ title: "A Deeper Look at SDK Concepts"
 id: 9290669873305
 url: https://support.countly.com/hc/en-us/articles/9290669873305-A-Deeper-Look-at-SDK-Concepts
 section: "Advanced"
-edited_at: 2026-11-30T13:15:48Z
+edited_at: 2026-12-01T16:19:35Z
 ---
 
 # A Deeper Look at SDK Concepts
@@ -1093,6 +1093,9 @@ function sendMessage(param) {
 ```
 
 ## Using Web SDK Inside a Flutter Web App
+
+> [!NOTE]
+> The [Countly Flutter SDK](https://support.countly.com/hc/en-us/articles/360037944212) supports Flutter web apps itself, WebAssembly builds included. Use it instead of the steps below, which call the Web SDK directly through `dart:js`. WebAssembly builds do not support `dart:js`.
 
 One of the ways to execute JavaScript in Dart is to use Dart:js library (another way would be to use its superset, the 'js' library). Using this library you can use the Countly methods inside your Dart code. However it depends on you defining the functions you will use before hand. So an example strategy to use Web SDK inside a Flutter Web App would go through these steps:
 

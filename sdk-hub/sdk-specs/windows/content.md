@@ -3,7 +3,7 @@ title: "Windows > Content"
 id: 360037754691
 url: https://support.countly.com/hc/en-us/articles/360037754691-Windows
 section: "SDK Specs"
-edited_at: 2026-11-30T13:15:34Z
+edited_at: 2026-12-01T10:09:44Z
 page: ../windows.md
 ---
 
@@ -57,4 +57,27 @@ cc.ContentZoneTimerInterval = 60;
 cc.GlobalContentCallback = () => {
     //e.g., resume paused animations
 };
+```
+
+### Content Triggers
+
+From version 26.12.0, the SDK shows the content of a journey or a campaign right after the action that starts it. The server sends the list of these actions, the content triggers, with the [SDK behavior settings](../windows.md#sdk-behavior-settings). When your application records one of them while the content zone is entered, the SDK sends its queued requests and asks for the content at once, instead of waiting for the next content check.
+
+A content trigger can be:
+
+- an event, by its key,
+- a view, when it starts or when it ends,
+- the start of a session,
+- a change of user properties,
+- a handled exception,
+- a change of consent.
+
+For the same content trigger, the SDK asks for content at most once in 10 seconds. When a journey starts on any view, any user property change, or any error, this limit is 60 seconds. If the queued requests cannot be sent, the SDK does not ask for the content, and the next regular content check gets it. If the server has no content yet, the SDK asks again after 1 second, up to 3 requests in total.
+
+Content triggers arrive with the SDK behavior settings, so they need the settings updates to be on. When the server sends no content triggers, or when you turn them off, only the event keys and view names in the Journey Trigger Events and Journey Trigger Views settings of SDK Manager make the SDK ask for content in this way.
+
+To turn content triggers off:
+
+```csharp
+cc.DisableAutoContentTriggers();
 ```

@@ -3,7 +3,7 @@ title: "Windows > User Profiles"
 id: 360037754691
 url: https://support.countly.com/hc/en-us/articles/360037754691-Windows
 section: "SDK Specs"
-edited_at: 2026-11-30T13:15:34Z
+edited_at: 2026-12-01T10:09:44Z
 page: ../windows.md
 ---
 
@@ -46,6 +46,36 @@ You can provide custom properties for user using `Custom` object
 ```csharp
 Countly.UserDetails.Custom.Add("city", "london");
 ```
+
+### User Property Modifiers
+
+From version 26.12.0, you can change custom user property values on the server with modifiers, for example to increment a counter or to add a value to an array:
+
+```csharp
+//increment by 1, or by a given value
+Countly.UserDetails.Increment("logins");
+Countly.UserDetails.IncrementBy("score", 10);
+
+//multiply the value
+Countly.UserDetails.Multiply("score", 2);
+
+//keep the larger, or the smaller, of the stored and the given value
+Countly.UserDetails.SaveMax("best_score", 300);
+Countly.UserDetails.SaveMin("fastest_level", 42);
+
+//set the value only if the property does not exist yet
+Countly.UserDetails.SetOnce("first_plan", "trial");
+
+//add a value to an array, add it only if the array does not contain it yet, or remove it
+Countly.UserDetails.Push("tags", "beta");
+Countly.UserDetails.PushUnique("tags", "beta");
+Countly.UserDetails.Pull("tags", "alpha");
+
+//enqueue the cached changes right away
+Countly.UserDetails.Save();
+```
+
+Modifiers are sent once, with the next save of the user details, whether that save is automatic or manual. A numeric modifier or `SetOnce` replaces the earlier pending modifiers of the same property, while the array modifiers add up.
 
 ### Setting User Picture
 

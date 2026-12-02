@@ -96,7 +96,7 @@ Countly.setCustomCrashSegments(segment);</code></pre>
 <h2 id="h_01HBEMQS8FZEV33MZE0HG6BSNX">Native C++ Crash Reporting</h2>
 <p>If you have C++ libraries in your React Native Android app, the React Native Bridge SDK allows you to record possible crashes in your Countly server by integrating the <code class="JavaScript">sdk-native</code>developed within our <a href="https://github.com/Countly/countly-sdk-android">Android SDK</a>. Find more information <a href="https://support.count.ly/hc/en-us/articles/360037754031-Android-SDK#native-c-crash-reporting" target="_blank" rel="noopener">here</a>.</p>
 <p>As this feature is optional, you will need to do some changes in your react native android project files in order to make it available.</p>
-<p>Go to <code class="JavaScript">YOUR_REACT_NATIVE_PROJECT_PATH/android/app/build.gradle</code>and add the package dependency (please change the <code class="JavaScript">LATEST_VERSION</code> below by checking our Maven <a href="https://bintray.com/countly/maven/sdk-native">page</a>, currently 20.11.6):</p>
+<p>Go to <code class="JavaScript">YOUR_REACT_NATIVE_PROJECT_PATH/android/app/build.gradle</code>and add the package dependency (please change the <code class="JavaScript">LATEST_VERSION</code> below by checking our Maven <a href="https://central.sonatype.com/artifact/ly.count.android/sdk-native">page</a>, currently 20.11.6):</p>
 <pre><code class="shell">dependencies {
     implementation 'ly.count.android:sdk-native:LATEST_VERSION'    
 }</code></pre>

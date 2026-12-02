@@ -3,7 +3,7 @@ title: "Integrating Push Notifications"
 id: 26328315198620
 url: https://support.countly.com/hc/en-us/articles/26328315198620-Integrating-Push-Notifications
 section: "Integrating Features"
-edited_at: 2026-11-12T08:19:02Z
+edited_at: 2026-12-02T01:06:10Z
 page: ../integrating-push-notifications.md
 ---
 
@@ -30,12 +30,12 @@ To understand how you can leverage Push Notifications in your dashboard, check t
 
 - [Push Notification Introduction](https://support.countly.com/hc/en-us/articles/26412512035484)
 
-The full page is [integrating-push-notifications.md](../integrating-push-notifications.md) (41 KB). Its 7 parts:
+The full page is [integrating-push-notifications.md](../integrating-push-notifications.md) (42 KB). Its 7 parts:
 
 1. [How Push Notifications Work](how-push-notifications-work.md) (2 KB)
 2. [Server Side Setup](server-side-setup.md) (6 KB)
-3. [SDK Side Setup](sdk-side-setup.md) (20 KB)
-4. [Customizing Notification Sound](customizing-notification-sound.md) (6 KB)
+3. [SDK Side Setup](sdk-side-setup.md) (21 KB)
+4. [Customizing Notification Sound](customizing-notification-sound.md) (7 KB)
 5. [User Consent](user-consent.md) (5 KB): Separating Marketing and Informative Push Notifications
 6. [Testing Push Notifications](testing-push-notifications.md) (2 KB)
 7. [Troubleshooting & FAQ](troubleshooting-faq.md) (1 KB)

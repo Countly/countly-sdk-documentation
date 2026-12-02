@@ -3,7 +3,7 @@ title: "Flutter > Crash Reporting"
 id: 360037944212
 url: https://support.countly.com/hc/en-us/articles/360037944212-Flutter
 section: "SDK Specs"
-edited_at: 2026-11-30T13:15:43Z
+edited_at: 2026-12-02T01:37:51Z
 page: ../flutter.md
 ---
 
@@ -22,7 +22,15 @@ CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
 config.enableCrashReporting()
 ```
 
-By doing that it will automatically catch all errors that are thrown from within the Flutter framework.
+By doing that it will automatically catch all errors that are thrown from within the Flutter framework. The SDK records the errors that reach `FlutterError.onError` and `PlatformDispatcher.instance.onError`. The handlers that your app set before init keep working: the SDK calls them after it records the error. If your app sets one of these handlers after init, your handler replaces the handler of the SDK. Then report the errors from your handler with `Countly.recordDartError(error, stackTrace)`.
+
+In iOS, the SDK also passes crashes on to the crash handlers that were installed before it, and crash tools installed after it keep working. With crash reporting enabled, a SIGPIPE signal that your app neither ignores nor handles ends the app after the SDK reports it. If your app must survive a broken pipe, ignore or handle SIGPIPE before init.
+
+In Android, you can add the stack traces of all Java threads to the recorded crashes, the errors reported from Dart included:
+
+```java
+config.enableRecordAllThreadsWithCrash();
+```
 
 ### Automatic Crash Report Segmentation
 
@@ -48,13 +56,13 @@ Countly.logException(String exception, bool nonfatal, [Map<String, Object> segme
 The issue is recorded with a provided Exception object. If no stacktrace is set,`StackTrace.current` will be used.
 
 ```java
-Countly.logExceptionEx(Exception exception, bool nonfatal, {StackTrace stacktrace, Map<String, Object> segmentation})
+Countly.logExceptionEx(Exception exception, bool nonfatal, {StackTrace? stacktrace, Map<String, Object>? segmentation})
 ```
 
 The exception/error is recorded through a string message. If no stack trace is provided, `StackTrace.current` will be used.
 
 ```java
-Countly.logExceptionManual(String message, bool nonfatal, {StackTrace stacktrace, Map<String, Object> segmentation})
+Countly.logExceptionManual(String message, bool nonfatal, {StackTrace? stacktrace, Map<String, Object>? segmentation})
 ```
 
 Below are some examples that how to log handled/nonfatal and unhandled/fatal exceptions manually.
@@ -97,10 +105,10 @@ Countly.logExceptionManual("MESSAGE_STRING", nonfatal, segmentation: {"_facebook
 ```java
 bool nonfatal = true; // Set it false in case of fatal exception
 // With Exception object
-Countly.logExceptionEx(EXCEPTION_OBJECT, nonfatal, STACK_TRACE_OBJECT, {"_facebook_version": "0.0.1"});
+Countly.logExceptionEx(EXCEPTION_OBJECT, nonfatal, stacktrace: STACK_TRACE_OBJECT, segmentation: {"_facebook_version": "0.0.1"});
 
 // With String message
-Countly.logExceptionManual("MESSAGE_STRING", nonfatal, STACK_TRACE_OBJECT, {"_facebook_version": "0.0.1"});
+Countly.logExceptionManual("MESSAGE_STRING", nonfatal, stacktrace: STACK_TRACE_OBJECT, segmentation: {"_facebook_version": "0.0.1"});
 ```
 
 ### Crash Breadcrumbs

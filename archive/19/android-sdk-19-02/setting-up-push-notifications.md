@@ -3,7 +3,7 @@ title: "Android SDK (19.02) > Setting up push notifications"
 id: 360038842151
 url: https://support.countly.com/hc/en-us/articles/360038842151-Android-SDK-19-02
 section: "SDK Archive"
-edited_at: 2026-05-19T13:49:09Z
+edited_at: 2026-12-01T10:10:33Z
 page: ../android-sdk-19-02.md
 ---
 
@@ -12,7 +12,7 @@ page: ../android-sdk-19-02.md
 > [!CAUTION]
 > **Read this important notice before integrating push notifications**
 >
-> In order to use push notifications for Android, you'll need to include a different version of SDK into your project. We have 3 library projects in Maven, Jcenter and Github: `sdk`, `sdk-messaging` & `sdk-messaging-fcm` for no push integration needed, GCM integration & FCM integration respectively. If you want messaging support, include second one (it also adds a dependency on "play-services-gcm") or third one (you'll need to add Firebase to your dependencies yourself).
+> In order to use push notifications for Android, you'll need to include a different version of SDK into your project. We have 3 library projects on GitHub: `sdk`, `sdk-messaging` & `sdk-messaging-fcm` for no push integration needed, GCM integration & FCM integration respectively. If you want messaging support, include second one (it also adds a dependency on "play-services-gcm") or third one (you'll need to add Firebase to your dependencies yourself).
 
 Countly SDK versions prior to 18.04 supported only GCM notifications, while version 18.04 implements both: GCM (`sdk-messaging` dependency) and FCM integration (`sdk-messaging-fcm` dependency). We recommend switching to FCM as soon as possible. Migration is seamless since old GCM users will continue to receive your notifications even after you update SDK & server key.
 

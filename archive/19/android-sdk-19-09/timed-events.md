@@ -3,7 +3,7 @@ title: "Android SDK (19.09) > Timed events"
 id: 360038978452
 url: https://support.countly.com/hc/en-us/articles/360038978452-Android-SDK-19-09
 section: "SDK Archive"
-edited_at: 2026-05-19T13:44:54Z
+edited_at: 2026-12-01T10:10:34Z
 page: ../android-sdk-19-09.md
 ---
 

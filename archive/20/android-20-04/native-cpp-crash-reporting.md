@@ -3,7 +3,7 @@ title: "Android (20.04) > Native C++ Crash Reporting"
 id: 900004313263
 url: https://support.countly.com/hc/en-us/articles/900004313263-Android-20-04
 section: "SDK Archive"
-edited_at: 2026-05-19T13:29:35Z
+edited_at: 2026-12-01T10:10:32Z
 page: ../android-20-04.md
 ---
 
@@ -17,16 +17,13 @@ Countly uses [Google's Breakpad open source library](https://github.com/google/b
 
 ![](https://count.ly/images/guide/7cbb985-breakpad.png)
 
-Countly provides the [sdk_native](https://github.com/Countly/countly-sdk-android/tree/master/sdk-native) Android library to add crash handler to your native code and create crash minidump files. The SDK will check for those minidump files and send them automatically to your Countly server upon application start. You may download `sdk_native` from the default JCenter or Bintray Maven repositories and include it in your project, similar to how you included our SDK (please change the `LATEST_VERSION` below by checking our Maven [page](https://bintray.com/countly/maven/sdk-native), currently 19.02.3):
+Countly provides the [sdk_native](https://github.com/Countly/countly-sdk-android/tree/master/sdk-native) Android library to add crash handler to your native code and create crash minidump files. The SDK will check for those minidump files and send them automatically to your Countly server upon application start. You may download `sdk_native` from Maven Central and include it in your project, similar to how you included our SDK (please change the `LATEST_VERSION` below by checking our Maven [page](https://central.sonatype.com/artifact/ly.count.android/sdk-native), currently 19.02.3):
 
 ```java
 // build gradle file 
 
 repositories {
-    maven {
-        url 'https://dl.bintray.com/countly/maven'
-    }
-    jcenter()
+    mavenCentral()
 }
 
 dependencies {
@@ -53,12 +50,9 @@ apply plugin: ly.count.android.plugins.UploadSymbolsPlugin
 
 buildscript {
     repositories {
-        maven {
-            url 'https://dl.bintray.com/countly/maven'
-        }
-        jcenter()
+        mavenCentral()
     }
-    // for LATEST_VERSION check https://bintray.com/countly/maven/sdk-plugin
+    // for LATEST_VERSION check https://central.sonatype.com/artifact/ly.count.android/sdk-plugin
     dependencies {
         classpath group: 'ly.count.android', 'name': 'sdk-plugin', 'version': 'LATEST_VERSION'
     }

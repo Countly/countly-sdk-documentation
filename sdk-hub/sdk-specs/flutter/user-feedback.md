@@ -3,7 +3,7 @@ title: "Flutter > User Feedback"
 id: 360037944212
 url: https://support.countly.com/hc/en-us/articles/360037944212-Flutter
 section: "SDK Specs"
-edited_at: 2026-11-30T13:15:43Z
+edited_at: 2026-12-02T01:37:51Z
 page: ../flutter.md
 ---
 
@@ -73,12 +73,14 @@ Countly.instance.feedback.presentNPS("MyNetPromoterScore", FeedbackCallback(
     print('NPS closed');
   },
   onFinished: (String error) {
-    print('NPS finished with error: $error');
+    if (error.isNotEmpty) {
+      print('NPS could not be shown: $error');
+    }
   },
 ));
 ```
 
-The "devCallback" parameter has two callbacks: - "onClosed" which will be called when the feedback widget is closed - "onFinished" which will be called on some internal errors and it will direct the error via "error" parameter.
+The "feedbackCallback" parameter has two callbacks: "onClosed", which is called when the feedback widget is closed, and "onFinished", which is called with an error message when the widget cannot be shown. In iOS, and for some widgets in Android, "onFinished" is also called with an empty string when the widget is shown, so treat only a non-empty string as an error.
 
 For more in-depth information on retrieving feedback widgets, understanding object structures, or presenting them yourself, please refer to the following [resource](https://support.countly.com/hc/en-us/articles/9290669873305#h_01HABT18WTFWFNKVPJJ6G6DEM4).
 
@@ -88,7 +90,14 @@ There might be some use-cases where you might to use the native UI or a custom U
 
 For a sample integration, have a look at our sample app in the repo.
 
-First you would need to retrieve the available widget list with the previously mentioned `getAvailableFeedbackWidgets` call. After that you would have a list of possible `CountlyPresentableFeedback` objects. You would pick the one widget you would want to display.
+First you would need to retrieve the available widget list with the `getAvailableFeedbackWidgets` call. After that you would have a list of possible `CountlyPresentableFeedback` objects. You would pick the one widget you would want to display.
+
+```java
+FeedbackWidgetsResponse response = await Countly.getAvailableFeedbackWidgets();
+if (response.error == null && response.presentableFeedback.isNotEmpty) {
+  CountlyPresentableFeedback chosenWidget = response.presentableFeedback.first;
+}
+```
 
 Having the `CountlyPresentableFeedback` object of the widget you would want to display, you could use the '`getFeedbackWidgetData`' method to retrieve the widget information with an optional 'onFinished' callback. In case you want to use with callback then you can call '`getFeedbackWidgetData`' in this way:
 
@@ -131,4 +140,4 @@ For more information regarding how to structure the reported result, you would l
 
 ### Consent
 
-If consents are enabled, to use Feedback Widgets, you have to provide the 'feedback' consent and to use Star Rating Dialog you have to provide the 'starRating' consent for these features to work.
+If consents are enabled, to use Feedback Widgets, you have to provide the 'feedback' consent and to use Star Rating Dialog you have to provide the 'starRating' consent for these features to work. In iOS, giving or removing the 'starRating' consent also gives or removes the 'feedback' consent.

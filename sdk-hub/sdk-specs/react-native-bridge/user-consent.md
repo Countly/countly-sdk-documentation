@@ -3,7 +3,7 @@ title: "React Native (Bridge) > User Consent"
 id: 360037813231
 url: https://support.countly.com/hc/en-us/articles/360037813231-React-Native-Bridge
 section: "SDK Specs"
-edited_at: 2026-11-30T13:15:36Z
+edited_at: 2026-12-02T05:24:20Z
 page: ../react-native-bridge.md
 ---
 
@@ -26,6 +26,7 @@ Currently, available features with consent control are as follows:
 - feedback - allows showing the results from Survey and NPS® Feedback widgets.
 - apm - allows application performance monitoring.
 - remote-config - allows downloading remote config values from your server.
+- content - allows entering the content zone to receive content from the server.
 
 ### Setup During Init
 
@@ -39,10 +40,15 @@ countlyConfig.setRequiresConsent(true);
 
 By default, no consent is given. That means that if no consent is enabled, Countly will not work and no network requests related to its features will be sent.
 
-To give consent during initialization, you have to call `giveConsent`on the config object with an array of consent values.
+To give consent during initialization, you have to call `giveConsent` on the config object with an array of consent values. Or, you can use `giveAllConsents` for all consent values.
 
 ```javascript
 const countlyConfig = new CountlyConfig("https://your.server.ly", "YOUR_APP_KEY");
+countlyConfig.setRequiresConsent(true);
+countlyConfig.giveConsent(["events", "views", "star-rating", "crashes"]);
+
+// or give all consents
+countlyConfig.giveAllConsents();
 ```
 
 The Countly SDK does not persistently store the status of given consents except push notifications. You are expected to handle receiving consent from end-users using proper UIs depending on your app's context. You are also expected to store them either locally or remotely. Following this step, you will need to call the `giveConsent` method on each app launch depending on the permissions you managed to get from the end-users.

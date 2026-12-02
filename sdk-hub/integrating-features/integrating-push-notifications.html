@@ -394,8 +394,10 @@ Countly.sharedInstance().init(config);</code></pre>
 <p><strong>Setup</strong></p>
 <ol>
 <li data-list-item-id="ea7c27b07334f60a5e5558a404ba335d4">
-<p>Add the HMS Push Kit dependency to your <code>android/app/build.gradle</code>:</p>
-<pre class="wysiwyg-code-block"><code class="language-xml">implementation 'com.huawei.hms:push:LATEST_VERSION'</code></pre>
+<p>Add the HMS Push Kit dependency to your <code>android/app/build.gradle</code>. Your service uses classes of the Countly Android SDK, so also add the Countly Android SDK, with the version that your Flutter SDK version uses. The Flutter SDK CHANGELOG lists it as the underlying Android SDK version:</p>
+<pre class="wysiwyg-code-block"><code class="language-xml">implementation 'com.huawei.hms:push:LATEST_VERSION'
+// the underlying Android SDK version of your Flutter SDK version, 26.8.1 for Flutter SDK 26.8.0
+implementation 'ly.count.android:sdk:26.8.1'</code></pre>
 </li>
 <li data-list-item-id="e4a49a905cd0c5f69304190249e537a87">
 <p>Create a new Java file at <code>android/app/src/main/java/YOUR_PACKAGE/HuaweiMessagingService.java</code>:</p>
@@ -456,8 +458,10 @@ Countly.askForNotificationPermission();</code></pre>
 <p><strong>Setup</strong></p>
 <ol>
 <li data-list-item-id="e798dff704e8222e240a1e81847d52b80">
-<p>Add the HMS Push Kit dependency to your <code>android/app/build.gradle</code>:</p>
-<pre class="wysiwyg-code-block"><code class="language-xml">implementation 'com.huawei.hms:push:LATEST_VERSION'</code></pre>
+<p>Add the HMS Push Kit dependency to your <code>android/app/build.gradle</code>. Your service uses classes of the Countly Android SDK, so also add the Countly Android SDK, with the version that your React Native SDK version uses. The React Native SDK CHANGELOG lists it as the underlying Android SDK version:</p>
+<pre class="wysiwyg-code-block"><code class="language-xml">implementation 'com.huawei.hms:push:LATEST_VERSION'
+// the underlying Android SDK version of your React Native SDK version, 26.8.1 for React Native SDK 26.8.0
+implementation 'ly.count.android:sdk:26.8.1'</code></pre>
 </li>
 <li data-list-item-id="ee0e2ef8c69990fe4867391b9ff287077">
 <p>Create a new Java file at <code>android/app/src/main/java/YOUR_PACKAGE/HuaweiMessagingService.java</code>:</p>
@@ -518,6 +522,7 @@ await Countly.initWithConfig(countlyConfig);</code></pre>
 </div>
 </div>
 </div><div class="provider-content" data-provider="web">
+<div class="callout callout--info"><p>For a Flutter web app, use the Countly Flutter SDK 26.8.0 or later instead of the steps below. See Web Setup under <a href="https://support.countly.com/hc/en-us/articles/360037944212#h_01H930GAQ6AQ5REWTYT4CB27CQ" target="_blank" rel="noopener noreferrer">Push Notifications Integration</a> in the Flutter SDK documentation.</p></div>
 <p>Web push needs Countly Web SDK 26.8.0 or later and a site served over HTTPS (<code>localhost</code> also works for testing). It works in browsers that support the Push API: Chrome, Edge, Firefox, Opera, Samsung Internet and Safari 16.1 or later on macOS 13 or later. On iPhone and iPad (iOS/iPadOS 16.4 or later), it works only for sites added to the Home Screen. See <a href="https://support.countly.com/hc/en-us/articles/360037441932#h_01M4ZQ05CG92TYHH9DAFP0DRR9" target="_blank" rel="noopener noreferrer">Browser Support and Limitations</a>.</p>
 <ol>
 <li data-list-item-id="ed12ad5534af57d5b2ecd92240d63d2d4">Serve the Countly service worker from your own site. Take <code>lib/countly_sw.js</code> of the SDK version your pages use, from the <code>countly-sdk-web</code> npm package or from the SDK's <a href="https://github.com/Countly/countly-sdk-web/tree/master/lib" target="_blank" rel="noopener noreferrer">GitHub repository</a>, and serve it from the root of your site, for example as <code>https://your-site.com/countly_sw.js</code>. Replace it with the new copy whenever you upgrade the SDK.</li>
@@ -575,9 +580,8 @@ channel.setSound(soundUri, audioAttributes);</code></pre>
 [Countly.sharedInstance askForNotificationPermissionWithOptions:authorizationOptions completionHandler:^(BOOL granted, NSError *error) { /* handle result */ }];</code></pre>
 </div>
 <div class="tab is-hidden">
-<p>Custom notification sound is currently supported on the Android side of Flutter only. Place the sound file in your Android project's <code>res/raw</code> folder, then pass the resource URI as the first parameter of <code>Countly.askForNotificationPermission</code>:</p>
-<pre class="wysiwyg-code-block"><code class="language-java">Countly.askForNotificationPermission("android.resource://PACKAGE_NAME/raw/NAME_OF_SOUND_WITHOUT_EXTENSION");</code></pre>
-<p>The SDK uses this URI to construct the channel sound on Android SDK 26 and above. Send the same sound name in the <strong>Send sound</strong> field of the Countly Dashboard when creating a push notification.</p>
+<p>On Android, place the sound file in the <code>android/app/src/main/res/raw</code> folder of your Flutter project. Then enter its resource URI, <code>android.resource://PACKAGE_NAME/raw/NAME_OF_SOUND_WITHOUT_EXTENSION</code>, in the <strong>Send sound</strong> field of the Countly Dashboard when creating a push notification. This covers devices with Android versions below 8.0 (API level 26).</p>
+<p>From Android 8.0, the sound belongs to the notification channel. The Flutter SDK creates its channel with the default sound when you call <code>Countly.askForNotificationPermission()</code>, and it has no option to change that sound. Android does not change the sound of a channel that already exists. So to use your sound, create the channel with the ID <code>ly.count.android.sdk.CountlyPush.CHANNEL_ID</code> and your sound in the native Android code of your app, for example in <code>MainActivity</code>, before that call. Set the sound as shown in the Android tab above. On a device where the app already created the channel, the new sound applies only after the app is reinstalled.</p>
 <p>For the iOS side of a Flutter app, follow the iOS tab above: add the audio file to the iOS target and enter the filename in the <strong>Send sound</strong> field.</p>
 </div>
 <div class="tab is-hidden">

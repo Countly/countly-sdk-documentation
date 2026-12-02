@@ -3,7 +3,7 @@ title: "React Native (Bridge) > SDK Logging"
 id: 360037813231
 url: https://support.countly.com/hc/en-us/articles/360037813231-React-Native-Bridge
 section: "SDK Specs"
-edited_at: 2026-11-30T13:15:36Z
+edited_at: 2026-12-02T05:24:20Z
 page: ../react-native-bridge.md
 ---
 
@@ -22,3 +22,18 @@ await Countly.initWithConfig(countlyConfig); // Initialize the countly SDK with 
 ```
 
 For more information on where to find the SDK logs you can check the documentation [here](https://support.countly.com/hc/en-us/articles/21273428876700#h_01HABSX9KXC5S8Q1NQWDZ33HXC).
+
+### Log Listener
+
+To receive the log messages of the SDK in your app, for example to forward them to your own logging, set a log listener during initialization. The listener gets every log message of the native SDK and of the React Native layer, with its level, also when logging is disabled.
+
+```javascript
+const countlyConfig = new CountlyConfig("https://your.server.ly", "YOUR_APP_KEY");
+countlyConfig.setLogListener((message, level) => {
+  // level is "error", "warning", "info", "debug" or "verbose"
+  // forward the message to your own logging
+});
+await Countly.initWithConfig(countlyConfig);
+```
+
+The SDK calls the listener inside its own calls. Return quickly from the listener, and do not call the SDK from it.

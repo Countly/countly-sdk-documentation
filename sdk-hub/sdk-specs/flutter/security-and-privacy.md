@@ -3,7 +3,7 @@ title: "Flutter > Security and Privacy"
 id: 360037944212
 url: https://support.countly.com/hc/en-us/articles/360037944212-Flutter
 section: "SDK Specs"
-edited_at: 2026-11-30T13:15:43Z
+edited_at: 2026-12-02T01:37:51Z
 page: ../flutter.md
 ---
 
@@ -20,6 +20,19 @@ config.setParameterTamperingProtectionSalt("salt");
 ```
 
 Make sure not to use salt on the Countly server and not on the SDK side, otherwise, Countly won't accept any incoming requests.
+
+### Allowed Link Schemes
+
+In Android, the links in content, feedback widgets and push notifications cannot open the `data`, `zip`, `intent`, `file`, `content`, `javascript` and `jar` schemes. To allow only some schemes, list them without `://`. Content and feedback widgets, and push notifications, have their own lists:
+
+```java
+// links in content and feedback widgets
+config.content.setAllowedIntentSchemes(["https", "myapp"]);
+// links in push notifications
+config.push.setAllowedIntentSchemes(["https", "myapp"]);
+```
+
+The SDK ignores the schemes that are always blocked and the entries that are not URI schemes. A list without a usable scheme is ignored.
 
 ### Using Proguard
 

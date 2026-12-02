@@ -3,7 +3,7 @@ title: "React Native (Bridge) (21.11) > Push Notifications"
 id: 6116239554841
 url: https://support.countly.com/hc/en-us/articles/6116239554841-React-Native-Bridge-21-11
 section: "SDK Archive"
-edited_at: 2026-05-19T15:59:40Z
+edited_at: 2026-12-01T10:10:37Z
 page: ../react-native-bridge-21-11.md
 ---
 
@@ -142,7 +142,7 @@ Before `@end` add these method
 
 #### Data Structure Received in Push Callbacks
 
-Here is the example of how data will receive in push callbacks:![Screenshot_2022-06-24_at_7.04.23_PM.png](https://support.countly.com/hc/article_attachments/7830011337369/Screenshot_2022-06-24_at_7.04.23_PM.png)
+Here is the example of how data will receive in push callbacks:![Screenshot_2022-06-24_at_7.04.23_PM.png](https://support.countly.com/hc/article_attachments/32244434458908)
 
 Data Received for Android platform:
 

@@ -3,7 +3,7 @@ title: "Integrating Push Notifications > Customizing Notification Sound"
 id: 26328315198620
 url: https://support.countly.com/hc/en-us/articles/26328315198620-Integrating-Push-Notifications
 section: "Integrating Features"
-edited_at: 2026-11-12T08:19:02Z
+edited_at: 2026-12-02T01:06:10Z
 page: ../integrating-push-notifications.md
 ---
 
@@ -67,13 +67,9 @@ UNAuthorizationOptions authorizationOptions = UNAuthorizationOptionBadge | UNAut
 
 **Flutter**
 
-Custom notification sound is currently supported on the Android side of Flutter only. Place the sound file in your Android project's `res/raw` folder, then pass the resource URI as the first parameter of `Countly.askForNotificationPermission`:
+On Android, place the sound file in the `android/app/src/main/res/raw` folder of your Flutter project. Then enter its resource URI, `android.resource://PACKAGE_NAME/raw/NAME_OF_SOUND_WITHOUT_EXTENSION`, in the **Send sound** field of the Countly Dashboard when creating a push notification. This covers devices with Android versions below 8.0 (API level 26).
 
-```java
-Countly.askForNotificationPermission("android.resource://PACKAGE_NAME/raw/NAME_OF_SOUND_WITHOUT_EXTENSION");
-```
-
-The SDK uses this URI to construct the channel sound on Android SDK 26 and above. Send the same sound name in the **Send sound** field of the Countly Dashboard when creating a push notification.
+From Android 8.0, the sound belongs to the notification channel. The Flutter SDK creates its channel with the default sound when you call `Countly.askForNotificationPermission()`, and it has no option to change that sound. Android does not change the sound of a channel that already exists. So to use your sound, create the channel with the ID `ly.count.android.sdk.CountlyPush.CHANNEL_ID` and your sound in the native Android code of your app, for example in `MainActivity`, before that call. Set the sound as shown in the Android tab above. On a device where the app already created the channel, the new sound applies only after the app is reinstalled.
 
 For the iOS side of a Flutter app, follow the iOS tab above: add the audio file to the iOS target and enter the filename in the **Send sound** field.
 

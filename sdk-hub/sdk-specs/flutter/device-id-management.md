@@ -3,7 +3,7 @@ title: "Flutter > Device ID Management"
 id: 360037944212
 url: https://support.countly.com/hc/en-us/articles/360037944212-Flutter
 section: "SDK Specs"
-edited_at: 2026-11-30T13:15:43Z
+edited_at: 2026-12-02T01:37:51Z
 page: ../flutter.md
 ---
 
@@ -62,12 +62,27 @@ When in temporary device ID mode, method calls for presenting feedback widgets a
 
 Later, when a new device ID is set using `Countly.instance.deviceId.setID(DEVICE_ID);` method, all requests that have been kept on hold will be sent with the new device ID.
 
+### Clearing the Stored Device ID
+
+The SDK stores the device ID on the first run and keeps using it on every later start, so a device ID given in the config on a later start is ignored. During development, you can make the SDK clear the stored device ID when it starts, in Android and iOS, so that it uses the device ID given with `setDeviceId`:
+
+```java
+CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY);
+config.setDeviceId("new_device_id");
+config.enableClearStoredDeviceId();
+```
+
+Without a device ID in the config, Android generates a new device ID on every start, and iOS keeps its generated device ID.
+
+> [!WARNING]
+> The cleared device ID cannot be recovered. Use this option only during development and testing.
+
 ### Retrieving Current Device ID
 
 You may want to see what the current device ID is. For that, you can use the following call:
 
 ```java
-String? currentDeviceId = Countly.instance.deviceId.getID();
+String? currentDeviceId = await Countly.instance.deviceId.getID();
 ```
 
 You can use `getIDType` method which returns a `DeviceIDType` to get the current device ID type. The ID type is an enum with the possible values of:

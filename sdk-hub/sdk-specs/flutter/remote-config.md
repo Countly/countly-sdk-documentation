@@ -3,7 +3,7 @@ title: "Flutter > Remote Config"
 id: 360037944212
 url: https://support.countly.com/hc/en-us/articles/360037944212-Flutter
 section: "SDK Specs"
-edited_at: 2026-11-30T13:15:43Z
+edited_at: 2026-12-02T01:37:51Z
 page: ../flutter.md
 ---
 
@@ -68,7 +68,7 @@ Or you might want to update all the values except a few defined keys. To do so, 
 
 ```java
 Countly.instance.remoteConfig.downloadAllKeys((rResult, error, fullValueUpdate, downloadedValues) {
-  if (rResult == RequestResult.Success) {
+  if (rResult == RequestResult.success) {
     // do sth
   } else {
     // do sth
@@ -80,7 +80,7 @@ Countly.instance.remoteConfig.downloadAllKeys((rResult, error, fullValueUpdate, 
 
 ```java
 Countly.instance.remoteConfig.downloadSpecificKeys(List<String> keysToInclude, (rResult, error, fullValueUpdate, downloadedValues) {
-  if (rResult == RequestResult.Success) {
+  if (rResult == RequestResult.success) {
     // do sth
   } else {
     // do sth
@@ -92,7 +92,7 @@ Countly.instance.remoteConfig.downloadSpecificKeys(List<String> keysToInclude, (
 
 ```java
 Countly.instance.remoteConfig.downloadOmittingKeys(List<String> keysToExclude, (rResult, error, fullValueUpdate, downloadedValues) {
-  if (rResult == RequestResult.Success) {
+  if (rResult == RequestResult.success) {
     // do sth
   } else {
     // do sth
@@ -107,34 +107,34 @@ When making requests with an "inclusion" or "exclusion" array, if those arrays a
 To get a stored value, call `getValue` with the specified key. This returns an Future\<RCData> object that contains the value of the key and the metadata about that value's owner. If value in RCData was `null` then no value was found or the value was `null`.
 
 ```java
-Object? value_1 = await Countly.instance.remoteConfig.getValue("key_1").value;
-Object? value_2 = await Countly.instance.remoteConfig.getValue("key_2").value;
-Object? value_3 = await Countly.instance.remoteConfig.getValue("key_3").value;
-Object? value_4 = await Countly.instance.remoteConfig.getValue("key_4").value;
+RCData data1 = await Countly.instance.remoteConfig.getValue("key_1");
+RCData data2 = await Countly.instance.remoteConfig.getValue("key_2");
+RCData data3 = await Countly.instance.remoteConfig.getValue("key_3");
+RCData data4 = await Countly.instance.remoteConfig.getValue("key_4");
 
-int intValue = value1 as int;
-double doubleValue = value2 as double;
-JSONArray jArray = value3 as JSONArray;
-JSONObject jObj = value4 as JSONObject;
+int intValue = data1.value as int;
+double doubleValue = data2.value as double;
+List<dynamic> listValue = data3.value as List<dynamic>;
+Map<dynamic, dynamic> mapValue = data4.value as Map<dynamic, dynamic>;
 ```
 
-If you want to get all values together you can use `getAllValues` which returns a Future\<Map\<String, RCData>>. The SDK does not know the returned value type, so, it will return the `Object`. The developer then needs to cast it to the appropriate type. The returned values may also be `JSONArray`, `JSONObject`, or just a simple value, such as `int`.
+If you want to get all values together you can use `getAllValues` which returns a Future\<Map\<String, RCData>>. The SDK does not know the returned value type, so, it will return the `Object`. The developer then needs to cast it to the appropriate type. A JSON array is returned as a `List`, a JSON object as a `Map`, and other values as simple values, such as `int`.
 
 ```java
 Map<String, RCData> allValues = await Countly.instance.remoteConfig.getAllValues();
 
-int intValue = allValues["key_1"] as int;
-double doubleValue = allValues["key_2"] as double;
-JSONArray jArray = allValues["key_3"] as JSONArray;
-JSONObject jObj = allValues["key_4"] as JSONObject;
+int intValue = allValues["key_1"]?.value as int;
+double doubleValue = allValues["key_2"]?.value as double;
+List<dynamic> listValue = allValues["key_3"]?.value as List<dynamic>;
+Map<dynamic, dynamic> mapValue = allValues["key_4"]?.value as Map<dynamic, dynamic>;
 ```
 
 RCData object has two keys: value (Object) and isCurrentUsersData (Boolean). Value holds the data sent from the server for the key that the RCData object belongs to. The isCurrentUsersData is only false when there was a device ID change, but somehow (or intentionally) a remote config value was not updated.
 
 ```java
-Class RCData {
-  Object value;
-  Boolean isCurrentUsersData;
+class RCData {
+  Object? value;
+  bool isCurrentUsersData;
 }
 ```
 
@@ -165,7 +165,7 @@ CountlyConfig config = CountlyConfig(SERVER_URL, APP_KEY)
 
 RCDownloadCallback is called when the remote config download request is finished, and it would have the following parameters:
 
-- `rResult`: RequestResult Enum (either Error, Success or NetworkIssue)
+- `rResult`: RequestResult enum (either `error`, `success` or `networkIssue`)
 - `error`: String (error message. "null" if there is no error)
 - `fullValueUpdate`: boolean ("true" - all values updated, "false" - a subset of values updated)
 - `downloadedValues`: Map\<String, RCData> (the whole downloaded remote config values)
