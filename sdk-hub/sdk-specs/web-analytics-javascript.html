@@ -905,7 +905,7 @@ function getFeedbackWidgetListAndDoThings(widgetType) {
       }
 
       // find the widget object with the given widget type. This or a similar implementation can be used while using fetchAndDisplayWidget() as well
-      const countlyFeedbackWidget = feedbackList.find(widget = widget.type === widgetType);
+      const countlyFeedbackWidget = feedbackList.find(widget =&gt; widget.type === widgetType);
       if (!countlyFeedbackWidget) {
         console.error(`[Countly] No ${widgetType} widget found`);
         return;

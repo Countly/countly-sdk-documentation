@@ -3,7 +3,7 @@ title: "Web analytics (JavaScript)"
 id: 360037441932
 url: https://support.countly.com/hc/en-us/articles/360037441932-Web-analytics-JavaScript
 section: "SDK Specs"
-edited_at: 2026-11-30T13:08:56Z
+edited_at: 2026-12-03T06:39:45Z
 ---
 
 # Web analytics (JavaScript)
@@ -1645,7 +1645,7 @@ function getFeedbackWidgetListAndDoThings(widgetType) {
       }
 
       // find the widget object with the given widget type. This or a similar implementation can be used while using fetchAndDisplayWidget() as well
-      const countlyFeedbackWidget = feedbackList.find(widget = widget.type === widgetType);
+      const countlyFeedbackWidget = feedbackList.find(widget => widget.type === widgetType);
       if (!countlyFeedbackWidget) {
         console.error(`[Countly] No ${widgetType} widget found`);
         return;
