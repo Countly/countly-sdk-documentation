@@ -3,7 +3,7 @@ title: "Web analytics (JavaScript) > Other Features and Notes > Automatically Fi
 id: 360037441932
 url: https://support.countly.com/hc/en-us/articles/360037441932-Web-analytics-JavaScript
 section: "SDK Specs"
-edited_at: 2026-11-30T13:08:56Z
+edited_at: 2026-12-03T06:39:45Z
 page: ../../web-analytics-javascript.md
 ---
 

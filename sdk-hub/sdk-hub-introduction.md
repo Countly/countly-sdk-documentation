@@ -3,7 +3,7 @@ title: "SDK Hub Introduction"
 id: 21824325274524
 url: https://support.countly.com/hc/en-us/articles/21824325274524-SDK-Hub-Introduction
 section: "SDK Hub"
-edited_at: 2026-11-30T13:08:45Z
+edited_at: 2026-12-07T07:51:53Z
 ---
 
 # SDK Hub Introduction
@@ -21,6 +21,10 @@ Quick Access gives you all the information you need to start things going withou
 To begin sending data to your Countly app you first need to install a Countly SDK to your project:
 
 - [Integrate an SDK](https://support.countly.com/hc/en-us/articles/21624628336028)
+
+If an AI coding agent writes your code, give it the Countly SDK skill first, so it plans your events, users, and views before it writes SDK calls:
+
+- [Integrating with an AI Coding Agent](https://support.countly.com/hc/en-us/articles/900000908046#h_01M97Q82ZDFHCQH54PDN7MYPSM)
 
 Next to identify your users and to send any custom data to your server you can refer to these documentation:
 

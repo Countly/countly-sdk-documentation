@@ -3,13 +3,15 @@ title: "Integrate an SDK"
 id: 21624628336028
 url: https://support.countly.com/hc/en-us/articles/21624628336028-Integrate-an-SDK
 section: "Quick Access"
-edited_at: 2026-12-02T01:06:05Z
+edited_at: 2026-12-07T07:51:54Z
 ---
 
 # Integrate an SDK
 
 > [!NOTE]
 > This integration guide includes selected snippets from the SDK spec documentation. For more detail, always check the spec documentation of your specific SDK.
+>
+> If an AI coding agent writes your code, give it the Countly SDK skill first. See [Integrating with an AI Coding Agent](https://support.countly.com/hc/en-us/articles/900000908046#h_01M97Q82ZDFHCQH54PDN7MYPSM).
 
 Select an SDK:
 

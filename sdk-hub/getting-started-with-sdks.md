@@ -3,7 +3,7 @@ title: "Getting Started with SDKs"
 id: 900000908046
 url: https://support.countly.com/hc/en-us/articles/900000908046-Getting-Started-with-SDKs
 section: "SDK Hub"
-edited_at: 2026-11-30T13:34:31Z
+edited_at: 2026-12-07T07:51:51Z
 ---
 
 # Getting Started with SDKs
@@ -67,6 +67,92 @@ This is the domain from which you are accessing your Countly server. During your
 After deciding on which SDK to use and acquiring your app key, now you should continue with a basic integration to make further implementation as smooth as possible. Quick access documentation is perfect for this task:
 
 - [Integrate an SDK](https://support.countly.com/hc/en-us/articles/21624628336028)
+
+## Integrating with an AI Coding Agent
+
+If an AI coding agent, such as Claude Code, Cursor, Codex, or GitHub Copilot, writes your code, give it the Countly SDK skill before you ask it to add Countly. The skill teaches the agent to design your data model first and write SDK calls second, so the data you collect can answer your product questions.
+
+With the skill, the agent:
+
+- asks which questions Countly must answer, such as where users drop off or whether paying users come back, and maps each one to the events, user properties, and views it needs
+- decides how to identify users at login and logout before it writes any code
+- keeps event keys, segmentation values, view names, and custom user properties within the Countly Server limits
+- writes the tracking plan to `.countly/implementation-plan.json` and waits for your approval before it changes your code
+- verifies the result against a checklist: sessions, events, login, views, crashes, and user properties
+
+The skill covers web and mobile apps, including Flutter and React Native, and server-side integrations through the HTTP API. It is open source, in the [countly-sdk-skill](https://github.com/Countly/countly-sdk-skill) repository on GitHub.
+
+### Installing the Skill
+
+Select your agent:
+
+**Claude Code**
+
+Add the skill as a plugin:
+
+```bash
+/plugin marketplace add Countly/countly-sdk-skill
+/plugin install countly-integration@countly
+```
+
+To share it with your team through your repository instead, copy the `skills/countly-integration` folder of the [countly-sdk-skill](https://github.com/Countly/countly-sdk-skill) repository into your project's `.claude/skills/` folder.
+
+**Claude**
+
+For Claude on the web and Claude Desktop, download [countly-integration.skill](https://github.com/Countly/countly-sdk-skill/raw/main/dist/countly-integration.skill) and upload it as a custom skill, as described in [Claude's help center](https://support.claude.com/en/articles/12512180).
+
+**Cursor**
+
+In your project folder, add the skill as a Cursor rule:
+
+```bash
+mkdir -p .cursor/rules
+curl -fsSL https://raw.githubusercontent.com/Countly/countly-sdk-skill/main/dist/cursor/countly.mdc -o .cursor/rules/countly.mdc
+```
+
+**Codex**
+
+In your project folder, add the skill to your `AGENTS.md` file:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Countly/countly-sdk-skill/main/dist/AGENTS.md >> AGENTS.md
+```
+
+Other tools that read `AGENTS.md` pick it up the same way.
+
+**GitHub Copilot**
+
+In your project folder, add the skill to your Copilot instructions:
+
+```bash
+mkdir -p .github
+curl -fsSL https://raw.githubusercontent.com/Countly/countly-sdk-skill/main/dist/copilot-instructions.md >> .github/copilot-instructions.md
+```
+
+**Other Agents**
+
+[llms-full.txt](https://raw.githubusercontent.com/Countly/countly-sdk-skill/main/dist/llms-full.txt) holds the whole skill in one Markdown file. Add it to your agent's system prompt or project knowledge, or ask an agent that can read files: *"Read llms-full.txt and follow it before integrating Countly."*
+
+### Asking Your Agent to Add Countly
+
+Have your app key and server URL ready, then ask in your own words. You do not need to name the skill: the agent uses it when your request is about Countly or analytics. For example:
+
+- *"Add Countly analytics to this app."*
+- *"Track our checkout so we can see where users drop off."*
+- *"Set up Countly so a user's anonymous activity joins their profile when they log in."*
+
+The agent first asks about your questions and writes the plan, then writes the code once you approve it.
+
+> [!NOTE]
+> **Review What the Agent Writes**
+>
+> The skill makes the agent ask before it changes your code, but the result is yours. Review the plan and the code before you merge or release them.
+
+### Using the Skill with the Countly MCP Server
+
+The skill teaches your agent how to integrate Countly. The Countly MCP Server lets it read your Countly Server. Connect both when you can: the agent then takes your Server's limits and settings from the MCP Server instead of the defaults in the skill.
+
+In Countly 27.0 and later, the built-in MCP Server also has a `plan_implementation` command. When it is connected, the skill writes the plan with that command, so the plan builds on the events your app already has. To connect the MCP Server, see [Connecting Countly to your AI Assistant](https://support.countly.com/hc/en-us/articles/26998738930972).
 
 ## Verify SDK-Server Connection
 
