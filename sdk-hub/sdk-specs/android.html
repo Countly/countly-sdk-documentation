@@ -1148,7 +1148,123 @@ CountlyPush.init(countlyConfigPush);</code></pre><div class="callout callout--wa
 -keepattributes SourceFile,LineNumberTable
 -keep class com.huawei.hianalytics.**{*;}
 -keep class com.huawei.updatesdk.**{*;}
--keep class com.huawei.hms.**{*;}</code></pre><p>For the most up-to-date Huawei Push Kit proguard rules recommendations, have a look <a href="https://developer.huawei.com/consumer/en/doc/HMSCore-Guides/android-config-obfuscation-scripts-0000001050176973">here</a>.</p><p>More info about proguard, obfuscation, and code shrinking can be found <a href="https://developer.android.com/studio/build/shrink-code#keep-code" target="_blank" rel="noopener noreferrer">here</a>.</p><h1 id="h_01HAVQDM5WSC106V395S088B7G">Other Features and Notes</h1><h2 id="h_01HAVQDM5W7FF117WDF6NGFV5K">SDK Config Parameters Explained</h2><p>These are the methods that lets you set values in your Countly config object:</p><ul>
+-keep class com.huawei.hms.**{*;}</code></pre><p>For the most up-to-date Huawei Push Kit proguard rules recommendations, have a look <a href="https://developer.huawei.com/consumer/en/doc/HMSCore-Guides/android-config-obfuscation-scripts-0000001050176973">here</a>.</p><p>More info about proguard, obfuscation, and code shrinking can be found <a href="https://developer.android.com/studio/build/shrink-code#keep-code" target="_blank" rel="noopener noreferrer">here</a>.</p><h1 id="h_01PERF00000000000000000001">SDK Footprint and Performance</h1><p>The SDK is a guest in your app, so we measure what it costs your app on every change we make to it. This section lists what it adds to an app and how we keep those numbers small.</p><h2 id="h_01PERF00000000000000000002">What the SDK Adds to Your App</h2><p>We build a minimal app twice: once with the SDK started in <code>Application.onCreate</code>, with automatic sessions, view tracking, and crash reporting, and once without the SDK at all. The difference between the two is what the SDK costs an app.</p><style>
+    .wysiwyg-table {
+      overflow-x: auto !important;
+      -webkit-overflow-scrolling: touch;
+      display: block !important;
+    }
+    .browser-table {
+      width: 100% !important;
+      min-width: 500px;
+      table-layout: fixed;
+      border-collapse: separate;
+      border-spacing: 0;
+      border: none !important;
+      outline: none !important;
+      box-shadow: none !important;
+    }
+    .browser-table th {
+      text-align: center;
+      border: none !important;
+      font-size: 14px !important;
+      padding: 12px;
+      background: #23ad6a;
+      color: #ffffff;
+    }
+    .browser-table th:first-child {
+      border-radius: 6px 0 0 0;
+    }
+    .browser-table th:last-child {
+      border-radius: 0 6px 0 0;
+    }
+    .browser-table th + th {
+      border-left: 1px solid rgba(255, 255, 255, 0.3) !important;
+    }
+    .browser-table td {
+      text-align: center;
+      border-top: 1px solid #ddd !important;
+      border-right: 1px solid #ddd !important;
+      border-bottom: none !important;
+      border-left: none !important;
+      padding: 10px;
+      font-size: 14px;
+      color: #333;
+    }
+    .browser-table td:first-child {
+      border-left: none !important;
+    }
+    .browser-table td:last-child {
+      border-right: none !important;
+    }
+    @media (max-width: 640px) {
+      .wysiwyg-table {
+        overflow-x: auto !important;
+        display: block !important;
+      }
+      .browser-table {
+        min-width: 680px;
+      }
+      figure.wysiwyg-table > table.browser-table > thead > tr > th,
+      figure.wysiwyg-table > table.browser-table > tbody > tr > td {
+        white-space: normal !important;
+        padding: 10px 8px;
+        font-size: 13px !important;
+      }
+    }
+    .browser-table th code {
+      color: #333;
+    }
+  </style><figure class="wysiwyg-table" style="width: 100%;"><table class="browser-table table--color-header table--bordered" style="margin-left: 0px; margin-right: auto;">
+<thead><tr>
+<th>What</th>
+<th>Cost</th>
+<th>How it is measured</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>App size</td>
+<td>About 97 kB</td>
+<td>Release build with R8 shrinking, the APK with the SDK compared with the APK without it</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>About 0.6 MB of heap</td>
+<td>Heap size right after the first cold start, on an emulator (API level 33)</td>
+</tr>
+<tr>
+<td>Main thread at init</td>
+<td>About 4 ms</td>
+<td>Time <code>init</code> takes on the main thread during a cold start, on an emulator (API level 33)</td>
+</tr>
+<tr>
+<td>Cold start time</td>
+<td>No measurable difference</td>
+<td>Time to the first frame, cold starts interleaved with the app without the SDK, on an emulator (API level 33)</td>
+</tr>
+<tr>
+<td>Native crash reporting</td>
+<td>About 0.9 MB to 1.4 MB per ABI</td>
+<td>Only if you add the optional <code>sdk-native</code> module; Google Play delivers one ABI to each device</td>
+</tr>
+</tbody>
+</table></figure><p>Emulator numbers show the difference the SDK makes, not the exact numbers of a given phone. The size numbers are exact and do not depend on the device.</p><h2 id="h_01PERF00000000000000000003">How We Keep It Small</h2><p>Every change to the SDK goes through these checks:</p><ul>
+<li>
+<strong>Size:</strong> before the change is merged, the size of the library and of its native libraries is compared with the previous version, and a change that grows it by more than 2% needs an explicit approval.</li>
+<li>
+<strong>Work:</strong> for fixed scenarios (a session, views, a crash, consent changes, and device ID changes), the number of storage writes, the bytes written, and the requests and bytes queued must stay exactly the same unless the change is deliberate.</li>
+<li>
+<strong>Call cost:</strong> the time and memory that <code>init</code>, <code>recordEvent</code>, view tracking, saving a user profile, adding a request to a full queue, sending the stored requests, and one tick of the SDK timer take are compared with the previous version on the same device.</li>
+<li>
+<strong>Leaks:</strong> the whole test suite runs with a leak detector, and any Activity or View the SDK keeps after it is gone fails the check.</li>
+<li>
+<strong>App impact:</strong> after the change is merged, cold starts, cold starts with a full request queue after a long time offline, memory, and frame times while moving between screens are measured with and without the SDK.</li>
+</ul><p>The SDK also keeps its own work off your app's way: it sends requests from a background thread, batches events into requests, can compress requests when you enable <code>enableRequestCompression</code> and your server supports it, and wakes up once a minute by default to send what is queued.</p><h2 id="h_01PERF00000000000000000004">Measuring the SDK in Your App</h2><p>To see what the SDK costs in your own app, you can wrap its initialization in a trace section and look at it with the Android Studio profiler or a Macrobenchmark test:</p><pre class="wysiwyg-code-block"><code class="language-java">Trace.beginSection("Countly.init");
+try {
+    Countly.sharedInstance().init(config);
+} finally {
+    Trace.endSection();
+}</code></pre><p>To compare startup and memory with and without the SDK, build your app once without the SDK and measure both builds the same way, on the same device.</p><h1 id="h_01HAVQDM5WSC106V395S088B7G">Other Features and Notes</h1><h2 id="h_01HAVQDM5W7FF117WDF6NGFV5K">SDK Config Parameters Explained</h2><p>These are the methods that lets you set values in your Countly config object:</p><ul>
 <li data-list-item-id="ef56bebcf5283192d1e1a7007318dda1e">
 <strong>setContext(Context context)</strong> - Mandatory. Sets Android context.</li>
 <li data-list-item-id="e48e6ebce353c07e482c9486fb8f0b1c1">

@@ -6,8 +6,8 @@ Read the Markdown (`.md`) files. A page larger than 30 KB also has a folder of t
 
 ## SDK Hub
 
-- [Getting Started with SDKs](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/getting-started-with-sdks.md): 6 KB
-- [SDK Hub Introduction](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/sdk-hub-introduction.md): 4 KB
+- [Getting Started with SDKs](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/getting-started-with-sdks.md): 10 KB
+- [SDK Hub Introduction](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/sdk-hub-introduction.md): 5 KB
 
 ## Quick Access
 
@@ -30,7 +30,7 @@ Read the Markdown (`.md`) files. A page larger than 30 KB also has a folder of t
 
 ## SDK Specs
 
-- [Android](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/sdk-specs/android.md): 172 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/sdk-specs/android/README.md)
+- [Android](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/sdk-specs/android.md): 175 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/sdk-specs/android/README.md)
 - [C++](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/sdk-specs/cpp.md): 39 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/sdk-specs/cpp/README.md)
 - [Dart](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/sdk-specs/dart.md): 19 KB
 - [Flutter](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/sdk-specs/flutter.md): 111 KB, parts listed in [README.md](https://raw.githubusercontent.com/Countly/countly-sdk-documentation/master/sdk-hub/sdk-specs/flutter/README.md)
