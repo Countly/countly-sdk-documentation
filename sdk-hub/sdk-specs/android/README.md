@@ -3,7 +3,7 @@ title: "Android"
 id: 360037754031
 url: https://support.countly.com/hc/en-us/articles/360037754031-Android
 section: "SDK Specs"
-edited_at: 2026-12-04T09:19:53Z
+edited_at: 2026-12-24T15:53:39Z
 page: ../android.md
 ---
 
@@ -15,7 +15,7 @@ The Countly Android SDK requires a minimum Android version of 5.0 (API Level 21)
 
 To examine the example integrations please have a look [here](../android.md#example-integrations).
 
-The full page is [android.md](../android.md) (175 KB). Its 21 parts:
+The full page is [android.md](../android.md) (176 KB). Its 21 parts:
 
 1. [Adding the SDK to the Project](adding-the-sdk-to-the-project.md) (2 KB)
 2. [SDK Integration](sdk-integration.md) (3 KB): Minimal Setup, Adding callbacks, Required App Permissions
