@@ -3,7 +3,7 @@ title: "Windows > Adding the SDK to the Project"
 id: 360037754691
 url: https://support.countly.com/hc/en-us/articles/360037754691-Windows
 section: "SDK Specs"
-edited_at: 2026-12-01T10:09:44Z
+edited_at: 2026-12-28T09:27:00Z
 page: ../windows.md
 ---
 
@@ -13,7 +13,9 @@ To install the package, you can use either the NuGet Package Manager or the Pack
 
 1. In Solution Explorer, right-click **References/Dependencies** and choose **Manage NuGet Packages**.
    ![](https://support.countly.com/hc/article_attachments/29589180729244)
-2. Choose "nuget.org" as the **Package source**, select the **Browse** tab, search for **Countly**, select that package in the list, and select **Install**:![](https://support.countly.com/hc/article_attachments/29589180730652)
+2. Choose "nuget.org" as the **Package source**, select the **Browse** tab, search for **Countly**, select that package in the list, and select **Install**:
+
+   ![The NuGet Package Manager with Countly entered in the search box, the Countly package selected, and the Install button highlighted](https://support.countly.com/hc/article_attachments/32878715284252)
 3. Accept any license prompts.
 
 Or install it from the Package Manager Console (**use the latest SDK version currently available, not specifically the one shown in the sample below**):

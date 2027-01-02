@@ -3,7 +3,7 @@ title: "iOS, watchOS, tvOS & macOS (22.06.0)"
 id: 13896615805337
 url: https://support.countly.com/hc/en-us/articles/13896615805337-iOS-watchOS-tvOS-macOS-22-06-0
 section: "SDK Archive"
-edited_at: 2026-06-12T20:39:19Z
+edited_at: 2026-12-28T10:30:44Z
 page: ../ios-watchos-tvos-macos-22-06-0.md
 ---
 
@@ -18,7 +18,7 @@ To access the documentation for older versions please click [here](https://suppo
 >
 > The Countly iOS SDK supports the minimum `Deployment Target` **iOS 10.0** (watchOS 4.0, tvOS 10.0, macOS 10.14) , and it requires Xcode 13.0+.
 
-The full page is [ios-watchos-tvos-macos-22-06-0.md](../ios-watchos-tvos-macos-22-06-0.md) (122 KB). Its 17 parts:
+The full page is [ios-watchos-tvos-macos-22-06-0.md](../ios-watchos-tvos-macos-22-06-0.md) (123 KB). Its 17 parts:
 
 1. [Adding the SDK to the project](adding-the-sdk-to-the-project.md) (1 KB)
 2. [SDK Integration](sdk-integration.md) (7 KB): Minimal Setup, Additional Features, Debug Mode, Device ID, SDK Data Storage
@@ -27,7 +27,7 @@ The full page is [ios-watchos-tvos-macos-22-06-0.md](../ios-watchos-tvos-macos-2
 5. [Sessions](sessions.md) (2 KB): Automatic Session Tracking, Manual Sessions, Update Session Period
 6. [View Tracking](view-tracking.md) (6 KB): Automatic Views, Manual View Recording
 7. [Device ID Management](device-id-management.md) (6 KB): Changing Device ID, Temporary Device ID, Retrieving Current Device ID, Resetting Stored Device ID
-8. [Push Notifications](push-notifications.md) (24 KB): Setting up APNs Authentication, Configuring iOS app, Deep links, Rich Media, Provisional Permission for Push Notifications (iOS 12+ only), How Push Notifications Work in Countly, Advanced Setup
+8. [Push Notifications](push-notifications.md) (25 KB): Setting up APNs Authentication, Configuring iOS app, Deep links, Rich Media, Provisional Permission for Push Notifications (iOS 12+ only), How Push Notifications Work in Countly, Advanced Setup
 9. [User Location](user-location.md) (3 KB): Setting Location, Disabling Location
 10. [Remote Config](remote-config.md) (5 KB): Setting up Remote Config, Manual Remote Config, Filtered Value Update
 11. [User Feedback](user-feedback.md) (10 KB): Ratings, Feedback Widget

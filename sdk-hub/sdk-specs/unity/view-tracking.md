@@ -3,7 +3,7 @@ title: "Unity > View Tracking"
 id: 360037813851
 url: https://support.countly.com/hc/en-us/articles/360037813851-Unity
 section: "SDK Specs"
-edited_at: 2026-11-30T13:15:38Z
+edited_at: 2026-12-28T10:31:56Z
 page: ../unity.md
 ---
 
@@ -17,9 +17,28 @@ Countly.Instance.Views
 
 To review the resulting data from view tracking, open the dashboard and go to `Analytics > Views`. For more information on using view tracking data to its fullest potential, click [here](https://support.countly.com/hc/en-us/articles/4431589003545-Analytics#h_01HAWAJ8QP89XMBYDBPWBPQ14C) (Countly 26.01 and earlier) [here](https://support.countly.com/hc/en-us/articles/30020293856156) (Countly 27.0 and later).
 
+### Automatic Views
+
+The SDK can record every scene as a view with the name of the scene. You can leave out scenes, for example a loading screen:
+
+```csharp
+config.EnableAutomaticViewTracking()
+  .SetAutomaticViewTrackingExclusions(new[] { "Loading" });
+```
+
+A view starts when its scene becomes the active scene, and ends when another scene does. The view before an excluded scene goes on. When you load several scenes at the same time, only the active one counts (`SceneManager.SetActiveScene`).
+
+Calls that start, stop, pause or resume a view are ignored while automatic views are on. You can still add segmentation to the view of a scene.
+
 ### Manual View Recording
 
 The SDK provides various ways to track views. You can track a single view at a given time or multiple views according to your needs. Each view has its unique view ID, which can be used to manipulate the view further.
+
+While your app is paused, for example in the background, the running views stop, so that this time does not count. When the app comes back, they start again as new visits. If you start your views yourself then, you can leave them stopped:
+
+```csharp
+config.DisableViewRestartForManualRecording();
+```
 
 #### Auto Stopped Views
 
@@ -220,3 +239,5 @@ Countly.Instance.Views.UpdateGlobalViewSegmentation(viewSegmentation);
 ### Consent
 
 This feature requires `Views` consent. No additional views will be recorded if consent is required and not given.
+
+When consent is removed, the running views end.

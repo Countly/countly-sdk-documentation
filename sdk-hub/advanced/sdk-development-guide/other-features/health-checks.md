@@ -3,7 +3,7 @@ title: "SDK Development Guide > Other Features > Health Checks"
 id: 360037753291
 url: https://support.countly.com/hc/en-us/articles/360037753291-SDK-Development-Guide
 section: "Advanced"
-edited_at: 2026-11-30T13:40:31Z
+edited_at: 2026-12-28T08:34:26Z
 page: ../../sdk-development-guide.md
 ---
 

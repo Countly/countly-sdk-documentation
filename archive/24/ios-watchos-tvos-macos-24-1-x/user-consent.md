@@ -3,7 +3,7 @@ title: "iOS, watchOS, tvOS & macOS (24.1.X) > User Consent"
 id: 30852863549849
 url: https://support.countly.com/hc/en-us/articles/30852863549849-iOS-watchOS-tvOS-macOS-24-1-X
 section: "SDK Archive"
-edited_at: 2024-04-05T12:36:02Z
+edited_at: 2026-12-28T10:37:11Z
 page: ../ios-watchos-tvos-macos-24-1-x.md
 ---
 

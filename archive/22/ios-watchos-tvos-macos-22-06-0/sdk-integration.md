@@ -3,7 +3,7 @@ title: "iOS, watchOS, tvOS & macOS (22.06.0) > SDK Integration"
 id: 13896615805337
 url: https://support.countly.com/hc/en-us/articles/13896615805337-iOS-watchOS-tvOS-macOS-22-06-0
 section: "SDK Archive"
-edited_at: 2026-06-12T20:39:19Z
+edited_at: 2026-12-28T10:30:44Z
 page: ../ios-watchos-tvos-macos-22-06-0.md
 ---
 

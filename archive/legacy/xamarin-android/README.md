@@ -3,7 +3,7 @@ title: "Xamarin (Android)"
 id: 360037813691
 url: https://support.countly.com/hc/en-us/articles/360037813691-Xamarin-Android
 section: "SDK Archive"
-edited_at: 2026-05-19T10:46:19Z
+edited_at: 2026-12-28T10:31:39Z
 page: ../xamarin-android.md
 ---
 
@@ -16,7 +16,7 @@ This document will guide you through the process of Countly SDK installation for
 >
 > Countly Android SDK needs a minimum of Android 2.3+ (API Level 9).
 
-The full page is [xamarin-android.md](../xamarin-android.md) (48 KB). Its 12 parts:
+The full page is [xamarin-android.md](../xamarin-android.md) (49 KB). Its 12 parts:
 
 1. [Adding Countly SDK](adding-countly-sdk.md) (1 KB)
 2. [Setting up Countly SDK](setting-up-countly-sdk.md) (6 KB): Enabling logging
@@ -27,6 +27,6 @@ The full page is [xamarin-android.md](../xamarin-android.md) (48 KB). Its 12 par
 7. [Getting user feedback](getting-user-feedback.md) (4 KB)
 8. [Setting up User Profiles](setting-up-user-profiles.md) (4 KB): Modifying custom data
 9. [User Consent management](user-consent-management.md) (4 KB): Feature groups, Changing consent
-10. [Setting up push notifications](setting-up-push-notifications.md) (16 KB): Getting GCM / FCM credentials, FCM integration (recommended), Legacy GCM integration (deprecated), Automatic message handling, Developer-overridden message handling
+10. [Setting up push notifications](setting-up-push-notifications.md) (17 KB): Getting GCM / FCM credentials, FCM integration (recommended), Legacy GCM integration (deprecated), Automatic message handling, Developer-overridden message handling
 11. [Setting up crash reporting](setting-up-crash-reporting.md) (2 KB): Enabling crash reporting, Adding a custom key-value segment to a crash report, Adding breadcrumbs, Logging handled exceptions
 12. [Additional SDK features](additional-sdk-features.md) (7 KB): Testing, Push Notifications localization, Geolocation-aware notifications (Countly Enterprise only), View tracking, Receiving and showing badge number from push notifications, Checking if init has been called, Checking if onStart has been called, Ignoring app crawlers

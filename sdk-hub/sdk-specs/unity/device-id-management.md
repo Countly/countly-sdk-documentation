@@ -3,7 +3,7 @@ title: "Unity > Device ID Management"
 id: 360037813851
 url: https://support.countly.com/hc/en-us/articles/360037813851-Unity
 section: "SDK Specs"
-edited_at: 2026-11-30T13:15:38Z
+edited_at: 2026-12-28T10:31:56Z
 page: ../unity.md
 ---
 
@@ -63,7 +63,7 @@ DeviceIdType type = Countly.Instance.Device.DeviceIdType;
 
 ### Device ID Generation
 
-If no device ID is provided the first time the SDK is initialised, the SDK will generate a unique device ID. The source of that id is`SystemInfo.deviceUniqueIdentifier`which is a value exposed by Unity. It should be unique for every device.
+If no device ID is provided the first time the SDK is initialized, the SDK will generate a unique device ID. The source of that id is`SystemInfo.deviceUniqueIdentifier`which is a value exposed by Unity. It should be unique for every device.
 
 Here are the underlying mechanisms used to generate that value for some platforms:
 

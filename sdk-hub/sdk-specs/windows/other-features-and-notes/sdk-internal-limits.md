@@ -3,7 +3,7 @@ title: "Windows > Other Features and Notes > SDK Internal Limits"
 id: 360037754691
 url: https://support.countly.com/hc/en-us/articles/360037754691-Windows
 section: "SDK Specs"
-edited_at: 2026-12-01T10:09:44Z
+edited_at: 2026-12-28T09:27:00Z
 page: ../../windows.md
 ---
 
@@ -22,7 +22,7 @@ cc.serverUrl = "YOUR_SERVER_URL";
 cc.appKey = "YOUR_APP_KEY";
 cc.MaxKeyLength = 128;
 
-//initiate the SDK with your preferences
+//initialize the SDK with your preferences
 Countly.Instance.Init(cc);
 ```
 
@@ -37,7 +37,7 @@ cc.serverUrl = "YOUR_SERVER_URL";
 cc.appKey = "YOUR_APP_KEY";
 cc.MaxValueSize = 128;
 
-//initiate the SDK with your preferences
+//initialize the SDK with your preferences
 Countly.Instance.Init(cc);
 ```
 
@@ -52,7 +52,7 @@ cc.serverUrl = "YOUR_SERVER_URL";
 cc.appKey = "YOUR_APP_KEY";
 cc.MaxSegmentationValues = 23;
 
-//initiate the SDK with your preferences
+//initialize the SDK with your preferences
 Countly.Instance.Init(cc);
 ```
 
@@ -67,7 +67,7 @@ cc.serverUrl = "YOUR_SERVER_URL";
 cc.appKey = "YOUR_APP_KEY";
 cc.MaxBreadcrumbCount = 50;
 
-//initiate the SDK with your preferences
+//initialize the SDK with your preferences
 Countly.Instance.Init(cc);
 ```
 
@@ -82,7 +82,7 @@ cc.serverUrl = "YOUR_SERVER_URL";
 cc.appKey = "YOUR_APP_KEY";
 cc.MaxStackTraceLinesPerThread = 10;
 
-//initiate the SDK with your preferences
+//initialize the SDK with your preferences
 Countly.Instance.Init(cc);
 ```
 
@@ -97,6 +97,6 @@ cc.serverUrl = "YOUR_SERVER_URL";
 cc.appKey = "YOUR_APP_KEY";
 cc.MaxStackTraceLineLength = 128;
 
-//initiate the SDK with your preferences
+//initialize the SDK with your preferences
 Countly.Instance.Init(cc);
 ```

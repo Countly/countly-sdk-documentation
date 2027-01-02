@@ -3,7 +3,7 @@ title: "Session and View Tracking"
 id: 21670583492124
 url: https://support.countly.com/hc/en-us/articles/21670583492124-Session-and-View-Tracking
 section: "Quick Access"
-edited_at: 2026-11-30T08:57:11Z
+edited_at: 2026-12-28T08:34:41Z
 ---
 
 # Session and View Tracking
@@ -90,7 +90,7 @@ Automatic Session Tracking is enabled by default.
 
 Automatic sessions can be enabled from initialization template:
 
-![](https://support.countly.com/hc/article_attachments/21675264431772)
+![The Initialize the SDK action of the GTM template with the server URL, the app key, and the tracking options](https://support.countly.com/hc/article_attachments/32879255046940)
 
 **For Dart:**
 
@@ -463,7 +463,7 @@ Not supported.
 
 Automatic views can be enabled from initialization template:
 
-![](https://support.countly.com/hc/article_attachments/21675264431772)
+![The Initialize the SDK action of the GTM template with the server URL, the app key, and the tracking options](https://support.countly.com/hc/article_attachments/32879255046940)
 
 **For Dart:**
 

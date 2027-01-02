@@ -3,7 +3,7 @@ title: "iOS, watchOS, tvOS & macOS (24.7)"
 id: 18155738523292
 url: https://support.countly.com/hc/en-us/articles/18155738523292-iOS-watchOS-tvOS-macOS-24-7
 section: "SDK Archive"
-edited_at: 2026-11-03T19:15:35Z
+edited_at: 2026-12-28T10:24:26Z
 ---
 
 # iOS, watchOS, tvOS & macOS (24.7)
@@ -1716,7 +1716,7 @@ Use the `Product Name` field of the Notification Service Extension target as you
 
 **Note:** If Xcode asks a question about activating the scheme for a newly added Notification Service Extension target, you can select `Cancel`.
 
-![](https://count.ly/images/guide/17d2fec-screen-2.png)
+![The Notification Service Extension template selected for a new target, then the options with CountlyNSE as the product name and a team selected](https://support.countly.com/hc/article_attachments/32882260776860)
 
 Under the `Build Phases` > `Compile Sources` section of a newly added extension target, click the`+` sign.
 
@@ -2047,7 +2047,7 @@ Please go to the **Certificates** section on the [**Certificates, Identifiers & 
 
 Next, you'll need to export your push certificate into **p12** format. Please open the **Keychain Access** app, select the **login** keychain, and the **My Certificates** category. Search for your app ID and find the certificate starting with the **Apple Push Services**. Select both the certificate and its private key as shown in the screenshot below. Right click and choose **Export 2 items...** and save it. You're free to name the p12 file as you wish and to set up a passphrase or leave it empty.
 
-![](https://count.ly/images/guide/94d763b-push_p12.png)
+![Keychain Access with the login keychain and My Certificates open, the Apple Push Services certificate and its private key selected, and Export 2 items in the menu](https://support.countly.com/hc/article_attachments/32882267860508)
 
 #### Setting up the Dashboard
 

@@ -3,7 +3,7 @@ title: "Flutter > Remote Config"
 id: 360037944212
 url: https://support.countly.com/hc/en-us/articles/360037944212-Flutter
 section: "SDK Specs"
-edited_at: 2026-12-02T01:37:51Z
+edited_at: 2026-12-28T10:31:49Z
 page: ../flutter.md
 ---
 

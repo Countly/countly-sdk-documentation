@@ -3,7 +3,7 @@ title: "React Native (Bridge) > Push Notifications"
 id: 360037813231
 url: https://support.countly.com/hc/en-us/articles/360037813231-React-Native-Bridge
 section: "SDK Specs"
-edited_at: 2026-12-02T05:24:20Z
+edited_at: 2026-12-28T10:31:51Z
 page: ../react-native-bridge.md
 ---
 
@@ -177,7 +177,7 @@ For React Native you can find `CountlyNotificationService.h/m` file under `Pods/
 
 You can drag and drop both .h and .m files from Pod to Compile Sources.
 
-![Countly_RN_PUSH.png](https://support.countly.com/hc/article_attachments/4404577440025)
+![CountlyNotificationService.h and CountlyNotificationService.m dragged from the CountlyReactNative pod to Compile Sources of the extension target](https://support.countly.com/hc/article_attachments/32878692703900)
 
 ### Removing Push and Its Dependencies
 
@@ -309,9 +309,24 @@ With both the Objective-C and the Swift code, turn on **Remote notifications** u
 
 #### Data Structure Received in Push Callbacks
 
-Here is an example of how the data will be received in push callbacks:![002.png](https://support.countly.com/hc/article_attachments/17931838199193)
+Each field of the message arrives in the push callbacks under its own key:
 
-Data Received for Android Platform:
+| Field of the message | Key on Android | Key on iOS |
+|---|---|---|
+| Message title | `title` | `aps.alert.title` |
+| Message text | `message` | `aps.alert.body` |
+| Subtitle | Not sent | `aps.alert.subtitle` |
+| Media URL | `c.m` | `c.a` |
+| On-click URL | `c.l` | `c.l` |
+| Buttons | `c.b` | `c.b` |
+| Icon | `c.li` | Not sent |
+| Sound file name | `sound` | `aps.sound` |
+| Badge number | `badge` | `aps.badge` |
+| Your own JSON | Your own keys | Your own keys |
+| User properties | `c.e.<property>` | `c.e.<property>` |
+| Message ID, set by Countly | `c.i` | `c.i` |
+
+Example of the data received on Android:
 
 ```json
 {

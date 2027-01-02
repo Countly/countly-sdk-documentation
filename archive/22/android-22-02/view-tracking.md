@@ -3,7 +3,7 @@ title: "Android (22.02) > View Tracking"
 id: 11104014467737
 url: https://support.countly.com/hc/en-us/articles/11104014467737-Android-22-02
 section: "SDK Archive"
-edited_at: 2026-05-19T13:01:43Z
+edited_at: 2026-12-28T10:31:20Z
 page: ../android-22-02.md
 ---
 

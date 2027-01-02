@@ -3,7 +3,7 @@ title: "Android (23.06) > User Consent"
 id: 23228065459353
 url: https://support.countly.com/hc/en-us/articles/23228065459353-Android-23-06
 section: "SDK Archive"
-edited_at: 2026-05-19T12:57:49Z
+edited_at: 2026-12-28T10:31:12Z
 page: ../android-23-06.md
 ---
 

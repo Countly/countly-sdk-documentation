@@ -3,7 +3,7 @@ title: "Android > Push Notifications"
 id: 360037754031
 url: https://support.countly.com/hc/en-us/articles/360037754031-Android
 section: "SDK Specs"
-edited_at: 2026-12-04T09:19:53Z
+edited_at: 2026-12-28T10:31:45Z
 page: ../android.md
 ---
 
@@ -454,22 +454,22 @@ Assuming you have followed Huawei's guide of [setting up an application](https:/
 - enter `https://YOUR_COUNTLY_SERVER/i/pushes/huawei` into the callback address field, while replacing YOUR_COUNTLY_SERVER with actual server address;
 - and enter your certificate in PEM format (only your certificate, without the rest of the chain; usually first one in `openssl s_client -connect YOUR_COUNTLY_SERVER:443 -showcerts`).
 
-![Screenshot_2020-08-25_at_15.52.49.png](https://support.countly.com/hc/article_attachments/900003139063)
-
-Then you'd need to get your App ID & App secret from AppGallery Connect -> My Apps:
-
-![Screenshot_2020-08-25_at_15.49.12.png](https://support.countly.com/hc/article_attachments/900003139103)
+Then you'd need to get your App ID & App secret from **AppGallery Connect > My Apps**.
 
 #### Setting up the Dashboard
 
 ##### Firebase
 
-Copy & paste the FCM keys you get from your Firebase console into Management > Applications > Push Notifications > Google FCM credentials upload form in your Countly server and press “Save changes”:
+Upload the service account file from your Firebase console to your Countly server:
 
-![002.png](https://support.countly.com/hc/article_attachments/28254475243801)
+Go to **Management > Applications**, select your app, and open **Push Notifications**. Under **Android (Google FCM)**, choose the file for **Service account JSON file**, then select **Save changes**.
+
+Go to **Manage > General > Projects**, select your project, and open **Push Settings**. Select **Configure** next to **Android**, choose the **Service account file (.json)**, then select **Save credentials**.
 
 ##### Huawei
 
-Copy your App ID & the secret you got from your Huawei app gallery and paste it into Management > Applications > Push Notifications > Huawei Push Kit upload form in your Countly server and press “Save changes”:
+Enter the App ID and the App secret from AppGallery Connect in your Countly server:
 
-![003.png](https://support.countly.com/hc/article_attachments/28254475261721)
+Go to **Management > Applications**, select your app, and open **Push Notifications**. Under **Android (Huawei Push Kit)**, enter the **App ID** and the **App Secret**, then select **Save changes**.
+
+Go to **Manage > General > Projects**, select your project, and open **Push Settings**. Select **Configure** next to **Huawei**, enter the **App ID** and the **App secret**, then select **Save credentials**.

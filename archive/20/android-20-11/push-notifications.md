@@ -3,7 +3,7 @@ title: "Android (20.11) > Push notifications"
 id: 4409196247065
 url: https://support.countly.com/hc/en-us/articles/4409196247065-Android-20-11
 section: "SDK Archive"
-edited_at: 2026-05-19T13:17:05Z
+edited_at: 2026-12-28T10:31:27Z
 page: ../android-20-11.md
 ---
 
@@ -87,11 +87,11 @@ In order to be able to send notifications through FCM, Countly server needs a FC
 
 Select Cloud Messaging tab
 
-![](https://count.ly/images/guide/fb244d1-Screenshot-2018-04-21-17.20.41-x.png)
+![The Cloud Messaging tab of the Firebase project settings, with the server key and the legacy server key covered](https://support.countly.com/hc/article_attachments/32882452232476)
 
 Copy & paste the FCM key into your application FCM credentials upload form in the Countly dashboard, select “Validate”, and eventually “Save changes”.
 
-![](https://count.ly/images/guide/703de0a-Screenshot-2018-04-21-17.30.59-x.png)
+![The application settings in Countly with the GCM and FCM credentials field, its value covered](https://support.countly.com/hc/article_attachments/32882481374108)
 
 #### Integrating FCM into your app
 

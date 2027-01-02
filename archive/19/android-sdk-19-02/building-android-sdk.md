@@ -3,7 +3,7 @@ title: "Android SDK (19.02) > Building Android SDK"
 id: 360038842151
 url: https://support.countly.com/hc/en-us/articles/360038842151-Android-SDK-19-02
 section: "SDK Archive"
-edited_at: 2026-12-01T10:10:33Z
+edited_at: 2026-12-28T10:31:37Z
 page: ../android-sdk-19-02.md
 ---
 

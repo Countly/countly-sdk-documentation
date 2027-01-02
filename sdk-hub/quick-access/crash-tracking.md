@@ -3,7 +3,7 @@ title: "Crash Tracking"
 id: 21694463321756
 url: https://support.countly.com/hc/en-us/articles/21694463321756-Crash-Tracking
 section: "Quick Access"
-edited_at: 2026-11-30T13:08:41Z
+edited_at: 2026-12-28T08:34:46Z
 ---
 
 # Crash Tracking
@@ -321,7 +321,7 @@ Not supported.
 
 Unhandled error tracking can be enabled from initialization template:
 
-![](https://support.countly.com/hc/article_attachments/21737915872796)
+![The Initialize the SDK action of the GTM template with the server URL, the app key, and the tracking options](https://support.countly.com/hc/article_attachments/32879300916892)
 
 **For API Call:**
 

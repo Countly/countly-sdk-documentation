@@ -3,7 +3,7 @@ title: "Android (22.02)"
 id: 11104014467737
 url: https://support.countly.com/hc/en-us/articles/11104014467737-Android-22-02
 section: "SDK Archive"
-edited_at: 2026-05-19T13:01:43Z
+edited_at: 2026-12-28T10:31:20Z
 ---
 
 # Android (22.02)
@@ -703,7 +703,7 @@ In order to be able to send notifications through FCM, Countly server needs a FC
 
 Select Cloud Messaging tab
 
-![](https://count.ly/images/guide/fb244d1-Screenshot-2018-04-21-17.20.41-x.png)
+![The Cloud Messaging tab of the Firebase project settings, with the server key and the legacy server key covered](https://support.countly.com/hc/article_attachments/32882436348700)
 
 Copy & paste the FCM key into your application FCM credentials upload form in the Countly server and press “Save changes”.
 

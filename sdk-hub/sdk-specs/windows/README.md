@@ -3,7 +3,7 @@ title: "Windows"
 id: 360037754691
 url: https://support.countly.com/hc/en-us/articles/360037754691-Windows
 section: "SDK Specs"
-edited_at: 2026-12-01T10:09:44Z
+edited_at: 2026-12-28T09:27:00Z
 page: ../windows.md
 ---
 
@@ -21,7 +21,7 @@ The SDK is distributed as two NuGet packages: `Countly`, which is the core analy
 
 To examine the example integrations please have a look [here](../windows.md#example-integrations).
 
-The full page is [windows.md](../windows.md) (74 KB). Its 17 parts:
+The full page is [windows.md](../windows.md) (73 KB). Its 17 parts:
 
 1. [Adding the SDK to the Project](adding-the-sdk-to-the-project.md) (3 KB): Adding the UI Package
 2. [SDK Integration](sdk-integration.md) (2 KB): Minimal Setup, SDK Data Storage, SDK Notes

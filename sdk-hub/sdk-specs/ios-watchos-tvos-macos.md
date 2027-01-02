@@ -3,7 +3,7 @@ title: "iOS, watchOS, tvOS & macOS"
 id: 360037753511
 url: https://support.countly.com/hc/en-us/articles/360037753511-iOS-watchOS-tvOS-macOS
 section: "SDK Specs"
-edited_at: 2026-12-02T01:37:49Z
+edited_at: 2026-12-28T10:32:37Z
 ---
 
 # iOS, watchOS, tvOS & macOS
@@ -472,9 +472,11 @@ The callback receives a `CountlyCrashData` object, which contains all the inform
 
 - **fatal**: Indicates whether or not a crash is unhandled.
 
-- **crashMetric**: Crash related [metrics](https://support.countly.com/hc/en-us/articles/9290669873305#h_01HJ5V4WX0XFP7FC8ETDC3B96M) recorded by the SDK.
+- **crashMetrics**: Crash related [metrics](https://support.countly.com/hc/en-us/articles/9290669873305#h_01HJ5V4WX0XFP7FC8ETDC3B96M) recorded by the SDK.
 
-You can modify or filter the crash using the getter and setter methods provided by the CountlyCrashData. After modifying the crash, to send the crash to the server, you should return 'false.' If the callback returns 'true' the crash will be discarded:
+You can modify or filter the crash using the getter and setter methods provided by the CountlyCrashData. For example, setting `fatal` changes whether the crash is marked as fatal. After modifying the crash, to send the crash to the server, you should return 'false.' If the callback returns 'true' the crash will be discarded.
+
+This example masks a secret in the stack trace, in the crash description, and in the crash segmentation:
 
 **Objective-C**
 
@@ -488,40 +490,20 @@ You can modify or filter the crash using the getter and setter methods provided 
   config.host           = @"https://YOUR_COUNTLY_SERVER";
 
   [config.crashes setCrashFilterCallback:^BOOL(CountlyCrashData *crash) {
-    if (!crash)
-    {
-      return NO;
-    }
+    // Mask the secret wherever the stack trace or the description shows it
+    crash.stackTrace = [crash.stackTrace stringByReplacingOccurrencesOfString:@"secret" withString:@"*****"];
+    crash.crashDescription = [crash.crashDescription stringByReplacingOccurrencesOfString:@"secret" withString:@"*****"];
 
-    // You may want to omit a secret from the stack trace to protect it
-    NSString *stackTrace = crash.stackTrace;
-    stackTrace           = [stackTrace stringByReplacingOccurrencesOfString:@"secret" withString:@"*****"];
-    crash.stackTrace     = stackTrace;
-
-    // Or if crash segmentation contains a secret key, it can be omitted
+    // Mask the value of the "secret" key in the crash segmentation
     NSMutableDictionary *crashSegmentation = [crash.crashSegmentation mutableCopy];
     if (crashSegmentation[@"secret"])
     {
-      // You can change if a crash is handled or not
-      crash.fatal = NO;
-      // The secret value could be overridden easily to protect it
       crashSegmentation[@"secret"] = @"*****";
     }
     crash.crashSegmentation = crashSegmentation;
 
-    // Maybe when reporting crashes, only a device permitted to report the crashes for testing or debugging
-    NSDictionary *crashMetrics = crash.crashMetrics;
-    NSString     *device       = crashMetrics[@"_device"];
-    if ([device isKindOfClass:[NSString class]])
-    {
-      // If metrics has a device other than an iOS, discard crash
-      return ![device isEqualToString:@"iOS"];
-    }
-    else
-    {
-      // If value not found or not a string, discard the crash
-      return YES;
-    }
+    // Send the crash
+    return NO;
   }];
 
   [Countly.sharedInstance startWithConfig:config];
@@ -535,45 +517,55 @@ You can modify or filter the crash using the getter and setter methods provided 
 ```swift
 import Countly
 
-func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) - Bool
+func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool
 {
   let config: CountlyConfig = CountlyConfig()
   config.appKey = "YOUR_APP_KEY"
   config.host = "https://YOUR_COUNTLY_SERVER"
-  
-  let crashFilterBlock: (CountlyCrashData?) - Bool = { crash in
-    guard let crash = crash else { 
-      return false 
+
+  config.crashes().crashFilterCallback = { crash in
+    guard let crash = crash else {
+      return false
     }
-   
-    // You may want to omit a secret from the stack trace to protect it
-    var stackTrace = crash.stackTrace 
-    stackTrace = stackTrace.replacingOccurrences(of: "secret", with: "*****") 
-    crash.stackTrace = stackTrace
-  
-    // or if crash segmentation contains a secret key, it can be omitted
-    var crashSegmentation = crash.crashSegmentation 
+
+    // Mask the secret wherever the stack trace or the description shows it
+    crash.stackTrace = crash.stackTrace.replacingOccurrences(of: "secret", with: "*****")
+    crash.crashDescription = crash.crashDescription.replacingOccurrences(of: "secret", with: "*****")
+
+    // Mask the value of the "secret" key in the crash segmentation
+    let crashSegmentation = NSMutableDictionary(dictionary: crash.crashSegmentation)
     if crashSegmentation["secret"] != nil {
-      // You can change if a crash is handled or not crash.fatal = false
-      // The secret value could be overridden easily to protect it
       crashSegmentation["secret"] = "*****"
     }
-  
-    // Maybe when reporting crashes, only a device permitted to report the crashes for testing or debugging
-    let crashMetrics = crash.crashMetrics
-    if let device = crashMetrics["_device"] as? String {
-      // if metrics has a device other than an iOS, discard crash
-      return device != "iOS" 
-    } else {
-        // if value not found or not a string, discard the crash
-        return true
-    }
+    crash.crashSegmentation = crashSegmentation
+
+    // Send the crash
+    return false
   }
-  
-  config.crashes().crashFilterCallback = crashFilterBlock
+
   Countly.sharedInstance().start(with: config)
 
   return true
+}
+```
+
+This example sends crashes only from one device model and discards all others. Use it only while testing, not in the app you release:
+
+**Objective-C**
+
+```objectivec
+[config.crashes setCrashFilterCallback:^BOOL(CountlyCrashData *crash) {
+  // "_device" holds the hardware model. Replace "iPhone17,1" with the model of your test device
+  return ![crash.crashMetrics[@"_device"] isEqual:@"iPhone17,1"];
+}];
+```
+
+**Swift**
+
+```swift
+config.crashes().crashFilterCallback = { crash in
+  // "_device" holds the hardware model. Replace "iPhone17,1" with the model of your test device
+  return crash?.crashMetrics["_device"] as? String != "iPhone17,1"
 }
 ```
 
@@ -716,14 +708,14 @@ For Automatic dSYM Uploading, you can use the `countly_dsym_uploader` script in 
 
 To do so, go to the `Build Phases` section of your app target and click on the plus ( + ) icon on the top left, then choose `New Run Script Phase`from the list.
 
-![](https://archive.count.ly/images/guide/6dcebf7-Screen_Shot_2017-09-11_at_12.23.12.png)
-
 Then, add the following snippet:
 
 ```bash
 COUNTLY_DSYM_UPLOADER=$(/usr/bin/find $SRCROOT -name "countly_dsym_uploader.sh" | head -n 1)
 sh "$COUNTLY_DSYM_UPLOADER" "https://YOUR_COUNTLY_SERVER" "YOUR_APP_KEY"
 ```
+
+Next, select the checkbox `For install builds only`.
 
 Starting from **Xcode 15** you would need to add an `Input Files` entry to the `Run Script` section like this:
 
@@ -733,15 +725,11 @@ ${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Resources/DWARF/${PRO
 
 This will make sure the symbolication folder is usable for the script.
 
-Next, select the checkbox`Run script only when installing`.
-
-![](https://archive.count.ly/images/guide/2e1174c-db851a5-Screen_Shot_2017-09-11_at_12.31.14.png)
+![The Run Script phase on the Build Phases tab with the uploader script, For install builds only checked, and the dSYM path under Input Files](https://support.countly.com/hc/article_attachments/32878669984540)
 
 **Note:** Do not forget to replace your server and app key.
 
 By default, Xcode will generate dSYM files for the Release build configuration, and the `countly_dsym_uploader` script will handle the uploading automatically. You can check for the results on the Report Navigator within Xcode. If the dSYM upload has completed successfully, you will see the`[Countly] dSYM upload successfully completed.`message.
-
-![](https://archive.count.ly/images/guide/4ac2acd-update-img.png)
 
 If there are any errors while uploading the dSYM file, you can see these error messages in the Report Navigator. Some of the possible error reasons include: the dSYM file not being created due to build configurations, the dSYM file being created at a non-default location, wrong App ID and/or Countly Server address, or network unavailability.
 
@@ -1854,9 +1842,9 @@ Lastly you will need to integrate and enable the feature in your SDK as explaine
 
 Using Countly Push Notifications on iOS apps is pretty straightforward. First, integrate the Countly iOS SDK as usual, if you still have yet to do so.
 
-Then, under the **Capabilities** section of Xcode, enable **Push Notifications** and the **Remote notifications Background Mode** for your target, as shown in the screenshot below:
+Then, open the **Signing & Capabilities** tab of your target in Xcode. Add **Push Notifications** and **Background Modes**, and check **Remote notifications** under **Background Modes**:
 
-![](https://archive.count.ly/images/guide/0359527-push_xcode.png)
+![The Signing and Capabilities tab with Push Notifications added, and Remote notifications checked under Background Modes](https://support.countly.com/hc/article_attachments/32878669798172)
 
 ### Enabling Push
 
@@ -1928,11 +1916,9 @@ When you send a push notification with custom actions buttons, you can redirect 
 
 To do so, select your app target in Xcode and open the `Info` tab. Then, open the `URL Types` section by clicking the horizontal arrow, and click the plus `+` sign there.
 
-![](https://archive.count.ly/images/guide/cbf1169-ss_url_types.png)
+Enter an identifier (preferably in reverse domain format) into the `Identifier` field and enter your app's URL scheme (without `://`part) into the `URL Schemes` field. Optionally, you can set an `Icon`. You can leave the `Role` field as whatever its default value is. When you are done, you can confirm that your new URL scheme has been added to your app's `Info.plist` file.
 
-Enter an identifier (preferably in reverse domain format) into the `Identifier` field and enter your app's URL scheme (without `://`part) into the `URL Schemes` field. Optionally, you can set an `Icon`. You can leave the `Role` field as whatever its default value is. When you are done, you can confirm that your new URL scheme has been added to your app's `Info.plist` file. It should look like this:
-
-![](https://archive.count.ly/images/guide/273fd0d-ss2.png)
+![The URL Types section on the Info tab with com.example.myapp as the identifier and myapp as the URL scheme](https://support.countly.com/hc/article_attachments/32878707191452)
 
 After setting up the URL scheme, you should add the `application:openURL:options:` method to your app delegate:
 
@@ -2026,25 +2012,23 @@ When users tap on the custom action buttons, the Countly iOS SDK will open the s
 
 Rich push notifications allow you to send image, video, or audio attachments as well as customized action buttons on iOS10+. You will need to set up the Notification Service Extension to use it.
 
-While the main project file is selected, please click the `Editor > Add Target...` menu in Xcode, and add a `Notification Service Extension` target.
-
-![](https://archive.count.ly/images/guide/f62249f-screen-1.png)
+In Xcode, go to **File > New > Target** and add a **Notification Service Extension** target.
 
 Use the `Product Name` field of the Notification Service Extension target as you wish (for example: CountlyNSE) and ensure the `Team` is also selected.
 
 **Note:** If Xcode asks a question about activating the scheme for a newly added Notification Service Extension target, you can select `Cancel`.
 
-![](https://archive.count.ly/images/guide/17d2fec-screen-2.png)
+![The Notification Service Extension template selected for a new target, then the options with CountlyNSE as the product name and a team selected](https://support.countly.com/hc/article_attachments/32878700480156)
 
 Under the `Build Phases` > `Compile Sources` section of a newly added extension target, click the`+` sign.
-
-![](https://archive.count.ly/images/guide/1255590-screen-3_arrow.png)
 
 Select `CountlyNotificationService.m` from the list.
 
 **Note:** If you cannot see the `CountlyNotificationService.m` file because you are using CocoaPods or Carthage for integration, please locate it yourself (probably under the `Pods` folder) and add it to your project manually.
 
-![](https://archive.count.ly/images/guide/2def469-screen_4.png)
+With Swift Package Manager, the file is not in the list either. Download `CountlyNotificationService.h` and `CountlyNotificationService.m` from the [Countly iOS SDK repository](https://github.com/Countly/countly-sdk-ios), from the tag of the version you use, and add both files to the extension target.
+
+![Compile Sources of the CountlyNSE target with CountlyNotificationService.m added with the plus button](https://support.countly.com/hc/article_attachments/32878706761372)
 
 Then find the `NotificationService.m` file (`NotificationService.swift` in Swift projects) in the extension target. It is a default template file added automatically by Xcode. Import `CountlyNotificationService.h` inside this file.
 
@@ -2132,17 +2116,17 @@ When a push notification is received, the Countly iOS SDK handles everything aut
 
 First, it checks if the notification payload has the Countly specific dictionary (`c` key) and the notification ID inside it (`i`key). If the Countly specific dictionary is present, it processes the notification. Otherwise, it does nothing. In both cases, the Countly iOS SDK forwards the notification to the default application delegate implementation for manual handling.
 
-The processing of the notification payload depends on the iOS version, the application’s status (background or foreground) at the time of notification reception, and the notification payload's content.
+The processing of the notification payload depends on the application’s status (background or foreground) at the time of notification reception, and the notification payload's content.
 
 If there is a media attachment or custom action buttons, the Notification Service Extension handles everything automatically. Users can view these notifications via their device’s 3D Touch or by swiping up on older devices.
 
-When the app is not in the foreground, it waits for the user's interaction (e.g. tapping the actual notification or one of the custom action buttons). After the user's interaction, it automatically records a specific event indicating that the user has opened the push notification. If the user tapped one of the custom action buttons, it also records another specific event with button index segmentation and redirects them to the specified URL for that action.
+When the app is not in the foreground, it waits for the user's interaction (e.g. tapping the actual notification or one of the custom action buttons). After the user's interaction, it automatically records the action, with the index of the button if the user tapped a custom action button, and opens the URL specified for that action.
 
-When the app is in foreground, it uses `UNNotificationPresentationOptionAlert` mode on iOS10+ to present a default notification banner and it uses the system `UIAlertController` on older iOS versions and directly records push-opened events.
+When the app is in the foreground, the SDK shows the notification as a banner. To turn this off, set `doNotShowAlertForNotifications` on the `CountlyConfig` object.
 
-You can view the detailed flow in this chart (download the chart for a larger view):
+This chart shows the flow:
 
-![](https://archive.count.ly/images/guide/0176050-diagram-3.png)
+![A notification sent by Countly gets its media and buttons from the service extension, is shown by iOS or as a banner by the SDK, and the SDK records the tap and opens the link. Other notifications go to your app](https://support.countly.com/hc/article_attachments/32878669915676)
 
 ### Advanced Setup
 
@@ -2344,11 +2328,12 @@ config.launchNotification = notification
 
 APNs Auth Key is the preferred authentication method on APNs for a number of reasons, including less issues faced during configuration and the fact that it can reuse the same connection with multiple apps.
 
-First go to the [Create a New Key](https://developer.apple.com/account/ios/authkey/create) section on the Apple Developer website to get an APNs Auth Key.
+To create the key on the Apple Developer website:
 
-![](https://archive.count.ly/images/guide/1df7566-af33314-Screenshot_2017-09-20_14.38.56.png)
-
-Check the `APNs` option and create your key.
+1. Go to [Keys](https://developer.apple.com/account/resources/authkeys/list) in **Certificates, Identifiers & Profiles**, and click the add button (+).
+2. Enter a name for the key, and select the checkbox next to **Apple Push Notifications service (APNs)**.
+3. Click **Configure** next to it, and choose the environment and the type of the key. A **Team Scoped** key is not limited to certain apps.
+4. Click **Continue**, review the key, then click **Confirm**.
 
 Then download your key and store it in a safe place, you won't be able to download it again.
 You'll also need some identifiers to upload a key file to Countly:
@@ -2361,19 +2346,21 @@ You'll also need some identifiers to upload a key file to Countly:
 
 Please go to the **Certificates** section on the [**Certificates, Identifiers & Profiles**](https://developer.apple.com/account/ios/certificate/) page on the Apple Developer website. Click the plus sign and select the **Apple Push Notification service SSL (Sandbox & Production)** type. Follow the instructions. Once you are done, download it and double click to add it to your Keychain.
 
-![](https://archive.count.ly/images/guide/2248a72-1009cff-push_addcert.png)
-
 Next, you'll need to export your push certificate into **p12** format. Please open the **Keychain Access** app, select the **login** keychain, and the **My Certificates** category. Search for your app ID and find the certificate starting with the **Apple Push Services**. Select both the certificate and its private key as shown in the screenshot below. Right click and choose **Export 2 items...** and save it. You're free to name the p12 file as you wish and to set up a passphrase or leave it empty.
 
-![](https://archive.count.ly/images/guide/94d763b-push_p12.png)
+![Keychain Access with the login keychain and My Certificates open, the Apple Push Services certificate and its private key selected, and Export 2 items in the menu](https://support.countly.com/hc/article_attachments/32878700326556)
 
 #### Setting up the Dashboard
 
-Once you’ve downloaded **your Auth Key** or exported **your certificate**, you will need to upload it to your Countly Server. Please go to `Management` > `Applications` > `Your App`. Scroll down to **App settings** and upload your Auth Key or exported certificate under the **iOS settings** section.
+Once you’ve downloaded **your Auth Key** or exported **your certificate**, you will need to upload it to your Countly Server:
 
-![001.png](https://support.countly.com/hc/article_attachments/9520178138521)
+Go to **Management > Applications** and select your app. Under **App settings**, open **Push Notifications**, fill in the fields under **iOS settings**, then select **Save changes**.
 
-After filling all the required fields, click the **Save changes** button. Countly will check the validity of the credentials by initiating a test connection to the APNs.
+Go to **Manage > General > Projects**, select your project, and open **Push Settings**. Select **Configure** next to **iOS**, fill in the fields, then select **Save credentials**.
+
+![The fields for an Auth key are the key file, Key ID, Team ID and Bundle ID. The fields for a certificate are the certificate file and its password](https://support.countly.com/hc/article_attachments/32878669858460)
+
+Countly will check the validity of the credentials by initiating a test connection to the APNs.
 
 ## User Location
 
@@ -4281,7 +4268,7 @@ Here is a detailed example usage of `addDirectRequest`:
 
 ```swift
 func sendDirectRequest() {
-    var requestMap = [String: Any]()
+    var requestMap = [String: String]()
     requestMap["city"] = "Istanbul"
     requestMap["country_code"] = "TR"
     requestMap["ip_address"] = "41.0082,28.9784"
@@ -4323,11 +4310,11 @@ func sendDirectRequest() {
 
     if let eventsEscaped = eventsString.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) {
         requestMap["events"] = eventsEscaped
-        Countly.sharedInstance()?.addDirectRequest(requestMap)
+        Countly.sharedInstance().addDirectRequest(requestMap)
     }
 }
 
-func toString(dictionaryOrArrayToOutput: Any) - String {
+func toString(dictionaryOrArrayToOutput: Any) -> String {
     var jsonString = ""
     do {
         let jsonData = try JSONSerialization.data(withJSONObject: dictionaryOrArrayToOutput, options: [])
@@ -4985,7 +4972,62 @@ http://mycountlyserver.com/i?app_key=0000000000000000000000000000000000000000
 
 The following description mentions data that is collected by SDK's to perform their functions and implement the required features. Before any of it is sent to the server, it is stored locally. For further information please have a look to the [collected informations](https://support.countly.com/hc/en-us/articles/9290669873305#h_01HJ5MD0WB97PA9Z04NG2G0AKC) for all SDKs.
 
-Further, if Apple Watch feature is enabled: - Paired Apple Watch Presence - watchOS App Install Status
+### Can I Use the Countly iOS SDK in an App Extension?
+
+No. The Countly iOS SDK does not support widget, share, keyboard, or other app extensions. On iOS, tvOS, and visionOS it calls `UIApplication.sharedApplication`, which Apple does not offer in app extensions, so its source files do not compile in an extension target. The Swift package and the framework can still build there, but the App Store can reject such an app.
+
+The one exception is rich push. `CountlyNotificationService.m` compiles in a Notification Service Extension, so you can use it there as described in [Rich Media](#rich-media).
+
+To track a widget or another extension, pass its data to your app, for example through an app group, and record it there. For the trade-offs, see [widgets and watches](https://support.countly.com/hc/en-us/articles/9290669873305#h_01HABSX9KXYEPGX1AJ5F61Q18D) in A Deeper Look at SDK Concepts.
+
+Apple Watch apps are supported. To set one up, see [watchOS Integration](#watchos-integration).
+
+### What Should I Add to My Privacy Manifest?
+
+Since version 26.8.0, the Countly iOS SDK brings its own privacy manifest, `PrivacyInfo.xcprivacy`, in the Swift package, the CocoaPods pods, and the framework. Xcode adds it to your app's privacy report, so your app's manifest does not repeat what the SDK declares for itself. Your app's manifest still has to declare the APIs and the data that your own code uses.
+
+If you add the SDK's source files to your own target, no manifest comes with them. In that case, your app's manifest also has to declare the entries below.
+
+The SDK's manifest declares the following:
+
+- Device ID (`NSPrivacyCollectedDataTypeDeviceID`), linked to the user, for analytics.
+- Performance Data (`NSPrivacyCollectedDataTypePerformanceData`), not linked to the user, for analytics.
+- Crash Data (`NSPrivacyCollectedDataTypeCrashData`), not linked to the user, for analytics.
+- Other Diagnostic Data (`NSPrivacyCollectedDataTypeOtherDiagnosticData`), linked to the user, for app functionality.
+- No tracking and no tracking domains.
+- Two required reason APIs: user defaults (`CA92.1`) and disk space (`7D9E.1`).
+
+Performance Data and Crash Data are declared as not linked to the user, because the default device ID does not identify a person. If you set your own user ID or an email address as the device ID, or fill in a user profile, Countly ties this data to that person. In that case, also declare the types you use in your app's manifest, as linked to the user.
+
+The data your app sends through the SDK is yours to declare. Use this table to find the Apple data type for each feature you use:
+
+| Feature | Apple data type |
+|---|---|
+| Name in a user profile | Name (`NSPrivacyCollectedDataTypeName`) |
+| Email in a user profile | Email Address (`NSPrivacyCollectedDataTypeEmailAddress`) |
+| Phone number in a user profile | Phone Number (`NSPrivacyCollectedDataTypePhoneNumber`) |
+| Picture in a user profile | Photos or Videos (`NSPrivacyCollectedDataTypePhotosorVideos`) |
+| Username in a user profile, or your own user ID as the device ID | User ID (`NSPrivacyCollectedDataTypeUserID`) |
+| An email address as the device ID, or an email address sent with a rating | Email Address (`NSPrivacyCollectedDataTypeEmailAddress`) |
+| Other user properties | The type that matches the value, or Other Data Types (`NSPrivacyCollectedDataTypeOtherDataTypes`) when none does |
+| Location as coordinates | Precise Location (`NSPrivacyCollectedDataTypePreciseLocation`), or Coarse Location (`NSPrivacyCollectedDataTypeCoarseLocation`) when your app only has the approximate location or rounds the coordinates to fewer than three decimal places |
+| Location as city and country | Coarse Location (`NSPrivacyCollectedDataTypeCoarseLocation`) |
+| Location from the IP address, which Countly looks up by default unless you [disable location](#disabling-location) | Coarse Location (`NSPrivacyCollectedDataTypeCoarseLocation`) |
+| Events, views, and sessions | Product Interaction (`NSPrivacyCollectedDataTypeProductInteraction`) |
+| Events that record a purchase | Purchase History (`NSPrivacyCollectedDataTypePurchaseHistory`), in addition to Product Interaction |
+| Ratings and feedback widgets | Other User Content (`NSPrivacyCollectedDataTypeOtherUserContent`) |
+| Push notifications | Device ID (`NSPrivacyCollectedDataTypeDeviceID`) for the push token, with app functionality or marketing as the purpose |
+| The advertising identifier (IDFA) in indirect attribution | Device ID (`NSPrivacyCollectedDataTypeDeviceID`), with advertising as the purpose |
+
+Each entry in your manifest needs these values:
+
+- **Linked** (`NSPrivacyCollectedDataTypeLinked`): true for data that identifies a person, such as a name or an email address. For other data, true when you set your own user ID or an email address as the device ID, or fill in a user profile. Apple also names the device as a way to link data to a user, so choose true when you are not sure.
+
+- **Tracking** (`NSPrivacyCollectedDataTypeTracking`): false, unless your app uses the data for tracking.
+
+- **Purposes** (`NSPrivacyCollectedDataTypePurposes`): usually analytics (`NSPrivacyCollectedDataTypePurposeAnalytics`), plus any other purpose your app has.
+
+You, as the app's developer, decide what to declare. For the format of the manifest, see Apple's [Describing data use in privacy manifests](https://developer.apple.com/documentation/bundleresources/describing-data-use-in-privacy-manifests). For the meaning of each data type, see [NSPrivacyCollectedDataType](https://developer.apple.com/documentation/bundleresources/app-privacy-configuration/nsprivacycollecteddatatypes/nsprivacycollecteddatatype).
 
 ### Why are push notification action events not reported?
 

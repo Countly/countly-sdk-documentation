@@ -3,7 +3,7 @@ title: "Windows > SDK Logging / Debug Mode"
 id: 360037754691
 url: https://support.countly.com/hc/en-us/articles/360037754691-Windows
 section: "SDK Specs"
-edited_at: 2026-12-01T10:09:44Z
+edited_at: 2026-12-28T09:27:00Z
 page: ../windows.md
 ---
 
@@ -24,11 +24,11 @@ You can turn it on and off in any place of your code.
 - Configuration: Debug
 - "Define DEBUG constant" is checked
 
-![mceclip1.png](https://support.countly.com/hc/article_attachments/6537183236249)
+Log messages of the SDK will show up in the **Output** window. To open it, go to **View > Output**, and set **Show output from** to **Debug**. The messages look like this:
 
-Log messages written in the application will show up in 'Output' windows.
-
-![mceclip4.png](https://support.countly.com/hc/article_attachments/6537211113369)
+```
+[DEBUG] [CountlyBase] Calling 'InitBase' on SDK flavor: csharp-netstd
+```
 
 ### Log Listener
 
@@ -46,7 +46,7 @@ cc.SetLogListener((message, level) => {
     MyLogger.Write(level + ": " + message);
 });
 
-//initiate the SDK with your preferences
+//initialize the SDK with your preferences
 Countly.Instance.Init(cc);
 ```
 

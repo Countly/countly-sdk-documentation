@@ -86,17 +86,17 @@
   </style><h1 id="h_01HABTXQF7822Y2MQ0PHE8ARYH">Adding the SDK to the Project</h1><p>To install the package, you can use either the NuGet Package Manager or the Package Manager Console. When you install a package, NuGet records the dependency, either in your project file or a <code>packages.config</code> file (depending on the project format).</p><ol>
 <li data-list-item-id="ee6cdbe55eeca827994b7cf91cc556dfa">In Solution Explorer, right-click <strong>References/Dependencies</strong> and choose <strong>Manage NuGet Packages</strong>.<br><img src="https://support.countly.com/hc/article_attachments/29589180729244" width="735" height="469">
 </li>
-<li data-list-item-id="e385f6b37a6d1f5105b33f878321318d5">Choose "nuget.org" as the <strong>Package source</strong>, select the <strong>Browse</strong> tab, search for <strong>Countly</strong>, select that package in the list, and select <strong>Install</strong>:<img src="https://support.countly.com/hc/article_attachments/29589180730652" width="1145" height="272">
+<li data-list-item-id="e385f6b37a6d1f5105b33f878321318d5">Choose "nuget.org" as the <strong>Package source</strong>, select the <strong>Browse</strong> tab, search for <strong>Countly</strong>, select that package in the list, and select <strong>Install</strong>:<div class="img-container" style="margin-top: 12px;"><img src="https://support.countly.com/hc/article_attachments/32878715284252" alt="The NuGet Package Manager with Countly entered in the search box, the Countly package selected, and the Install button highlighted" width="1920" height="1080"></div>
 </li>
 <li data-list-item-id="e9c435594a65249203f847b12fbbd1dfb">Accept any license prompts.</li>
-</ol><p>Or install it from the Package Manager Console (<strong>use the latest SDK version currently available, not specifically the one shown in the sample below</strong>):</p><pre class="language-bash">Install-Package Countly -Version 26.12.0</pre><h2 id="h_01KZZGGJWS52871J82XN17EX84">Adding the UI Package</h2><p>The optional <code>Countly.UI.WebView2</code> package is only needed if you want the SDK to display feedback widgets (WPF and WinForms) or content (WPF) on screen. It targets .NET Framework 4.6.2 and .NET 8.0 (Windows), and it depends on the core <code>Countly</code> package and <code>Microsoft.Web.WebView2</code>.</p><p>You can install it the same way from nuget.org by searching for <strong>Countly.UI.WebView2</strong>, or from the Package Manager Console:</p><pre class="language-bash">Install-Package Countly.UI.WebView2 -Version 26.1.0</pre><p>The UI package has its own version numbers and is released separately from the core package. Version 26.1.0 depends on <code>Countly</code> 26.1.0 or newer, so it works with the latest core package. If your project also references <code>Countly</code> directly, reference the latest version.</p><div class="callout callout--info"><p>From version 26.12.0, the assembly version of <code>Countly.dll</code> stays 26.1.0.0 in every release, so on .NET Framework the UI package and other libraries built against SDK 26.1.0 or later work with every later SDK version without binding redirects. The file version and the package version show the release.</p></div><p>At runtime the package requires the Microsoft Edge WebView2 Evergreen Runtime on the machine. It is preinstalled on Windows 11 and on most updated Windows 10 devices. You can check its availability with:</p><pre class="language-csharp">bool available = WebView2Runtime.IsAvailable(out string version);</pre><p>If the runtime is missing, presentation calls log the problem and return without showing anything: they never throw.</p><h1 id="h_01HABTXQF7MZ5YDN38PTFQ6B4K">SDK Integration</h1><p class="anchor-heading">Before you can use any Countly functionality, you need to call <code>Countly.Instance.Init</code> to initiate the SDK.</p><h2 id="h_01HABTXQF7GE3ZK9NC41QE68ME">Minimal Setup</h2><p>The shortest way to initiate the SDK is with this call:</p><pre class="language-csharp">//create the Countly init object
+</ol><p>Or install it from the Package Manager Console (<strong>use the latest SDK version currently available, not specifically the one shown in the sample below</strong>):</p><pre class="language-bash">Install-Package Countly -Version 26.12.0</pre><h2 id="h_01KZZGGJWS52871J82XN17EX84">Adding the UI Package</h2><p>The optional <code>Countly.UI.WebView2</code> package is only needed if you want the SDK to display feedback widgets (WPF and WinForms) or content (WPF) on screen. It targets .NET Framework 4.6.2 and .NET 8.0 (Windows), and it depends on the core <code>Countly</code> package and <code>Microsoft.Web.WebView2</code>.</p><p>You can install it the same way from nuget.org by searching for <strong>Countly.UI.WebView2</strong>, or from the Package Manager Console:</p><pre class="language-bash">Install-Package Countly.UI.WebView2 -Version 26.1.0</pre><p>The UI package has its own version numbers and is released separately from the core package. Version 26.1.0 depends on <code>Countly</code> 26.1.0 or newer, so it works with the latest core package. If your project also references <code>Countly</code> directly, reference the latest version.</p><div class="callout callout--info"><p>From version 26.12.0, the assembly version of <code>Countly.dll</code> stays 26.1.0.0 in every release, so on .NET Framework the UI package and other libraries built against SDK 26.1.0 or later work with every later SDK version without binding redirects. The file version and the package version show the release.</p></div><p>At runtime the package requires the Microsoft Edge WebView2 Evergreen Runtime on the machine. It is preinstalled on Windows 11 and on most updated Windows 10 devices. You can check its availability with:</p><pre class="language-csharp">bool available = WebView2Runtime.IsAvailable(out string version);</pre><p>If the runtime is missing, presentation calls log the problem and return without showing anything: they never throw.</p><h1 id="h_01HABTXQF7MZ5YDN38PTFQ6B4K">SDK Integration</h1><p class="anchor-heading">Before you can use any Countly functionality, you need to call <code>Countly.Instance.Init</code> to initialize the SDK.</p><h2 id="h_01HABTXQF7GE3ZK9NC41QE68ME">Minimal Setup</h2><p>The shortest way to initialize the SDK is with this call:</p><pre class="language-csharp">//create the Countly init object
 CountlyConfig cc = new CountlyConfig();
 cc.serverUrl = "COUNTLY_SERVER_URL";
 cc.appKey = "COUNTLY_APP_KEY";
 cc.appVersion = "1.2.3";
 
-//initiate the SDK with your preferences
-Countly.Instance.Init(cc);</pre><p>In the <code>CountlyConfig</code> object, you provide appKey and your Countly server URL. Please check <a href="https://support.countly.com/hc/en-us/articles/900000908046-Getting-started-with-SDKs#h_01HABSX9KX44C9SF48WRPQNCP3">here</a> for more information on how to acquire your application key (APP_KEY) and server URL.</p><p><strong>Note:</strong> The SDK targets multiple profiles. Therefore for some of them, there are feature differences. Either with additional function calls or with additional fields in the CountlyConfig object.</p><div class="callout callout--info"><p>If you are in doubt about the correctness of your Countly SDK integration you can learn about the verification methods from <a href="https://support.countly.com/hc/en-us/articles/21273428876700" target="blank">here</a>.</p></div><h2 id="h_01HABTXQF79D0GQFAPY6K8C37H">SDK Data Storage</h2><p>Cached requests and other SDK relevant information is stored in files in a named folder. All platform targets call that folder "countly".</p><p>All platform targets except .net35 will use <a href="https://docs.microsoft.com/en-us/dotnet/standard/io/isolated-storage">IsolatedStorage</a> for that. .net35 will store that named folder in the same folder as the executable by default.</p><p>If there are permission limitations for your app targeting .net35, then there is a call where you can change the path for the named storage folder. You can change that by using this:</p><pre class="language-csharp">Countly.SetCustomDataPath("C:\path\to\new\folder\");</pre><h2 id="h_01HABTXQF7WJC67B24Q8DGE9PF">SDK Notes</h2><h3 id="h_01HABTXQF7K6MEWFKJR5D5GVPR">Additional Info for UWP Project Setup</h3><p>It is possible to register an unhandled crash handler during SDK initialization. To do that, you need to provide a link to your application.</p><pre class="language-csharp">var cc = new CountlyConfig
+//initialize the SDK with your preferences
+Countly.Instance.Init(cc);</pre><p>In the <code>CountlyConfig</code> object, you provide appKey and your Countly server URL. Please check <a href="https://support.countly.com/hc/en-us/articles/900000908046-Getting-started-with-SDKs#h_01HABSX9KX44C9SF48WRPQNCP3">here</a> for more information on how to acquire your application key (APP_KEY) and server URL.</p><p><strong>Note:</strong> The SDK targets multiple profiles. Therefore for some of them, there are feature differences. Either with additional function calls or with additional fields in the CountlyConfig object.</p><div class="callout callout--info"><p>If you are in doubt about the correctness of your Countly SDK integration you can learn about the verification methods from <a href="https://support.countly.com/hc/en-us/articles/21273428876700" target="blank">here</a>.</p></div><h2 id="h_01HABTXQF79D0GQFAPY6K8C37H">SDK Data Storage</h2><p>Cached requests and other SDK relevant information is stored in files in a named folder. All platform targets call that folder "countly".</p><p>All platform targets except .net35 will use <a href="https://docs.microsoft.com/en-us/dotnet/standard/io/isolated-storage">IsolatedStorage</a> for that. .net35 will store that named folder in the current working directory of the app, which is usually the folder of the executable.</p><h2 id="h_01HABTXQF7WJC67B24Q8DGE9PF">SDK Notes</h2><h3 id="h_01HABTXQF7K6MEWFKJR5D5GVPR">Additional Info for UWP Project Setup</h3><p>It is possible to register an unhandled crash handler during SDK initialization. To do that, you need to provide a link to your application.</p><pre class="language-csharp">var cc = new CountlyConfig
 {
   serverUrl = "SERVER_URL",
   appKey = "APP_KEY",
@@ -106,7 +106,7 @@ Countly.Instance.Init(cc);</pre><p>In the <code>CountlyConfig</code> object, you
 await Countly.Instance.Init(cc);</pre><h1 id="h_01HABTXQF7QV573QQXWM8HWVX3">SDK Logging / Debug Mode</h1><p>The first thing you should do while integrating our SDK is to enable logging. If logging is enabled, then our SDK will print out debug messages about its internal state and encounter problems. To enable logging you need to do the following two steps:</p><p><strong>Step 1</strong>: Enable SDK logging using the following call:</p><pre class="language-csharp">Countly.IsLoggingEnabled = true;</pre><p>You can turn it on and off in any place of your code.</p><p><strong>Step 2</strong>: Go to project properties, select the 'Build' tab and make sure the following things are correct.</p><ul>
 <li data-list-item-id="e148e220d7b11c272448553cd6b8b7713">Configuration: Debug</li>
 <li data-list-item-id="e21d502dacee60981c71fc68cb9b25e53">"Define DEBUG constant" is checked</li>
-</ul><p><img src="https://support.countly.com/hc/article_attachments/6537183236249" alt="mceclip1.png"></p><p>Log messages written in the application will show up in 'Output' windows.</p><p><img src="https://support.countly.com/hc/article_attachments/6537211113369" alt="mceclip4.png"></p><h2 id="h_01KZZGGJWSSQW2MFR2SF7S8959">Log Listener</h2><p>You may want to capture the SDK logs with your own logging infrastructure, e.g., in release builds where printing to the console is not desirable. For that, you can register a log listener during initialization. The listener receives every SDK log message together with its level, and it fires independently of the console logging flag.</p><pre class="language-csharp">//create the Countly init object
+</ul><p>Log messages of the SDK will show up in the <strong>Output</strong> window. To open it, go to <strong>View &gt; Output</strong>, and set <strong>Show output from</strong> to <strong>Debug</strong>. The messages look like this:</p><pre>[DEBUG] [CountlyBase] Calling 'InitBase' on SDK flavor: csharp-netstd</pre><h2 id="h_01KZZGGJWSSQW2MFR2SF7S8959">Log Listener</h2><p>You may want to capture the SDK logs with your own logging infrastructure, e.g., in release builds where printing to the console is not desirable. For that, you can register a log listener during initialization. The listener receives every SDK log message together with its level, and it fires independently of the console logging flag.</p><pre class="language-csharp">//create the Countly init object
 CountlyConfig cc = new CountlyConfig();
 cc.serverUrl = "COUNTLY_SERVER_URL";
 cc.appKey = "COUNTLY_APP_KEY";
@@ -117,7 +117,7 @@ cc.SetLogListener((message, level) =&gt; {
     MyLogger.Write(level + ": " + message);
 });
 
-//initiate the SDK with your preferences
+//initialize the SDK with your preferences
 Countly.Instance.Init(cc);</pre><p>The provided log levels are: <code>VERBOSE</code>, <code>DEBUG</code>, <code>INFO</code>, <code>WARNING</code>, and <code>ERROR</code>. An exception thrown inside your listener cannot break the SDK.</p><h1 id="h_01HABTXQF82Z61FH639NC5FGSV">Crash Reporting</h1><p>The Countly SDK for Windows can collect <a href="https://support.countly.com/hc/en-us/articles/4404213566105-Crashes-Errors" target="_blank" rel="noopener noreferrer">Crash Reports</a>, which you may examine and resolve later on the server.</p><h2 id="h_01HABTXQF8Y0RYTXQBPQB8S4T5">Automatic Crash Handling</h2><p>Windows SDK does not have a built in automatic crash handling logic as it tries to be platform agnostic. However automatic crash handling is possible if the project type / platform target supports an unhandled exception handler.</p><p>In that case you would subscribe to that handler and report the received crash to the SDK with the handled exception method <code>RecordException</code> given below by providing the <code>unhandled</code> parameter as <code>true</code>. This way the crash details and device properties would be saved and sent to the server on the next app launch.</p><p>You can check some platform specific recommendations from <a href="#h_01J14B8K2JA0CX21YNCC0EWBRH" target="_blank" rel="noopener noreferrer">here</a>.</p><h2 id="h_01HABTXQF8WV6H2G2XNWXNTFBT">Handled Exceptions</h2><p>You might catch an exception or similar error during your app's runtime. You may also log these handled exceptions to monitor how and when they are happening. To log exceptions you can use the <code>RecordException</code> method:</p><pre class="language-csharp">Dictionary&lt;string, string&gt; customInfo = new Dictionary&lt;string, string&gt;{
   { "customData", "customValue" }
 };
@@ -188,7 +188,7 @@ Countly.Instance.StartEvent(eventName);
 //wait some time
 
 //cancel the event
-Countly.Instance.CancelEvent(eventName);</pre><h2 id="h_01HABTXQF9ZWR02CQHMJ74Y497">Consent</h2><p>This feature uses <code>Events</code> consent. No additional events will be recorded if consent is required and not given.</p><p>When consent is removed, all previously started timed events will be cancelled.</p><h1 id="h_01HABTXQF9T19CW94K1JKR0T4S">Sessions</h1><h2 id="h_01HABTXQF9W6WKTVV7X61DCC7Q">Manual Sessions</h2><p>After you have initiated the SDK, call <code>Countly.Instance.SessionBegin()</code> when you want to start tracking the user session. Usually, that is called in the entry point of the app.</p><p>Call <code>Countly.Instance.SessionEnd()</code> before the app is closed to mark the end of the apps session.</p><p>The SDK will send an update request every 60 seconds, to track how long the session is.</p><p>That time is tracked using an internal timer. Some usage scenarios (like using the SDK in a console application) can prevent the timer from working. In those circumstances, you can manually call <code>Countly.Instance.SessionUpdate(elapsedTime)</code> to track the passage of time. You should still call it about every minute.</p><pre class="language-csharp">//start the user session
+Countly.Instance.CancelEvent(eventName);</pre><h2 id="h_01HABTXQF9ZWR02CQHMJ74Y497">Consent</h2><p>This feature uses <code>Events</code> consent. No additional events will be recorded if consent is required and not given.</p><p>When consent is removed, all previously started timed events will be cancelled.</p><h1 id="h_01HABTXQF9T19CW94K1JKR0T4S">Sessions</h1><h2 id="h_01HABTXQF9W6WKTVV7X61DCC7Q">Manual Sessions</h2><p>After you have initialized the SDK, call <code>Countly.Instance.SessionBegin()</code> when you want to start tracking the user session. Usually, that is called in the entry point of the app.</p><p>Call <code>Countly.Instance.SessionEnd()</code> before the app is closed to mark the end of the apps session.</p><p>The SDK will send an update request every 60 seconds, to track how long the session is.</p><p>That time is tracked using an internal timer. Some usage scenarios (like using the SDK in a console application) can prevent the timer from working. In those circumstances, you can manually call <code>Countly.Instance.SessionUpdate(elapsedTime)</code> to track the passage of time. You should still call it about every minute.</p><pre class="language-csharp">//start the user session
 Countly.Instance.SessionBegin();
 
 //end the user session
@@ -211,7 +211,7 @@ cc.appKey = "COUNTLY_APP_KEY";
 cc.appVersion = "1.2.3";
 cc.developerProvidedDeviceId = "use@email.com";
 
-//initiate the SDK with your preferences
+//initialize the SDK with your preferences
 Countly.Instance.Init(cc);</pre><h2 id="h_01KZZGGJWT3GQ75DH9PZEM23JR">Setting the Device ID</h2><p>The recommended way of handling authentication flows (login and logout) is the <code>SetId</code> call. It decides on its own whether the change should merge the data of the two IDs, based on how the current device ID was created:</p><ul>
 <li data-list-item-id="ec502f2f2f7890c033ea1fce41d70248f">If the current device ID was generated by the SDK, the change is performed <strong>with a merge</strong>. The anonymous history is attached to the new ID.</li>
 <li data-list-item-id="e13a76229f1f709158699dd5ff4a2aef3">If the current device ID was provided by you before, the change is performed <strong>without a merge</strong>. The SDK assumes a different user is now using the app.</li>
@@ -283,7 +283,7 @@ cc.appKey = "COUNTLY_APP_KEY";
 //enable consent
 cc.consentRequired = true;
 
-//initiate the SDK with your preferences
+//initialize the SDK with your preferences
 Countly.Instance.Init(cc);</pre><p>By default, no consent is given. That means that if no consent is enabled, Countly will not work and no network requests, related to features, will be sent. When the consent status of a feature is changed, that change will be sent to the Countly server.</p><p>Consent for features is not persistent and will have to be set every time while initializing countly. Therefore, the storage and persistence of given consent fall on the SDK integrator.</p><p>Feature names in this SDK are stored as an enum called <code>ConsentFeatures</code>.</p><p>Features currently supported by this SDK are:</p><ul>
 <li data-list-item-id="eadfd57c6d1f7cd5ed5e12ced2d460dc0">sessions - tracking when, how often and how long users use your app</li>
 <li data-list-item-id="e9d4f8a60ab1c920de87e72dba122adb4">events - allow sending events to the server</li>
@@ -312,7 +312,7 @@ consent.Add(ConsentFeatures.Sessions, false);
 consent.Add(ConsentFeatures.Users, false);
 cc.givenConsent = consent;
 
-//initiate the SDK with your preferences
+//initialize the SDK with your preferences
 Countly.Instance.Init(cc);</pre><h2 id="h_01HABTXQFA70V164HWZN0FHRNE">Changing Consent</h2><p>Consent can also be changed at any other moment in the app after init:</p><pre class="language-csharp">//preparing consent features
 Dictionary&lt;ConsentFeatures, bool&gt; consent = new Dictionary&lt;ConsentFeatures, bool&gt;();
 consent.Add(ConsentFeatures.Crashes, true);
@@ -336,7 +336,7 @@ cc.appVersion = "1.2.3";
 //enable automatic remote config download triggers
 cc.EnableRemoteConfigAutomaticTriggers();
 
-//initiate the SDK with your preferences
+//initialize the SDK with your preferences
 Countly.Instance.Init(cc);</pre><h2 id="h_01KZZGGJWT1ZD658RN6J5QPTY2">Accessing Values</h2><p>Downloaded values are held in memory. A download of all keys replaces the stored values, while a download with keys to include or omit replaces only the values the server returns, and the other stored values stay. Every entry is returned as an <code>RCData</code> object, which contains the value itself and a flag showing whether the value was calculated for the current user:</p><pre class="language-csharp">//access a single value
 RCData data = Countly.Instance.RemoteConfig().GetValue("button_color");
 if (data != null &amp;&amp; data.Value != null) {
@@ -412,42 +412,42 @@ cc.serverUrl = "YOUR_SERVER_URL";
 cc.appKey = "YOUR_APP_KEY";
 cc.MaxKeyLength = 128;
 
-//initiate the SDK with your preferences
+//initialize the SDK with your preferences
 Countly.Instance.Init(cc);</pre><h3 id="h_01HRYGG05DWD8GN6DP0FPJZS7C">Value Size</h3><p><strong>MaxValueSize -</strong> (int) Maximum size of all values in our key-value pairs. The default value is <strong>256</strong>.</p><pre class="language-csharp">//create the Countly init object
 CountlyConfig cc = new CountlyConfig();
 cc.serverUrl = "YOUR_SERVER_URL";
 cc.appKey = "YOUR_APP_KEY";
 cc.MaxValueSize = 128;
 
-//initiate the SDK with your preferences
+//initialize the SDK with your preferences
 Countly.Instance.Init(cc);</pre><h3 id="h_01HRYGG6JJA3GET646JG6ZG1TY">Segmentation Values</h3><p><strong>MaxSegmentationValues -</strong> (int) Max amount of custom (dev provided) segmentation in one event. The default value is <strong>100</strong>.</p><pre class="language-csharp">//create the Countly init object
 CountlyConfig cc = new CountlyConfig();
 cc.serverUrl = "YOUR_SERVER_URL";
 cc.appKey = "YOUR_APP_KEY";
 cc.MaxSegmentationValues = 23;
 
-//initiate the SDK with your preferences
+//initialize the SDK with your preferences
 Countly.Instance.Init(cc);</pre><h3 id="h_01HRYGGCS3YXJRTHJ9VSXDZC4V">Breadcrumb Count</h3><p><strong>MaxBreadcrumbCount -</strong> (int) maximum amount of breadcrumbs. The default value is <strong>100</strong>.</p><pre class="language-csharp">//create the Countly init object
 CountlyConfig cc = new CountlyConfig();
 cc.serverUrl = "YOUR_SERVER_URL";
 cc.appKey = "YOUR_APP_KEY";
 cc.MaxBreadcrumbCount = 50;
 
-//initiate the SDK with your preferences
+//initialize the SDK with your preferences
 Countly.Instance.Init(cc);</pre><h3 id="h_01HRYGGKF4V42JA2YNZ1G1CTXE">Stack Trace Lines Per Thread</h3><p><strong>MaxStackTraceLinesPerThread -</strong> (int) Limits how many stack trace lines would be recorded per thread. The default value is <strong>30</strong>.</p><pre class="language-csharp">//create the Countly init object
 CountlyConfig cc = new CountlyConfig();
 cc.serverUrl = "YOUR_SERVER_URL";
 cc.appKey = "YOUR_APP_KEY";
 cc.MaxStackTraceLinesPerThread = 10;
 
-//initiate the SDK with your preferences
+//initialize the SDK with your preferences
 Countly.Instance.Init(cc);</pre><h3 id="h_01HRYGGQYXB8K231ZB22G7VCSP">Stack Trace Line Length</h3><p><strong>MaxStackTraceLineLength -</strong> (int) Limits how many characters are allowed per stack trace line. The default value is <strong>200</strong>.</p><pre class="language-csharp">//create the Countly init object
 CountlyConfig cc = new CountlyConfig();
 cc.serverUrl = "YOUR_SERVER_URL";
 cc.appKey = "YOUR_APP_KEY";
 cc.MaxStackTraceLineLength = 128;
 
-//initiate the SDK with your preferences
+//initialize the SDK with your preferences
 Countly.Instance.Init(cc);</pre><h2 id="h_01HJT9W4R283JCJNXZJM0C42VQ">Custom Metrics</h2><p>During some specific circumstances, like beginning a session or requesting remote config, the SDK is sending device metrics.</p><p>It is possible for you to either override the sent metrics (like the application version for some specific variant) or provide either your own custom metrics. If you are providing your own custom metrics, you would need your own custom plugin server-side which would interpret it appropriately. If there is no plugin to handle those custom values, they will be ignored.</p><div><pre class="language-csharp">IDictionary&lt;string, string&gt; metricOverride = new Dictionary&lt;string, string&gt;();
 metricOverride["SomeKey"] = "123";
 metricOverride["_locale"] = "xx_yy";
@@ -458,7 +458,7 @@ cc.serverUrl = "http://YOUR_SERVER";
 cc.appKey = "YOUR_APP_KEY";
 cc.SetMetricOverride(metricOverride);
 
-//initiate the SDK with your preferences
+//initialize the SDK with your preferences
 Countly.Instance.Init(cc);</pre></div><p>For more information on the specific metric keys used by Countly, check <a href="https://support.countly.com/hc/en-us/articles/9290669873305#h_01HABT18WWYQ2QYPZY3GHZBA9B" target="_self">here</a>.</p><h2 id="h_01HHHE4NG1BWB112A9F7AYF93M">Backend Mode</h2><p>Backend mode allows sending requests with minimal SDK overhead and with the ability to control to which device ID to attribute the recorded data on a per data point level.</p><p>This feature allows also a fine grain control over to which Countly app the data should be sent.</p><p>Backend mode is mainly intended for server/backend use cases.</p><p>When backend mode is enabled other SDK calls will be ignored.</p><p>When in backend mode, nothing is saved persistently and everything is stored only in memory.</p><p>The backend mode does not have checksum ability.</p><h3 id="h_01HHHV17XPBGMMDAM2HW82QX65">Enabling Backend Mode</h3><p>To enable backend mode you need to call "EnableBackendMode":</p><pre class="language-csharp">CountlyConfig cc = new CountlyConfig();
 cc.serverUrl = "YOUR_SERVER_URL";
 cc.appKey = "ONE_OF_YOUR_APP_KEYS";

@@ -32,15 +32,12 @@
 <div class="tab is-hidden"></div>
 </div><hr><h2 id="h_01K38WE3ZX6QHZQSR1MPCV4Y9H">Adding SDK to Your Project</h2><div class="automated-tab-item-generated-0">
 <p><span style="font-weight: 400;">To track your web pages (SPA, MPA or mobile applications that consist of HTML5 views) and browser extensions, you can use Countly Web SDK. Countly can run with all browsers that supports ECMAScript 5.</span></p>
-<p>Use one of these methods to add it to your project:</p>
+<p>Use one of these methods to add it to your project. The CDN and the package managers give you the latest version:</p>
 <div class="tabs">
 <div class="tabs-menu">
-<span class="tabs-link is-active">From Server</span> <span class="tabs-link">npm</span> <span class="tabs-link">yarn</span> <span class="tabs-link">CDN</span> <span class="tabs-link">Github</span>
+<span class="tabs-link is-active">CDN</span> <span class="tabs-link">npm</span> <span class="tabs-link">yarn</span> <span class="tabs-link">From Server</span> <span class="tabs-link">Github</span>
 </div>
-<div class="tab"><pre class="wysiwyg-code-block"><code class="language-bash">https://yourcountlydomain/sdk/web/countly.min.js</code></pre></div>
-<div class="tab is-hidden"><pre class="wysiwyg-code-block"><code class="language-bash">npm install countly-sdk-web</code></pre></div>
-<div class="tab is-hidden"><pre class="wysiwyg-code-block"><code class="language-bash">yarn add countly-sdk-web</code></pre></div>
-<div class="tab is-hidden"><pre class="wysiwyg-code-block"><code class="language-bash"># latest non minified
+<div class="tab"><pre class="wysiwyg-code-block"><code class="language-bash"># latest non minified
 <a href="https://cdn.jsdelivr.net/npm/countly-sdk-web@latest/lib/countly.js" target="_blank" rel="noopener noreferrer">cdn.jsdelivr.net/npm/countly-sdk-web@latest/lib/countly.js</a>
 
 # latest minified
@@ -53,6 +50,12 @@
 <a href="https://cdn.jsdelivr.net/npm/countly-sdk-web@26.8.1/lib/countly.min.js" target="_blank" rel="noopener noreferrer">cdn.jsdelivr.net/npm/countly-sdk-web@26.8.1/lib/countly.min.js</a> 
 # or
 <a href="https://cdnjs.cloudflare.com/ajax/libs/countly-sdk-web/26.8.1/countly.min.js" target="_blank" rel="noopener noreferrer">cdnjs.cloudflare.com/ajax/libs/countly-sdk-web/26.8.1/countly.min.js</a></code></pre></div>
+<div class="tab is-hidden"><pre class="wysiwyg-code-block"><code class="language-bash">npm install countly-sdk-web</code></pre></div>
+<div class="tab is-hidden"><pre class="wysiwyg-code-block"><code class="language-bash">yarn add countly-sdk-web</code></pre></div>
+<div class="tab is-hidden">
+<div class="callout callout--warning"><p>The copy on your Countly Server may not be the latest version. It comes with your server release and changes only when you upgrade the server.</p></div>
+<pre class="wysiwyg-code-block"><code class="language-bash">https://yourcountlydomain/sdk/web/countly.min.js</code></pre>
+</div>
 <div class="tab is-hidden"><pre class="wysiwyg-code-block"><code class="language-bash"><a href="https://github.com/Countly/countly-sdk-web/tree/master/lib">countly.min.js</a></code></pre></div>
 </div>
 </div><div class="automated-tab-item-generated-1">
@@ -181,7 +184,7 @@ git checkout 26.8.1</code></pre></div>
 <ol>
 <li data-list-item-id="eb64ea2d79335296dc2c78aa41fb6032e">In Solution Explorer, right-click <strong>References</strong> and choose <strong>Manage NuGet Packages</strong>.<img src="https://support.countly.com/hc/article_attachments/21654551307420" alt="image-NuGet-packages.png">
 </li>
-<li data-list-item-id="e0673cd5572016ac885483b1d0a817bf5">Choose "nuget.org" as the <strong>Package source</strong>, select the <strong>Browse</strong> tab, search for <strong>Countly</strong>, select that package in the list, and select <strong>Install</strong>:<img src="https://support.countly.com/hc/article_attachments/21654551308060" alt="mceclip0.png">
+<li data-list-item-id="e0673cd5572016ac885483b1d0a817bf5">Choose "nuget.org" as the <strong>Package source</strong>, select the <strong>Browse</strong> tab, search for <strong>Countly</strong>, select that package in the list, and select <strong>Install</strong>:<div class="img-container"><img src="https://support.countly.com/hc/article_attachments/32879287120028" alt="The NuGet Package Manager with Countly in the search field on the Browse tab, the package selected, and the Install button" width="1920" height="1080"></div>
 </li>
 <li data-list-item-id="eca8ded94ed89e1927b308c91d9ce4679">Accept any license prompts.</li>
 </ol>
@@ -193,13 +196,17 @@ git checkout 26.8.1</code></pre></div>
 <p>It is validated against the following platforms: Android, iOS, Windows, UWP, Linux, and Mac OSX. The SDK is also validated against the following LTS versions: 2020.X, 2021.X, 2022.X, and 2023.X.</p>
 <p>Download the <code>unitypackage</code> from <a href="https://github.com/Countly/countly-sdk-unity/releases" target="_blank" rel="noopener noreferrer">GitHub</a> and import it into your project.</p>
 <p>To import the package (right click on <strong>Assets </strong>=&gt; <strong>Import Package </strong>=&gt; <strong>Custom Package </strong>=&gt; <strong>Path_To_Package</strong>) and leave all the files checked because we need to import all the files in the package.</p>
-<p class="wysiwyg-text-align-center"><img src="https://support.countly.com/hc/article_attachments/21654551308444" alt="Screenshot_2021-03-09_at_6.02.04_PM.png" width="435" height="719"></p>
+<div class="img-container"><img src="https://support.countly.com/hc/article_attachments/32879294072348" alt="The Import Unity Package window with every item of the Countly folder checked, a short note on what each folder is for, and the Import button highlighted" width="1920" height="1080"></div>
 <p>This SDK uses the <strong>Newtonsoft Json</strong> package internally and it is required for the SDK to work.</p>
 <p><span data-preserver-spaces="true">Since Unity version 2020 this package is added to your project automatically by Unity. For versions before that, (2018 and 2019) you have to install this package in the project manually.</span></p>
-<p><span data-preserver-spaces="true">One way to do Install the </span><span data-preserver-spaces="true"><strong>Newtonsoft Json </strong></span><span data-preserver-spaces="true">package would be to use the built-in package manager. You would go to </span><span data-preserver-spaces="true"><strong>Windows </strong></span><span data-preserver-spaces="true">=&gt; </span><span data-preserver-spaces="true"><strong>Package Manager</strong></span><span data-preserver-spaces="true">. In there you would see something like this:<img src="https://support.countly.com/hc/article_attachments/21654551308956" alt="image-newtonsoft.png"></span></p>
-<p>If the Newtonsoft Json package doesn't appear in the Package Manager, you can add it manually. To achieve this, you would need to add:</p>
-<p><code>"com.unity.nuget.newtonsoft-json": "3.0.2"</code></p>
-<p>This line, in the "<strong>manifest.json</strong>" file. After adding the line and saving it, the package would be added automatically. It should also appear in the Package Manager afterward.</p>
+<p>To check whether your project has the package:</p>
+<ol>
+<li>Go to <strong>Window &gt; Package Manager</strong>. In Unity 6.1 and later, go to <strong>Window &gt; Package Management &gt; Package Manager</strong>.</li>
+<li>Show the packages that are <strong>In Project</strong>, and look for <strong>Newtonsoft Json</strong>.</li>
+</ol>
+<p>If it is not in the list, open the <code>Packages/manifest.json</code> file of your project. Add this line as the first entry of <code>"dependencies"</code>, and save the file:</p>
+<pre class="wysiwyg-code-block"><code class="language-json">"com.unity.nuget.newtonsoft-json": "3.0.2",</code></pre>
+<p>Unity then installs the package, and it appears in the Package Manager.</p>
 </div><div class="automated-tab-item-generated-11">
 <p>For server-side tracking and for your Java projects you can use Countly Java SDK. Minimum supported target version is Java 8.</p>
 <p>Add the Countly Maven repository to the <code>dependencyResolutionManagement</code> block of your <code>settings.gradle</code> file, and keep <code>mavenCentral()</code>:</p>
@@ -427,7 +434,7 @@ Countly.instance().init(config);</code></pre>
 countly.start("APP_KEY", "SERVER_URL", 443, true);</code></pre>
 </div><div class="automated-tab-item-generated-13">
 <p>The first thing you should be doing with the SDK template is to initialize the SDK as soon as possible on your web page by selecting a proper trigger. <code>Initialization</code> trigger is a good candidate for this. For SDK initialization the template offers the action <code>Initialize the SDK</code> in the drop down menu:</p>
-<p><img src="https://support.countly.com/hc/article_attachments/21654903583516" width="500" height="500"></p>
+<div class="img-container"><img src="https://support.countly.com/hc/article_attachments/32879293971356" alt="The Initialize the SDK action of the GTM template with the server URL, the app key, and the tracking options" width="1920" height="1080"></div>
 </div><div class="automated-tab-item-generated-14">
 <p>In this method you will not need to initialize an SDK. You can directly read other Quick Access documents to see how to send data.</p>
 <div class="callout callout--info"><p><span style="font-weight: 400;">You can check our REST API reference from </span><a href="https://api.count.ly/api/core/bulk/ingestion" target="blank"><span style="font-weight: 400;">here</span></a><span style="font-weight: 400;"> for a headstart before reading other documentation.</span></p></div>

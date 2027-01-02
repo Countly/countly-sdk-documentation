@@ -3,7 +3,7 @@ title: "iOS, watchOS, tvOS & macOS (23.06) > Remote Config"
 id: 23224275572121
 url: https://support.countly.com/hc/en-us/articles/23224275572121-iOS-watchOS-tvOS-macOS-23-06
 section: "SDK Archive"
-edited_at: 2023-09-30T15:47:59Z
+edited_at: 2026-12-28T10:30:37Z
 page: ../ios-watchos-tvos-macos-23-06.md
 ---
 

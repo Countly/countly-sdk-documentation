@@ -3,7 +3,7 @@ title: "A Deeper Look at SDK Concepts > Working with Feedback Widgets"
 id: 9290669873305
 url: https://support.countly.com/hc/en-us/articles/9290669873305-A-Deeper-Look-at-SDK-Concepts
 section: "Advanced"
-edited_at: 2026-12-01T16:19:35Z
+edited_at: 2026-12-28T09:27:08Z
 page: ../a-deeper-look-at-sdk-concepts.md
 ---
 

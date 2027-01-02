@@ -3,7 +3,7 @@ title: "Integrating Push Notifications > Customizing Notification Sound"
 id: 26328315198620
 url: https://support.countly.com/hc/en-us/articles/26328315198620-Integrating-Push-Notifications
 section: "Integrating Features"
-edited_at: 2026-12-02T01:06:10Z
+edited_at: 2026-12-28T10:31:43Z
 page: ../integrating-push-notifications.md
 ---
 

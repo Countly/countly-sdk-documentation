@@ -3,7 +3,7 @@ title: "Android (23.8) > Security and Privacy"
 id: 26446610705049
 url: https://support.countly.com/hc/en-us/articles/26446610705049-Android-23-8
 section: "SDK Archive"
-edited_at: 2026-05-19T12:56:41Z
+edited_at: 2026-12-28T10:37:26Z
 page: ../android-23-8.md
 ---
 

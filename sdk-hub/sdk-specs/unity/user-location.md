@@ -3,7 +3,7 @@ title: "Unity > User Location"
 id: 360037813851
 url: https://support.countly.com/hc/en-us/articles/360037813851-Unity
 section: "SDK Specs"
-edited_at: 2026-11-30T13:15:38Z
+edited_at: 2026-12-28T10:31:56Z
 page: ../unity.md
 ---
 
@@ -26,14 +26,14 @@ config.SetLocation(countryCode, city, gpsCoordinates, ipAddress);
 
 After SDK initialization, this location info will be sent to the server at the start of the user session.
 
-Note that the IP address will only be updated if set through the init process.
+The server uses the IP address only at the start of a session.
 
 Use `Countly.Location.` to disable or set the location at any time after the SDK Init call.
 
 For example:
 
 ```csharp
-string countryCode = "us";
+string countryCode = "US";
 string city = "Houston";
 string latitude = "29.634933";
 string longitude = "-95.220255";
@@ -42,7 +42,7 @@ string ipAddress = null;
 Countly.Instance.Location.SetLocation(countryCode, city, latitude + "," + longitude, ipAddress);
 ```
 
-When those values are set, a separate request will be created to send them. Except for IP address, because Countly server processes IP address only when starting a session.
+When those values are set, a separate request will be created to send them. The server uses a new IP address from the next session on.
 
 If you don't want to set specific fields, set them to null.
 
@@ -66,4 +66,8 @@ These actions will erase the cached location data from the device and the server
 
 This feature requires`Location` consent. If consent is not given and is required, no location information will be recorded. No reverse geo IP will be performed server side. SDK will behave as if location tracking is disabled.
 
+The location that you set in the configuration waits for this consent. The SDK sends it when the user gives the consent.
+
 If consent was given and then was removed, it will create a request that will clear location information server side.
+
+If device ID is changed without merging while consent is required, the location values on the device are cleared too. Set them again after the new user has given consent.

@@ -3,7 +3,7 @@ title: "Integrating Push Notifications"
 id: 26328315198620
 url: https://support.countly.com/hc/en-us/articles/26328315198620-Integrating-Push-Notifications
 section: "Integrating Features"
-edited_at: 2026-12-02T01:06:10Z
+edited_at: 2026-12-28T10:31:43Z
 ---
 
 # Integrating Push Notifications
@@ -63,7 +63,7 @@ To send push notifications to Android devices, you need a [Firebase project](htt
 2. Go to **Project Settings** (gear icon) > **Service accounts** tab.
 3. Click **Generate new private key** and confirm. A JSON file will be downloaded - store it securely.
 4. Ensure that the **Firebase Cloud Messaging API (V1)** is enabled for your project. You can verify this in the [Google Cloud Console API Library](https://console.cloud.google.com/apis/library/fcm.googleapis.com).
-5. In the Countly Dashboard, navigate to **Management > Applications > Your App > Push Notifications**. Upload the Service Account JSON file under the FCM section and click **Save changes**.
+5. In the Countly Dashboard, navigate to **Management > Applications > Your App > Push NotificationsManage > General > Projects > Your project > Push Settings**. Upload the Service Account JSON file under **Android (Google FCM)**for **Android** and click **Save changesSave credentials**.
 
 > [!WARNING]
 > **Important:** Do not confuse `google-services.json` (used by the client SDK in your app) with the **Service Account JSON** (used by the server to send notifications). They are different files. The Service Account JSON is the one downloaded from the *Service accounts* tab in the Firebase Console.
@@ -76,7 +76,7 @@ To send push notifications to iOS devices, you need an active [Apple Developer A
 2. Click the **+** button to create a new key. Enable **Apple Push Notifications service (APNs)**, give it a name, and click **Register**.
 3. Download the `.p8` file. **You can only download this file once**, so store it securely.
 4. Note the **Key ID** (shown on the key details page), your **Team ID** (found under *Membership Details*), and the **Bundle ID** of your app.
-5. In the Countly Dashboard, go to **Management > Applications > Your App > Push Notifications**. Upload the `.p8` file, and fill in the Key ID, Team ID, and Bundle ID fields. Click **Save changes**.
+5. In the Countly Dashboard, go to **Management > Applications > Your App > Push NotificationsManage > General > Projects > Your project > Push Settings**. Upload the `.p8` file, and fill in the Key ID, Team ID, and Bundle ID fields. Click **Save changesSave credentials**.
 
 > [!NOTE]
 > Countly will validate the credentials by initiating a test connection to APN. If validation fails, double-check that the Key ID, Team ID, and Bundle ID are correct.
@@ -90,7 +90,7 @@ If you need to use the certificate-based approach, you will need a **Universal (
 3. Select the App ID for your application and follow the wizard to generate the certificate.
 4. Download the certificate and install it in your Keychain.
 5. In Keychain Access, find the certificate, expand it to reveal the private key, select both, right-click and choose **Export 2 items...** as a `.p12` file. **Do not set a password**.
-6. Upload the `.p12` file to the Countly Dashboard under **Management > Applications > Your App > Push Notifications**.
+6. Upload the `.p12` file to the Countly Dashboard under **Management > Applications > Your App > Push NotificationsManage > General > Projects > Your project > Push Settings**.
 
 > [!WARNING]
 > **Note:** Certificates expire after one year and must be renewed. Auth Keys do not expire. Countly does not support development-only certificates - always use a Universal (Sandbox & Production) certificate.
@@ -100,7 +100,7 @@ To send push notifications to Huawei devices, you need a [Huawei AppGallery Conn
 1. Sign in to [Huawei AppGallery Connect](https://developer.huawei.com/consumer/en/service/josp/agc/index.html), select your project, and navigate to **Grow > Push Kit**.
 2. Enable **Push Kit** if it is not already enabled.
 3. Navigate to **Project settings > General information** to find your **App ID** and **App Secret** (under *App information*).
-4. In the Countly Dashboard, navigate to **Management > Applications > Your App > Push Notifications**. Enter the App ID and App Secret under the HMS section and click **Save changes**.
+4. In the Countly Dashboard, navigate to **Management > Applications > Your App > Push NotificationsManage > General > Projects > Your project > Push Settings**. Enter the App ID and App Secret under **Android (Huawei Push Kit)**for **Huawei** and click **Save changesSave credentials**.
 
 To send push notifications to websites, Countly uses the standard Web Push service of each browser, authenticated with a VAPID key pair. You do not need an account with a push provider: Countly generates the keys for you. Web push needs Countly 26.10 or later, set up in the new dashboard.
 
@@ -869,7 +869,7 @@ After completing both the server-side credential upload and SDK integration, fol
 4. **Websites:** open your site over HTTPS (or on `localhost`) in a supported browser, click the button that calls `enable_push_notifications` and allow notifications. In the new dashboard, create a push with **New push**, select **Web** and send it to your test users. With `debug: true`, the browser console shows each step, including the service worker's lines marked `[SW]`.
 
 > [!NOTE]
-> **Test users** can be defined in the Countly Dashboard under **Management > Applications > Your App > Push Notifications** settings. This allows you to send test push notifications to specific devices before targeting your full audience.
+> **Test users** can be defined in the Countly Dashboard under **Management > Applications > Your App > Push NotificationsManage > General > Projects > Your project > Push Settings**. This allows you to send test push notifications to specific devices before targeting your full audience.
 
 ### Troubleshooting & FAQ
 

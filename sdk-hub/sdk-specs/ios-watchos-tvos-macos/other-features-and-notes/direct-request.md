@@ -3,7 +3,7 @@ title: "iOS, watchOS, tvOS & macOS > Other Features and Notes > Direct Request"
 id: 360037753511
 url: https://support.countly.com/hc/en-us/articles/360037753511-iOS-watchOS-tvOS-macOS
 section: "SDK Specs"
-edited_at: 2026-12-02T01:37:49Z
+edited_at: 2026-12-28T10:32:37Z
 page: ../../ios-watchos-tvos-macos.md
 ---
 
@@ -81,7 +81,7 @@ Here is a detailed example usage of `addDirectRequest`:
 
 ```swift
 func sendDirectRequest() {
-    var requestMap = [String: Any]()
+    var requestMap = [String: String]()
     requestMap["city"] = "Istanbul"
     requestMap["country_code"] = "TR"
     requestMap["ip_address"] = "41.0082,28.9784"
@@ -123,11 +123,11 @@ func sendDirectRequest() {
 
     if let eventsEscaped = eventsString.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) {
         requestMap["events"] = eventsEscaped
-        Countly.sharedInstance()?.addDirectRequest(requestMap)
+        Countly.sharedInstance().addDirectRequest(requestMap)
     }
 }
 
-func toString(dictionaryOrArrayToOutput: Any) - String {
+func toString(dictionaryOrArrayToOutput: Any) -> String {
     var jsonString = ""
     do {
         let jsonData = try JSONSerialization.data(withJSONObject: dictionaryOrArrayToOutput, options: [])

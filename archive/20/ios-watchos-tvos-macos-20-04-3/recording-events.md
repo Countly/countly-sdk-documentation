@@ -3,7 +3,7 @@ title: "iOS, watchOS, tvOS & macOS (20.04.3) > Recording Events"
 id: 900004398263
 url: https://support.countly.com/hc/en-us/articles/900004398263-iOS-watchOS-tvOS-macOS-20-04-3
 section: "SDK Archive"
-edited_at: 2026-05-19T12:52:12Z
+edited_at: 2026-12-28T10:31:00Z
 page: ../ios-watchos-tvos-macos-20-04-3.md
 ---
 

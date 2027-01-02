@@ -3,7 +3,7 @@ title: "Android"
 id: 360037754031
 url: https://support.countly.com/hc/en-us/articles/360037754031-Android
 section: "SDK Specs"
-edited_at: 2026-12-04T09:19:53Z
+edited_at: 2026-12-28T10:31:45Z
 page: ../android.md
 ---
 
@@ -15,7 +15,7 @@ The Countly Android SDK requires a minimum Android version of 5.0 (API Level 21)
 
 To examine the example integrations please have a look [here](../android.md#example-integrations).
 
-The full page is [android.md](../android.md) (175 KB). Its 21 parts:
+The full page is [android.md](../android.md) (176 KB). Its 21 parts:
 
 1. [Adding the SDK to the Project](adding-the-sdk-to-the-project.md) (2 KB)
 2. [SDK Integration](sdk-integration.md) (3 KB): Minimal Setup, Adding callbacks, Required App Permissions
@@ -27,7 +27,7 @@ The full page is [android.md](../android.md) (175 KB). Its 21 parts:
 8. [Content Zone](content-zone.md) (9 KB): Fine Tuning Content, Content Triggers, Deep Links, Display Options, Global Content Segmentation, Previewing Content
 9. [View Tracking](view-tracking.md) (10 KB): Automatic Views, Manual View Recording, Global View Segmentation
 10. [Device ID Management](device-id-management.md) (5 KB): Changing Device ID, Temporary Device ID, Clearing the Stored Device ID, Retrieving Current Device ID
-11. [Push Notifications](push-notifications.md) (24 KB): Integration, Customizing Push Messages, Deep Links, Setting up Credentials
+11. [Push Notifications](push-notifications.md) (25 KB): Integration, Customizing Push Messages, Deep Links, Setting up Credentials
 12. [User Location](user-location.md) (2 KB): Setting Location, Disabling Location
 13. [Remote Config](remote-config.md) (10 KB): Downloading Values, Accessing Values, Clearing Stored Values, Global Download Callbacks, A/B Testing
 14. [User Feedback](user-feedback.md) (13 KB): Star Rating Dialog, Rating Widget, Feedback Widget, Consent

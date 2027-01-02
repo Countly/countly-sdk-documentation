@@ -3,7 +3,7 @@ title: "Android (20.11) > Application Performance Monitoring"
 id: 4409196247065
 url: https://support.countly.com/hc/en-us/articles/4409196247065-Android-20-11
 section: "SDK Archive"
-edited_at: 2026-05-19T13:17:05Z
+edited_at: 2026-12-28T10:31:27Z
 page: ../android-20-11.md
 ---
 

@@ -3,7 +3,7 @@ title: "GTM Template"
 id: 26404933988121
 url: https://support.countly.com/hc/en-us/articles/26404933988121-GTM-Template
 section: "SDK Specs"
-edited_at: 2026-11-30T13:08:49Z
+edited_at: 2026-12-28T10:31:57Z
 ---
 
 # GTM Template
@@ -52,7 +52,7 @@ The template exposes its functionality through the **Action Selection** drop dow
 
 The first thing you should be doing with the SDK template is to initialize the SDK as soon as possible on your web page by selecting a proper trigger. `Initialization` trigger is a good candidate for this. For SDK initialization the template offers the action `Initialize the SDK` in the drop down menu:
 
-![](https://support.countly.com/hc/article_attachments/26424047548569)
+![The Initialize the SDK action with the Server URL and App Key fields, and a checkbox for each feature from Enable SDK Logs to Enabled Journeys](https://support.countly.com/hc/article_attachments/32878707787804)
 
 Here the Server URL and the App Key are mandatory values. Please check [here](https://support.countly.com/hc/en-us/articles/900000908046#h_01HABSX9KX44C9SF48WRPQNCP3) for more information on how to acquire your application key (APP_KEY) and server URL.
 
@@ -71,7 +71,7 @@ After setting up you App Key and Server URL you will see checkboxes below. These
 
 ### Server Configuration
 
-Starting with version 25.4.0, the SDK has the **Server Configuration** feature enabled, and it is turned on by default. Changes you make under `SDK Manager > SDK Configuration` on your Countly server can directly affect the behavior of the SDK, so keep in mind that server-side configuration may override the options you set here.
+Starting with version 25.4.0, the SDK has the **Server Configuration** feature enabled, and it is turned on by default. Changes you make under **Utilities > SDK Manager > SDK Behavior Settings****Manage > General > SDKs > Behavior settings** on your Countly server can directly affect the behavior of the SDK, so keep in mind that server-side configuration may override the options you set here.
 
 ## Events
 
@@ -79,7 +79,7 @@ Another action the SDK template provides is the ability to record events. Events
 
 To record an event you would need to use the `Record Event` action in the template's drop down menu:
 
-![](https://support.countly.com/hc/article_attachments/26424401992729)
+![The Record Event action with the Event Key, Event Sum, Event Duration and Event Count fields, and one segmentation row](https://support.countly.com/hc/article_attachments/32878714985116)
 
 Here the **Event Key** is a mandatory value. It represents the name of the event that you will see in your Countly server. The remaining fields are optional:
 

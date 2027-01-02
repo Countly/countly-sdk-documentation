@@ -3,7 +3,7 @@ title: "Unity > User Profiles"
 id: 360037813851
 url: https://support.countly.com/hc/en-us/articles/360037813851-Unity
 section: "SDK Specs"
-edited_at: 2026-11-30T13:15:38Z
+edited_at: 2026-12-28T10:31:56Z
 page: ../unity.md
 ---
 
@@ -28,11 +28,12 @@ Countly.Instance.UserProfile.SetProperties(Dictionary <string, object> userPrope
 Countly.Instance.UserProfile.SetProperty(string key, object value);
 ```
 
-These methods allow you to set predefined fields or any custom fields you wish to include. While saving User Profile data by calling `Countly.UserProfile.Save()` is not mandatory, if required manually saving User Profile data by that call can still be applied. Recorded User Profile data is automatically sent when:
+These methods allow you to set predefined fields or any custom fields you wish to include. While saving User Profile data by calling `Countly.Instance.UserProfile.Save()` is not mandatory, if required manually saving User Profile data by that call can still be applied. Recorded User Profile data is automatically sent when:
 
 - An event is recorded
 - A session update occurs
 - The device ID changes
+- The app goes to the background
 
 The keys for predefined user data fields are as follows:
 
@@ -47,7 +48,7 @@ The keys for predefined user data fields are as follows:
 | gender | string | User's gender as M for male and F for female |
 | byear | int | User's year of birth as integer |
 
-Using "" for strings or a negative number for 'byear' will effectively delete that property.
+Using "" for strings will effectively delete that property.
 
 You may use any key values to store and display on your Countly backend for custom user properties. **Note: Keys with . or $ symbols will have those symbols removed.**
 
@@ -117,7 +118,7 @@ It's also possible to record custom and predefined data within the same dictiona
       { "byear", 1867 },
       // Custom values
       { "fieldOfStudy", "Radioactivity" },
-      { "nobelPrizes", new List { "Physics 1903", "Chemistry 1911" } },
+      { "nobelPrizes", new List<string> { "Physics 1903", "Chemistry 1911" } },
       { "discovery", "Polonium and Radium" }
     };
     // Record the values with SetProperties call
@@ -189,7 +190,7 @@ Countly.Instance.UserProfile.Save();
 
 Apart from updating a single property in one request, modifying multiple (unique) properties in one request is possible. For example, this enables incrementing HighScore and multiplying BestTime in the same request. Similarly, it's possible to record any number of modified requests and save them all together in one single request instead of multiple requests.
 
-It should be noted that when modifying multiple properties in one request, the properties must be unique. A property shouldn’t be modified more than once in a single request. However, if a property is recorded more than once, only the latest value will be posted to the server.
+You can change the same property more than once before you save. The SDK combines repeated calls of the same method: increments add up, multiplications multiply, `SaveMax` and `SaveMin` keep the highest and the lowest value, `SetOnce` keeps the first value, and `Push`, `PushUnique` and `Pull` collect all values. If you call different methods for the same property, the SDK sends the changes one after the other, in the order of your calls. If you set a property more than once, the latest value counts.
 
 Example:
 

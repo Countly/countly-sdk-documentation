@@ -3,7 +3,7 @@ title: "iOS, watchOS, tvOS & macOS (20.11.3) > Crash Reporting"
 id: 4410229126809
 url: https://support.countly.com/hc/en-us/articles/4410229126809-iOS-watchOS-tvOS-macOS-20-11-3
 section: "SDK Archive"
-edited_at: 2026-06-12T20:54:05Z
+edited_at: 2026-12-28T10:30:51Z
 page: ../ios-watchos-tvos-macos-20-11-3.md
 ---
 

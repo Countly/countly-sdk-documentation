@@ -3,7 +3,7 @@ title: "Android (22.09) > User Location"
 id: 20128936020633
 url: https://support.countly.com/hc/en-us/articles/20128936020633-Android-22-09
 section: "SDK Archive"
-edited_at: 2026-05-19T13:00:28Z
+edited_at: 2026-12-28T10:31:15Z
 page: ../android-22-09.md
 ---
 

@@ -3,7 +3,7 @@ title: "Android (20.04)"
 id: 900004313263
 url: https://support.countly.com/hc/en-us/articles/900004313263-Android-20-04
 section: "SDK Archive"
-edited_at: 2026-12-01T10:10:32Z
+edited_at: 2026-12-28T10:31:30Z
 page: ../android-20-04.md
 ---
 
@@ -21,7 +21,7 @@ This document will guide you through the process of Countly SDK installation and
 >
 > To access the documentation for version 19.09 and older, click [here.](https://support.count.ly/hc/en-us/articles/360038978452)
 
-The full page is [android-20-04.md](../android-20-04.md) (91 KB). Its 20 parts:
+The full page is [android-20-04.md](../android-20-04.md) (92 KB). Its 20 parts:
 
 1. [Adding the Countly SDK](adding-the-countly-sdk.md) (2 KB)
 2. [Setting up the Countly SDK](setting-up-the-countly-sdk.md) (6 KB): Providing the application key, Providing the server URL, Enabling logging, Device ID, Adding callbacks, Adding permissions, Sample application

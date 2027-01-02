@@ -3,7 +3,7 @@ title: "iOS, watchOS, tvOS & macOS (22.09.0) > Device ID Management"
 id: 15917842316313
 url: https://support.countly.com/hc/en-us/articles/15917842316313-iOS-watchOS-tvOS-macOS-22-09-0
 section: "SDK Archive"
-edited_at: 2023-09-30T15:48:53Z
+edited_at: 2026-12-28T10:30:41Z
 page: ../ios-watchos-tvos-macos-22-09-0.md
 ---
 

@@ -3,7 +3,7 @@ title: "A Deeper Look at SDK Concepts"
 id: 9290669873305
 url: https://support.countly.com/hc/en-us/articles/9290669873305-A-Deeper-Look-at-SDK-Concepts
 section: "Advanced"
-edited_at: 2026-12-01T16:19:35Z
+edited_at: 2026-12-28T09:27:08Z
 ---
 
 # A Deeper Look at SDK Concepts
@@ -18,21 +18,29 @@ In automatic session tracking, sessions always start with a “begins session”
 
 However, for Web SDK, after the session has started, as long as the user is active (like clicking or scrolling through a page), the inactivity timer will be reset to its initial value (which is 20 minutes by default). This way, the inactivity timer will only start counting when a user is inactive for the last minute (this default value can be changed during the initialization.). And if the user stays inactive for the whole duration of the inactivity timer, only then, the session will come to an end.
 
-In case a user becomes active just at the end of the inactivity timer or just at the end of the session, Countly servers provide a grace period to extend the session instead of terminating it. This “session cooldown” value is 15 seconds by default and can be changed from the Countly dashboard under the settings section:
+In case a user becomes active just at the end of the inactivity timer or just at the end of the session, Countly servers provide a grace period to extend the session instead of terminating it. This “session cooldown” value is 15 seconds by default and can be changed from the Countly dashboard:
 
-![001.png](https://support.countly.com/hc/article_attachments/9291005248537)
+Go to **Management > Settings > API** and change **Session cooldown (seconds)**.
+
+Go to **Manage > Operations > Settings**, open the **API** section, and change **Session cooldown**.
+
+![A user who returns within the 15 second cooldown continues the same session. A user who returns after it starts a new session](https://support.countly.com/hc/article_attachments/32879253719580)
 
 So if a user becomes active from inactivity at the end of the inactivity timer or opens your site/app again after closing it, as long as it is within the session cooldown time, the user session will be extended instead of the creation of a new session.
 
-Another option you can change from your dashboard’s settings section is the “maximal session duration”:
+Another option you can change from your dashboard is the “maximal session duration”:
 
-![002.png](https://support.countly.com/hc/article_attachments/9291007294617)
+Go to **Management > Settings > API > Data limits** and change **Maximal Session Duration**.
 
-This is a limit for your session update signals, where, if you were updating your session in a longer time frame than this value (which is 2 minutes by default), then Countly servers would cap them to this default value. To provide a better session flow logic, as a tandem to the session update signal, the SDK also sends recorded events until that time as a request to the server, and these events are tied to the begin session signal coming before them.
+Go to **Manage > Operations > Settings**, open the **API** section, and change **Max session duration** under **Limits**.
 
-Session information of a user can be observed from their user profile under the “session history” section with their corresponding events, duration, and starting time:
+This is a limit for your session update signals, where, if you were updating your session in a longer time frame than this value (which is 24 hours by default), then Countly servers would cap them to this value. To provide a better session flow logic, as a tandem to the session update signal, the SDK also sends recorded events until that time as a request to the server, and these events are tied to the begin session signal coming before them.
 
-![003.png](https://support.countly.com/hc/article_attachments/9291008662425)
+You can see the sessions of a user in their profile, with the starting time, the duration, and the events of each session:
+
+Open the profile of the user and go to **Session History**. Select a session to see its events.
+
+Open the profile and stay on the **Activity** tab. Select a session in the list to see only its events.
 
 So the total duration of a session will be calculated by summing up these session duration signals, and these signals would only be sent as long as the user is active or, if not, at least inactive while keeping the app/site open within the inactivity timer’s activity, for automatic session tracking.
 
@@ -624,9 +632,7 @@ This section will guide you through the Android, iOS, and JavaScript symbolicati
 
 Android's official tool for code shrinking and obfuscation is called ProGuard. A detailed description of its usage can be found [here](https://developer.android.com/studio/build/shrink-code.html). There is also a paid tool with additional features called [DexGuard](https://www.guardsquare.com/en/dexguard). Both ProGuard and DexGuard can be used for Countly crash symbolication. Currently, we do not support any other Android obfuscation libraries.
 
-If you are using Android Studio for development, the mapping files will not be produced when you make instant runs. For them to appear, you will either need to generate a signed APK or choose the **Build APK** option.
-
-![](https://archive.count.ly/images/guide/e31d5d2-3.png)
+If you are using Android Studio for development, the mapping files will not be produced when you make instant runs. For them to appear, you will either need to generate a signed APK or go to **Build > Generate Bundle(s) / APK(s) > Generate APK(s)**.
 
 After the build is complete, the symbol file called `mapping.txt` can be found under `<module-name>/build/outputs/mapping/release/` or `<module-name>/build/outputs/mapping/debug/`, depending on how you initiate the build process.
 
@@ -755,13 +761,28 @@ module.exports = {
 };
 ```
 
-Here is a screenshot of how you would run the webpack with npx and use the webpack package that would be installed along with your project.
+Run webpack with `npx`. It uses the webpack package that is installed with your project:
 
-![1612759824.png](https://support.countly.com/hc/article_attachments/21315980675481)
+```bash
+$ npx webpack
+asset main.js 193 KiB [emitted] [minimized] (name: main) 2 related assets
+runtime modules 850 bytes 4 modules
+cacheable modules 735 KiB
+  ./src/index.js 997 bytes [built] [code generated]
+  ./node_modules/countly-sdk-web/lib/countly.js 734 KiB [built] [code generated]
+webpack 5.114.4 compiled successfully in 4389 ms
+```
 
-Then, you can see that webpack produced **themain.js** file along with its source map file **main.js.map**. Now, we just need to upload that source map file to our Countly instance.
+Webpack produces the **main.js** file along with its source map file, **main.js.map**:
 
-![1612759876.png](https://support.countly.com/hc/article_attachments/21316000824473)
+```text
+dist/
+├── main.js
+├── main.js.LICENSE.txt
+└── main.js.map
+```
+
+Now, upload that source map file to your Countly server.
 
 ## Acquiring Public Key or Certificate for SSL Pinning
 
@@ -1465,7 +1486,9 @@ To differentiate from which modality the event came from, you can use a custom s
 
 **Notes for Native iOS Integration**
 
-The general recommendation is to have Countly integrated into each separate modality as that seems to present the least amount of issues. If the modalities used are from the same developer account, then an internal communication channel should be available to them. If they are not on the same developer account, an outside synchronization mechanism will need to be used.
+For a watch app, the general recommendation is to integrate Countly into the watch app itself, as that seems to present the least amount of issues. A widget is an app extension, which the Countly iOS SDK [does not support](https://support.countly.com/hc/en-us/articles/360037753511#h_01MAJEH4KNGXBK7TBXW98153MV), so its data has to be recorded through the phone app (the second approach above).
+
+If the modalities used are from the same developer account, then an internal communication channel should be available to them. If they are not on the same developer account, an outside synchronization mechanism will need to be used.
 
 For additional integration details, you will also have to look at [this](https://support.countly.com/hc/en-us/articles/360037753511#h_01HAVHW0RTPMZFEQGNNNR3ERYK) section.
 
@@ -1513,27 +1536,9 @@ For Firebase Cloud Messaging (FCM) integration, you need a **service account fil
 
 ### How to Acquire FCM Key (Legacy)
 
-This guide will show you how to acquire the FCM key of an existing project from your Firebase [console](https://console.firebase.google.com/):
+Google deprecated the legacy FCM APIs on June 20, 2023, and began to shut them down on July 22, 2024. The FCM server key belongs to those APIs, so do not use it anymore.
 
-At your console click on your application to open the popup with the settings icon and click on it.
-
-![004.png](https://support.countly.com/hc/article_attachments/16073397282204)
-
-This should open the project settings. Now, click on the "Cloud Messaging" section and you should be able to see "Cloud Messaging API (Legacy)" on your screen with a vertical "three dots icon" next to it.
-
-![005.png](https://support.countly.com/hc/article_attachments/16073397286044)
-
-Clicking on that icon should reveal a link called "Manage API in Google Cloud Console.", go ahead and click on it.
-
-![006.png](https://support.countly.com/hc/article_attachments/16073397288476)
-
-This will direct you to the "Cloud Messaging" API panel on Google Cloud Console. Now click on the "Enable" button to enable Legacy Cloud Messaging API.
-
-![007.png](https://support.countly.com/hc/article_attachments/16073369069980)
-
-After these steps, return back to the "Cloud Messaging" section of your project and reload it. Your FCM key should appear. Now, you can copy the "Server Key" and use it in your Countly server.
-
-![008.png](https://support.countly.com/hc/article_attachments/16073369071900)
+Use a service account file instead. See [How to Acquire Service Account File](#how-to-acquire-service-account-file). If your Countly server still has an FCM key, replace it with that file.
 
 ## Backoff Mechanism
 

@@ -375,7 +375,7 @@ E: [Warning] [Countly] [ModuleName] functionName, You are trying to use this fea
 <li>If the request failed, it stays first in the queue, and the processor waits for the cool-down before trying it again (see <a href="#h_01FAILED_REQUESTS" target="_self">Failed Requests</a>).</li>
 </ul>
 </li>
-</ol><div class="img-container"><img src="https://count.ly/images/guide/PPNhED7RiGZC0StuDYBd_SDK%20queue%20flow.png"></div><p>A request might fail for several reasons. A request counts as successfully delivered only if all of the following are true:</p><ol>
+</ol><div class="img-container"><img src="https://support.countly.com/hc/article_attachments/32879265964700" alt="A new request joins the request queue, which is saved on the device. The SDK sends the first request. If the server accepts it, the SDK removes it and sends the next one. If not, it stays first and is sent again after 60 seconds" width="1920" height="1080"></div><p>A request might fail for several reasons. A request counts as successfully delivered only if all of the following are true:</p><ol>
 <li>The HTTP response code was successful (any 2xx code, 200 &lt;= x &lt; 300).</li>
 <li>The response body is a JSON object.</li>
 <li>That JSON object contains the field "result" (there can be other fields).</li>

@@ -3,7 +3,7 @@ title: "iOS, watchOS, tvOS & macOS > Crash Reporting"
 id: 360037753511
 url: https://support.countly.com/hc/en-us/articles/360037753511-iOS-watchOS-tvOS-macOS
 section: "SDK Specs"
-edited_at: 2026-12-02T01:37:49Z
+edited_at: 2026-12-28T10:32:37Z
 page: ../ios-watchos-tvos-macos.md
 ---
 
@@ -240,9 +240,11 @@ The callback receives a `CountlyCrashData` object, which contains all the inform
 
 - **fatal**: Indicates whether or not a crash is unhandled.
 
-- **crashMetric**: Crash related [metrics](https://support.countly.com/hc/en-us/articles/9290669873305#h_01HJ5V4WX0XFP7FC8ETDC3B96M) recorded by the SDK.
+- **crashMetrics**: Crash related [metrics](https://support.countly.com/hc/en-us/articles/9290669873305#h_01HJ5V4WX0XFP7FC8ETDC3B96M) recorded by the SDK.
 
-You can modify or filter the crash using the getter and setter methods provided by the CountlyCrashData. After modifying the crash, to send the crash to the server, you should return 'false.' If the callback returns 'true' the crash will be discarded:
+You can modify or filter the crash using the getter and setter methods provided by the CountlyCrashData. For example, setting `fatal` changes whether the crash is marked as fatal. After modifying the crash, to send the crash to the server, you should return 'false.' If the callback returns 'true' the crash will be discarded.
+
+This example masks a secret in the stack trace, in the crash description, and in the crash segmentation:
 
 **Objective-C**
 
@@ -256,40 +258,20 @@ You can modify or filter the crash using the getter and setter methods provided 
   config.host           = @"https://YOUR_COUNTLY_SERVER";
 
   [config.crashes setCrashFilterCallback:^BOOL(CountlyCrashData *crash) {
-    if (!crash)
-    {
-      return NO;
-    }
+    // Mask the secret wherever the stack trace or the description shows it
+    crash.stackTrace = [crash.stackTrace stringByReplacingOccurrencesOfString:@"secret" withString:@"*****"];
+    crash.crashDescription = [crash.crashDescription stringByReplacingOccurrencesOfString:@"secret" withString:@"*****"];
 
-    // You may want to omit a secret from the stack trace to protect it
-    NSString *stackTrace = crash.stackTrace;
-    stackTrace           = [stackTrace stringByReplacingOccurrencesOfString:@"secret" withString:@"*****"];
-    crash.stackTrace     = stackTrace;
-
-    // Or if crash segmentation contains a secret key, it can be omitted
+    // Mask the value of the "secret" key in the crash segmentation
     NSMutableDictionary *crashSegmentation = [crash.crashSegmentation mutableCopy];
     if (crashSegmentation[@"secret"])
     {
-      // You can change if a crash is handled or not
-      crash.fatal = NO;
-      // The secret value could be overridden easily to protect it
       crashSegmentation[@"secret"] = @"*****";
     }
     crash.crashSegmentation = crashSegmentation;
 
-    // Maybe when reporting crashes, only a device permitted to report the crashes for testing or debugging
-    NSDictionary *crashMetrics = crash.crashMetrics;
-    NSString     *device       = crashMetrics[@"_device"];
-    if ([device isKindOfClass:[NSString class]])
-    {
-      // If metrics has a device other than an iOS, discard crash
-      return ![device isEqualToString:@"iOS"];
-    }
-    else
-    {
-      // If value not found or not a string, discard the crash
-      return YES;
-    }
+    // Send the crash
+    return NO;
   }];
 
   [Countly.sharedInstance startWithConfig:config];
@@ -303,45 +285,55 @@ You can modify or filter the crash using the getter and setter methods provided 
 ```swift
 import Countly
 
-func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) - Bool
+func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool
 {
   let config: CountlyConfig = CountlyConfig()
   config.appKey = "YOUR_APP_KEY"
   config.host = "https://YOUR_COUNTLY_SERVER"
-  
-  let crashFilterBlock: (CountlyCrashData?) - Bool = { crash in
-    guard let crash = crash else { 
-      return false 
+
+  config.crashes().crashFilterCallback = { crash in
+    guard let crash = crash else {
+      return false
     }
-   
-    // You may want to omit a secret from the stack trace to protect it
-    var stackTrace = crash.stackTrace 
-    stackTrace = stackTrace.replacingOccurrences(of: "secret", with: "*****") 
-    crash.stackTrace = stackTrace
-  
-    // or if crash segmentation contains a secret key, it can be omitted
-    var crashSegmentation = crash.crashSegmentation 
+
+    // Mask the secret wherever the stack trace or the description shows it
+    crash.stackTrace = crash.stackTrace.replacingOccurrences(of: "secret", with: "*****")
+    crash.crashDescription = crash.crashDescription.replacingOccurrences(of: "secret", with: "*****")
+
+    // Mask the value of the "secret" key in the crash segmentation
+    let crashSegmentation = NSMutableDictionary(dictionary: crash.crashSegmentation)
     if crashSegmentation["secret"] != nil {
-      // You can change if a crash is handled or not crash.fatal = false
-      // The secret value could be overridden easily to protect it
       crashSegmentation["secret"] = "*****"
     }
-  
-    // Maybe when reporting crashes, only a device permitted to report the crashes for testing or debugging
-    let crashMetrics = crash.crashMetrics
-    if let device = crashMetrics["_device"] as? String {
-      // if metrics has a device other than an iOS, discard crash
-      return device != "iOS" 
-    } else {
-        // if value not found or not a string, discard the crash
-        return true
-    }
+    crash.crashSegmentation = crashSegmentation
+
+    // Send the crash
+    return false
   }
-  
-  config.crashes().crashFilterCallback = crashFilterBlock
+
   Countly.sharedInstance().start(with: config)
 
   return true
+}
+```
+
+This example sends crashes only from one device model and discards all others. Use it only while testing, not in the app you release:
+
+**Objective-C**
+
+```objectivec
+[config.crashes setCrashFilterCallback:^BOOL(CountlyCrashData *crash) {
+  // "_device" holds the hardware model. Replace "iPhone17,1" with the model of your test device
+  return ![crash.crashMetrics[@"_device"] isEqual:@"iPhone17,1"];
+}];
+```
+
+**Swift**
+
+```swift
+config.crashes().crashFilterCallback = { crash in
+  // "_device" holds the hardware model. Replace "iPhone17,1" with the model of your test device
+  return crash?.crashMetrics["_device"] as? String != "iPhone17,1"
 }
 ```
 
@@ -484,14 +476,14 @@ For Automatic dSYM Uploading, you can use the `countly_dsym_uploader` script in 
 
 To do so, go to the `Build Phases` section of your app target and click on the plus ( + ) icon on the top left, then choose `New Run Script Phase`from the list.
 
-![](https://archive.count.ly/images/guide/6dcebf7-Screen_Shot_2017-09-11_at_12.23.12.png)
-
 Then, add the following snippet:
 
 ```bash
 COUNTLY_DSYM_UPLOADER=$(/usr/bin/find $SRCROOT -name "countly_dsym_uploader.sh" | head -n 1)
 sh "$COUNTLY_DSYM_UPLOADER" "https://YOUR_COUNTLY_SERVER" "YOUR_APP_KEY"
 ```
+
+Next, select the checkbox `For install builds only`.
 
 Starting from **Xcode 15** you would need to add an `Input Files` entry to the `Run Script` section like this:
 
@@ -501,15 +493,11 @@ ${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Resources/DWARF/${PRO
 
 This will make sure the symbolication folder is usable for the script.
 
-Next, select the checkbox`Run script only when installing`.
-
-![](https://archive.count.ly/images/guide/2e1174c-db851a5-Screen_Shot_2017-09-11_at_12.31.14.png)
+![The Run Script phase on the Build Phases tab with the uploader script, For install builds only checked, and the dSYM path under Input Files](https://support.countly.com/hc/article_attachments/32878669984540)
 
 **Note:** Do not forget to replace your server and app key.
 
 By default, Xcode will generate dSYM files for the Release build configuration, and the `countly_dsym_uploader` script will handle the uploading automatically. You can check for the results on the Report Navigator within Xcode. If the dSYM upload has completed successfully, you will see the`[Countly] dSYM upload successfully completed.`message.
-
-![](https://archive.count.ly/images/guide/4ac2acd-update-img.png)
 
 If there are any errors while uploading the dSYM file, you can see these error messages in the Report Navigator. Some of the possible error reasons include: the dSYM file not being created due to build configurations, the dSYM file being created at a non-default location, wrong App ID and/or Countly Server address, or network unavailability.
 

@@ -3,7 +3,7 @@ title: "Xamarin (Android)"
 id: 360037813691
 url: https://support.countly.com/hc/en-us/articles/360037813691-Xamarin-Android
 section: "SDK Archive"
-edited_at: 2026-05-19T10:46:19Z
+edited_at: 2026-12-28T10:31:39Z
 ---
 
 # Xamarin (Android)
@@ -719,7 +719,7 @@ Check that GCM (Google Cloud Messaging) service is enabled for your application:
 
 As the final step, get a server token from Credentials menu of APIs & auth section:
 
-![](https://count.ly/images/guide/c88a415-Image12.png)
+![The server API key page of the Google Developers Console, with the key and the account covered](https://support.countly.com/hc/article_attachments/32882453442972)
 
 Make sure you don't enter any IP address restrictions or make sure those restrictions you've entered play nice with your Countly server.
 

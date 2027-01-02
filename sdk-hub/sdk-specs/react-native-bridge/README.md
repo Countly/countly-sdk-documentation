@@ -3,7 +3,7 @@ title: "React Native (Bridge)"
 id: 360037813231
 url: https://support.countly.com/hc/en-us/articles/360037813231-React-Native-Bridge
 section: "SDK Specs"
-edited_at: 2026-12-02T05:24:20Z
+edited_at: 2026-12-28T10:31:51Z
 page: ../react-native-bridge.md
 ---
 
@@ -23,7 +23,7 @@ This SDK also depends on the react-native library for communicating with the nat
 
 To examine the example integrations, please have a look [here.](../react-native-bridge.md#example-integrations)
 
-The full page is [react-native-bridge.md](../react-native-bridge.md) (93 KB). Its 18 parts:
+The full page is [react-native-bridge.md](../react-native-bridge.md) (94 KB). Its 18 parts:
 
 1. [Adding the SDK to the Project](adding-the-sdk-to-the-project.md) (2 KB): Android Repository
 2. [SDK Integration](sdk-integration.md) (1 KB): Minimal Setup
@@ -34,7 +34,7 @@ The full page is [react-native-bridge.md](../react-native-bridge.md) (93 KB). It
 7. [Content Zone](content-zone.md) (5 KB): Fine Tuning Content, Content Triggers, Content Preview, Display Options
 8. [View Tracking](view-tracking.md) (3 KB): Automatic View Tracking, Manual View Recording, Global View Segmentation
 9. [Device ID Management](device-id-management.md) (5 KB): Retrieving Current Device ID, Changing Device ID, Temporary Device ID, Clearing the Stored Device ID, Device ID Generation
-10. [Push Notifications](push-notifications.md) (16 KB): General Setup, Android Setup, iOS Setup, Removing Push and Its Dependencies, Handling Push Callbacks
+10. [Push Notifications](push-notifications.md) (17 KB): General Setup, Android Setup, iOS Setup, Removing Push and Its Dependencies, Handling Push Callbacks
 11. [User Location](user-location.md) (2 KB): Set User Location, Disable Location
 12. [Remote Config](remote-config.md) (4 KB): Manual Remote Config Download, Getting Remote Config Values, Clearing Stored Remote Config Values, Automatic Downloads and Caching, Global Download Callbacks, A/B Testing
 13. [User Feedback](user-feedback.md) (6 KB): Star Rating Dialog, Feedback Widget

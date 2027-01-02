@@ -3,7 +3,7 @@ title: "HarmonyOS > User Consent"
 id: 27089854037276
 url: https://support.countly.com/hc/en-us/articles/27089854037276-HarmonyOS
 section: "SDK Specs"
-edited_at: 2026-05-20T08:48:07Z
+edited_at: 2026-12-28T10:31:52Z
 page: ../harmonyos.md
 ---
 

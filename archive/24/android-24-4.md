@@ -3,7 +3,7 @@ title: "Android (24.4)"
 id: 34483587332121
 url: https://support.countly.com/hc/en-us/articles/34483587332121-Android-24-4
 section: "SDK Archive"
-edited_at: 2026-11-03T19:15:38Z
+edited_at: 2026-12-28T10:31:03Z
 ---
 
 # Android (24.4)
@@ -1265,7 +1265,7 @@ In order to be able to send notifications through FCM, Countly server needs a FC
 
 Select Cloud Messaging tab
 
-![](https://count.ly/images/guide/fb244d1-Screenshot-2018-04-21-17.20.41-x.png)
+![The Cloud Messaging tab of the Firebase project settings, with the server key and the legacy server key covered](https://support.countly.com/hc/article_attachments/32882420391836)
 
 ##### Huawei
 

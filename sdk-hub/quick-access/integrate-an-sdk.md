@@ -3,7 +3,7 @@ title: "Integrate an SDK"
 id: 21624628336028
 url: https://support.countly.com/hc/en-us/articles/21624628336028-Integrate-an-SDK
 section: "Quick Access"
-edited_at: 2026-12-07T07:51:54Z
+edited_at: 2026-12-29T12:01:03Z
 ---
 
 # Integrate an SDK
@@ -23,25 +23,7 @@ Select an SDK:
 
 To track your web pages (SPA, MPA or mobile applications that consist of HTML5 views) and browser extensions, you can use Countly Web SDK. Countly can run with all browsers that supports ECMAScript 5.
 
-Use one of these methods to add it to your project:
-
-**From Server**
-
-```bash
-https://yourcountlydomain/sdk/web/countly.min.js
-```
-
-**npm**
-
-```bash
-npm install countly-sdk-web
-```
-
-**yarn**
-
-```bash
-yarn add countly-sdk-web
-```
+Use one of these methods to add it to your project. The CDN and the package managers give you the latest version:
 
 **CDN**
 
@@ -59,6 +41,27 @@ cdn.jsdelivr.net/npm/countly-sdk-web@26.8.1/lib/countly.js
 cdn.jsdelivr.net/npm/countly-sdk-web@26.8.1/lib/countly.min.js 
 # or
 cdnjs.cloudflare.com/ajax/libs/countly-sdk-web/26.8.1/countly.min.js
+```
+
+**npm**
+
+```bash
+npm install countly-sdk-web
+```
+
+**yarn**
+
+```bash
+yarn add countly-sdk-web
+```
+
+**From Server**
+
+> [!WARNING]
+> The copy on your Countly Server may not be the latest version. It comes with your server release and changes only when you upgrade the server.
+
+```bash
+https://yourcountlydomain/sdk/web/countly.min.js
 ```
 
 **Github**
@@ -269,7 +272,9 @@ For your .NET applications you can use Countly Windows SDK. For included and com
 To install the package, you can use either the NuGet Package Manager or the Package Manager Console. When you install a package, NuGet records the dependency, either in your project file or a `packages.config` file (depending on the project format).
 
 1. In Solution Explorer, right-click **References** and choose **Manage NuGet Packages**.![image-NuGet-packages.png](https://support.countly.com/hc/article_attachments/21654551307420)
-2. Choose "nuget.org" as the **Package source**, select the **Browse** tab, search for **Countly**, select that package in the list, and select **Install**:![mceclip0.png](https://support.countly.com/hc/article_attachments/21654551308060)
+2. Choose "nuget.org" as the **Package source**, select the **Browse** tab, search for **Countly**, select that package in the list, and select **Install**:
+
+   ![The NuGet Package Manager with Countly in the search field on the Browse tab, the package selected, and the Install button](https://support.countly.com/hc/article_attachments/32879287120028)
 3. Accept any license prompts.
 
 Or install it from the Package Manager Console:
@@ -290,19 +295,24 @@ Download the `unitypackage` from [GitHub](https://github.com/Countly/countly-sdk
 
 To import the package (right click on **Assets** => **Import Package** => **Custom Package** => **Path_To_Package**) and leave all the files checked because we need to import all the files in the package.
 
-![Screenshot_2021-03-09_at_6.02.04_PM.png](https://support.countly.com/hc/article_attachments/21654551308444)
+![The Import Unity Package window with every item of the Countly folder checked, a short note on what each folder is for, and the Import button highlighted](https://support.countly.com/hc/article_attachments/32879294072348)
 
 This SDK uses the **Newtonsoft Json** package internally and it is required for the SDK to work.
 
 Since Unity version 2020 this package is added to your project automatically by Unity. For versions before that, (2018 and 2019) you have to install this package in the project manually.
 
-One way to do Install the **Newtonsoft Json** package would be to use the built-in package manager. You would go to **Windows** => **Package Manager**. In there you would see something like this:![image-newtonsoft.png](https://support.countly.com/hc/article_attachments/21654551308956)
+To check whether your project has the package:
 
-If the Newtonsoft Json package doesn't appear in the Package Manager, you can add it manually. To achieve this, you would need to add:
+1. Go to **Window > Package Manager**. In Unity 6.1 and later, go to **Window > Package Management > Package Manager**.
+2. Show the packages that are **In Project**, and look for **Newtonsoft Json**.
 
-`"com.unity.nuget.newtonsoft-json": "3.0.2"`
+If it is not in the list, open the `Packages/manifest.json` file of your project. Add this line as the first entry of `"dependencies"`, and save the file:
 
-This line, in the "**manifest.json**" file. After adding the line and saving it, the package would be added automatically. It should also appear in the Package Manager afterward.
+```json
+"com.unity.nuget.newtonsoft-json": "3.0.2",
+```
+
+Unity then installs the package, and it appears in the Package Manager.
 
 **For Java:**
 
@@ -676,7 +686,7 @@ countly.start("APP_KEY", "SERVER_URL", 443, true);
 
 The first thing you should be doing with the SDK template is to initialize the SDK as soon as possible on your web page by selecting a proper trigger. `Initialization` trigger is a good candidate for this. For SDK initialization the template offers the action `Initialize the SDK` in the drop down menu:
 
-![](https://support.countly.com/hc/article_attachments/21654903583516)
+![The Initialize the SDK action of the GTM template with the server URL, the app key, and the tracking options](https://support.countly.com/hc/article_attachments/32879293971356)
 
 **For API Call:**
 

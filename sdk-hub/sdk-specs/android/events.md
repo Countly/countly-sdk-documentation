@@ -3,7 +3,7 @@ title: "Android > Events"
 id: 360037754031
 url: https://support.countly.com/hc/en-us/articles/360037754031-Android
 section: "SDK Specs"
-edited_at: 2026-12-04T09:19:53Z
+edited_at: 2026-12-28T10:31:45Z
 page: ../android.md
 ---
 

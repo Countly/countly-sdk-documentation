@@ -3,7 +3,7 @@ title: "Event Tracking"
 id: 21670133373212
 url: https://support.countly.com/hc/en-us/articles/21670133373212-Event-Tracking
 section: "Quick Access"
-edited_at: 2026-11-30T13:34:23Z
+edited_at: 2026-12-28T08:34:44Z
 ---
 
 # Event Tracking
@@ -184,7 +184,7 @@ cly::Countly::getInstance().RecordEvent("item purchase", segmentation, 1, 0, 0);
 
 **For GTM:**
 
-![002.png](https://support.countly.com/hc/article_attachments/21670133371548)
+![The Record Event action of the GTM template with an event key and segmentation](https://support.countly.com/hc/article_attachments/32879294455452)
 
 **For API Call:**
 

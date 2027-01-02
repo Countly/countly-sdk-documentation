@@ -3,7 +3,7 @@ title: "React Native (Bridge) (20.04) > Checking if init has been called"
 id: 900003765726
 url: https://support.countly.com/hc/en-us/articles/900003765726-React-Native-Bridge-20-04
 section: "SDK Archive"
-edited_at: 2026-05-19T16:00:54Z
+edited_at: 2026-12-28T10:30:57Z
 page: ../react-native-bridge-20-04.md
 ---
 

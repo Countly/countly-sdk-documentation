@@ -3,7 +3,7 @@ title: "iOS, watchOS, tvOS & macOS (21.11.0) > FAQ"
 id: 10017895289625
 url: https://support.countly.com/hc/en-us/articles/10017895289625-iOS-watchOS-tvOS-macOS-21-11-0
 section: "SDK Archive"
-edited_at: 2026-06-12T20:53:29Z
+edited_at: 2026-12-28T10:30:48Z
 page: ../ios-watchos-tvos-macos-21-11-0.md
 ---
 

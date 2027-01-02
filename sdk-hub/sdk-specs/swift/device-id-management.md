@@ -3,7 +3,7 @@ title: "Swift > Device ID Management"
 id: 31734326636572
 url: https://support.countly.com/hc/en-us/articles/31734326636572-Swift
 section: "SDK Specs"
-edited_at: 2026-11-30T13:08:52Z
+edited_at: 2026-12-28T10:31:46Z
 page: ../swift.md
 ---
 

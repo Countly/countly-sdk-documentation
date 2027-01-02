@@ -3,7 +3,7 @@ title: "Privacy and Security"
 id: 21791284726428
 url: https://support.countly.com/hc/en-us/articles/21791284726428-Privacy-and-Security
 section: "Quick Access"
-edited_at: 2026-11-30T13:08:43Z
+edited_at: 2026-12-28T10:31:53Z
 ---
 
 # Privacy and Security
@@ -360,7 +360,7 @@ To understand how Countly handles the data you collect, check the guide below:
 
 ### Parameter Tamper Protection
 
-Countly can be configured to use a salt (from Management → Applications and inside the SDK) to add checksum to SDK requests in order to prevent parameter tampering.
+Countly can be configured to use a salt (from **Management > ApplicationsManage > General > Projects** and inside the SDK) to add checksum to SDK requests in order to prevent parameter tampering.
 
 **For Web:**
 

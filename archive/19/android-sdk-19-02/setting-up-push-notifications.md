@@ -3,7 +3,7 @@ title: "Android SDK (19.02) > Setting up push notifications"
 id: 360038842151
 url: https://support.countly.com/hc/en-us/articles/360038842151-Android-SDK-19-02
 section: "SDK Archive"
-edited_at: 2026-12-01T10:10:33Z
+edited_at: 2026-12-28T10:31:37Z
 page: ../android-sdk-19-02.md
 ---
 
@@ -33,11 +33,11 @@ Then open [Firebase console](https://console.firebase.google.com) and open Proje
 
 Select Cloud Messaging tab
 
-![](https://count.ly/images/guide/fb244d1-Screenshot-2018-04-21-17.20.41-x.png)
+![The Cloud Messaging tab of the Firebase project settings, with the server key and the legacy server key covered](https://support.countly.com/hc/article_attachments/32882453199004)
 
 Copy & paste either GCM key (deprecated), or FCM key (only SDK 18.04+) into your application GCM/FCM credentials upload form in Countly dashboard, hit Validate and eventually save changes. For GCM (deprecated) you'll also need Sender ID to pass into `initMessaging` SDK call.
 
-![](https://count.ly/images/guide/703de0a-Screenshot-2018-04-21-17.30.59-x.png)
+![The application settings in Countly with the GCM and FCM credentials field, its value covered](https://support.countly.com/hc/article_attachments/32882473815324)
 
 ### FCM integration (recommended)
 

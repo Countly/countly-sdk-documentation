@@ -3,7 +3,7 @@ title: "iOS, watchOS, tvOS & macOS (23.12.1) > View Tracking"
 id: 28072779184921
 url: https://support.countly.com/hc/en-us/articles/28072779184921-iOS-watchOS-tvOS-macOS-23-12-1
 section: "SDK Archive"
-edited_at: 2024-01-26T13:03:28Z
+edited_at: 2026-12-28T10:30:30Z
 page: ../ios-watchos-tvos-macos-23-12-1.md
 ---
 

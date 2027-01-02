@@ -3,7 +3,7 @@ title: "SDK Development Guide"
 id: 360037753291
 url: https://support.countly.com/hc/en-us/articles/360037753291-SDK-Development-Guide
 section: "Advanced"
-edited_at: 2026-11-30T13:40:31Z
+edited_at: 2026-12-28T08:34:26Z
 page: ../sdk-development-guide.md
 ---
 
@@ -15,7 +15,7 @@ The full page is [sdk-development-guide.md](../sdk-development-guide.md) (415 KB
 
 1. [Conventions](conventions.md) (3 KB)
 2. [Integration](integration.md) (25 KB): Initialization, Init Configuration, Logging / Debug Mode
-3. [SDK Storage and Requests](sdk-storage-and-requests.md) (25 KB): Making Requests, Storage, Request Queue, Event Queue, Other Storage, Recording Time of Data
+3. [SDK Storage and Requests](sdk-storage-and-requests.md) (26 KB): Making Requests, Storage, Request Queue, Event Queue, Other Storage, Recording Time of Data
 4. [General SDK Structure Overview](general-sdk-structure-overview.md) (11 KB): Initialization, Multi-Instance Support, Modular Architecture, Thread Safety, Testing Requirements, Closing the SDK, Halt (Testing Only)
 5. [Crash Reporting](crash-reporting.md) (17 KB): Exposed Methods, Implementation Details, General Information, Native Crashes, Networking and Params, Storage, Consent, Crash Filtering
 6. [Events](events.md) (15 KB): Exposed Methods, Implementation Details, General Information, Networking and Params, Storage, Consent, Internal Events, Timed Events

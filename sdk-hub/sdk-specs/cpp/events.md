@@ -3,7 +3,7 @@ title: "C++ > Events"
 id: 4416163384857
 url: https://support.countly.com/hc/en-us/articles/4416163384857-C
 section: "SDK Specs"
-edited_at: 2026-11-30T13:15:46Z
+edited_at: 2026-12-28T09:26:51Z
 page: ../cpp.md
 ---
 

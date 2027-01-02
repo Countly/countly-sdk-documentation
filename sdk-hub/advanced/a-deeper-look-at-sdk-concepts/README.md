@@ -3,7 +3,7 @@ title: "A Deeper Look at SDK Concepts"
 id: 9290669873305
 url: https://support.countly.com/hc/en-us/articles/9290669873305-A-Deeper-Look-at-SDK-Concepts
 section: "Advanced"
-edited_at: 2026-12-01T16:19:35Z
+edited_at: 2026-12-28T09:27:08Z
 page: ../a-deeper-look-at-sdk-concepts.md
 ---
 
@@ -11,7 +11,7 @@ page: ../a-deeper-look-at-sdk-concepts.md
 
 The full page is [a-deeper-look-at-sdk-concepts.md](../a-deeper-look-at-sdk-concepts.md) (71 KB). Its 16 parts:
 
-1. [Sessions](sessions.md) (5 KB)
+1. [Sessions](sessions.md) (6 KB)
 2. [Reporting "Feature Data" Manually with Events](reporting-feature-data-manually-with-events.md) (1 KB): Views
 3. [Working with Feedback Widgets](working-with-feedback-widgets.md) (17 KB): Interpreting Retrieved Feedback Widget Lists, Reporting a Feedback Widget Manually
 4. [There Is No SDK That I Can Integrate for My Use Case. What Are the Options?](there-is-no-sdk-that-i-can-integrate-for-my-use-case-what.md) (2 KB)
@@ -25,5 +25,5 @@ The full page is [a-deeper-look-at-sdk-concepts.md](../a-deeper-look-at-sdk-conc
 12. [What Information Is Collected by the SDKs](what-information-is-collected-by-the-sdks.md) (11 KB): Parameters Sent With Every Request, Parameters Specific to Certain Requests, Device ID Sources
 13. [SDK Internal Limits](sdk-internal-limits.md) (2 KB): Key Length, Value Size, Segmentation Value Count, Breadcrumb Count, Stack Trace Lines Per Thread, Stack Trace Line Length
 14. [Using the Countly SDK's with iOS and Android Widgets and Watches](using-the-countly-sdk-s-with-ios-and-android-widgets-and.md) (4 KB)
-15. [Push Notifications](push-notifications.md) (3 KB): How to Acquire Service Account File, How to Acquire FCM Key (Legacy)
+15. [Push Notifications](push-notifications.md) (2 KB): How to Acquire Service Account File, How to Acquire FCM Key (Legacy)
 16. [Backoff Mechanism](backoff-mechanism.md) (2 KB)

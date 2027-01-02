@@ -3,7 +3,7 @@ title: "Android (22.06) > Device ID Management"
 id: 15806696414745
 url: https://support.countly.com/hc/en-us/articles/15806696414745-Android-22-06
 section: "SDK Archive"
-edited_at: 2026-07-01T20:27:54Z
+edited_at: 2026-12-28T10:31:17Z
 page: ../android-22-06.md
 ---
 
