@@ -3,7 +3,7 @@ title: "Swift > Security and Privacy"
 id: 31734326636572
 url: https://support.countly.com/hc/en-us/articles/31734326636572-Swift
 section: "SDK Specs"
-edited_at: 2026-11-30T13:08:52Z
+edited_at: 2026-12-28T10:31:46Z
 page: ../swift.md
 ---
 
@@ -11,7 +11,7 @@ page: ../swift.md
 
 ### Parameter Tamper Protection
 
-Set the same salt in Countly (**Management > Applications**, **Salt for checksum**) and in `secretSalt`. Every request then carries a checksum the server checks:
+Set the same salt in Countly (**Management > Applications**, **Salt for checksum****Manage > General > Projects**, **Checksum salt**) and in `secretSalt`. Every request then carries a checksum the server checks:
 
 ```swift
 config.secretSalt = "YOUR_SALT"

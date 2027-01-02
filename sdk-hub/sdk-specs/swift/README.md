@@ -3,7 +3,7 @@ title: "Swift"
 id: 31734326636572
 url: https://support.countly.com/hc/en-us/articles/31734326636572-Swift
 section: "SDK Specs"
-edited_at: 2026-11-30T13:08:52Z
+edited_at: 2026-12-28T10:31:46Z
 page: ../swift.md
 ---
 
@@ -21,7 +21,7 @@ Applications written in Objective-C use the same SDK. See [Using the SDK from Ob
 > [!NOTE]
 > If you are in doubt about the correctness of your Countly SDK integration, you can learn about the verification methods from [here](https://support.countly.com/hc/en-us/articles/21273428876700).
 
-The full page is [swift.md](../swift.md) (52 KB). Its 17 parts:
+The full page is [swift.md](../swift.md) (53 KB). Its 17 parts:
 
 1. [Adding the SDK to the Project](adding-the-sdk-to-the-project.md) (1 KB)
 2. [SDK Integration](sdk-integration.md) (6 KB): Minimal Setup, Additional Features, Moving from the iOS SDK, SDK Data Storage, Multiple Instances, Using the SDK from Objective-C

@@ -3,17 +3,17 @@ title: "HarmonyOS > SDK Integration"
 id: 27089854037276
 url: https://support.countly.com/hc/en-us/articles/27089854037276-HarmonyOS
 section: "SDK Specs"
-edited_at: 2026-05-20T08:48:07Z
+edited_at: 2026-12-28T10:31:52Z
 page: ../harmonyos.md
 ---
 
 ## SDK Integration
 
-Before you can use any functionality, you have to initialize the SDK. The **recommended** place to do this is in an `AbilityStage`. Initialising from `UIAbility.onCreate` also works (covered [below](../harmonyos.md#alternative-uiability-initialization)) but has a cold-boot timing caveat.
+Before you can use any functionality, you have to initialize the SDK. The **recommended** place to do this is in an `AbilityStage`. Initializing from `UIAbility.onCreate` also works (covered [below](../harmonyos.md#alternative-uiability-initialization)) but has a cold-boot timing caveat.
 
 ### Recommended: AbilityStage Initialization
 
-`AbilityStage.onCreate` runs **once per HAP module process, before any UIAbility is created**. Initialising the SDK there means the internal `applicationStateChange` and `abilityLifecycle` subscriptions are registered ahead of every platform foreground transition: the very first session and auto-view on cold boot are captured cleanly.
+`AbilityStage.onCreate` runs **once per HAP module process, before any UIAbility is created**. Initializing the SDK there means the internal `applicationStateChange` and `abilityLifecycle` subscriptions are registered ahead of every platform foreground transition: the very first session and auto-view on cold boot are captured cleanly.
 
 Create `entry/src/main/ets/myabilitystage/MyAbilityStage.ets`:
 

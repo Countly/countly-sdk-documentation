@@ -3,7 +3,7 @@ title: "A Deeper Look at SDK Concepts > Preparing Your App for Symbolication"
 id: 9290669873305
 url: https://support.countly.com/hc/en-us/articles/9290669873305-A-Deeper-Look-at-SDK-Concepts
 section: "Advanced"
-edited_at: 2026-12-01T16:19:35Z
+edited_at: 2026-12-28T09:27:08Z
 page: ../a-deeper-look-at-sdk-concepts.md
 ---
 
@@ -15,9 +15,7 @@ This section will guide you through the Android, iOS, and JavaScript symbolicati
 
 Android's official tool for code shrinking and obfuscation is called ProGuard. A detailed description of its usage can be found [here](https://developer.android.com/studio/build/shrink-code.html). There is also a paid tool with additional features called [DexGuard](https://www.guardsquare.com/en/dexguard). Both ProGuard and DexGuard can be used for Countly crash symbolication. Currently, we do not support any other Android obfuscation libraries.
 
-If you are using Android Studio for development, the mapping files will not be produced when you make instant runs. For them to appear, you will either need to generate a signed APK or choose the **Build APK** option.
-
-![](https://archive.count.ly/images/guide/e31d5d2-3.png)
+If you are using Android Studio for development, the mapping files will not be produced when you make instant runs. For them to appear, you will either need to generate a signed APK or go to **Build > Generate Bundle(s) / APK(s) > Generate APK(s)**.
 
 After the build is complete, the symbol file called `mapping.txt` can be found under `<module-name>/build/outputs/mapping/release/` or `<module-name>/build/outputs/mapping/debug/`, depending on how you initiate the build process.
 
@@ -146,10 +144,25 @@ module.exports = {
 };
 ```
 
-Here is a screenshot of how you would run the webpack with npx and use the webpack package that would be installed along with your project.
+Run webpack with `npx`. It uses the webpack package that is installed with your project:
 
-![1612759824.png](https://support.countly.com/hc/article_attachments/21315980675481)
+```bash
+$ npx webpack
+asset main.js 193 KiB [emitted] [minimized] (name: main) 2 related assets
+runtime modules 850 bytes 4 modules
+cacheable modules 735 KiB
+  ./src/index.js 997 bytes [built] [code generated]
+  ./node_modules/countly-sdk-web/lib/countly.js 734 KiB [built] [code generated]
+webpack 5.114.4 compiled successfully in 4389 ms
+```
 
-Then, you can see that webpack produced **themain.js** file along with its source map file **main.js.map**. Now, we just need to upload that source map file to our Countly instance.
+Webpack produces the **main.js** file along with its source map file, **main.js.map**:
 
-![1612759876.png](https://support.countly.com/hc/article_attachments/21316000824473)
+```text
+dist/
+├── main.js
+├── main.js.LICENSE.txt
+└── main.js.map
+```
+
+Now, upload that source map file to your Countly server.

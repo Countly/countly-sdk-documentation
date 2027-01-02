@@ -3,7 +3,7 @@ title: "Android (22.09)"
 id: 20128936020633
 url: https://support.countly.com/hc/en-us/articles/20128936020633-Android-22-09
 section: "SDK Archive"
-edited_at: 2026-05-19T13:00:28Z
+edited_at: 2026-12-28T10:31:15Z
 page: ../android-22-09.md
 ---
 
@@ -16,7 +16,7 @@ This document will guide you through the process of Countly SDK installation and
 
 The Countly Android SDK requires a minimum Android version of 4.2.x (API Level 17). You can take a look at our sample application in the [Github repo](https://github.com/Countly/countly-sdk-android). It shows how most of the functionalities can be used.
 
-The full page is [android-22-09.md](../android-22-09.md) (110 KB). Its 17 parts:
+The full page is [android-22-09.md](../android-22-09.md) (111 KB). Its 17 parts:
 
 1. [Adding the SDK to the Project](adding-the-sdk-to-the-project.md) (1 KB)
 2. [SDK Integration](sdk-integration.md) (4 KB): Minimal Setup, SDK Logging, Device ID, Adding callbacks, Required App Permissions

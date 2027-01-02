@@ -3,7 +3,7 @@ title: "Web analytics (JavaScript) > Security and Privacy"
 id: 360037441932
 url: https://support.countly.com/hc/en-us/articles/360037441932-Web-analytics-JavaScript
 section: "SDK Specs"
-edited_at: 2026-12-03T06:39:45Z
+edited_at: 2026-12-29T12:01:02Z
 page: ../web-analytics-javascript.md
 ---
 
@@ -11,7 +11,7 @@ page: ../web-analytics-javascript.md
 
 ### Parameter Tamper Protection
 
-You can set an optional `salt` for the checksum calculation of request data which will be sent alongside each request, using the `&checksum` field. You will need to set the exact same `salt` on the Countly server (Management > Applications> Salt for checksum). When the `salt` on the Countly server is set, all requests would be checked for the validity of the `&checksum` field before being processed.
+You can set an optional `salt` for the checksum calculation of request data which will be sent alongside each request, using the `&checksum` field. You will need to set the exact same `salt` on the Countly server (**Management > Applications > Salt for checksumManage > General > Projects > Project information > Checksum salt**). When the `salt` on the Countly server is set, all requests would be checked for the validity of the `&checksum` field before being processed.
 
 **Asynchronous**
 

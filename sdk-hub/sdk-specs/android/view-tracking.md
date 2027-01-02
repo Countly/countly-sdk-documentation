@@ -3,7 +3,7 @@ title: "Android > View Tracking"
 id: 360037754031
 url: https://support.countly.com/hc/en-us/articles/360037754031-Android
 section: "SDK Specs"
-edited_at: 2026-12-04T09:19:53Z
+edited_at: 2026-12-28T10:31:45Z
 page: ../android.md
 ---
 
@@ -268,5 +268,3 @@ Countly.sharedInstance().views().updateGlobalViewSegmentation(segmentation);
 ```
 
 To review the resulting data from view tracking, open the dashboard and go to `Analytics > Views`. For more information on how to use view tracking data to its fullest potential, click [here](https://support.countly.com/hc/en-us/articles/4431589003545#h_01HAWAJ8QP89XMBYDBPWBPQ14C) (Countly 26.01 and earlier) [here](https://support.countly.com/hc/en-us/articles/30020293856156) (Countly 27.0 and later).
-
-![001.png](https://support.countly.com/hc/article_attachments/9508351988121)

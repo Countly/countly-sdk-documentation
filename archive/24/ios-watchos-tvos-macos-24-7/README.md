@@ -3,7 +3,7 @@ title: "iOS, watchOS, tvOS & macOS (24.7)"
 id: 18155738523292
 url: https://support.countly.com/hc/en-us/articles/18155738523292-iOS-watchOS-tvOS-macOS-24-7
 section: "SDK Archive"
-edited_at: 2026-11-03T19:15:35Z
+edited_at: 2026-12-28T10:24:26Z
 page: ../ios-watchos-tvos-macos-24-7.md
 ---
 
@@ -17,7 +17,7 @@ The Countly iOS SDK supports minimum `Deployment Target` **iOS 10.0** (watchOS 4
 
 To examine the example integrations please have a look [here](../ios-watchos-tvos-macos-24-7.md#example-integrations).
 
-The full page is [ios-watchos-tvos-macos-24-7.md](../ios-watchos-tvos-macos-24-7.md) (161 KB). Its 18 parts:
+The full page is [ios-watchos-tvos-macos-24-7.md](../ios-watchos-tvos-macos-24-7.md) (162 KB). Its 18 parts:
 
 1. [Adding the SDK to the project](adding-the-sdk-to-the-project.md) (1 KB)
 2. [SDK Integration](sdk-integration.md) (4 KB): Minimal Setup, Additional Features, SDK Data Storage

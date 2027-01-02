@@ -3,17 +3,17 @@ title: "Windows > SDK Integration"
 id: 360037754691
 url: https://support.countly.com/hc/en-us/articles/360037754691-Windows
 section: "SDK Specs"
-edited_at: 2026-12-01T10:09:44Z
+edited_at: 2026-12-28T09:27:00Z
 page: ../windows.md
 ---
 
 ## SDK Integration
 
-Before you can use any Countly functionality, you need to call `Countly.Instance.Init` to initiate the SDK.
+Before you can use any Countly functionality, you need to call `Countly.Instance.Init` to initialize the SDK.
 
 ### Minimal Setup
 
-The shortest way to initiate the SDK is with this call:
+The shortest way to initialize the SDK is with this call:
 
 ```csharp
 //create the Countly init object
@@ -22,7 +22,7 @@ cc.serverUrl = "COUNTLY_SERVER_URL";
 cc.appKey = "COUNTLY_APP_KEY";
 cc.appVersion = "1.2.3";
 
-//initiate the SDK with your preferences
+//initialize the SDK with your preferences
 Countly.Instance.Init(cc);
 ```
 
@@ -37,13 +37,7 @@ In the `CountlyConfig` object, you provide appKey and your Countly server URL. P
 
 Cached requests and other SDK relevant information is stored in files in a named folder. All platform targets call that folder "countly".
 
-All platform targets except .net35 will use [IsolatedStorage](https://docs.microsoft.com/en-us/dotnet/standard/io/isolated-storage) for that. .net35 will store that named folder in the same folder as the executable by default.
-
-If there are permission limitations for your app targeting .net35, then there is a call where you can change the path for the named storage folder. You can change that by using this:
-
-```csharp
-Countly.SetCustomDataPath("C:\path\to\new\folder\");
-```
+All platform targets except .net35 will use [IsolatedStorage](https://docs.microsoft.com/en-us/dotnet/standard/io/isolated-storage) for that. .net35 will store that named folder in the current working directory of the app, which is usually the folder of the executable.
 
 ### SDK Notes
 

@@ -3,7 +3,7 @@ title: "Web analytics (JavaScript) (25.4.X) > Adding the SDK to the Project"
 id: 25401720887068
 url: https://support.countly.com/hc/en-us/articles/25401720887068-Web-analytics-JavaScript-25-4-X
 section: "Legacy SDK Docs"
-edited_at: 2026-12-01T10:14:29Z
+edited_at: 2026-12-29T12:01:07Z
 page: ../web-analytics-javascript-25-4-x.md
 ---
 
@@ -24,6 +24,9 @@ https://yourdomain.com/sdk/web/countly.min.js
 ```javascript
 https://yourdomain.com/sdk/web/countly.js
 ```
+
+> [!WARNING]
+> The copy on your Countly Server comes with your server release, so it may not be version 25.4.X or the latest version. To choose the version yourself, use the CDN or a package manager.
 
 Optionally, you may also use package managers to gain access to the SDK:
 

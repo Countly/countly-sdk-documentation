@@ -3,7 +3,7 @@ title: "Windows > Device ID Management"
 id: 360037754691
 url: https://support.countly.com/hc/en-us/articles/360037754691-Windows
 section: "SDK Specs"
-edited_at: 2026-12-01T10:09:44Z
+edited_at: 2026-12-28T09:27:00Z
 page: ../windows.md
 ---
 
@@ -30,7 +30,7 @@ cc.appKey = "COUNTLY_APP_KEY";
 cc.appVersion = "1.2.3";
 cc.developerProvidedDeviceId = "use@email.com";
 
-//initiate the SDK with your preferences
+//initialize the SDK with your preferences
 Countly.Instance.Init(cc);
 ```
 

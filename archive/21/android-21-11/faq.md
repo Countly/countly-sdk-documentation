@@ -3,7 +3,7 @@ title: "Android (21.11) > FAQ"
 id: 11104063417241
 url: https://support.countly.com/hc/en-us/articles/11104063417241-Android-21-11
 section: "SDK Archive"
-edited_at: 2026-05-19T13:11:38Z
+edited_at: 2026-12-28T10:31:23Z
 page: ../android-21-11.md
 ---
 

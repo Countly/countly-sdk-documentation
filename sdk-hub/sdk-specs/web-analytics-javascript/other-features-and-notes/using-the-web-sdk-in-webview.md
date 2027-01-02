@@ -3,7 +3,7 @@ title: "Web analytics (JavaScript) > Other Features and Notes > Using the Web SD
 id: 360037441932
 url: https://support.countly.com/hc/en-us/articles/360037441932-Web-analytics-JavaScript
 section: "SDK Specs"
-edited_at: 2026-12-03T06:39:45Z
+edited_at: 2026-12-29T12:01:02Z
 page: ../../web-analytics-javascript.md
 ---
 

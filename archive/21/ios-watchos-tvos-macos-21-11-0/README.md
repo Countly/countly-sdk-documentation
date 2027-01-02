@@ -3,7 +3,7 @@ title: "iOS, watchOS, tvOS & macOS (21.11.0)"
 id: 10017895289625
 url: https://support.countly.com/hc/en-us/articles/10017895289625-iOS-watchOS-tvOS-macOS-21-11-0
 section: "SDK Archive"
-edited_at: 2026-06-12T20:53:29Z
+edited_at: 2026-12-28T10:30:48Z
 page: ../ios-watchos-tvos-macos-21-11-0.md
 ---
 
@@ -27,7 +27,7 @@ The full page is [ios-watchos-tvos-macos-21-11-0.md](../ios-watchos-tvos-macos-2
 5. [Sessions](sessions.md) (2 KB): Automatic Session Tracking, Manual Sessions, Update Session Period
 6. [View Tracking](view-tracking.md) (5 KB): Automatic Views, Automatic View Exceptions, Manual View Recording
 7. [Device ID Management](device-id-management.md) (6 KB): Changing Device ID, Temporary Device ID, Retrieving Current Device ID, Resetting Stored Device ID
-8. [Push Notifications](push-notifications.md) (24 KB): Setting up APNs Authentication, Configuring iOS app, Deep links, Rich Media, Provisional Permission for Push Notifications (iOS 12+ only), How Push Notifications Work in Countly, Advanced Setup
+8. [Push Notifications](push-notifications.md) (25 KB): Setting up APNs Authentication, Configuring iOS app, Deep links, Rich Media, Provisional Permission for Push Notifications (iOS 12+ only), How Push Notifications Work in Countly, Advanced Setup
 9. [User Location](user-location.md) (3 KB): Setting Location, Disabling Location
 10. [Remote Config](remote-config.md) (5 KB): Setting up Remote Config, Manual Remote Config, Filtered Value Update
 11. [User Feedback](user-feedback.md) (10 KB): Ratings, Feedback Widgets

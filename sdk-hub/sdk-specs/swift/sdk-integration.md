@@ -3,7 +3,7 @@ title: "Swift > SDK Integration"
 id: 31734326636572
 url: https://support.countly.com/hc/en-us/articles/31734326636572-Swift
 section: "SDK Specs"
-edited_at: 2026-11-30T13:08:52Z
+edited_at: 2026-12-28T10:31:46Z
 page: ../swift.md
 ---
 
@@ -41,7 +41,7 @@ struct MyApp: App {
 }
 ```
 
-That is the whole integration. Sessions, device metrics, and the device ID are handled from there. The app key is on **Management > Applications** in Countly, and the server URL is the address you open Countly at.
+That is the whole integration. Sessions, device metrics, and the device ID are handled from there. The app key is on **Management > ApplicationsManage > General > Projects** in Countly, and the server URL is the address you open Countly at.
 
 > [!NOTE]
 > Starting the SDK copies the config, so changing the `CountlyConfig` object afterwards has no effect on the running SDK.

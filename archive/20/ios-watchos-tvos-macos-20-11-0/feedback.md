@@ -3,7 +3,7 @@ title: "iOS, watchOS, tvOS & macOS (20.11.0) > Feedback"
 id: 900004099706
 url: https://support.countly.com/hc/en-us/articles/900004099706-iOS-watchOS-tvOS-macOS-20-11-0
 section: "SDK Archive"
-edited_at: 2023-09-30T16:00:46Z
+edited_at: 2026-12-28T10:30:55Z
 page: ../ios-watchos-tvos-macos-20-11-0.md
 ---
 

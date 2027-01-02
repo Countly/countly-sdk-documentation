@@ -3,7 +3,7 @@ title: "Xamarin (Android) > Adding Countly SDK"
 id: 360037813691
 url: https://support.countly.com/hc/en-us/articles/360037813691-Xamarin-Android
 section: "SDK Archive"
-edited_at: 2026-05-19T10:46:19Z
+edited_at: 2026-12-28T10:31:39Z
 page: ../xamarin-android.md
 ---
 

@@ -3,7 +3,7 @@ title: "Flutter > Other Features and Notes"
 id: 360037944212
 url: https://support.countly.com/hc/en-us/articles/360037944212-Flutter
 section: "SDK Specs"
-edited_at: 2026-12-02T01:37:51Z
+edited_at: 2026-12-28T10:31:49Z
 page: ../flutter.md
 ---
 
@@ -364,7 +364,7 @@ Countly.isInitialized();
 
 ### Server Configuration
 
-Server Configuration is enabled by default. Changes made on SDK Manager SDK Configuration on your server will affect SDK behavior directly.
+Server Configuration is enabled by default. Changes that you make on **Utilities > SDK Manager > SDK Behavior Settings****Manage > General > SDKs > Behavior settings** on your server affect the SDK directly.
 
 In all cases, the configuration may not be applied during the app’s first run. If this is a security sensitive case for the situations, you can provide the server config to the SDK during initialization.
 

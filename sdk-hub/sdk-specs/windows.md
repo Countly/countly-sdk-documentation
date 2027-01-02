@@ -3,7 +3,7 @@ title: "Windows"
 id: 360037754691
 url: https://support.countly.com/hc/en-us/articles/360037754691-Windows
 section: "SDK Specs"
-edited_at: 2026-12-01T10:09:44Z
+edited_at: 2026-12-28T09:27:00Z
 ---
 
 # Windows
@@ -26,7 +26,9 @@ To install the package, you can use either the NuGet Package Manager or the Pack
 
 1. In Solution Explorer, right-click **References/Dependencies** and choose **Manage NuGet Packages**.
    ![](https://support.countly.com/hc/article_attachments/29589180729244)
-2. Choose "nuget.org" as the **Package source**, select the **Browse** tab, search for **Countly**, select that package in the list, and select **Install**:![](https://support.countly.com/hc/article_attachments/29589180730652)
+2. Choose "nuget.org" as the **Package source**, select the **Browse** tab, search for **Countly**, select that package in the list, and select **Install**:
+
+   ![The NuGet Package Manager with Countly entered in the search box, the Countly package selected, and the Install button highlighted](https://support.countly.com/hc/article_attachments/32878715284252)
 3. Accept any license prompts.
 
 Or install it from the Package Manager Console (**use the latest SDK version currently available, not specifically the one shown in the sample below**):
@@ -60,11 +62,11 @@ If the runtime is missing, presentation calls log the problem and return without
 
 ## SDK Integration
 
-Before you can use any Countly functionality, you need to call `Countly.Instance.Init` to initiate the SDK.
+Before you can use any Countly functionality, you need to call `Countly.Instance.Init` to initialize the SDK.
 
 ### Minimal Setup
 
-The shortest way to initiate the SDK is with this call:
+The shortest way to initialize the SDK is with this call:
 
 ```csharp
 //create the Countly init object
@@ -73,7 +75,7 @@ cc.serverUrl = "COUNTLY_SERVER_URL";
 cc.appKey = "COUNTLY_APP_KEY";
 cc.appVersion = "1.2.3";
 
-//initiate the SDK with your preferences
+//initialize the SDK with your preferences
 Countly.Instance.Init(cc);
 ```
 
@@ -88,13 +90,7 @@ In the `CountlyConfig` object, you provide appKey and your Countly server URL. P
 
 Cached requests and other SDK relevant information is stored in files in a named folder. All platform targets call that folder "countly".
 
-All platform targets except .net35 will use [IsolatedStorage](https://docs.microsoft.com/en-us/dotnet/standard/io/isolated-storage) for that. .net35 will store that named folder in the same folder as the executable by default.
-
-If there are permission limitations for your app targeting .net35, then there is a call where you can change the path for the named storage folder. You can change that by using this:
-
-```csharp
-Countly.SetCustomDataPath("C:\path\to\new\folder\");
-```
+All platform targets except .net35 will use [IsolatedStorage](https://docs.microsoft.com/en-us/dotnet/standard/io/isolated-storage) for that. .net35 will store that named folder in the current working directory of the app, which is usually the folder of the executable.
 
 ### SDK Notes
 
@@ -130,11 +126,11 @@ You can turn it on and off in any place of your code.
 - Configuration: Debug
 - "Define DEBUG constant" is checked
 
-![mceclip1.png](https://support.countly.com/hc/article_attachments/6537183236249)
+Log messages of the SDK will show up in the **Output** window. To open it, go to **View > Output**, and set **Show output from** to **Debug**. The messages look like this:
 
-Log messages written in the application will show up in 'Output' windows.
-
-![mceclip4.png](https://support.countly.com/hc/article_attachments/6537211113369)
+```
+[DEBUG] [CountlyBase] Calling 'InitBase' on SDK flavor: csharp-netstd
+```
 
 ### Log Listener
 
@@ -152,7 +148,7 @@ cc.SetLogListener((message, level) => {
     MyLogger.Write(level + ": " + message);
 });
 
-//initiate the SDK with your preferences
+//initialize the SDK with your preferences
 Countly.Instance.Init(cc);
 ```
 
@@ -350,7 +346,7 @@ When consent is removed, all previously started timed events will be cancelled.
 
 ### Manual Sessions
 
-After you have initiated the SDK, call `Countly.Instance.SessionBegin()` when you want to start tracking the user session. Usually, that is called in the entry point of the app.
+After you have initialized the SDK, call `Countly.Instance.SessionBegin()` when you want to start tracking the user session. Usually, that is called in the entry point of the app.
 
 Call `Countly.Instance.SessionEnd()` before the app is closed to mark the end of the apps session.
 
@@ -412,7 +408,7 @@ cc.appKey = "COUNTLY_APP_KEY";
 cc.appVersion = "1.2.3";
 cc.developerProvidedDeviceId = "use@email.com";
 
-//initiate the SDK with your preferences
+//initialize the SDK with your preferences
 Countly.Instance.Init(cc);
 ```
 
@@ -625,7 +621,7 @@ cc.appKey = "COUNTLY_APP_KEY";
 //enable consent
 cc.consentRequired = true;
 
-//initiate the SDK with your preferences
+//initialize the SDK with your preferences
 Countly.Instance.Init(cc);
 ```
 
@@ -668,7 +664,7 @@ consent.Add(ConsentFeatures.Sessions, false);
 consent.Add(ConsentFeatures.Users, false);
 cc.givenConsent = consent;
 
-//initiate the SDK with your preferences
+//initialize the SDK with your preferences
 Countly.Instance.Init(cc);
 ```
 
@@ -720,7 +716,7 @@ cc.appVersion = "1.2.3";
 //enable automatic remote config download triggers
 cc.EnableRemoteConfigAutomaticTriggers();
 
-//initiate the SDK with your preferences
+//initialize the SDK with your preferences
 Countly.Instance.Init(cc);
 ```
 
@@ -1084,7 +1080,7 @@ cc.serverUrl = "YOUR_SERVER_URL";
 cc.appKey = "YOUR_APP_KEY";
 cc.MaxKeyLength = 128;
 
-//initiate the SDK with your preferences
+//initialize the SDK with your preferences
 Countly.Instance.Init(cc);
 ```
 
@@ -1099,7 +1095,7 @@ cc.serverUrl = "YOUR_SERVER_URL";
 cc.appKey = "YOUR_APP_KEY";
 cc.MaxValueSize = 128;
 
-//initiate the SDK with your preferences
+//initialize the SDK with your preferences
 Countly.Instance.Init(cc);
 ```
 
@@ -1114,7 +1110,7 @@ cc.serverUrl = "YOUR_SERVER_URL";
 cc.appKey = "YOUR_APP_KEY";
 cc.MaxSegmentationValues = 23;
 
-//initiate the SDK with your preferences
+//initialize the SDK with your preferences
 Countly.Instance.Init(cc);
 ```
 
@@ -1129,7 +1125,7 @@ cc.serverUrl = "YOUR_SERVER_URL";
 cc.appKey = "YOUR_APP_KEY";
 cc.MaxBreadcrumbCount = 50;
 
-//initiate the SDK with your preferences
+//initialize the SDK with your preferences
 Countly.Instance.Init(cc);
 ```
 
@@ -1144,7 +1140,7 @@ cc.serverUrl = "YOUR_SERVER_URL";
 cc.appKey = "YOUR_APP_KEY";
 cc.MaxStackTraceLinesPerThread = 10;
 
-//initiate the SDK with your preferences
+//initialize the SDK with your preferences
 Countly.Instance.Init(cc);
 ```
 
@@ -1159,7 +1155,7 @@ cc.serverUrl = "YOUR_SERVER_URL";
 cc.appKey = "YOUR_APP_KEY";
 cc.MaxStackTraceLineLength = 128;
 
-//initiate the SDK with your preferences
+//initialize the SDK with your preferences
 Countly.Instance.Init(cc);
 ```
 
@@ -1180,7 +1176,7 @@ cc.serverUrl = "http://YOUR_SERVER";
 cc.appKey = "YOUR_APP_KEY";
 cc.SetMetricOverride(metricOverride);
 
-//initiate the SDK with your preferences
+//initialize the SDK with your preferences
 Countly.Instance.Init(cc);
 ```
 

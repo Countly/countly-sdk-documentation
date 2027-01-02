@@ -3,7 +3,7 @@ title: "iOS, watchOS, tvOS & macOS (23.8)"
 id: 26447578557465
 url: https://support.countly.com/hc/en-us/articles/26447578557465-iOS-watchOS-tvOS-macOS-23-8
 section: "SDK Archive"
-edited_at: 2026-05-19T12:49:23Z
+edited_at: 2026-12-28T10:30:33Z
 page: ../ios-watchos-tvos-macos-23-8.md
 ---
 

@@ -3,7 +3,7 @@ title: "iOS, watchOS, tvOS & macOS > Push Notifications"
 id: 360037753511
 url: https://support.countly.com/hc/en-us/articles/360037753511-iOS-watchOS-tvOS-macOS
 section: "SDK Specs"
-edited_at: 2026-12-02T01:37:49Z
+edited_at: 2026-12-28T10:32:37Z
 page: ../ios-watchos-tvos-macos.md
 ---
 
@@ -23,9 +23,9 @@ Lastly you will need to integrate and enable the feature in your SDK as explaine
 
 Using Countly Push Notifications on iOS apps is pretty straightforward. First, integrate the Countly iOS SDK as usual, if you still have yet to do so.
 
-Then, under the **Capabilities** section of Xcode, enable **Push Notifications** and the **Remote notifications Background Mode** for your target, as shown in the screenshot below:
+Then, open the **Signing & Capabilities** tab of your target in Xcode. Add **Push Notifications** and **Background Modes**, and check **Remote notifications** under **Background Modes**:
 
-![](https://archive.count.ly/images/guide/0359527-push_xcode.png)
+![The Signing and Capabilities tab with Push Notifications added, and Remote notifications checked under Background Modes](https://support.countly.com/hc/article_attachments/32878669798172)
 
 ### Enabling Push
 
@@ -97,11 +97,9 @@ When you send a push notification with custom actions buttons, you can redirect 
 
 To do so, select your app target in Xcode and open the `Info` tab. Then, open the `URL Types` section by clicking the horizontal arrow, and click the plus `+` sign there.
 
-![](https://archive.count.ly/images/guide/cbf1169-ss_url_types.png)
+Enter an identifier (preferably in reverse domain format) into the `Identifier` field and enter your app's URL scheme (without `://`part) into the `URL Schemes` field. Optionally, you can set an `Icon`. You can leave the `Role` field as whatever its default value is. When you are done, you can confirm that your new URL scheme has been added to your app's `Info.plist` file.
 
-Enter an identifier (preferably in reverse domain format) into the `Identifier` field and enter your app's URL scheme (without `://`part) into the `URL Schemes` field. Optionally, you can set an `Icon`. You can leave the `Role` field as whatever its default value is. When you are done, you can confirm that your new URL scheme has been added to your app's `Info.plist` file. It should look like this:
-
-![](https://archive.count.ly/images/guide/273fd0d-ss2.png)
+![The URL Types section on the Info tab with com.example.myapp as the identifier and myapp as the URL scheme](https://support.countly.com/hc/article_attachments/32878707191452)
 
 After setting up the URL scheme, you should add the `application:openURL:options:` method to your app delegate:
 
@@ -195,25 +193,23 @@ When users tap on the custom action buttons, the Countly iOS SDK will open the s
 
 Rich push notifications allow you to send image, video, or audio attachments as well as customized action buttons on iOS10+. You will need to set up the Notification Service Extension to use it.
 
-While the main project file is selected, please click the `Editor > Add Target...` menu in Xcode, and add a `Notification Service Extension` target.
-
-![](https://archive.count.ly/images/guide/f62249f-screen-1.png)
+In Xcode, go to **File > New > Target** and add a **Notification Service Extension** target.
 
 Use the `Product Name` field of the Notification Service Extension target as you wish (for example: CountlyNSE) and ensure the `Team` is also selected.
 
 **Note:** If Xcode asks a question about activating the scheme for a newly added Notification Service Extension target, you can select `Cancel`.
 
-![](https://archive.count.ly/images/guide/17d2fec-screen-2.png)
+![The Notification Service Extension template selected for a new target, then the options with CountlyNSE as the product name and a team selected](https://support.countly.com/hc/article_attachments/32878700480156)
 
 Under the `Build Phases` > `Compile Sources` section of a newly added extension target, click the`+` sign.
-
-![](https://archive.count.ly/images/guide/1255590-screen-3_arrow.png)
 
 Select `CountlyNotificationService.m` from the list.
 
 **Note:** If you cannot see the `CountlyNotificationService.m` file because you are using CocoaPods or Carthage for integration, please locate it yourself (probably under the `Pods` folder) and add it to your project manually.
 
-![](https://archive.count.ly/images/guide/2def469-screen_4.png)
+With Swift Package Manager, the file is not in the list either. Download `CountlyNotificationService.h` and `CountlyNotificationService.m` from the [Countly iOS SDK repository](https://github.com/Countly/countly-sdk-ios), from the tag of the version you use, and add both files to the extension target.
+
+![Compile Sources of the CountlyNSE target with CountlyNotificationService.m added with the plus button](https://support.countly.com/hc/article_attachments/32878706761372)
 
 Then find the `NotificationService.m` file (`NotificationService.swift` in Swift projects) in the extension target. It is a default template file added automatically by Xcode. Import `CountlyNotificationService.h` inside this file.
 
@@ -301,17 +297,17 @@ When a push notification is received, the Countly iOS SDK handles everything aut
 
 First, it checks if the notification payload has the Countly specific dictionary (`c` key) and the notification ID inside it (`i`key). If the Countly specific dictionary is present, it processes the notification. Otherwise, it does nothing. In both cases, the Countly iOS SDK forwards the notification to the default application delegate implementation for manual handling.
 
-The processing of the notification payload depends on the iOS version, the application’s status (background or foreground) at the time of notification reception, and the notification payload's content.
+The processing of the notification payload depends on the application’s status (background or foreground) at the time of notification reception, and the notification payload's content.
 
 If there is a media attachment or custom action buttons, the Notification Service Extension handles everything automatically. Users can view these notifications via their device’s 3D Touch or by swiping up on older devices.
 
-When the app is not in the foreground, it waits for the user's interaction (e.g. tapping the actual notification or one of the custom action buttons). After the user's interaction, it automatically records a specific event indicating that the user has opened the push notification. If the user tapped one of the custom action buttons, it also records another specific event with button index segmentation and redirects them to the specified URL for that action.
+When the app is not in the foreground, it waits for the user's interaction (e.g. tapping the actual notification or one of the custom action buttons). After the user's interaction, it automatically records the action, with the index of the button if the user tapped a custom action button, and opens the URL specified for that action.
 
-When the app is in foreground, it uses `UNNotificationPresentationOptionAlert` mode on iOS10+ to present a default notification banner and it uses the system `UIAlertController` on older iOS versions and directly records push-opened events.
+When the app is in the foreground, the SDK shows the notification as a banner. To turn this off, set `doNotShowAlertForNotifications` on the `CountlyConfig` object.
 
-You can view the detailed flow in this chart (download the chart for a larger view):
+This chart shows the flow:
 
-![](https://archive.count.ly/images/guide/0176050-diagram-3.png)
+![A notification sent by Countly gets its media and buttons from the service extension, is shown by iOS or as a banner by the SDK, and the SDK records the tap and opens the link. Other notifications go to your app](https://support.countly.com/hc/article_attachments/32878669915676)
 
 ### Advanced Setup
 
@@ -513,11 +509,12 @@ config.launchNotification = notification
 
 APNs Auth Key is the preferred authentication method on APNs for a number of reasons, including less issues faced during configuration and the fact that it can reuse the same connection with multiple apps.
 
-First go to the [Create a New Key](https://developer.apple.com/account/ios/authkey/create) section on the Apple Developer website to get an APNs Auth Key.
+To create the key on the Apple Developer website:
 
-![](https://archive.count.ly/images/guide/1df7566-af33314-Screenshot_2017-09-20_14.38.56.png)
-
-Check the `APNs` option and create your key.
+1. Go to [Keys](https://developer.apple.com/account/resources/authkeys/list) in **Certificates, Identifiers & Profiles**, and click the add button (+).
+2. Enter a name for the key, and select the checkbox next to **Apple Push Notifications service (APNs)**.
+3. Click **Configure** next to it, and choose the environment and the type of the key. A **Team Scoped** key is not limited to certain apps.
+4. Click **Continue**, review the key, then click **Confirm**.
 
 Then download your key and store it in a safe place, you won't be able to download it again.
 You'll also need some identifiers to upload a key file to Countly:
@@ -530,16 +527,18 @@ You'll also need some identifiers to upload a key file to Countly:
 
 Please go to the **Certificates** section on the [**Certificates, Identifiers & Profiles**](https://developer.apple.com/account/ios/certificate/) page on the Apple Developer website. Click the plus sign and select the **Apple Push Notification service SSL (Sandbox & Production)** type. Follow the instructions. Once you are done, download it and double click to add it to your Keychain.
 
-![](https://archive.count.ly/images/guide/2248a72-1009cff-push_addcert.png)
-
 Next, you'll need to export your push certificate into **p12** format. Please open the **Keychain Access** app, select the **login** keychain, and the **My Certificates** category. Search for your app ID and find the certificate starting with the **Apple Push Services**. Select both the certificate and its private key as shown in the screenshot below. Right click and choose **Export 2 items...** and save it. You're free to name the p12 file as you wish and to set up a passphrase or leave it empty.
 
-![](https://archive.count.ly/images/guide/94d763b-push_p12.png)
+![Keychain Access with the login keychain and My Certificates open, the Apple Push Services certificate and its private key selected, and Export 2 items in the menu](https://support.countly.com/hc/article_attachments/32878700326556)
 
 #### Setting up the Dashboard
 
-Once you’ve downloaded **your Auth Key** or exported **your certificate**, you will need to upload it to your Countly Server. Please go to `Management` > `Applications` > `Your App`. Scroll down to **App settings** and upload your Auth Key or exported certificate under the **iOS settings** section.
+Once you’ve downloaded **your Auth Key** or exported **your certificate**, you will need to upload it to your Countly Server:
 
-![001.png](https://support.countly.com/hc/article_attachments/9520178138521)
+Go to **Management > Applications** and select your app. Under **App settings**, open **Push Notifications**, fill in the fields under **iOS settings**, then select **Save changes**.
 
-After filling all the required fields, click the **Save changes** button. Countly will check the validity of the credentials by initiating a test connection to the APNs.
+Go to **Manage > General > Projects**, select your project, and open **Push Settings**. Select **Configure** next to **iOS**, fill in the fields, then select **Save credentials**.
+
+![The fields for an Auth key are the key file, Key ID, Team ID and Bundle ID. The fields for a certificate are the certificate file and its password](https://support.countly.com/hc/article_attachments/32878669858460)
+
+Countly will check the validity of the credentials by initiating a test connection to the APNs.

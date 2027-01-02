@@ -3,7 +3,7 @@ title: "Windows > Sessions"
 id: 360037754691
 url: https://support.countly.com/hc/en-us/articles/360037754691-Windows
 section: "SDK Specs"
-edited_at: 2026-12-01T10:09:44Z
+edited_at: 2026-12-28T09:27:00Z
 page: ../windows.md
 ---
 
@@ -11,7 +11,7 @@ page: ../windows.md
 
 ### Manual Sessions
 
-After you have initiated the SDK, call `Countly.Instance.SessionBegin()` when you want to start tracking the user session. Usually, that is called in the entry point of the app.
+After you have initialized the SDK, call `Countly.Instance.SessionBegin()` when you want to start tracking the user session. Usually, that is called in the entry point of the app.
 
 Call `Countly.Instance.SessionEnd()` before the app is closed to mark the end of the apps session.
 

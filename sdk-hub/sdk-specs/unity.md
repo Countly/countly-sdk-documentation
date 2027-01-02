@@ -3,16 +3,16 @@ title: "Unity"
 id: 360037813851
 url: https://support.countly.com/hc/en-us/articles/360037813851-Unity
 section: "SDK Specs"
-edited_at: 2026-11-30T13:15:38Z
+edited_at: 2026-12-28T10:31:56Z
 ---
 
 # Unity
 
-This documentation is for the Countly Unity SDK version 24.8.X. The SDK source code repository can be found [here.](https://github.com/Countly/countly-sdk-unity)
+This documentation is for the Countly Unity SDK version 26.12.X. The SDK source code repository can be found [here.](https://github.com/Countly/countly-sdk-unity)
 
 The SDK requires the .NET profile to be at least ".NET 4.x" (".NET Framework " or ".NET Standard 2.1" are acceptable targets)
 
-The SDK is validated against the following platforms: Android, iOS, Windows, UWP, Linux, and Mac OSX. The SDK is also validated against the following LTS versions: 2020.X, 2021.X, 2022.X, 2023.X, 6.0, 6.3 and 6.5.
+The SDK supports the following platforms: Android, iOS, Windows, UWP, Linux, macOS and WebGL. It is tested with Unity 2020.3, 2021.3, 2022.3, 6.0, 6.3 and 6.5.
 
 To examine the example integrations, please have a look [here.](#example-integrations)
 
@@ -22,27 +22,32 @@ Download the Unity package from [GitHub](https://github.com/Countly/countly-sdk-
 
 To import the package (right click on **Assets** => **Import Package** => **Custom Package** => **Path_To_Package**) and leave all the files checked because we need to import all the files in the package.
 
-![Screenshot_2021-03-09_at_6.02.04_PM.png](https://support.countly.com/hc/article_attachments/4404570305433)
+![The Import Unity Package window with every item of the Countly folder checked, a short note on what each folder is for, and the Import button highlighted](https://support.countly.com/hc/article_attachments/32878207366684)
 
 This SDK uses the **Newtonsoft Json** package internally and it is required for the SDK to work.
 
 Since Unity version 2020 this package is added to your project automatically by Unity. For versions before that, (2018 and 2019) you have to install this package in the project manually.
 
-One way to do Install the **Newtonsoft Json** package would be to use the built-in package manager. You would go to **Windows** => **Package Manager**. In there you would see something like this:![image-newtonsoft.png](https://support.countly.com/hc/article_attachments/6537960964505)
+To check whether your project has the package:
 
-If the Newtonsoft Json package doesn't appear in the Package Manager, you can add it manually. To achieve this, you would need to add:
+1. Go to **Window > Package Manager**. In Unity 6.1 and later, go to **Window > Package Management > Package Manager**.
+2. Show the packages that are **In Project**, and look for **Newtonsoft Json**.
 
-`"com.unity.nuget.newtonsoft-json": "3.0.2"`
+If it is not in the list, open the `Packages/manifest.json` file of your project. Add this line as the first entry of `"dependencies"`, and save the file:
 
-This line, in the "**manifest.json**" file. After adding the line and saving it, the package would be added automatically. It should also appear in the Package Manager afterward.
+```json
+"com.unity.nuget.newtonsoft-json": "3.0.2",
+```
+
+Unity then installs the package, and it appears in the Package Manager.
 
 ## SDK Integration
 
 ### Minimal Setup
 
-Before you can use any functionality, you have to initiate the SDK.
+Before you can use any functionality, you have to initialize the SDK.
 
-The shortest way to initiate the SDK is with this code snippet:
+The shortest way to initialize the SDK is with this code snippet:
 
 ```csharp
 string appKey = "COUNTLY_APP_KEY";
@@ -100,6 +105,18 @@ CountlyConfiguration config = new CountlyConfiguration(appKey, serverUrl)
 
 For more information on where to find the SDK logs you can check the documentation [here](https://support.countly.com/hc/en-us/articles/21273428876700#h_01HABSX9KXC5S8Q1NQWDZ33HXC).
 
+### Log Listener
+
+You can receive the log messages of the SDK in your own code, for example to write them to a file. The listener gets every message with its level, also while logging is disabled:
+
+```csharp
+config.SetLogListener((message, level) => {
+  myLog.Write(level + " " + message);
+});
+```
+
+The SDK calls the listener from its own calls, and on every thread it works on. The listener should return quickly and must not call the SDK.
+
 ## Crash Reporting
 
 The Countly SDK for Unity can collect [Crash Reports](http://resources.count.ly/docs/introduction-to-crash-reporting-and-analytics), which you may examine and resolve later on the server.
@@ -113,6 +130,8 @@ Countly.Instance.CrashReports
 ### Automatic Crash Handling
 
 The Unity SDK can automatically report uncaught exceptions/crashes in the application to the Countly server. This feature is enabled by default. In order to, stop reporting uncaught exceptions/crashes automatically, call **DisableAutomaticCrashReporting()**, in the SDK configuration.
+
+The SDK reports the exceptions that Unity logs, on all threads. When the same exception is thrown again and again, for example on every frame, it is reported once per minute.
 
 ### Handled Exceptions
 
@@ -172,6 +191,31 @@ The following command adds a crash breadcrumb:
 ```csharp
 Countly.Instance.CrashReports.AddBreadcrumbs("breadcrumb");
 ```
+
+### Crash Filtering
+
+You can look at every crash before its report is sent, change it, or drop it. For example, you can remove personal data from a report:
+
+```csharp
+config.SetGlobalCrashFilterCallback(crash => {
+  crash.CrashMetrics.Remove("_device");
+  crash.Description = crash.Description.Replace(userName, "[user]");
+
+  // true drops the crash
+  return crash.StackTrace.Contains("KnownProblem");
+});
+```
+
+The callback gets a `CrashData` object with these properties:
+
+- **Description** - (string) the title of the crash, usually the message of the exception.
+- **StackTrace** - (string) the stack trace. It is empty when there is none. The report then has the description in its place.
+- **CrashSegmentation** - (Dictionary\<string, object>) the segmentation that you gave with the crash.
+- **Breadcrumbs** - (List\<string>) the crash breadcrumbs, the oldest first.
+- **CrashMetrics** - (Dictionary\<string, object>) the details of the device and the app.
+- **Fatal** - (bool) whether the crash ended the app. It is false for an exception that Unity caught, as the app goes on after it.
+
+The callback runs on the main thread. When it throws an exception, the crash is dropped.
 
 ### Consent
 
@@ -320,7 +364,7 @@ When consent is removed, all previously started timed events will be canceled.
 
 ### Automatic Session Tracking
 
-The Unity SDK handles the session automatically. After calling the **Init** method, the SDK starts the session automatically and extending the session after every 60 seconds. This value is configured during initialization. It cannot be modified after initialization.
+The Unity SDK handles the session automatically. After calling the **Init** method, the SDK starts the session automatically and extending the session after every 60 seconds. You can set this interval with `SetUpdateSessionTimerDelay` in the configuration, and your server can change it with the SDK Behavior Settings.
 
 The SDK ends the current session whenever the user quits the app or app goes into the background. A session would be started again when the app comes to the foreground.
 
@@ -332,17 +376,51 @@ You might want to disable automatic session tracking. To do so, use the followin
 config.DisableAutomaticSessionTracking();
 ```
 
-Note that after disabling session tracking, the following things would happen:
+Note that after disabling session tracking, the following things would happen, unless you begin the sessions yourself (see [Manual Sessions](#manual-sessions)):
 
 - Session information would not be recorded
 - Device metrics would not be recorded
 - On dashboard location map would not be updated and, overview and analytics session related to sessions and users would all be empty
 
+### Manual Sessions
+
+You can control the sessions yourself, for example to have a session only during a match. Automatic session tracking is off then:
+
+```csharp
+config.EnableManualSessionControl();
+```
+
+After initialization, use these calls:
+
+```csharp
+// begins a session
+Countly.Instance.Sessions.BeginSession();
+
+// reports the time that passed, for example once per minute
+Countly.Instance.Sessions.UpdateSession();
+
+// ends the session
+Countly.Instance.Sessions.EndSession();
+```
+
+The server only knows the time that was reported. When your app closes, end the session in `OnApplicationQuit`. On phones, the system can also end an app in the background without a word, so call `UpdateSession` when the app goes there (`OnApplicationPause`).
+
+When the device ID is changed without merging, the running session ends, and a new one begins for the next user if no new consent is needed.
+
+#### Hybrid Mode
+
+In the hybrid mode you begin and end the sessions, and the SDK reports the time in between by itself:
+
+```csharp
+config.EnableManualSessionControl()
+  .EnableManualSessionControlHybridMode();
+```
+
 ### Consent
 
 This feature requires`Sessions` consent. Sessions and metrics will not be recorded if consent is required and not given.
 
-If consent was given and then is removed, the current session will not get explicitly ended.
+If consent was given and then is removed, the current session ends.
 
 If consent was removed and then given, and automatic sessions were enabled, a session will automatically be started.
 
@@ -356,9 +434,28 @@ Countly.Instance.Views
 
 To review the resulting data from view tracking, open the dashboard and go to `Analytics > Views`. For more information on using view tracking data to its fullest potential, click [here](https://support.countly.com/hc/en-us/articles/4431589003545-Analytics#h_01HAWAJ8QP89XMBYDBPWBPQ14C) (Countly 26.01 and earlier) [here](https://support.countly.com/hc/en-us/articles/30020293856156) (Countly 27.0 and later).
 
+### Automatic Views
+
+The SDK can record every scene as a view with the name of the scene. You can leave out scenes, for example a loading screen:
+
+```csharp
+config.EnableAutomaticViewTracking()
+  .SetAutomaticViewTrackingExclusions(new[] { "Loading" });
+```
+
+A view starts when its scene becomes the active scene, and ends when another scene does. The view before an excluded scene goes on. When you load several scenes at the same time, only the active one counts (`SceneManager.SetActiveScene`).
+
+Calls that start, stop, pause or resume a view are ignored while automatic views are on. You can still add segmentation to the view of a scene.
+
 ### Manual View Recording
 
 The SDK provides various ways to track views. You can track a single view at a given time or multiple views according to your needs. Each view has its unique view ID, which can be used to manipulate the view further.
+
+While your app is paused, for example in the background, the running views stop, so that this time does not count. When the app comes back, they start again as new visits. If you start your views yourself then, you can leave them stopped:
+
+```csharp
+config.DisableViewRestartForManualRecording();
+```
 
 #### Auto Stopped Views
 
@@ -560,6 +657,8 @@ Countly.Instance.Views.UpdateGlobalViewSegmentation(viewSegmentation);
 
 This feature requires `Views` consent. No additional views will be recorded if consent is required and not given.
 
+When consent is removed, the running views end.
+
 ## Device ID Management
 
 A device ID is a unique identifier for your users. You may specify the device ID yourself or allow the SDK to generate it. When providing one yourself, keep in mind that it has to be unique for all users. Some potential sources for such an id may be the users username, email or some other internal ID used by your other systems.
@@ -616,7 +715,7 @@ DeviceIdType type = Countly.Instance.Device.DeviceIdType;
 
 ### Device ID Generation
 
-If no device ID is provided the first time the SDK is initialised, the SDK will generate a unique device ID. The source of that id is`SystemInfo.deviceUniqueIdentifier`which is a value exposed by Unity. It should be unique for every device.
+If no device ID is provided the first time the SDK is initialized, the SDK will generate a unique device ID. The source of that id is`SystemInfo.deviceUniqueIdentifier`which is a value exposed by Unity. It should be unique for every device.
 
 Here are the underlying mechanisms used to generate that value for some platforms:
 
@@ -640,9 +739,9 @@ If device ID is changed without merging and consent was enabled, all previously 
 
 ## Push Notifications
 
-The Unity SKD uses FCM and APNs as push notification providers for Android and iOS platforms respectively, and it doesn't support the Huawei Push Kit push service.
+The Unity SDK uses FCM and APNs as push notification providers for Android and iOS platforms respectively, and it doesn't support the Huawei Push Kit push service.
 
-By default, FCM and APNs dependencies are added as part of the SDK. They can be removed in case you don't need them.
+Push notifications are switched off by default. An Android build contains the FCM dependencies only after you switch push on, as described below.
 
 Note that SDK doesn't support Deep linking, Data only push, and Rich push notifications yet. You can send text push notifications only.
 
@@ -650,13 +749,21 @@ Note that SDK doesn't support Deep linking, Data only push, and Rich push notifi
 
 **Android**
 
-The Countly server needs an FCM server key to send notifications through FCM.
+The Countly server needs an FCM service account file to send notifications through FCM.
 
 To set it up, refer to [Android documentation](https://support.countly.com/hc/en-us/articles/360037754031#h_01HNF9WBDTWYNW05YZ9M5X6HNN) and follow the following steps:
 
-1. Download google-services.json from [Firebase console.](https://console.firebase.google.com/)
-2. Create google-services.xml from google-services.json. You can use an online converter [here](https://dandar3.github.io/android/google-services-json-to-xml.html).
-3. Put your file google-services.xml in /Plugins/Android/Notifications/res/values (replace if necessary).
+1. In Unity, go to **Player Settings** and open the **Android** tab. In the **Other Settings** section, add the **"COUNTLY_ENABLE_ANDROID_PUSH"** symbol in **Scripting Define Symbols**, then select **Apply**.
+
+   ![The Android tab of the Player settings with COUNTLY_ENABLE_ANDROID_PUSH added to the Scripting Define Symbols list and the Apply button highlighted](https://support.countly.com/hc/article_attachments/32878199801500)
+2. Download google-services.json from [Firebase console.](https://console.firebase.google.com/)
+3. Create google-services.xml from google-services.json. You can use an online converter [here](https://dandar3.github.io/android/google-services-json-to-xml.html).
+4. Put your file google-services.xml in Assets/Countly/Plugins/Android/Notifications.androidlib/res/values (replace if necessary).
+
+On Android 13 and later, the SDK asks the user for the permission to show notifications.
+
+> [!WARNING]
+> If you update from version 24.8.2 or earlier, delete the folder Assets/Countly/Plugins/Android/Notifications.
 
 **iOS**
 
@@ -664,7 +771,9 @@ The Countly server needs the APNs Auth Key to send notifications. To get the APN
 
 To set up push for iOS, follow the next two steps:
 
-1. In Unity, go to **Player Settings.** In the **Other Settings** section, add the **"COUNTLY_ENABLE_IOS_PUSH"** symbol in **Scripting Define Symbols.![Screenshot_2020-10-27_at_4.07.16_PM.png](https://support.countly.com/hc/article_attachments/23004376504345)**
+1. In Unity, go to **Player Settings** and open the **iOS** tab. In the **Other Settings** section, add the **"COUNTLY_ENABLE_IOS_PUSH"** symbol in **Scripting Define Symbols**, then select **Apply**.
+
+![The iOS tab of the Player settings with COUNTLY_ENABLE_IOS_PUSH added to the Scripting Define Symbols list and the Apply button highlighted](https://support.countly.com/hc/article_attachments/32878207433500)
 
 2. After exporting the **iOS** project, open the project in **Xcode**, and add **Push Notifications** Capability. For further information regarding iOS app configuring refer to [iOS Documentation.](https://support.countly.com/hc/en-us/articles/360037753511#h_01HAVHW0RQD3WBN560GAKTB77T)
 
@@ -688,17 +797,17 @@ Here is an overview of notification modes:
 
 ### Removing Push and Its Dependencies
 
-By default, push dependencies are part of the SDK. You may remove them, and add them back after removing them. Don't forget to change notification mode to `None`, after removing push notification dependencies from SDK.
+You may remove the push dependencies, and add them back later. Don't forget to change notification mode to `None` after removing them.
 
 **Android**
 
-To remove FCM dependencies from the android build, go to the **Assets\Plugins\Android** folder and delete the **Notifications** folder.
+To remove the FCM dependencies from the Android build, remove the **"COUNTLY_ENABLE_ANDROID_PUSH"** symbol from **Scripting Define Symbols** in **Player Settings**.
 
-To add them back after removing, re-import the Unity package.
+To add them back, add the symbol again.
 
 **IOS**
 
-The **APN's** dependencies are part of the **SDK.** To remove the **APNs** dependencies, go to the **Assets\Plugins** folder and delete the **iOS** folder. Remove the **"COUNTLY_ENABLE_IOS_PUSH"** symbol from **Scripting Define Symbols** in **Player Settings.**
+The **APN's** dependencies are part of the **SDK.** To remove the **APNs** dependencies, go to the **Assets\Countly\Plugins** folder and delete the **iOS** folder. Remove the **"COUNTLY_ENABLE_IOS_PUSH"** symbol from **Scripting Define Symbols** in **Player Settings.**
 
 To add them back after removing, re-import the Unity package and add back the **"COUNTLY_ENABLE_IOS_PUSH"** symbol.
 
@@ -706,9 +815,9 @@ To add them back after removing, re-import the Unity package and add back the **
 
 **Android**
 
-To change the sound and icons of the android notifications, update the sound and icons in the folder Assets/Plugins/Android/Notifications/res.
+To change the sound and icons of the Android notifications, update the sound and icons in the folder Assets/Countly/Plugins/Android/Notifications.androidlib/res.
 
-**Note**: The Notification channel name and description can be updated through the **strings.xml** file located in the **Assets\Plugins\Android\Notifications\res\values** folder.
+**Note**: The Notification channel name and description can be updated through the **strings.xml** file located in the **Assets\Countly\Plugins\Android\Notifications.androidlib\res\values** folder.
 
 ### Handling Push Callbacks
 
@@ -782,14 +891,14 @@ config.SetLocation(countryCode, city, gpsCoordinates, ipAddress);
 
 After SDK initialization, this location info will be sent to the server at the start of the user session.
 
-Note that the IP address will only be updated if set through the init process.
+The server uses the IP address only at the start of a session.
 
 Use `Countly.Location.` to disable or set the location at any time after the SDK Init call.
 
 For example:
 
 ```csharp
-string countryCode = "us";
+string countryCode = "US";
 string city = "Houston";
 string latitude = "29.634933";
 string longitude = "-95.220255";
@@ -798,7 +907,7 @@ string ipAddress = null;
 Countly.Instance.Location.SetLocation(countryCode, city, latitude + "," + longitude, ipAddress);
 ```
 
-When those values are set, a separate request will be created to send them. Except for IP address, because Countly server processes IP address only when starting a session.
+When those values are set, a separate request will be created to send them. The server uses a new IP address from the next session on.
 
 If you don't want to set specific fields, set them to null.
 
@@ -822,38 +931,155 @@ These actions will erase the cached location data from the device and the server
 
 This feature requires`Location` consent. If consent is not given and is required, no location information will be recorded. No reverse geo IP will be performed server side. SDK will behave as if location tracking is disabled.
 
+The location that you set in the configuration waits for this consent. The SDK sends it when the user gives the consent.
+
 If consent was given and then was removed, it will create a request that will clear location information server side.
+
+If device ID is changed without merging while consent is required, the location values on the device are cleared too. Set them again after the new user has given consent.
 
 ## Remote Config
 
 Available in the Enterprise Edition, Remote Config allows you to modify how your app functions or looks by requesting key-value pairs from your Countly server. The returned values may be modified based on the user profile. For more details, please see the [Remote Config documentation](https://resources.count.ly/docs/remote-config).
 
-### Manual Remote Config
+### Downloading Values
 
-To download Remote Config, call `Countly.Instance.RemoteConfigs.Update()`. After the successful download, the SDK stores the updated config locally.
+There are two ways to download the values: the SDK can do it by itself, or you call it when you need them.
 
-```csharp
-await Countly.Instance.RemoteConfigs.Update();
-```
+#### Automatic Remote Config Triggers
 
-> [!NOTE]
-> The Unity SDK uses the legacy remote config request (`fetch_remote_config`). As a result, calling `Update()` also **automatically enrolls the user into any eligible A/B test experiments** for the downloaded keys. The Unity SDK currently provides no way to download remote config without enrolling, and no dedicated A/B testing API (explicit variant enrollment/exit).
-
-### Accessing Remote Config Values
-
-To access the stored config, call `Countly.Instance.RemoteConfigs.Configs`. It will return `null` if there isn't any config stored.
+With automatic triggers, the SDK downloads all values at the end of the initialization, when the remote config consent is given, and after a change of the device ID, the app key or the server URL:
 
 ```csharp
-Dictionary<string, object> config = Countly.Instance.RemoteConfigs.Configs;
+config.EnableRemoteConfigAutomaticTriggers();
 ```
 
-The `Dictionary<string, object>` returns a value of the type `object` against a key. The developer then needs to cast it to the appropriate type.
+After a device ID change, the stored values are deleted, as they belong to the earlier user. With value caching, they stay until new ones are downloaded. `IsCurrentUsersData` of such a value is false:
+
+```csharp
+config.EnableRemoteConfigValueCaching();
+```
+
+#### Manual Calls
+
+You can download all values, only some of them, or all except some:
+
+```csharp
+// all values, they replace the stored ones
+Countly.Instance.RemoteConfigs.DownloadAllKeys((result, error, fullValueUpdate, downloadedValues) => {
+  if (result == RequestResult.Success) {
+    // the new values can be read now
+  }
+});
+
+// only these keys, the other stored values stay
+Countly.Instance.RemoteConfigs.DownloadSpecificKeys(new[] { "level_speed", "welcome" }, null);
+
+// all keys except these
+Countly.Instance.RemoteConfigs.DownloadOmittingKeys(new[] { "welcome" }, null);
+```
+
+The callback is optional. It runs on the main thread and gets:
+
+- **result** - `Success`, `NetworkIssue` when the server could not be reached, or `Error`.
+- **error** - (string) what went wrong, or null.
+- **fullValueUpdate** - (bool) whether all values were downloaded.
+- **downloadedValues** - (Dictionary\<string, RCData>) the downloaded values.
+
+`await Countly.Instance.RemoteConfigs.Update()` still works, and does the same as `DownloadAllKeys`.
+
+### Accessing Values
+
+The SDK keeps the downloaded values on the device, also for the next start:
+
+```csharp
+// one value
+RCData speed = Countly.Instance.RemoteConfigs.GetValue("level_speed");
+if (speed.Value != null) {
+  long levelSpeed = (long)speed.Value;
+}
+
+// all values
+Dictionary<string, RCData> all = Countly.Instance.RemoteConfigs.GetValues();
+```
+
+`Value` is a `string`, `long`, `double` or `bool`, or a `JObject` or `JArray` for a value with parts. It is null when there is no value for the key.
+
+### Clearing Stored Values
+
+To delete all stored values, call:
+
+```csharp
+Countly.Instance.RemoteConfigs.ClearAll();
+```
+
+### Global Download Callbacks
+
+You can register callbacks that are called for every download, also for the automatic ones. During configuration:
+
+```csharp
+config.RemoteConfigRegisterGlobalCallback((result, error, fullValueUpdate, downloadedValues) => {
+  // called after every download
+});
+```
+
+Or after initialization:
+
+```csharp
+RCDownloadCallback callback = (result, error, fullValueUpdate, downloadedValues) => { };
+
+Countly.Instance.RemoteConfigs.RegisterDownloadCallback(callback);
+Countly.Instance.RemoteConfigs.RemoveDownloadCallback(callback);
+```
+
+### A/B Testing
+
+A download of remote config values does not make a user part of an A/B test. You decide when the user takes part.
+
+#### Enrollment on Download
+
+If everyone who downloads the values also sees what you test, the SDK can enroll the user with every download:
+
+```csharp
+config.EnrollABOnRCDownload();
+```
+
+#### Enrollment on Access
+
+The user can take part when your app reads a value:
+
+```csharp
+RCData color = Countly.Instance.RemoteConfigs.GetValueAndEnroll("button_color");
+
+Dictionary<string, RCData> all = Countly.Instance.RemoteConfigs.GetAllValuesAndEnroll();
+```
+
+Every call sends a request to the server, so call it when you use the value, and not in every frame.
+
+#### Enrollment on Action
+
+You can also enroll the user without reading a value:
+
+```csharp
+Countly.Instance.RemoteConfigs.EnrollIntoABTestsForKeys(new[] { "button_color" });
+```
+
+#### Exiting A/B Tests
+
+To take the user out of the A/B tests again, call:
+
+```csharp
+// the A/B tests of these keys
+Countly.Instance.RemoteConfigs.ExitABTestsForKeys(new[] { "button_color" });
+
+// all A/B tests
+Countly.Instance.RemoteConfigs.ExitABTestsForKeys(null);
+```
 
 ### Consent
 
 This feature requires`RemoteConfig` consent. If consent is required and not given, no remote config information will be downloaded and stored.
 
-If consent was given and then is removed, locally stored remote config information will be cleared.
+If consent was given and then is removed, the stored values stay, and no new ones are downloaded.
 
 ## User Feedback
 
@@ -871,7 +1097,7 @@ All parameters are mandatory.
 
 - **platform -** (string) the name of the platform.
 - **appVersion -** (string) the current version of the app.
-- **rating -** (int) value from 0 to 5 that will be set as the rating value.
+- **rating -** (int) value from 1 to 5 that will be set as the rating value.
 
 ### Consent
 
@@ -898,11 +1124,12 @@ Countly.Instance.UserProfile.SetProperties(Dictionary <string, object> userPrope
 Countly.Instance.UserProfile.SetProperty(string key, object value);
 ```
 
-These methods allow you to set predefined fields or any custom fields you wish to include. While saving User Profile data by calling `Countly.UserProfile.Save()` is not mandatory, if required manually saving User Profile data by that call can still be applied. Recorded User Profile data is automatically sent when:
+These methods allow you to set predefined fields or any custom fields you wish to include. While saving User Profile data by calling `Countly.Instance.UserProfile.Save()` is not mandatory, if required manually saving User Profile data by that call can still be applied. Recorded User Profile data is automatically sent when:
 
 - An event is recorded
 - A session update occurs
 - The device ID changes
+- The app goes to the background
 
 The keys for predefined user data fields are as follows:
 
@@ -917,7 +1144,7 @@ The keys for predefined user data fields are as follows:
 | gender | string | User's gender as M for male and F for female |
 | byear | int | User's year of birth as integer |
 
-Using "" for strings or a negative number for 'byear' will effectively delete that property.
+Using "" for strings will effectively delete that property.
 
 You may use any key values to store and display on your Countly backend for custom user properties. **Note: Keys with . or $ symbols will have those symbols removed.**
 
@@ -987,7 +1214,7 @@ It's also possible to record custom and predefined data within the same dictiona
       { "byear", 1867 },
       // Custom values
       { "fieldOfStudy", "Radioactivity" },
-      { "nobelPrizes", new List { "Physics 1903", "Chemistry 1911" } },
+      { "nobelPrizes", new List<string> { "Physics 1903", "Chemistry 1911" } },
       { "discovery", "Polonium and Radium" }
     };
     // Record the values with SetProperties call
@@ -1059,7 +1286,7 @@ Countly.Instance.UserProfile.Save();
 
 Apart from updating a single property in one request, modifying multiple (unique) properties in one request is possible. For example, this enables incrementing HighScore and multiplying BestTime in the same request. Similarly, it's possible to record any number of modified requests and save them all together in one single request instead of multiple requests.
 
-It should be noted that when modifying multiple properties in one request, the properties must be unique. A property shouldn’t be modified more than once in a single request. However, if a property is recorded more than once, only the latest value will be posted to the server.
+You can change the same property more than once before you save. The SDK combines repeated calls of the same method: increments add up, multiplications multiply, `SaveMax` and `SaveMin` keep the highest and the lowest value, `SetOnce` keeps the first value, and `Push`, `PushUnique` and `Pull` collect all values. If you call different methods for the same property, the SDK sends the changes one after the other, in the order of your calls. If you set a property more than once, the latest value counts.
 
 Example:
 
@@ -1112,6 +1339,8 @@ The current features are:
 - `Users` - allow the collecting/providing of user information, including custom properties
 - `Push` - allow push notifications
 - `StarRating` - allow their rating and feedback to be sent
+- `Clicks` - allow the sending of the clicks for heatmaps
+- `Feedback` - allow the sending of the survey and NPS results that you record as events
 - `RemoteConfig` - allow downloading remote config values from your server
 
 In case consent is required, you may give consent to features before the SDK Init call. These features consents are not persistent and must be given on every restart.
@@ -1162,7 +1391,7 @@ Consents[] consents = new Consents[] { Consents.Users, Consents.Location };
 configuration.CreateConsentGroup("User-Consents", consents);
 
 // give consent to the provide consent group
-configuration.GiveConsentToGroup("User-Consents");
+configuration.GiveConsentToGroup(new string[] { "User-Consents" });
 ```
 
 After init has been called, use `GiveConsentToGroup` / `RemoveConsentOfGroup` to give or remove consent for a feature group.
@@ -1179,6 +1408,44 @@ Countly.Instance.Consents.GiveConsentToGroup(groupName);
 // remove consent of groups
 Countly.Instance.Consents.RemoveConsentOfGroup(groupName);
 ```
+
+### Temporary Consent Mode
+
+While consent is required and the user has not decided yet, the SDK ignores what happens in your game. With the temporary consent mode it records the visit in memory instead, and the decision of the user says what happens to it:
+
+```csharp
+CountlyConfiguration configuration = new CountlyConfiguration(appKey, serverUrl)
+  .SetRequiresConsent(true)
+  .EnableTempConsentMode();
+
+Countly.Instance.Init(configuration);
+```
+
+When the user decides, make one of these calls:
+
+```csharp
+// the user agrees: what was recorded is stored and sent, with its original times
+Countly.Instance.Consents.GiveConsentAll();
+
+// the user refuses: what was recorded is deleted, and nothing of it is sent
+Countly.Instance.Consents.RemoveAllConsent();
+```
+
+Until the decision:
+
+- Nothing that is recorded is sent or stored; only the device ID is stored. When the game is closed without a decision, the recorded data is lost. What an earlier run stored with consent is still sent.
+- `CheckConsent` returns false for every feature.
+- Remote config, feedback, star rating and push notifications wait for the consent.
+- The SDK keeps as many requests as the request queue can hold (1,000 by default). When there are more, it drops the oldest ones.
+
+Things to know:
+
+- Use this option only in a game that asks the user. Your server can require consent too, with the SDK Behavior Settings. Without a decision, the SDK sends nothing and does not ask the server for new settings.
+- This mode knows only a decision for all features. Calls for single features or for a consent group, and a list of some features in the configuration, are ignored with a warning in the log. This is also true after the decision.
+- The SDK does not store the decision. Save it in your game, and give or remove the consent right after every `Init`, before you change the device ID.
+- After a device ID change without merge, the next user has not decided yet. What was recorded for the previous user without a decision is deleted.
+- While consent is not required, the option has no effect.
+- Data is recorded in memory before the user agrees. Check that the privacy rules for your game allow this.
 
 ## Security and Privacy
 
@@ -1201,7 +1468,7 @@ To change the Configuration, update the values of parameters in the "**CountlyCo
 
 **SetParameterTamperingProtectionSalt(string salt)** - used to prevent parameter tampering. The default value is **NULL**.
 
-**EnableForcedHttpPost()** - when enabled, all requests made to the Countly server will be done using HTTP POST. Otherwise, the SDK sends all requests using the HTTP GET method. In some cases, if the data to be sent exceeds the 1800-character limit, the SDK uses the POST method.The default value is **false**
+**EnableForcedHttpPost()** - deprecated, it has no effect any more. All requests are sent as HTTP POST.
 
 **SetRequiresConsent(bool enable)** - this is useful during the app run when the user wants to opt-out of SDK features.
 
@@ -1221,9 +1488,124 @@ To change the Configuration, update the values of parameters in the "**CountlyCo
 
 **DisableAutoSendUserPropertiesOnSessions()** - by default, recorded user properties are automatically sent together with session requests. Call this to disable that behavior; user properties will then only be sent when you call `Countly.Instance.UserProfile.Save()` or when another request flushes them. The default value is **enabled**.
 
+**SetLogListener(Action\<string, LogLevel> logListener)** - receives the log messages of the SDK. See [Log Listener](#log-listener).
+
+**SetGlobalCrashFilterCallback(GlobalCrashFilterCallback callback)** - changes or drops a crash before its report is sent. See [Crash Filtering](#crash-filtering).
+
+**EnableManualSessionControl()** - lets you begin, update and end the sessions yourself. See [Manual Sessions](#manual-sessions).
+
+**EnableManualSessionControlHybridMode()** - lets the SDK update the sessions that you begin and end. See [Hybrid Mode](#hybrid-mode).
+
+**EnableAutomaticViewTracking()** - records every scene as a view. See [Automatic Views](#automatic-views).
+
+**SetAutomaticViewTrackingExclusions(string[] sceneNames)** - leaves out scenes from the automatic views.
+
+**DisableViewRestartForManualRecording()** - leaves the views stopped when the app comes back from the background.
+
+**EnableRemoteConfigAutomaticTriggers()** - downloads the remote config values automatically. See [Automatic Remote Config Triggers](#automatic-remote-config-triggers).
+
+**EnableRemoteConfigValueCaching()** - keeps the remote config values after a device ID change until new ones are downloaded.
+
+**RemoteConfigRegisterGlobalCallback(RCDownloadCallback callback)** - registers a callback for every remote config download.
+
+**EnrollABOnRCDownload()** - enrolls the user into the A/B tests of the downloaded remote config values.
+
+**EnableTempConsentMode()** - records in memory until the user has decided about the consent. See [Temporary Consent Mode](#temporary-consent-mode).
+
+**SetSDKBehaviorSettings(string sdkBehaviorSettings)** - provides the SDK Behavior Settings that apply until the SDK has the first answer of the server. See [SDK Behavior Settings](#sdk-behavior-settings).
+
+**DisableSDKBehaviorSettingsUpdates()** - turns the requests for the SDK Behavior Settings off.
+
+**DisableHealthCheck()** - turns the health check request off. See [SDK Health Checks](#sdk-health-checks).
+
+**SetRequestTimeoutDuration(int seconds)** - sets how many seconds a request waits for the server. A large request gets more time. The default value is **30**.
+
+**SetFailedRequestCooldown(int seconds)** - sets how many seconds the SDK waits after a failed request before it tries again. The default value is **60**.
+
+**DisableBackoffMechanism()** - turns the pause after a slow answer of the server off. See [Backoff Mechanism](#backoff-mechanism).
+
+**AddCustomNetworkRequestHeaders(Dictionary\<string, string> headers)** - adds HTTP headers to every request. See [Custom HTTP Header Values](#custom-http-header-values).
+
+**EnableRequestCompression()** - compresses large requests. See [Request Compression](#request-compression).
+
+### SDK Behavior Settings
+
+You can control the SDK from your Countly server. Changes that you make on **Utilities > SDK Manager > SDK Behavior Settings****Manage > General > SDKs > Behavior settings** affect the SDK directly, without a new version of your app. For example, you can turn a feature off, change a limit or an interval, or block events by their names.
+
+The SDK asks for the settings at the end of each initialization, and every 4 hours while the app runs. It stores the answer, so the settings apply from the beginning of the next start. They take precedence over the values of your `CountlyConfiguration`. When a setting is removed on the server, your own value applies again. The settings for the content zone have no effect on the Unity SDK.
+
+#### Providing Settings
+
+On the first start, the SDK has no answer of the server yet. If this matters for your app, you can provide the settings yourself, in the format of the server's answer. The SDK uses them until the server has answered once. This example limits the length of a key to 64 characters:
+
+```csharp
+config.SetSDKBehaviorSettings("{\"v\":2,\"t\":1742459739383,\"c\":{\"lkl\":64}}");
+```
+
+#### Disabling Updates
+
+You can turn the requests for the settings off. Settings that are already stored or provided still apply:
+
+```csharp
+config.DisableSDKBehaviorSettingsUpdates();
+```
+
+### SDK Health Checks
+
+Once after each initialization, the SDK sends a small health check request to the server. It reports how many warnings and errors the SDK logged, the last request that the server refused, how often the session, event, view and crash methods were called, and which known problems occurred. This helps to find problems of an integration. It contains no data that your app recorded. If you do not want this request, you can disable it:
+
+```csharp
+config.DisableHealthCheck();
+```
+
+### Custom HTTP Header Values
+
+You can add HTTP headers to every request, for example a token for a proxy:
+
+```csharp
+config.AddCustomNetworkRequestHeaders(new Dictionary<string, string> {
+  { "X-Token", "first token" }
+});
+```
+
+You can also change them later. A header with the same name replaces the earlier one, and the value null takes it back:
+
+```csharp
+Countly.Instance.AddCustomNetworkRequestHeaders(new Dictionary<string, string> {
+  { "X-Token", "next token" }
+});
+```
+
+A WebGL build can only send them to a server that allows them (CORS).
+
+### Request Compression
+
+The SDK can compress large requests with gzip, which saves mobile data. It does this only when your server supports it (version 27.0.1 and later). The option is off by default:
+
+```csharp
+config.EnableRequestCompression();
+```
+
+The SDK learns from the answer with the SDK Behavior Settings whether the server supports this, so it does not compress while these updates are disabled.
+
+### Backoff Mechanism
+
+When the server needs 10 seconds or more for an answer, the SDK waits for a minute before it sends more stored requests, so that the server can recover. It keeps recording meanwhile. The mechanism is on by default. To turn it off, call:
+
+```csharp
+config.DisableBackoffMechanism();
+```
+
+After a request that failed, the SDK waits too, for 60 seconds by default, and then tries the same request again. It tries earlier when the app goes to the background or comes back. You can change this time, and how long a request waits for the server:
+
+```csharp
+config.SetFailedRequestCooldown(30)
+  .SetRequestTimeoutDuration(20);
+```
+
 ### Example Integrations
 
-To look at our sample application, download the sample project from [GitHub repo](http://github.com/countly/countly-sdk-unity) and open the 'EntryPoint.unity' scene. 'EntryPoint.unity' located in 'Example' folder under Assets. There is also 'CountlyEntryPoint.cs' script in Example folder, and this script shows how most of the functionality can be used.
+To look at our sample application, download the sample project from [GitHub repo](http://github.com/countly/countly-sdk-unity) and open the scene 'ExampleUsageScene.unity' in the folder 'Assets/Countly/Example/Scenes'. The script 'CountlyEntryPoint.cs' in the folder 'Assets/Countly/Example/Scripts' shows how most of the functionality can be used.
 
 ### Checking If the SDK Has Been Initialized
 
@@ -1255,6 +1637,14 @@ CountlyConfiguration configuration = new CountlyConfiguration(appKey, serverUrl)
   .SetMaxValueSize(240);
 ```
 
+#### Picture URL Size
+
+**SetMaxValueSizePicture(int size) -** maximum length of the URL of the user's picture. "SetMaxValueSize" does not change it. The default value is **4096**.
+
+```csharp
+config.SetMaxValueSizePicture(2048);
+```
+
 #### Segmentation Values
 
 **SetMaxSegmentationValues(int values) -** maximum amount of custom (dev provided) segmentation in one event. The default value is **100**.
@@ -1284,7 +1674,7 @@ CountlyConfiguration configuration = new CountlyConfiguration(appKey, serverUrl)
 
 #### Stack Trace Line Length
 
-**SetMaxStackTraceLineLength(int length) -** limits how many characters are allowed per stack trace line. The default value is **200**.
+**SetMaxStackTraceLineLength(int length) -** limits how many characters are allowed per stack trace line, and in the message of a crash. The default value is **200**.
 
 ```csharp
 CountlyConfiguration configuration = new CountlyConfiguration(appKey, serverUrl)
@@ -1311,18 +1701,31 @@ configuration.SetMetricOverride(customMetric);
 
 For more information about metric keys, you can refer [here](https://support.countly.com/hc/en-us/articles/9290669873305-A-deeper-look-at-SDK-concepts#h_01HABT18WWYQ2QYPZY3GHZBA9B) for a comprehensive list and descriptions of available metrics.
 
+The SDK sends the metrics at the start of each session. You can also send them at any other time, for example after the player changed the language, so that the user profile on the server has the new values:
+
+```csharp
+Countly.Instance.RecordMetrics();
+
+// with values that count only for this call
+Countly.Instance.RecordMetrics(new Dictionary<string, string> { { "_locale", "de_DE" } });
+```
+
+While consent is required, this needs the "Sessions" consent.
+
 ### Setting Event Queue Threshold
 
 In SDK configuration, you may limit the number of events that can be recorded internally by the system before they can all be sent together in one request. Example:
 
 ```csharp
 CountlyConfiguration configuration = new CountlyConfiguration(appKey, serverUrl)
-  .SetEventQueueSizeToSend(1222);
+  .SetEventQueueSizeToSend(500);
 
 Countly.Instance.Init(configuration);
 ```
 
 Once the threshold limit is reached, the system groups all recorded events and sends them to the server.
+
+The SDK never waits for more than 1,000 events.
 
 ### Setting Maximum Request Queue Size
 
@@ -1338,6 +1741,53 @@ If you do not specify a value for the StoredRequestLimit flag, the default setti
 CountlyConfiguration configuration = new CountlyConfiguration(appKey, serverUrl)
   .SetMaxRequestQueueSize(500);
 ```
+
+You can also drop the requests that could not be sent for a long time. This option takes the age in hours. By default, the SDK keeps every request:
+
+```csharp
+config.SetRequestDropAgeHours(72);
+```
+
+### Interacting with the Internal Request Queue
+
+The SDK stores its requests and sends them one after the other. You can start sending them right away, also when the last one failed a short time ago:
+
+```csharp
+Countly.Instance.AttemptToSendStoredRequests();
+```
+
+During the pause after a slow answer of the server, the requests wait until it ends. See [Backoff Mechanism](#backoff-mechanism).
+
+To delete the events and requests that are not sent yet, call:
+
+```csharp
+Countly.Instance.FlushQueues();
+```
+
+Stored requests keep the app key they were recorded with. After a change of the app key, you can move them to the new app, or drop them:
+
+```csharp
+// set the current app key in every stored request
+Countly.Instance.ReplaceAllAppKeysInQueueWithCurrentAppKey();
+
+// remove the stored requests of other app keys
+Countly.Instance.RemoveDifferentAppKeysFromQueue();
+```
+
+### Changing the Server URL and App Key
+
+You can move the SDK to another server, or let it report to another app, after initialization:
+
+```csharp
+Countly.Instance.ChangeServerUrl("https://your.new.server.ly");
+Countly.Instance.ChangeAppKey("NEW_APP_KEY");
+```
+
+After a change of the server URL, all stored and later requests go to the new server. The app key stays the same, so the new server must know it. An invalid URL is ignored.
+
+Before a change of the app key, the SDK closes what belongs to the old app: it stops the running views, queues the recorded events and user profile changes, and ends the running session. Then it removes the remote config values of the old app, and begins a session for the new app if one was running. An empty key or the key in use is ignored.
+
+Both changes are kept in memory only: the next initialization uses the server URL and the app key of the configuration.
 
 ### Extended Device ID Management
 

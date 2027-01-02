@@ -3,7 +3,7 @@ title: "A Deeper Look at SDK Concepts > Using the Countly SDK's with iOS and And
 id: 9290669873305
 url: https://support.countly.com/hc/en-us/articles/9290669873305-A-Deeper-Look-at-SDK-Concepts
 section: "Advanced"
-edited_at: 2026-12-01T16:19:35Z
+edited_at: 2026-12-28T09:27:08Z
 page: ../a-deeper-look-at-sdk-concepts.md
 ---
 
@@ -24,7 +24,9 @@ To differentiate from which modality the event came from, you can use a custom s
 
 **Notes for Native iOS Integration**
 
-The general recommendation is to have Countly integrated into each separate modality as that seems to present the least amount of issues. If the modalities used are from the same developer account, then an internal communication channel should be available to them. If they are not on the same developer account, an outside synchronization mechanism will need to be used.
+For a watch app, the general recommendation is to integrate Countly into the watch app itself, as that seems to present the least amount of issues. A widget is an app extension, which the Countly iOS SDK [does not support](https://support.countly.com/hc/en-us/articles/360037753511#h_01MAJEH4KNGXBK7TBXW98153MV), so its data has to be recorded through the phone app (the second approach above).
+
+If the modalities used are from the same developer account, then an internal communication channel should be available to them. If they are not on the same developer account, an outside synchronization mechanism will need to be used.
 
 For additional integration details, you will also have to look at [this](https://support.countly.com/hc/en-us/articles/360037753511#h_01HAVHW0RTPMZFEQGNNNR3ERYK) section.
 

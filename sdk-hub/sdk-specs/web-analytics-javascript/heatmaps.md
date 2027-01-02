@@ -3,7 +3,7 @@ title: "Web analytics (JavaScript) > Heatmaps"
 id: 360037441932
 url: https://support.countly.com/hc/en-us/articles/360037441932-Web-analytics-JavaScript
 section: "SDK Specs"
-edited_at: 2026-12-03T06:39:45Z
+edited_at: 2026-12-29T12:01:02Z
 page: ../web-analytics-javascript.md
 ---
 
@@ -54,9 +54,7 @@ In the event you are facing issues with viewing heatmaps, kindly go through this
 >
 > Note that browsers do not allow loading HTTP iframe content on HTTPS websites. For this reason, if you are using HTTPS on your Countly instance, you will only be able to view HTTPS content and no HTTP page content will be visible.
 
-After you integrate the SDK and start sending click data, all generated heatmaps may be viewed under Analytics > Heatmaps, as shown below:
-
-![001.png](https://support.countly.com/hc/article_attachments/9545658580121)
+After you integrate the SDK and start sending click data, all generated heatmaps may be viewed under **Analytics > Heatmaps****Analytics > Views**, on the **Heatmaps** tab.
 
 ### Tracking Scrolls
 
@@ -74,6 +72,6 @@ Countly.q.push(['track_scrolls']);
 Countly.track_scrolls();
 ```
 
-As with Click Heatmaps, collected data is viewable under Analytics > Heatmaps. You may change the heatmap type on the top bar once a view is open.
+As with Click Heatmaps, collected data is viewable under **Analytics > Heatmaps****Analytics > Views**, on the **Heatmaps** tab. Once a view is open, use the **Heatmap Type** list on the top bar to switch between the maps:
 
-![002.png](https://support.countly.com/hc/article_attachments/9545659738009)
+![The same web page with the Click Map, which shows where visitors click, and with the Scroll Map, which shows how far down they scroll](https://support.countly.com/hc/article_attachments/32878701657116)

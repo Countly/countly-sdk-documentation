@@ -3,7 +3,7 @@ title: "iOS, watchOS, tvOS & macOS > FAQ"
 id: 360037753511
 url: https://support.countly.com/hc/en-us/articles/360037753511-iOS-watchOS-tvOS-macOS
 section: "SDK Specs"
-edited_at: 2026-12-02T01:37:49Z
+edited_at: 2026-12-28T10:32:37Z
 page: ../ios-watchos-tvos-macos.md
 ---
 
@@ -131,7 +131,62 @@ http://mycountlyserver.com/i?app_key=0000000000000000000000000000000000000000
 
 The following description mentions data that is collected by SDK's to perform their functions and implement the required features. Before any of it is sent to the server, it is stored locally. For further information please have a look to the [collected informations](https://support.countly.com/hc/en-us/articles/9290669873305#h_01HJ5MD0WB97PA9Z04NG2G0AKC) for all SDKs.
 
-Further, if Apple Watch feature is enabled: - Paired Apple Watch Presence - watchOS App Install Status
+### Can I Use the Countly iOS SDK in an App Extension?
+
+No. The Countly iOS SDK does not support widget, share, keyboard, or other app extensions. On iOS, tvOS, and visionOS it calls `UIApplication.sharedApplication`, which Apple does not offer in app extensions, so its source files do not compile in an extension target. The Swift package and the framework can still build there, but the App Store can reject such an app.
+
+The one exception is rich push. `CountlyNotificationService.m` compiles in a Notification Service Extension, so you can use it there as described in [Rich Media](../ios-watchos-tvos-macos.md#rich-media).
+
+To track a widget or another extension, pass its data to your app, for example through an app group, and record it there. For the trade-offs, see [widgets and watches](https://support.countly.com/hc/en-us/articles/9290669873305#h_01HABSX9KXYEPGX1AJ5F61Q18D) in A Deeper Look at SDK Concepts.
+
+Apple Watch apps are supported. To set one up, see [watchOS Integration](../ios-watchos-tvos-macos.md#watchos-integration).
+
+### What Should I Add to My Privacy Manifest?
+
+Since version 26.8.0, the Countly iOS SDK brings its own privacy manifest, `PrivacyInfo.xcprivacy`, in the Swift package, the CocoaPods pods, and the framework. Xcode adds it to your app's privacy report, so your app's manifest does not repeat what the SDK declares for itself. Your app's manifest still has to declare the APIs and the data that your own code uses.
+
+If you add the SDK's source files to your own target, no manifest comes with them. In that case, your app's manifest also has to declare the entries below.
+
+The SDK's manifest declares the following:
+
+- Device ID (`NSPrivacyCollectedDataTypeDeviceID`), linked to the user, for analytics.
+- Performance Data (`NSPrivacyCollectedDataTypePerformanceData`), not linked to the user, for analytics.
+- Crash Data (`NSPrivacyCollectedDataTypeCrashData`), not linked to the user, for analytics.
+- Other Diagnostic Data (`NSPrivacyCollectedDataTypeOtherDiagnosticData`), linked to the user, for app functionality.
+- No tracking and no tracking domains.
+- Two required reason APIs: user defaults (`CA92.1`) and disk space (`7D9E.1`).
+
+Performance Data and Crash Data are declared as not linked to the user, because the default device ID does not identify a person. If you set your own user ID or an email address as the device ID, or fill in a user profile, Countly ties this data to that person. In that case, also declare the types you use in your app's manifest, as linked to the user.
+
+The data your app sends through the SDK is yours to declare. Use this table to find the Apple data type for each feature you use:
+
+| Feature | Apple data type |
+|---|---|
+| Name in a user profile | Name (`NSPrivacyCollectedDataTypeName`) |
+| Email in a user profile | Email Address (`NSPrivacyCollectedDataTypeEmailAddress`) |
+| Phone number in a user profile | Phone Number (`NSPrivacyCollectedDataTypePhoneNumber`) |
+| Picture in a user profile | Photos or Videos (`NSPrivacyCollectedDataTypePhotosorVideos`) |
+| Username in a user profile, or your own user ID as the device ID | User ID (`NSPrivacyCollectedDataTypeUserID`) |
+| An email address as the device ID, or an email address sent with a rating | Email Address (`NSPrivacyCollectedDataTypeEmailAddress`) |
+| Other user properties | The type that matches the value, or Other Data Types (`NSPrivacyCollectedDataTypeOtherDataTypes`) when none does |
+| Location as coordinates | Precise Location (`NSPrivacyCollectedDataTypePreciseLocation`), or Coarse Location (`NSPrivacyCollectedDataTypeCoarseLocation`) when your app only has the approximate location or rounds the coordinates to fewer than three decimal places |
+| Location as city and country | Coarse Location (`NSPrivacyCollectedDataTypeCoarseLocation`) |
+| Location from the IP address, which Countly looks up by default unless you [disable location](../ios-watchos-tvos-macos.md#disabling-location) | Coarse Location (`NSPrivacyCollectedDataTypeCoarseLocation`) |
+| Events, views, and sessions | Product Interaction (`NSPrivacyCollectedDataTypeProductInteraction`) |
+| Events that record a purchase | Purchase History (`NSPrivacyCollectedDataTypePurchaseHistory`), in addition to Product Interaction |
+| Ratings and feedback widgets | Other User Content (`NSPrivacyCollectedDataTypeOtherUserContent`) |
+| Push notifications | Device ID (`NSPrivacyCollectedDataTypeDeviceID`) for the push token, with app functionality or marketing as the purpose |
+| The advertising identifier (IDFA) in indirect attribution | Device ID (`NSPrivacyCollectedDataTypeDeviceID`), with advertising as the purpose |
+
+Each entry in your manifest needs these values:
+
+- **Linked** (`NSPrivacyCollectedDataTypeLinked`): true for data that identifies a person, such as a name or an email address. For other data, true when you set your own user ID or an email address as the device ID, or fill in a user profile. Apple also names the device as a way to link data to a user, so choose true when you are not sure.
+
+- **Tracking** (`NSPrivacyCollectedDataTypeTracking`): false, unless your app uses the data for tracking.
+
+- **Purposes** (`NSPrivacyCollectedDataTypePurposes`): usually analytics (`NSPrivacyCollectedDataTypePurposeAnalytics`), plus any other purpose your app has.
+
+You, as the app's developer, decide what to declare. For the format of the manifest, see Apple's [Describing data use in privacy manifests](https://developer.apple.com/documentation/bundleresources/describing-data-use-in-privacy-manifests). For the meaning of each data type, see [NSPrivacyCollectedDataType](https://developer.apple.com/documentation/bundleresources/app-privacy-configuration/nsprivacycollecteddatatypes/nsprivacycollecteddatatype).
 
 ### Why are push notification action events not reported?
 

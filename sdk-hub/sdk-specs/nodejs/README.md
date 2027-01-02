@@ -3,7 +3,7 @@ title: "NodeJS"
 id: 360037442892
 url: https://support.countly.com/hc/en-us/articles/360037442892-NodeJS
 section: "SDK Specs"
-edited_at: 2026-12-01T10:14:28Z
+edited_at: 2026-12-28T10:31:55Z
 page: ../nodejs.md
 ---
 
@@ -19,7 +19,7 @@ Countly NodeJS SDK runs with the following Node.js versions and up:
 
 To examine the example integrations, please have a look [here.](../nodejs.md#example-integrations)
 
-The full page is [nodejs.md](../nodejs.md) (47 KB). Its 16 parts:
+The full page is [nodejs.md](../nodejs.md) (48 KB). Its 16 parts:
 
 1. [Adding the SDK to the project](adding-the-sdk-to-the-project.md) (1 KB)
 2. [SDK Integration](sdk-integration.md) (4 KB): Minimal Setup, SDK Data Storage, Sending Data Before the Process Ends

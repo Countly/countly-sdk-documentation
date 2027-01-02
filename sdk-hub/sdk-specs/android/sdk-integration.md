@@ -3,17 +3,17 @@ title: "Android > SDK Integration"
 id: 360037754031
 url: https://support.countly.com/hc/en-us/articles/360037754031-Android
 section: "SDK Specs"
-edited_at: 2026-12-04T09:19:53Z
+edited_at: 2026-12-28T10:31:45Z
 page: ../android.md
 ---
 
 ## SDK Integration
 
-Before you can use any functionality, you have to initiate the SDK. That can be done either in your `Application` subclass (preferred), or from your main activity `onCreate` method.
+Before you can use any functionality, you have to initialize the SDK. That can be done either in your `Application` subclass (preferred), or from your main activity `onCreate` method.
 
 ### Minimal Setup
 
-The shortest way to initiate the SDK is with this call:
+The shortest way to initialize the SDK is with this call:
 
 ```java
 Countly.sharedInstance().init(new CountlyConfig(this, COUNTLY_APP_KEY, COUNTLY_SERVER_URL));
@@ -38,7 +38,7 @@ After the `Countly.sharedInstance().init(...)`call, you'll need to add the follo
 
 If the "onStart" and "onStop" calls are not added, some functionalities will not work, e.g. automatic sessions will not be tracked. The Countly "onStart" has to be called in the activities "onStart" function, it cannot be called in "onCreate" or in any other place, otherwise, the application will receive exceptions.
 
-![](https://archive.count.ly/images/guide/283f96f-activity_lifecycle.png)
+![The activity lifecycle from onCreate to onDestroy, with Countly onStart(this) called in onStart and Countly onStop() called in onStop](https://support.countly.com/hc/article_attachments/32878669199772)
 
 ### Required App Permissions
 

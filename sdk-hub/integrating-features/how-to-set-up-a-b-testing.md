@@ -3,7 +3,7 @@ title: "How to Set Up A/B Testing"
 id: 22537294124444
 url: https://support.countly.com/hc/en-us/articles/22537294124444-How-to-Set-Up-A-B-Testing
 section: "Integrating Features"
-edited_at: 2026-11-12T08:18:59Z
+edited_at: 2026-12-28T08:34:48Z
 ---
 
 # How to Set Up A/B Testing
@@ -32,7 +32,7 @@ A/B Testing works with the help of Remote Config feature. While creating an A/B 
 
 Let's say now you have created a test with two variants (one is selected as control group) for the parameter `button_color`; blue (control) and green (variant A.) You can now move on to SDK integration to use those values and make your users participate in the test.
 
-![image (3).png](https://support.countly.com/hc/article_attachments/22575441142044)
+![Eligible users are a part of all users and are set in the Targeting step. Participants are the eligible users that your app enrolls. The server puts each participant in the control group or in a variant](https://support.countly.com/hc/article_attachments/32879255541276)
 
 ### SDK Integration
 

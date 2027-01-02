@@ -3,15 +3,15 @@ title: "Unity > Push Notifications"
 id: 360037813851
 url: https://support.countly.com/hc/en-us/articles/360037813851-Unity
 section: "SDK Specs"
-edited_at: 2026-11-30T13:15:38Z
+edited_at: 2026-12-28T10:31:56Z
 page: ../unity.md
 ---
 
 ## Push Notifications
 
-The Unity SKD uses FCM and APNs as push notification providers for Android and iOS platforms respectively, and it doesn't support the Huawei Push Kit push service.
+The Unity SDK uses FCM and APNs as push notification providers for Android and iOS platforms respectively, and it doesn't support the Huawei Push Kit push service.
 
-By default, FCM and APNs dependencies are added as part of the SDK. They can be removed in case you don't need them.
+Push notifications are switched off by default. An Android build contains the FCM dependencies only after you switch push on, as described below.
 
 Note that SDK doesn't support Deep linking, Data only push, and Rich push notifications yet. You can send text push notifications only.
 
@@ -19,13 +19,21 @@ Note that SDK doesn't support Deep linking, Data only push, and Rich push notifi
 
 **Android**
 
-The Countly server needs an FCM server key to send notifications through FCM.
+The Countly server needs an FCM service account file to send notifications through FCM.
 
 To set it up, refer to [Android documentation](https://support.countly.com/hc/en-us/articles/360037754031#h_01HNF9WBDTWYNW05YZ9M5X6HNN) and follow the following steps:
 
-1. Download google-services.json from [Firebase console.](https://console.firebase.google.com/)
-2. Create google-services.xml from google-services.json. You can use an online converter [here](https://dandar3.github.io/android/google-services-json-to-xml.html).
-3. Put your file google-services.xml in /Plugins/Android/Notifications/res/values (replace if necessary).
+1. In Unity, go to **Player Settings** and open the **Android** tab. In the **Other Settings** section, add the **"COUNTLY_ENABLE_ANDROID_PUSH"** symbol in **Scripting Define Symbols**, then select **Apply**.
+
+   ![The Android tab of the Player settings with COUNTLY_ENABLE_ANDROID_PUSH added to the Scripting Define Symbols list and the Apply button highlighted](https://support.countly.com/hc/article_attachments/32878199801500)
+2. Download google-services.json from [Firebase console.](https://console.firebase.google.com/)
+3. Create google-services.xml from google-services.json. You can use an online converter [here](https://dandar3.github.io/android/google-services-json-to-xml.html).
+4. Put your file google-services.xml in Assets/Countly/Plugins/Android/Notifications.androidlib/res/values (replace if necessary).
+
+On Android 13 and later, the SDK asks the user for the permission to show notifications.
+
+> [!WARNING]
+> If you update from version 24.8.2 or earlier, delete the folder Assets/Countly/Plugins/Android/Notifications.
 
 **iOS**
 
@@ -33,7 +41,9 @@ The Countly server needs the APNs Auth Key to send notifications. To get the APN
 
 To set up push for iOS, follow the next two steps:
 
-1. In Unity, go to **Player Settings.** In the **Other Settings** section, add the **"COUNTLY_ENABLE_IOS_PUSH"** symbol in **Scripting Define Symbols.![Screenshot_2020-10-27_at_4.07.16_PM.png](https://support.countly.com/hc/article_attachments/23004376504345)**
+1. In Unity, go to **Player Settings** and open the **iOS** tab. In the **Other Settings** section, add the **"COUNTLY_ENABLE_IOS_PUSH"** symbol in **Scripting Define Symbols**, then select **Apply**.
+
+![The iOS tab of the Player settings with COUNTLY_ENABLE_IOS_PUSH added to the Scripting Define Symbols list and the Apply button highlighted](https://support.countly.com/hc/article_attachments/32878207433500)
 
 2. After exporting the **iOS** project, open the project in **Xcode**, and add **Push Notifications** Capability. For further information regarding iOS app configuring refer to [iOS Documentation.](https://support.countly.com/hc/en-us/articles/360037753511#h_01HAVHW0RQD3WBN560GAKTB77T)
 
@@ -57,17 +67,17 @@ Here is an overview of notification modes:
 
 ### Removing Push and Its Dependencies
 
-By default, push dependencies are part of the SDK. You may remove them, and add them back after removing them. Don't forget to change notification mode to `None`, after removing push notification dependencies from SDK.
+You may remove the push dependencies, and add them back later. Don't forget to change notification mode to `None` after removing them.
 
 **Android**
 
-To remove FCM dependencies from the android build, go to the **Assets\Plugins\Android** folder and delete the **Notifications** folder.
+To remove the FCM dependencies from the Android build, remove the **"COUNTLY_ENABLE_ANDROID_PUSH"** symbol from **Scripting Define Symbols** in **Player Settings**.
 
-To add them back after removing, re-import the Unity package.
+To add them back, add the symbol again.
 
 **IOS**
 
-The **APN's** dependencies are part of the **SDK.** To remove the **APNs** dependencies, go to the **Assets\Plugins** folder and delete the **iOS** folder. Remove the **"COUNTLY_ENABLE_IOS_PUSH"** symbol from **Scripting Define Symbols** in **Player Settings.**
+The **APN's** dependencies are part of the **SDK.** To remove the **APNs** dependencies, go to the **Assets\Countly\Plugins** folder and delete the **iOS** folder. Remove the **"COUNTLY_ENABLE_IOS_PUSH"** symbol from **Scripting Define Symbols** in **Player Settings.**
 
 To add them back after removing, re-import the Unity package and add back the **"COUNTLY_ENABLE_IOS_PUSH"** symbol.
 
@@ -75,9 +85,9 @@ To add them back after removing, re-import the Unity package and add back the **
 
 **Android**
 
-To change the sound and icons of the android notifications, update the sound and icons in the folder Assets/Plugins/Android/Notifications/res.
+To change the sound and icons of the Android notifications, update the sound and icons in the folder Assets/Countly/Plugins/Android/Notifications.androidlib/res.
 
-**Note**: The Notification channel name and description can be updated through the **strings.xml** file located in the **Assets\Plugins\Android\Notifications\res\values** folder.
+**Note**: The Notification channel name and description can be updated through the **strings.xml** file located in the **Assets\Countly\Plugins\Android\Notifications.androidlib\res\values** folder.
 
 ### Handling Push Callbacks
 

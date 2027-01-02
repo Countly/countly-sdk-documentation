@@ -3,7 +3,7 @@ title: "Android (24.4) > Events"
 id: 34483587332121
 url: https://support.countly.com/hc/en-us/articles/34483587332121-Android-24-4
 section: "SDK Archive"
-edited_at: 2026-11-03T19:15:38Z
+edited_at: 2026-12-28T10:31:03Z
 page: ../android-24-4.md
 ---
 

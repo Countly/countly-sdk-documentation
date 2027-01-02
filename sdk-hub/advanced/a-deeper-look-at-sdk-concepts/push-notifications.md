@@ -3,7 +3,7 @@ title: "A Deeper Look at SDK Concepts > Push Notifications"
 id: 9290669873305
 url: https://support.countly.com/hc/en-us/articles/9290669873305-A-Deeper-Look-at-SDK-Concepts
 section: "Advanced"
-edited_at: 2026-12-01T16:19:35Z
+edited_at: 2026-12-28T09:27:08Z
 page: ../a-deeper-look-at-sdk-concepts.md
 ---
 
@@ -41,24 +41,6 @@ For Firebase Cloud Messaging (FCM) integration, you need a **service account fil
 
 ### How to Acquire FCM Key (Legacy)
 
-This guide will show you how to acquire the FCM key of an existing project from your Firebase [console](https://console.firebase.google.com/):
+Google deprecated the legacy FCM APIs on June 20, 2023, and began to shut them down on July 22, 2024. The FCM server key belongs to those APIs, so do not use it anymore.
 
-At your console click on your application to open the popup with the settings icon and click on it.
-
-![004.png](https://support.countly.com/hc/article_attachments/16073397282204)
-
-This should open the project settings. Now, click on the "Cloud Messaging" section and you should be able to see "Cloud Messaging API (Legacy)" on your screen with a vertical "three dots icon" next to it.
-
-![005.png](https://support.countly.com/hc/article_attachments/16073397286044)
-
-Clicking on that icon should reveal a link called "Manage API in Google Cloud Console.", go ahead and click on it.
-
-![006.png](https://support.countly.com/hc/article_attachments/16073397288476)
-
-This will direct you to the "Cloud Messaging" API panel on Google Cloud Console. Now click on the "Enable" button to enable Legacy Cloud Messaging API.
-
-![007.png](https://support.countly.com/hc/article_attachments/16073369069980)
-
-After these steps, return back to the "Cloud Messaging" section of your project and reload it. Your FCM key should appear. Now, you can copy the "Server Key" and use it in your Countly server.
-
-![008.png](https://support.countly.com/hc/article_attachments/16073369071900)
+Use a service account file instead. See [How to Acquire Service Account File](../a-deeper-look-at-sdk-concepts.md#how-to-acquire-service-account-file). If your Countly server still has an FCM key, replace it with that file.

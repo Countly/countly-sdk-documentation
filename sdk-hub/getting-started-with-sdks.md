@@ -3,7 +3,7 @@ title: "Getting Started with SDKs"
 id: 900000908046
 url: https://support.countly.com/hc/en-us/articles/900000908046-Getting-Started-with-SDKs
 section: "SDK Hub"
-edited_at: 2026-12-07T07:51:51Z
+edited_at: 2026-12-28T08:34:21Z
 ---
 
 # Getting Started with SDKs
@@ -54,9 +54,11 @@ For using an SDK you will need your Countly server URL and the app key of the Co
 
 Also referred to as 'appKey' or 'app_key' as shorthand, the application key is used to identify the application for which the information will be gathered by the SDK. You receive this value by creating a new application in Countly and accessing it on its application management screen.
 
-**Note:** Ensure you are using the App Key (found under **Management -> Applications**) and not the API Key. Entering the API Key will not work.
+**Note:** Ensure you are using the App Key (found under **Management > ApplicationsManage > General > Projects**) and not the API Key. Entering the API Key will not work.
 
-![](https://support.countly.com/hc/article_attachments/24408114275612)
+![The Applications page with the App Key of an application highlighted](https://support.countly.com/hc/article_attachments/24408114275612)
+
+![The Projects page of Countly 27.0 with a project selected and its app key on the SDK keys card](https://support.countly.com/hc/article_attachments/32879253577372)
 
 **Acquiring the Server URL**
 

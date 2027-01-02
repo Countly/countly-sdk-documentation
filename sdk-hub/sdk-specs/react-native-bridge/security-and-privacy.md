@@ -3,7 +3,7 @@ title: "React Native (Bridge) > Security and Privacy"
 id: 360037813231
 url: https://support.countly.com/hc/en-us/articles/360037813231-React-Native-Bridge
 section: "SDK Specs"
-edited_at: 2026-12-02T05:24:20Z
+edited_at: 2026-12-28T10:31:51Z
 page: ../react-native-bridge.md
 ---
 
@@ -46,15 +46,10 @@ cp ./count.ly.cer ./android/app/src/main/assets/
 
 **iOS**
 
-```javascript
-open ./ios/AwesomeProject.xcworkspace
-Right click on AwesomeProject and select `New Group` (ScreenShot 1).
-Name it `Resources`.
-Drag and Drop count.ly.cer file under that folder (ScreenShot 2).
-Make sure copy bundle resources has your certificate (Screenshot 4).
-```
-
-![Screenshot_Pinned_Certificate_2.png](https://support.countly.com/hc/article_attachments/900001515983)
+1. Open `./ios/AwesomeProject.xcworkspace` in Xcode.
+2. Right-click **AwesomeProject**, select **New Group**, and name the group `Resources`.
+3. Drag the `count.ly.cer` file into the `Resources` group.
+4. Open **Build Phases > Copy Bundle Resources** of your app target, and make sure that `count.ly.cer` is in the list.
 
 **JavaScript**
 

@@ -3,7 +3,7 @@ title: "C++ > SDK Integration"
 id: 4416163384857
 url: https://support.countly.com/hc/en-us/articles/4416163384857-C
 section: "SDK Specs"
-edited_at: 2026-11-30T13:15:46Z
+edited_at: 2026-12-28T09:26:51Z
 page: ../cpp.md
 ---
 
@@ -11,9 +11,9 @@ page: ../cpp.md
 
 ### Minimal Setup
 
-Before you can use any functionality, you have to initiate the SDK.
+Before you can use any functionality, you have to initialize the SDK.
 
-The shortest way to initiate the SDK is with this code snippet:
+The shortest way to initialize the SDK is with this code snippet:
 
 ```cpp
 cly::Countly& countly = cly::Countly::getInstance();

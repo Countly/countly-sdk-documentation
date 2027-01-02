@@ -3,7 +3,7 @@ title: "React Native (Bridge) > View Tracking"
 id: 360037813231
 url: https://support.countly.com/hc/en-us/articles/360037813231-React-Native-Bridge
 section: "SDK Specs"
-edited_at: 2026-12-02T05:24:20Z
+edited_at: 2026-12-28T10:31:51Z
 page: ../react-native-bridge.md
 ---
 
@@ -100,5 +100,3 @@ countlyConfig.disableViewRestartForManualRecording();
 ```
 
 To review the resulting data, open the dashboard and go to `Analytics > Views`
-
-![001.png](https://support.countly.com/hc/article_attachments/9545215851033)

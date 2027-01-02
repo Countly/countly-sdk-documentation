@@ -3,7 +3,7 @@ title: "Integrating Push Notifications > Testing Push Notifications"
 id: 26328315198620
 url: https://support.countly.com/hc/en-us/articles/26328315198620-Integrating-Push-Notifications
 section: "Integrating Features"
-edited_at: 2026-12-02T01:06:10Z
+edited_at: 2026-12-28T10:31:43Z
 page: ../integrating-push-notifications.md
 ---
 
@@ -17,4 +17,4 @@ After completing both the server-side credential upload and SDK integration, fol
 4. **Websites:** open your site over HTTPS (or on `localhost`) in a supported browser, click the button that calls `enable_push_notifications` and allow notifications. In the new dashboard, create a push with **New push**, select **Web** and send it to your test users. With `debug: true`, the browser console shows each step, including the service worker's lines marked `[SW]`.
 
 > [!NOTE]
-> **Test users** can be defined in the Countly Dashboard under **Management > Applications > Your App > Push Notifications** settings. This allows you to send test push notifications to specific devices before targeting your full audience.
+> **Test users** can be defined in the Countly Dashboard under **Management > Applications > Your App > Push NotificationsManage > General > Projects > Your project > Push Settings**. This allows you to send test push notifications to specific devices before targeting your full audience.

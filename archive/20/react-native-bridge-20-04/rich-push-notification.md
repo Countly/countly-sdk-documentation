@@ -3,7 +3,7 @@ title: "React Native (Bridge) (20.04) > Rich Push Notification"
 id: 900003765726
 url: https://support.countly.com/hc/en-us/articles/900003765726-React-Native-Bridge-20-04
 section: "SDK Archive"
-edited_at: 2026-05-19T16:00:54Z
+edited_at: 2026-12-28T10:30:57Z
 page: ../react-native-bridge-20-04.md
 ---
 
@@ -22,7 +22,7 @@ Choose `Cancel`
 
 ![b0b0f12-f62249f-screen-1.png](https://support.countly.com/hc/article_attachments/23482524856089)
 
-![04c2353-17d2fec-screen-2.png](https://support.countly.com/hc/article_attachments/23482496946073)
+![The Notification Service Extension template selected for a new target, then the options with CountlyNSE as the product name and a team selected](https://support.countly.com/hc/article_attachments/32882449775004)
 
 STEP 2: Adding Compile Source
 Under `TARGETS` select `CountlyNSE`

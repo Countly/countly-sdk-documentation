@@ -3,7 +3,7 @@ title: "React Native (Bridge)"
 id: 360037813231
 url: https://support.countly.com/hc/en-us/articles/360037813231-React-Native-Bridge
 section: "SDK Specs"
-edited_at: 2026-12-02T05:24:20Z
+edited_at: 2026-12-28T10:31:51Z
 ---
 
 # React Native (Bridge)
@@ -608,8 +608,6 @@ countlyConfig.disableViewRestartForManualRecording();
 
 To review the resulting data, open the dashboard and go to `Analytics > Views`
 
-![001.png](https://support.countly.com/hc/article_attachments/9545215851033)
-
 ## Device ID Management
 
 Countly server identifies each user according to their device ID. Each request the SDK sends to the server includes this value. So the uniqueness of this value is important if you plan to change it.
@@ -871,7 +869,7 @@ For React Native you can find `CountlyNotificationService.h/m` file under `Pods/
 
 You can drag and drop both .h and .m files from Pod to Compile Sources.
 
-![Countly_RN_PUSH.png](https://support.countly.com/hc/article_attachments/4404577440025)
+![CountlyNotificationService.h and CountlyNotificationService.m dragged from the CountlyReactNative pod to Compile Sources of the extension target](https://support.countly.com/hc/article_attachments/32878692703900)
 
 ### Removing Push and Its Dependencies
 
@@ -1003,9 +1001,24 @@ With both the Objective-C and the Swift code, turn on **Remote notifications** u
 
 #### Data Structure Received in Push Callbacks
 
-Here is an example of how the data will be received in push callbacks:![002.png](https://support.countly.com/hc/article_attachments/17931838199193)
+Each field of the message arrives in the push callbacks under its own key:
 
-Data Received for Android Platform:
+| Field of the message | Key on Android | Key on iOS |
+|---|---|---|
+| Message title | `title` | `aps.alert.title` |
+| Message text | `message` | `aps.alert.body` |
+| Subtitle | Not sent | `aps.alert.subtitle` |
+| Media URL | `c.m` | `c.a` |
+| On-click URL | `c.l` | `c.l` |
+| Buttons | `c.b` | `c.b` |
+| Icon | `c.li` | Not sent |
+| Sound file name | `sound` | `aps.sound` |
+| Badge number | `badge` | `aps.badge` |
+| Your own JSON | Your own keys | Your own keys |
+| User properties | `c.e.<property>` | `c.e.<property>` |
+| Message ID, set by Countly | `c.i` | `c.i` |
+
+Example of the data received on Android:
 
 ```json
 {
@@ -1626,15 +1639,10 @@ cp ./count.ly.cer ./android/app/src/main/assets/
 
 **iOS**
 
-```javascript
-open ./ios/AwesomeProject.xcworkspace
-Right click on AwesomeProject and select `New Group` (ScreenShot 1).
-Name it `Resources`.
-Drag and Drop count.ly.cer file under that folder (ScreenShot 2).
-Make sure copy bundle resources has your certificate (Screenshot 4).
-```
-
-![Screenshot_Pinned_Certificate_2.png](https://support.countly.com/hc/article_attachments/900001515983)
+1. Open `./ios/AwesomeProject.xcworkspace` in Xcode.
+2. Right-click **AwesomeProject**, select **New Group**, and name the group `Resources`.
+3. Drag the `count.ly.cer` file into the `Resources` group.
+4. Open **Build Phases > Copy Bundle Resources** of your app target, and make sure that `count.ly.cer` is in the list.
 
 **JavaScript**
 
@@ -1986,7 +1994,7 @@ The SDK does not use the second parameter. In Android, widgets without a widget 
 
 ### Server Configuration
 
-Server Configuration is enabled by default. Changes made on SDK Manager SDK Configuration on your server will affect SDK behavior directly.
+Server Configuration is enabled by default. Changes that you make on **Utilities > SDK Manager > SDK Behavior Settings****Manage > General > SDKs > Behavior settings** on your server affect the SDK directly.
 
 In all cases, the configuration may not be applied during the app’s first run. If this is a security sensitive case for the situations, you can provide the server config to the SDK during initialization.
 

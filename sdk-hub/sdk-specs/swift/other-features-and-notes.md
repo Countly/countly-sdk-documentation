@@ -3,7 +3,7 @@ title: "Swift > Other Features and Notes"
 id: 31734326636572
 url: https://support.countly.com/hc/en-us/articles/31734326636572-Swift
 section: "SDK Specs"
-edited_at: 2026-11-30T13:08:52Z
+edited_at: 2026-12-28T10:31:46Z
 page: ../swift.md
 ---
 
@@ -15,7 +15,7 @@ These are the properties of `CountlyConfig` you can set before calling `start(wi
 
 **Core**
 
-- **appKey**: Mandatory. The app key of your application in Countly, from **Management > Applications**.
+- **appKey**: Mandatory. The app key of your application in Countly, from **Management > ApplicationsManage > General > Projects**.
 - **host**: Mandatory. The URL of your Countly server, starting with `https://`, or `http://` when no certificate is pinned.
 - **deviceID** (default generated): A device ID of your own. Without one, the SDK generates one on the first start and keeps it.
 - **features** (default empty): Optional features to switch on: `.crashReporting` and `.pushNotifications`.
@@ -154,7 +154,7 @@ When the server answers slowly, the SDK waits before sending more, so a busy ser
 
 ### Health Checks
 
-The SDK sends one health check per launch with counts of its own errors and warnings, which show in Countly under **Management > SDK Manager**. `disableHealthCheck` turns it off.
+The SDK sends one health check per launch with counts of its own errors and warnings, which show in Countly under **Utilities > SDK Manager > Health CheckManage > General > SDKs > Health**. `disableHealthCheck` turns it off.
 
 ### Attribution
 

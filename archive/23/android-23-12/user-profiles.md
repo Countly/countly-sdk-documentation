@@ -3,7 +3,7 @@ title: "Android (23.12) > User Profiles"
 id: 27948910269465
 url: https://support.countly.com/hc/en-us/articles/27948910269465-Android-23-12
 section: "SDK Archive"
-edited_at: 2026-11-03T19:15:42Z
+edited_at: 2026-12-28T10:31:09Z
 page: ../android-23-12.md
 ---
 

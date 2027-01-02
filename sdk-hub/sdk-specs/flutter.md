@@ -3,7 +3,7 @@ title: "Flutter"
 id: 360037944212
 url: https://support.countly.com/hc/en-us/articles/360037944212-Flutter
 section: "SDK Specs"
-edited_at: 2026-12-02T01:37:51Z
+edited_at: 2026-12-28T10:31:49Z
 ---
 
 # Flutter
@@ -949,7 +949,7 @@ First, you will need to acquire Push Notification credentials from Apple. (If yo
 
 Then you would need to upload these credentials to your Countly server. You can refer to [this](https://support.countly.com/hc/en-us/articles/360037753511#h_01HNF5QRPJGG0GKMMH2SZWVK85) article for learning how you can do that.
 
-Finally, under the Capabilities section of Xcode, enable **Push Notifications** and the **Remote notifications Background Mode** for your target.
+Finally, in the **Signing & Capabilities** tab of Xcode, enable **Push Notifications** and the **Remote notifications Background Mode** for your target.
 
 For Swift projects you might need to make sure Bridging Header File is configured properly for each target as explained [here](https://support.countly.com/hc/en-us/articles/360037753511#h_01HAVHW0RT9DP8543XYWP278JC). For this purpose you can find the `CountlyNotificationService.h/m` files in your Flutter project under:
 
@@ -964,7 +964,7 @@ Some tips to find the files from deep hierarchy:
 
 You can drag and drop the file from Pod to Compile Sources.
 
-![Flutter_iOS_Notifications.png](https://support.countly.com/hc/article_attachments/20143718370329)
+![CountlyNotificationService.m dragged from the countly_flutter pod to Compile Sources of the extension target](https://support.countly.com/hc/article_attachments/32878707411100)
 
 #### Web Setup
 
@@ -1004,7 +1004,7 @@ First, when setting up push for Android and iOS, you would select the push token
 Countly.pushTokenType(Countly.messagingMode["TEST"]);
 ```
 
-When you are finally ready to initialise Countly push, you would call this:
+When you are finally ready to initialize Countly push, you would call this:
 
 ```java
 // This method will ask for permission, enables push notification and send push token to countly server.
@@ -1105,7 +1105,24 @@ override func userNotificationCenter(
 
 #### Data Structure Received in Push Callbacks
 
-Here is the example of how data will receive in push callbacks:![Screenshot_2022-06-24_at_7.04.23_PM.png](https://support.countly.com/hc/article_attachments/20143702273689) Data Received for Android platform:
+Each field of the message arrives in the push callbacks under its own key:
+
+| Field of the message | Key on Android | Key on iOS |
+|---|---|---|
+| Message title | `title` | `aps.alert.title` |
+| Message text | `message` | `aps.alert.body` |
+| Subtitle | Not sent | `aps.alert.subtitle` |
+| Media URL | `c.m` | `c.a` |
+| On-click URL | `c.l` | `c.l` |
+| Buttons | `c.b` | `c.b` |
+| Icon | `c.li` | Not sent |
+| Sound file name | `sound` | `aps.sound` |
+| Badge number | `badge` | `aps.badge` |
+| Your own JSON | Your own keys | Your own keys |
+| User properties | `c.e.<property>` | `c.e.<property>` |
+| Message ID, set by Countly | `c.i` | `c.i` |
+
+Example of the data received on Android:
 
 ```json
 {
@@ -2214,7 +2231,7 @@ Countly.isInitialized();
 
 ### Server Configuration
 
-Server Configuration is enabled by default. Changes made on SDK Manager SDK Configuration on your server will affect SDK behavior directly.
+Server Configuration is enabled by default. Changes that you make on **Utilities > SDK Manager > SDK Behavior Settings****Manage > General > SDKs > Behavior settings** on your server affect the SDK directly.
 
 In all cases, the configuration may not be applied during the app’s first run. If this is a security sensitive case for the situations, you can provide the server config to the SDK during initialization.
 

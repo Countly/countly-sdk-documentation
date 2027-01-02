@@ -3,7 +3,7 @@ title: "Java"
 id: 360037813891
 url: https://support.countly.com/hc/en-us/articles/360037813891-Java
 section: "SDK Specs"
-edited_at: 2026-11-30T13:35:26Z
+edited_at: 2026-12-28T09:26:53Z
 page: ../java.md
 ---
 
@@ -15,10 +15,10 @@ The Countly Java SDK minimum supported target version is Java 8.
 
 To examine the example integrations please have a look [here.](../java.md#example-integrations)
 
-The full page is [java.md](../java.md) (87 KB). Its 17 parts:
+The full page is [java.md](../java.md) (86 KB). Its 17 parts:
 
 1. [Adding the SDK to the Project](adding-the-sdk-to-the-project.md) (4 KB): Adding the JavaFX UI
-2. [SDK Integration](sdk-integration.md) (2 KB): Minimal Setup, SDK Data Storage, SDK Notes
+2. [SDK Integration](sdk-integration.md) (2 KB): Minimal Setup, SDK Data Storage
 3. [SDK Logging Mode](sdk-logging-mode.md) (1 KB): Log Listener
 4. [Crash Reporting](crash-reporting.md) (2 KB): Automatic Crash Handling, Handled Exceptions, Crash Breadcrumbs
 5. [Events](events.md) (6 KB): Recording Events, Timed Events

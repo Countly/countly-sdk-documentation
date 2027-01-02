@@ -3,7 +3,7 @@ title: "Unity > Crash Reporting"
 id: 360037813851
 url: https://support.countly.com/hc/en-us/articles/360037813851-Unity
 section: "SDK Specs"
-edited_at: 2026-11-30T13:15:38Z
+edited_at: 2026-12-28T10:31:56Z
 page: ../unity.md
 ---
 
@@ -20,6 +20,8 @@ Countly.Instance.CrashReports
 ### Automatic Crash Handling
 
 The Unity SDK can automatically report uncaught exceptions/crashes in the application to the Countly server. This feature is enabled by default. In order to, stop reporting uncaught exceptions/crashes automatically, call **DisableAutomaticCrashReporting()**, in the SDK configuration.
+
+The SDK reports the exceptions that Unity logs, on all threads. When the same exception is thrown again and again, for example on every frame, it is reported once per minute.
 
 ### Handled Exceptions
 
@@ -79,6 +81,31 @@ The following command adds a crash breadcrumb:
 ```csharp
 Countly.Instance.CrashReports.AddBreadcrumbs("breadcrumb");
 ```
+
+### Crash Filtering
+
+You can look at every crash before its report is sent, change it, or drop it. For example, you can remove personal data from a report:
+
+```csharp
+config.SetGlobalCrashFilterCallback(crash => {
+  crash.CrashMetrics.Remove("_device");
+  crash.Description = crash.Description.Replace(userName, "[user]");
+
+  // true drops the crash
+  return crash.StackTrace.Contains("KnownProblem");
+});
+```
+
+The callback gets a `CrashData` object with these properties:
+
+- **Description** - (string) the title of the crash, usually the message of the exception.
+- **StackTrace** - (string) the stack trace. It is empty when there is none. The report then has the description in its place.
+- **CrashSegmentation** - (Dictionary\<string, object>) the segmentation that you gave with the crash.
+- **Breadcrumbs** - (List\<string>) the crash breadcrumbs, the oldest first.
+- **CrashMetrics** - (Dictionary\<string, object>) the details of the device and the app.
+- **Fatal** - (bool) whether the crash ended the app. It is false for an exception that Unity caught, as the app goes on after it.
+
+The callback runs on the main thread. When it throws an exception, the crash is dropped.
 
 ### Consent
 

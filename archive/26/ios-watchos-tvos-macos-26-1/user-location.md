@@ -3,7 +3,7 @@ title: "iOS, watchOS, tvOS & macOS (26.1) > User Location"
 id: 31218713837468
 url: https://support.countly.com/hc/en-us/articles/31218713837468-iOS-watchOS-tvOS-macOS-26-1
 section: "SDK Archive"
-edited_at: 2026-11-03T19:15:23Z
+edited_at: 2026-12-28T10:24:15Z
 page: ../ios-watchos-tvos-macos-26-1.md
 ---
 

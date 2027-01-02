@@ -3,7 +3,7 @@ title: "Android (24.1) > Remote Config"
 id: 30761919688729
 url: https://support.countly.com/hc/en-us/articles/30761919688729-Android-24-1
 section: "SDK Archive"
-edited_at: 2026-11-03T19:15:40Z
+edited_at: 2026-12-28T10:31:06Z
 page: ../android-24-1.md
 ---
 

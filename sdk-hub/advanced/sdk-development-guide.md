@@ -3,7 +3,7 @@ title: "SDK Development Guide"
 id: 360037753291
 url: https://support.countly.com/hc/en-us/articles/360037753291-SDK-Development-Guide
 section: "Advanced"
-edited_at: 2026-11-30T13:40:31Z
+edited_at: 2026-12-28T08:34:26Z
 ---
 
 # SDK Development Guide
@@ -404,7 +404,7 @@ The flow of a request is:
    - If the request is successful (defined below), it is removed from the queue, the backoff check runs, and the next request is processed.
    - If the request failed, it stays first in the queue, and the processor waits for the cool-down before trying it again (see [Failed Requests](#failed-requests)).
 
-![](https://count.ly/images/guide/PPNhED7RiGZC0StuDYBd_SDK%20queue%20flow.png)
+![A new request joins the request queue, which is saved on the device. The SDK sends the first request. If the server accepts it, the SDK removes it and sends the next one. If not, it stays first and is sent again after 60 seconds](https://support.countly.com/hc/article_attachments/32879265964700)
 
 A request might fail for several reasons. A request counts as successfully delivered only if all of the following are true:
 

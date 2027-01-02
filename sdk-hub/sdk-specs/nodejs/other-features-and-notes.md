@@ -3,7 +3,7 @@ title: "NodeJS > Other Features and Notes"
 id: 360037442892
 url: https://support.countly.com/hc/en-us/articles/360037442892-NodeJS
 section: "SDK Specs"
-edited_at: 2026-12-01T10:14:28Z
+edited_at: 2026-12-28T10:31:55Z
 page: ../nodejs.md
 ---
 
@@ -335,7 +335,7 @@ The workers and the main process exchange messages that have a `cly` property. Y
 
 ### SDK Behavior Settings
 
-The SDK follows the SDK behavior settings set for your app in SDK Manager. In the Sidebar of Countly, go to **Utilities > SDK Manager**. The SDK fetches the settings at start, every four hours by default, and after a device ID change. It stores them, so they also apply from the next start on, before the server answers.
+The SDK follows the SDK behavior settings set for your app. In Countly, go to **Utilities > SDK Manager > SDK Behavior SettingsManage > General > SDKs > Behavior settings**. The SDK fetches the settings at start, every four hours by default, and after a device ID change. It stores them, so they also apply from the next start on, before the server answers.
 
 A setting set in SDK Manager takes precedence over the matching init option. When the setting is removed from SDK Manager, the init option or the default applies again. For more information on how the settings work, see [How SDKs Work](https://support.countly.com/hc/en-us/articles/21551709869980#h_01K01WEVMX2JA8N8SW0QKE7X8C).
 

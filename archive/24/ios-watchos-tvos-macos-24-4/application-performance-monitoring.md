@@ -3,7 +3,7 @@ title: "iOS, watchOS, tvOS & macOS (24.4) > Application Performance Monitoring"
 id: 34585282246553
 url: https://support.countly.com/hc/en-us/articles/34585282246553-iOS-watchOS-tvOS-macOS-24-4
 section: "SDK Archive"
-edited_at: 2026-05-19T12:48:33Z
+edited_at: 2026-12-28T10:24:30Z
 page: ../ios-watchos-tvos-macos-24-4.md
 ---
 

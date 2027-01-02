@@ -3,13 +3,13 @@ title: "HarmonyOS > Example Integration"
 id: 27089854037276
 url: https://support.countly.com/hc/en-us/articles/27089854037276-HarmonyOS
 section: "SDK Specs"
-edited_at: 2026-05-20T08:48:07Z
+edited_at: 2026-12-28T10:31:52Z
 page: ../harmonyos.md
 ---
 
 ## Example Integration
 
-The following example shows a realistic integration in an `AbilityStage`. Initialising at the stage level avoids the cold-boot timing race documented in [Alternative: UIAbility Initialization](../harmonyos.md#alternative-uiability-initialization):
+The following example shows a realistic integration in an `AbilityStage`. Initializing at the stage level avoids the cold-boot timing race documented in [Alternative: UIAbility Initialization](../harmonyos.md#alternative-uiability-initialization):
 
 ```typescript
 import AbilityStage from '@ohos.app.ability.AbilityStage';

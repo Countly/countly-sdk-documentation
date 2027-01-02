@@ -3,7 +3,7 @@ title: "Android"
 id: 360037754031
 url: https://support.countly.com/hc/en-us/articles/360037754031-Android
 section: "SDK Specs"
-edited_at: 2026-12-04T09:19:53Z
+edited_at: 2026-12-28T10:31:45Z
 ---
 
 # Android
@@ -64,11 +64,11 @@ dependencies {
 
 ## SDK Integration
 
-Before you can use any functionality, you have to initiate the SDK. That can be done either in your `Application` subclass (preferred), or from your main activity `onCreate` method.
+Before you can use any functionality, you have to initialize the SDK. That can be done either in your `Application` subclass (preferred), or from your main activity `onCreate` method.
 
 ### Minimal Setup
 
-The shortest way to initiate the SDK is with this call:
+The shortest way to initialize the SDK is with this call:
 
 ```java
 Countly.sharedInstance().init(new CountlyConfig(this, COUNTLY_APP_KEY, COUNTLY_SERVER_URL));
@@ -93,7 +93,7 @@ After the `Countly.sharedInstance().init(...)`call, you'll need to add the follo
 
 If the "onStart" and "onStop" calls are not added, some functionalities will not work, e.g. automatic sessions will not be tracked. The Countly "onStart" has to be called in the activities "onStart" function, it cannot be called in "onCreate" or in any other place, otherwise, the application will receive exceptions.
 
-![](https://archive.count.ly/images/guide/283f96f-activity_lifecycle.png)
+![The activity lifecycle from onCreate to onDestroy, with Countly onStart(this) called in onStart and Countly onStop() called in onStop](https://support.countly.com/hc/article_attachments/32878669199772)
 
 ### Required App Permissions
 
@@ -193,7 +193,7 @@ Countly.sharedInstance().crashes()
 
 ### Automatic Crash Handling
 
-To enable automatic crash reporting, call the following function on the config object. After init, this will enable crash reporting, which will automatically catch uncaught Java exceptions. They will be sent to the dashboard once the app is launched again and the SDK is initiated.
+To enable automatic crash reporting, call the following function on the config object. After init, this will enable crash reporting, which will automatically catch uncaught Java exceptions. They will be sent to the dashboard once the app is launched again and the SDK is initialized.
 
 Another Crash SDK can be used alongside Countly Android SDK. Android only allows one uncaught exception handler, though handlers can be chained. Since there is no guarantee the OS will allow enough time for all handlers to process, initialize Countly last to use automatic crash handling on a best-effort basis.
 
@@ -263,36 +263,36 @@ class CrashData {
 
 - **fatal**: Indicates whether or not a crash is unhandled.
 
-- **crashMetric**: Crash related [metrics](https://support.countly.com/hc/en-us/articles/9290669873305#h_01HJ5V4WX0XFP7FC8ETDC3B96M) recorded by the SDK.
+- **crashMetrics**: Crash related [metrics](https://support.countly.com/hc/en-us/articles/9290669873305#h_01HJ5V4WX0XFP7FC8ETDC3B96M) recorded by the SDK.
 
-You can modify or filter the crash using the getter and setter methods provided by the CrashData. After modifying the crash, to send the crash to the server, you should return 'false.' If the callback returns 'true' the crash will be discarded:
+You can modify or filter the crash using the getter and setter methods provided by the CrashData. For example, `setFatal` changes whether the crash is marked as fatal. After modifying the crash, to send the crash to the server, you should return 'false.' If the callback returns 'true' the crash will be discarded.
+
+This example masks a secret in the stack trace and in the crash segmentation:
 
 ```java
 config.crashes.setGlobalCrashFilterCallback(new GlobalCrashFilterCallback() {
   @Override
   public boolean filterCrash(CrashData crash) {
-    // You may want to omit a secret from the stack trace to protect it
+    // Mask the secret wherever the stack trace shows it
     crash.setStackTrace(crash.getStackTrace().replace("secret", "*****"));
-    // or if crash segmentation contains a secret key, it can me omitted
+    // Mask the value of the "secret" key in the crash segmentation
     if (crash.getCrashSegmentation().containsKey("secret")) {
-      // You can change a crash is handled or not
-      crash.setFatal(false);
-      // The secret value could be overridden easily to protect it
       crash.getCrashSegmentation().put("secret", "*****");
     }
-
-    // Maybe when reporting crashes, only a device  permitted to report the crashes for testing or debugging
-    if (crash.getCrashMetrics().containsKey("_device")) {
-      // if metrics has a device other than an Android, discard crash
-      Object device = crash.getCrashMetrics().get("_device");
-      if (device instanceof String) {
-        return !device.equals("Android");
-      } else {
-        // if value not found or not a string, discard the crash
-        return true;
-      }
-    }
+    // Send the crash
     return false;
+  }
+});
+```
+
+This example sends crashes only from one device model and discards all others. Use it only while testing, not in the app you release:
+
+```java
+config.crashes.setGlobalCrashFilterCallback(new GlobalCrashFilterCallback() {
+  @Override
+  public boolean filterCrash(CrashData crash) {
+    // "_device" holds Build.MODEL. Replace "Pixel 8" with the model of your test device
+    return !"Pixel 8".equals(crash.getCrashMetrics().get("_device"));
   }
 });
 ```
@@ -316,7 +316,7 @@ Countly uses [Google's Breakpad open source library](https://github.com/google/b
 - the ability to detect and record crashes via compact minidump files (crash handler)
 - a tool for generating human readable stack traces by using symbol files and crash minidump files.
 
-![](https://archive.count.ly/images/guide/7cbb985-breakpad.png)
+![The build makes a symbol file, the device makes a minidump file when the app crashes, and the Countly server combines both into a readable stack trace](https://support.countly.com/hc/article_attachments/32878700183580)
 
 Countly provides the [sdk_native](https://github.com/Countly/countly-sdk-android/tree/master/sdk-native) Android library to add crash handler to your native code and create crash minidump files. The SDK will check for those minidump files and send them automatically to your Countly server upon application start. You would download `sdk_native` from the Countly Maven repository and include it in your project, the same way you include the SDK (see [Adding the SDK to the Project](#adding-the-sdk-to-the-project) for the repository). `sdk-native` has its own version number, which can differ from the SDK's version because it is released only when it changes. Use its latest version (currently 26.8.0):
 
@@ -382,7 +382,7 @@ Then apply the plugin:
 
 ```java
 plugins {
-  id "ly.count.android.plugins.upload-symbols" version "26.8.0"
+  id "ly.count.android.plugins.upload-symbols" version "26.8.1"
 }
 ```
 
@@ -390,7 +390,7 @@ plugins {
 
 ```java
 plugins {
-  id("ly.count.android.plugins.upload-symbols") version "26.8.0"
+  id("ly.count.android.plugins.upload-symbols") version "26.8.1"
 }
 ```
 
@@ -401,7 +401,7 @@ If you have root level gradle file and want to enable the plugin for sub-project
 ```java
 // in root level gradle file
 plugins {
-  id "ly.count.android.plugins.upload-symbols" version "26.8.0" apply false
+  id "ly.count.android.plugins.upload-symbols" version "26.8.1" apply false
 }
     
 // in sub-project gradle file
@@ -415,7 +415,7 @@ plugins {
 ```java
 // in root level gradle file
 plugins {
-  id("ly.count.android.plugins.upload-symbols") version "26.8.0" apply false
+  id("ly.count.android.plugins.upload-symbols") version "26.8.1" apply false
 }
     
 // in sub-project gradle file
@@ -458,9 +458,9 @@ countly {
 }
 ```
 
-Next, you will have two new Gradle tasks available to you: `uploadJavaSymbols` and `uploadNativeSymbols`. `uploadJavaSymbols` is for uploading the `mapping.txt` file generated by Proguard. Both tasks fail the build when the server rejects the upload, and `uploadJavaSymbols` also fails it when the mapping file is missing. After building your project, you may run these tasks through Studio's Gradle tool window (1). They will be available under your app (2) and grouped as Countly tasks (3).
+Next, you will have two new Gradle tasks available to you: `uploadJavaSymbols` and `uploadNativeSymbols`. `uploadJavaSymbols` is for uploading the `mapping.txt` file generated by Proguard. Both tasks fail the build when the server rejects the upload or when an upload makes no progress for 300 seconds (see `uploadTimeout` below), and `uploadJavaSymbols` also fails it when the mapping file is missing. After building your project, you may run these tasks through Studio's Gradle tool window (1). They will be available under your app (2) and grouped as Countly tasks (3).
 
-![](https://archive.count.ly/images/guide/6ddc195-Selection_006.png)
+![The Gradle tool window with the uploadJavaSymbols and uploadNativeSymbols tasks in the countly group of the app](https://support.countly.com/hc/article_attachments/32878700122524)
 
 Another option is to run them from the command line:
 
@@ -472,16 +472,16 @@ Another option is to run them from the command line:
 ./gradlew :project-name:uploadNativeSymbols
 ```
 
-You may also configure your build so these tasks will run after every build (leave out the task which is not required for you):
+You may also configure your build so these tasks will run after every release build (leave out the task which is not required for you):
 
 ```java
 tasks.whenTaskAdded { task ->
-  if (task.name.startsWith('assemble')) {
+  if (task.name == 'assembleRelease' || task.name == 'bundleRelease') {
     //this would upload your Java mapping file
-    task.dependsOn('uploadJaveSymbols')
+    task.finalizedBy('uploadJavaSymbols')
 
     //this would upload your native (c++) symbols
-    task.dependsOn('uploadNativeSymbols')
+    task.finalizedBy('uploadNativeSymbols')
   }
 }
 ```
@@ -496,6 +496,12 @@ countly {
   server "https://try.count.ly"
   app_key "XXXXXX"  // same app_key used for SDK integration
 
+  // optional property for both tasks. Shown is the default value.
+
+  // seconds an upload may go without progress before it fails the build,
+  // available from plugin version 26.8.1
+  uploadTimeout 300
+
   // optional properties for uploadJavaSymbols. Shown are the default values.
 
   // location of mapping.txt file relative to project build directory
@@ -507,12 +513,17 @@ countly {
   // optional properties for uploadNativeSymbols. Shown are the default values.
 
   // directory of .so files relative to project build directory.
+  // set it only when your .so files are elsewhere, by default the plugin
+  // uses the ones merged into your app.
   // you can check the tar.gz file created under intermediates/countly
   // BUILD_TYPE could be debug or release
-  nativeObjectFilesDir "intermediates/merged_native_libs/BUILD_TYPE"
+  // nativeObjectFilesDir "path/to/BUILD_TYPE/libs"
   
-  // path for breakpad tool dump_syms executable
-  dumpSymsPath "/usr/bin/dump_syms" // note that will be saved with the upload and can be checked in the UI noteNative "sdk-plugin automatic upload of breakpad symbols" }
+  // directory of the breakpad tool dump_syms
+  dumpSymsPath "/usr/bin"
+
+  // note that will be saved with the upload and can be checked in the UI
+  noteNative "sdk-plugin automatic upload of breakpad symbols"
 }
 ```
 
@@ -523,6 +534,12 @@ countly {
   // required by both tasks
   server = "https://try.count.ly"
   app_key = "XXXXXX"  // same app_key used for SDK integration
+
+  // optional property for both tasks. Shown is the default value.
+
+  // seconds an upload may go without progress before it fails the build,
+  // available from plugin version 26.8.1
+  uploadTimeout = 300
 
   // optional properties for uploadJavaSymbols. Shown are the default values.
 
@@ -535,16 +552,21 @@ countly {
   // optional properties for uploadNativeSymbols. Shown are the default values.
 
   // directory of .so files relative to project build directory.
+  // set it only when your .so files are elsewhere, by default the plugin
+  // uses the ones merged into your app.
   // you can check the tar.gz file created under intermediates/countly
   // BUILD_TYPE could be debug or release
-  nativeObjectFilesDir = "intermediates/merged_native_libs/BUILD_TYPE"
+  // nativeObjectFilesDir = "path/to/BUILD_TYPE/libs"
 
-  // path for breakpad tool dump_syms executable
-  dumpSymsPath = "/usr/bin/dump_syms" // note that will be saved with the upload and can be checked in the UI noteNative "sdk-plugin automatic upload of breakpad symbols" }
+  // directory of the breakpad tool dump_syms
+  dumpSymsPath = "/usr/bin"
+
+  // note that will be saved with the upload and can be checked in the UI
+  noteNative = "sdk-plugin automatic upload of breakpad symbols"
 }
 ```
 
-It is possible that two of these properties will need to be configured manually: `dumpSymsPath` and `nativeObjectFilesDir`. The plugin assumes you will run the task after a release build. To test it for debug builds, please change `nativeObjectFilesDir` to `"intermediates/cmake/debug/obj"` (or to wherever your build process puts .so files under the build directory).
+It is possible that `dumpSymsPath` will need to be configured manually. `uploadNativeSymbols` uploads the symbols of your release builds. To test it for debug builds, run `uploadNativeSymbolsDebug` instead. This task needs version 8.1 or later of the Android Gradle Plugin. With older versions, set `nativeObjectFilesDir` to `"intermediates/merged_native_libs/debug"` and run `uploadNativeSymbols` after a debug build.
 
 We created a [sample app](https://github.com/Countly/countly-sdk-android/tree/master/app-native) in our github repo that demonstrates both how to use SDK-native and our upload plugin.
 
@@ -1161,8 +1183,6 @@ Countly.sharedInstance().views().updateGlobalViewSegmentation(segmentation);
 
 To review the resulting data from view tracking, open the dashboard and go to `Analytics > Views`. For more information on how to use view tracking data to its fullest potential, click [here](https://support.countly.com/hc/en-us/articles/4431589003545#h_01HAWAJ8QP89XMBYDBPWBPQ14C) (Countly 26.01 and earlier) [here](https://support.countly.com/hc/en-us/articles/30020293856156) (Countly 27.0 and later).
 
-![001.png](https://support.countly.com/hc/article_attachments/9508351988121)
-
 ## Device ID Management
 
 All tracked information is tied to a "device ID". A device ID is a unique identifier for your users. When the SDK is initialized the first time and no custom device ID is provided, a random one will be generated. For most use cases that is enough as it provides a random identity to one of your apps users.
@@ -1693,25 +1713,25 @@ Assuming you have followed Huawei's guide of [setting up an application](https:/
 - enter `https://YOUR_COUNTLY_SERVER/i/pushes/huawei` into the callback address field, while replacing YOUR_COUNTLY_SERVER with actual server address;
 - and enter your certificate in PEM format (only your certificate, without the rest of the chain; usually first one in `openssl s_client -connect YOUR_COUNTLY_SERVER:443 -showcerts`).
 
-![Screenshot_2020-08-25_at_15.52.49.png](https://support.countly.com/hc/article_attachments/900003139063)
-
-Then you'd need to get your App ID & App secret from AppGallery Connect -> My Apps:
-
-![Screenshot_2020-08-25_at_15.49.12.png](https://support.countly.com/hc/article_attachments/900003139103)
+Then you'd need to get your App ID & App secret from **AppGallery Connect > My Apps**.
 
 #### Setting up the Dashboard
 
 ##### Firebase
 
-Copy & paste the FCM keys you get from your Firebase console into Management > Applications > Push Notifications > Google FCM credentials upload form in your Countly server and press “Save changes”:
+Upload the service account file from your Firebase console to your Countly server:
 
-![002.png](https://support.countly.com/hc/article_attachments/28254475243801)
+Go to **Management > Applications**, select your app, and open **Push Notifications**. Under **Android (Google FCM)**, choose the file for **Service account JSON file**, then select **Save changes**.
+
+Go to **Manage > General > Projects**, select your project, and open **Push Settings**. Select **Configure** next to **Android**, choose the **Service account file (.json)**, then select **Save credentials**.
 
 ##### Huawei
 
-Copy your App ID & the secret you got from your Huawei app gallery and paste it into Management > Applications > Push Notifications > Huawei Push Kit upload form in your Countly server and press “Save changes”:
+Enter the App ID and the App secret from AppGallery Connect in your Countly server:
 
-![003.png](https://support.countly.com/hc/article_attachments/28254475261721)
+Go to **Management > Applications**, select your app, and open **Push Notifications**. Under **Android (Huawei Push Kit)**, enter the **App ID** and the **App Secret**, then select **Save changes**.
+
+Go to **Manage > General > Projects**, select your project, and open **Push Settings**. Select **Configure** next to **Huawei**, enter the **App ID** and the **App secret**, then select **Save credentials**.
 
 ## User Location
 
@@ -3356,7 +3376,7 @@ We recommend using Explicit Storage Mode only in scenarios where reducing the fr
 
 ### Server Configuration
 
-Server Configuration is enabled by default. Changes made on SDK Manager SDK Configuration on your server will affect SDK behavior directly.
+Server Configuration is enabled by default. Changes that you make on **Utilities > SDK Manager > SDK Behavior Settings****Manage > General > SDKs > Behavior settings** on your server affect the SDK directly.
 
 In all cases, the configuration may not be applied during the app’s first run. If this is a security sensitive case for the situations, you can provide the server config to the SDK during initialization.
 
